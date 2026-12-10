@@ -358,13 +358,13 @@ export const EQUIPMENT_MATERIALS = [
   {
     name: "Headless arrow",
     wiki: "Headless arrow",
-    image: "Headless_arrow_5.png",
+    image: "Headless_shaft_5.png",
     aliases: ["headless arrows"],
   },
   {
     name: "Arrow shaft",
     wiki: "Arrow shaft",
-    image: "Arrow_shaft_5.png",
+    image: "Shaft_5.png",
     aliases: ["arrow shafts"],
   },
   {

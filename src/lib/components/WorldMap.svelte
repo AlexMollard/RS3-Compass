@@ -13,7 +13,7 @@
   let {
     point,
     label,
-    markerIcon = "Quest_map_icon.png",
+    markerIcon = "Quest_start_map_icon.png",
     markerWiki,
   }: {
     point: Point;

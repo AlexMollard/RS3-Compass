@@ -142,7 +142,7 @@
 
       <GameWindow
         className="home-route"
-        icon="Quest_map_icon.png"
+        icon="Quest_start_map_icon.png"
         title="Route"
         trailing={profile.mode === "f2p" ? "F2P order" : "Members order"}
       >

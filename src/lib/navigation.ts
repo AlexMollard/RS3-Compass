@@ -38,7 +38,7 @@ export const NAV_GROUPS: {
   {
     label: "Plan",
     items: [
-      { id: "home", label: "Home", href: "/", image: "Quest_map_icon.png" },
+      { id: "home", label: "Home", href: "/", image: "Quest_start_map_icon.png" },
       { id: "quests", label: "Quests", href: "/quests", image: "Quest.png" },
       {
         id: "skills",
@@ -79,7 +79,7 @@ export const NAV_GROUPS: {
         id: "activity",
         label: "Activity",
         href: "/activity",
-        image: "Quest_map_icon.png",
+        image: "Quest_start_map_icon.png",
       },
     ],
   },
@@ -96,7 +96,7 @@ export const PHONE_TABS: {
     id: "home",
     label: "Home",
     href: "/",
-    image: "Quest_map_icon.png",
+    image: "Quest_start_map_icon.png",
     matches: ["home"],
   },
   {
