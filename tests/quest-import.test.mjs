@@ -149,8 +149,9 @@ test("nested reward and supply lists join their parent line instead of vanishing
   );
 });
 
-test("map pins read named, bare and colon coordinates and drop the default map", () => {
-  assert.deepEqual(mapPin("{{Map|mapID=-1|plane=0|x=3438|y=9895|mtype=pin}}"), { x: 3438, y: 9895, plane: 0 });
+test("map pins read named, bare and colon coordinates and drop only the surface map", () => {
+  assert.deepEqual(mapPin("{{Map|mapID=-1|plane=0|x=3438|y=9895|mtype=pin}}"), { x: 3438, y: 9895, plane: 0, mapId: -1 });
+  assert.deepEqual(mapPin("{{Map|plane=0|4348,3381|text=x}}"), { x: 4348, y: 3381, plane: 0 });
   assert.deepEqual(mapPin("{{Maplink|mapID=28|plane=1|x=3149|y=3206}}"), { x: 3149, y: 3206, plane: 1 });
   assert.deepEqual(mapPin("{{Map|mapID=28|plane=0|3366, 3346|text=x}}"), { x: 3366, y: 3346, plane: 0 });
   assert.deepEqual(mapPin("{{Map|x:2898,y:3553,desc:a|x:2886,y:3522}}"), { x: 2898, y: 3553, plane: 0 });
