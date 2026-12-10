@@ -650,16 +650,6 @@ export const EQUIPMENT_CURATION: GearCuration = {
       },
     },
     {
-      match: "^Vanquish \\(",
-      route: {
-        kind: "reward",
-        note: "May's Quest Caravan: allocate 150 quest points to the combat track.",
-        unlocks: ["150 quest points"],
-        members: true,
-        ...wiki("Vanquish (magic)"),
-      },
-    },
-    {
       match: "^(Hardened |Penance gloves$)",
       route: {
         kind: "reward",
