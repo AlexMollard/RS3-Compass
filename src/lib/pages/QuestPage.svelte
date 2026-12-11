@@ -71,7 +71,7 @@
     questPoints: "Quest.png",
     experience: "Antique_lamp.png",
     items: "Coins_1000.png",
-    unlocks: "Quest_map_icon.png",
+    unlocks: "Quest_start_map_icon.png",
   };
   // Item and unlock tiles without a sprite: an icon for what the line links to.
   const REWARD_ICON = {

@@ -237,12 +237,14 @@ export function mapPin(text = "") {
     y = Number(found[2]);
   }
   const plane = Number(named.plane ?? 0);
-  const mapId = Number(named.mapid ?? named.mapID ?? -1);
+  // A pin without mapID is on map 28 (the surface). mapID=-1 is the Wiki's combined map, which also has the
+  // dungeons and underground areas that map 28's tiles leave blank, so keep it.
+  const mapId = Number(named.mapid ?? named.mapID ?? 28);
   return {
     x,
     y,
     plane: [0, 1, 2, 3].includes(plane) ? plane : 0,
-    ...(mapId > 0 && mapId !== 28 ? { mapId } : {}),
+    ...(mapId !== 28 ? { mapId } : {}),
   };
 }
 
