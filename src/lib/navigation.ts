@@ -10,6 +10,7 @@ export type RouteId =
   | "bossing"
   | "players"
   | "groups"
+  | "group-quests"
   | "compare"
   | "activity"
   | "levels";
@@ -20,6 +21,7 @@ const SECTIONS: RouteId[] = [
   "bossing",
   "players",
   "groups",
+  "group-quests",
   "compare",
   "activity",
   "levels",
@@ -68,6 +70,12 @@ export const NAV_GROUPS: {
         label: "Group Ironman",
         href: "/groups",
         image: "Group_Ironman_badge.png",
+      },
+      {
+        id: "group-quests",
+        label: "Group quests",
+        href: "/group-quests",
+        image: "Quest_list_icon.png",
       },
       {
         id: "compare",
@@ -125,6 +133,6 @@ export const PHONE_TABS: {
     label: "People",
     href: "/players",
     image: "Friends_List_icon.png",
-    matches: ["players", "groups", "compare", "activity"],
+    matches: ["players", "groups", "group-quests", "compare", "activity"],
   },
 ];

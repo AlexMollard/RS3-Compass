@@ -66,13 +66,16 @@
     bossing: "Bossing",
     players: "Players",
     groups: "Group Ironman",
+    "group-quests": "Group quests",
     compare: "Compare players",
     activity: "Activity",
     levels: "Update levels",
   };
   let profile = $derived($saved.profiles.find((p) => p.id === $saved.activeId));
   let route = $derived(routeFor(page.url.pathname));
-  let peopleRoute = $derived(["players", "groups", "activity"].includes(route));  let showFirstVisit = $derived(
+  let peopleRoute = $derived(
+    ["players", "groups", "group-quests", "activity"].includes(route),
+  );  let showFirstVisit = $derived(
     $ready &&
       !page.error &&
       (($saved.welcomed === false && !$storageError) ||

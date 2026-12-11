@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { QUESTS } from "../src/data.ts";
+import { GROUP_SECTIONS, SOLO_SECTIONS } from "../src/questPlan.ts";
+import {
+  blockerText,
+  groupVerdict,
+  memberQuestState,
+} from "../src/lib/questPlanStatus.ts";
+
+const byId = new Map(QUESTS.map((q) => [q.id, q]));
+const groupIds = new Set(
+  GROUP_SECTIONS.flatMap((s) => s.quests.flatMap((q) => (q.id ? [q.id] : []))),
+);
+
+test("every planned quest with an id is in the catalogue under the same name", () => {
+  for (const section of [...GROUP_SECTIONS, ...SOLO_SECTIONS])
+    for (const plan of section.quests) {
+      if (!plan.id) continue;
+      const quest = byId.get(plan.id);
+      assert.ok(quest, plan.id);
+      assert.equal(quest.name.replace(/ \(quest\)$/, ""), plan.title);
+    }
+});
+
+test("solo quests never repeat a group quest, and their prerequisites are group quests", () => {
+  for (const section of SOLO_SECTIONS)
+    for (const plan of section.quests) {
+      assert.ok(!groupIds.has(plan.id), plan.title);
+      for (const id of plan.after ?? []) assert.ok(groupIds.has(id), id);
+    }
+});
+
+const plagueEnd = byId.get("plagues-end");
+const plan = { id: "plagues-end", title: "Plague's End" };
+const profile = (records, hiscoresLevels = {}) => ({
+  questProgress: { records, questPoints: 0, maxQuestPoints: 0, fetchedAt: 1 },
+  hiscoresLevels,
+});
+const record = (title, status, eligible = false) => ({
+  title,
+  status,
+  eligible,
+});
+
+test("Jagex decides done, started and ready", () => {
+  const state = (s, e) =>
+    memberQuestState(
+      plan,
+      plagueEnd,
+      profile([record("Plague's End", s, e)]),
+      byId,
+    ).kind;
+  assert.equal(state("COMPLETED"), "done");
+  assert.equal(state("STARTED"), "started");
+  assert.equal(state("NOT_STARTED", true), "ready");
+});
+
+test("a blocked player lists published levels short and earlier quests not done", () => {
+  const need = plagueEnd.requirements.find((r) => !r.recommended);
+  const earlier = byId.get(plagueEnd.questRequirements[0]);
+  const state = memberQuestState(
+    plan,
+    plagueEnd,
+    profile(
+      [record("Plague's End", "NOT_STARTED"), record(earlier.name, "STARTED")],
+      { [need.skill]: need.level - 3 },
+    ),
+    byId,
+  );
+  assert.equal(state.kind, "blocked");
+  assert.deepEqual(state.levels, [
+    { skill: need.skill, have: need.level - 3, need: need.level },
+  ]);
+  assert.ok(state.quests.includes(earlier.name));
+  assert.match(blockerText(state), new RegExp(`^${need.skill} `));
+});
+
+test("private or missing quest data is unknown, never zero", () => {
+  assert.equal(
+    memberQuestState(plan, plagueEnd, undefined, byId).kind,
+    "unknown",
+  );
+  assert.equal(memberQuestState(plan, plagueEnd, {}, byId).kind, "unknown");
+  assert.equal(
+    memberQuestState(plan, plagueEnd, profile([]), byId).kind,
+    "unknown",
+  );
+});
+
+test("a quest missing from the catalogue is matched by its Jagex title", () => {
+  const curse = { title: "The Curse of Arposandra" };
+  const state = memberQuestState(
+    curse,
+    undefined,
+    profile([record("The Curse of Arposandra", "NOT_STARTED")]),
+    byId,
+  );
+  assert.deepEqual(state, { kind: "blocked", levels: [], quests: [] });
+  assert.equal(blockerText(state), "Jagex says requirements not met");
+});
+
+test("the group verdict waits on anyone blocked before admitting unknowns", () => {
+  const done = { kind: "done" };
+  const ready = { kind: "ready" };
+  const blocked = { kind: "blocked", levels: [], quests: [] };
+  const unknown = { kind: "unknown" };
+  assert.equal(groupVerdict([done, done]), "done");
+  assert.equal(groupVerdict([done, ready, { kind: "started" }]), "ready");
+  assert.equal(groupVerdict([ready, unknown, blocked]), "waiting");
+  assert.equal(groupVerdict([ready, unknown]), "unknown");
+  assert.equal(groupVerdict([]), "unknown");
+});
