@@ -118,10 +118,10 @@ test("every item at tier 20 or higher with no wear requirement is on the verifie
   assert.deepEqual(EQUIPMENT_IMPORTED.filter((i) => allowed.has(i.name) && i.wear.length).map((i) => i.name), []);
 });
 
-test("no lucky, golden or Starfire/Starfury promotion item is imported", () => {
+test("no lucky, forsaken, golden or Starfire/Starfury promotion item is imported", () => {
   // Lucky cutlass (a coin shop) and Lucky shot flag (Trouble Brewing) are ordinary items, not lucky equipment.
   const leaks = EQUIPMENT_IMPORTED.map((i) => i.name).filter(
-    (n) => (/^(Off-hand )?Lucky /i.test(n) && !["Lucky cutlass", "Lucky shot flag"].includes(n)) || /^(Off-hand )?Golden /i.test(n) || /^Star(fire|fury) /.test(n),
+    (n) => (/^(Off-hand )?Lucky /i.test(n) && !["Lucky cutlass", "Lucky shot flag"].includes(n)) || /^(Off-hand )?(Golden|Forsaken) /i.test(n) || /^Star(fire|fury) /.test(n),
   );
   assert.deepEqual(leaks, []);
 });
