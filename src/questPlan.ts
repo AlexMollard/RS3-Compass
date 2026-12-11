@@ -102,6 +102,22 @@ export const GROUP_SECTIONS: PlanSection[] = [
     title: "Major area and spellbook unlocks",
     why: "Each opens a new city or region, or a new spellbook or prayer book, and we want to see it for the first time together. Do the easy ones early: some solo quests are locked behind them.",
     quests: [
+      q(
+        "nature-spirit",
+        "Nature Spirit",
+        "Mort Myre, Mort'ton, Barrows and southern Morytania",
+      ),
+      q(
+        "troll-stronghold",
+        "Troll Stronghold",
+        "Trollheim and the God Wars Dungeon",
+      ),
+      q(
+        "the-fremennik-trials",
+        "The Fremennik Trials",
+        "Rellekka, Miscellania, Etceteria and Waterbirth Island",
+      ),
+      q("impressing-the-locals", "Impressing the Locals", "The Arc"),
       q("the-giant-dwarf", "The Giant Dwarf", "Keldagrim"),
       q("lost-city", "Lost City", "Zanaris"),
       q("monkey-madness", "Monkey Madness", "Ape Atoll"),
@@ -156,6 +172,31 @@ export const SOLO_SECTIONS: PlanSection[] = [
       ),
       q("dwarf-cannon", "Dwarf Cannon", "The Dwarf multicannon."),
       q(
+        "theres-no-place-like-home",
+        "There's No Place Like Home...",
+        "Player-owned house and House Teleport.",
+      ),
+      q(
+        "the-dig-site",
+        "The Dig Site",
+        "Codex Ultimatus: Shadow Tendrils, Smoke Tendrils and Ice Asylum abilities; 17,300 XP.",
+      ),
+      q(
+        "haunted-mine",
+        "Haunted Mine",
+        "Salve amulet against undead; 22,000 Strength XP lamp.",
+      ),
+      q(
+        "one-small-favour",
+        "One Small Favour",
+        "Steel key ring and two 10,000 XP lamps.",
+      ),
+      q(
+        "rune-memories",
+        "Rune Memories",
+        "Sedridor's chest of free pure essence that grows with your Runecrafting level.",
+      ),
+      q(
         "animal-magnetism",
         "Animal Magnetism",
         "Ava's device for ranged ammo; 5,500 XP.",
@@ -191,6 +232,11 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "Balloon transport; 10,500 XP.",
       ),
       q(
+        "the-grand-tree",
+        "The Grand Tree",
+        "Gnome gliders and the Grand Tree spirit tree; 28,450 XP.",
+      ),
+      q(
         "ghosts-ahoy",
         "Ghosts Ahoy",
         "Ectophial: reusable one-click teleport to the Ectofuntus; 2,400 Prayer XP.",
@@ -199,11 +245,13 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "eadgars-ruse",
         "Eadgar's Ruse",
         "Trollheim Teleport; 11,000 Herblore XP.",
+        ["troll-stronghold"],
       ),
       q(
         "my-arms-big-adventure",
         "My Arm's Big Adventure",
         "Disease-free herb patch; 10,000 Herblore and 5,000 Farming XP.",
+        ["troll-stronghold"],
       ),
       q(
         "the-hand-in-the-sand",
@@ -244,6 +292,31 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "Swept Away",
         "Broomstick, plus one-time Magic XP bonuses that grow with your Magic level.",
       ),
+      q(
+        "dragon-slayer",
+        "Dragon Slayer",
+        "Two 18,650 XP lamps for Strength and Defence, a rune platebody and an anti-dragon shield.",
+      ),
+      q(
+        "knights-sword",
+        "The Knight's Sword",
+        "12,725 Smithing XP lamp for 10 Mining.",
+      ),
+      q(
+        "daughter-of-chaos",
+        "Daughter of Chaos",
+        "30,000 Divination and 30,000 Archaeology XP lamps at level 40 in each.",
+      ),
+      q(
+        "evil-daves-big-day-out",
+        "Evil Dave's Big Day Out",
+        "110,000 XP in lamps: 50k Magic and 20k each in Herblore, Agility and Cooking.",
+      ),
+      q(
+        "beneath-cursed-tides",
+        "Beneath Cursed Tides",
+        "10,000 XP combat-skill lamp, 5,000 XP Fishing and Cooking lamps, and the monthly Giant Oyster (Fishing and Farming XP plus a clue reward roll).",
+      ),
       q("grim-tales", "Grim Tales", "40,000 XP, including 14,000 Woodcutting."),
       q(
         "back-to-my-roots",
@@ -254,6 +327,95 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "deadliest-catch",
         "Deadliest Catch",
         "104,000 XP: 70k Fishing, 26k Hunter, 8k Thieving.",
+      ),
+    ],
+  },
+  {
+    id: "higher",
+    icon: "Skills_icon.png",
+    title: "Bigger rewards at higher levels",
+    why: "These need levels from the 60s to the high 70s, and pay back with six-figure XP or lasting unlocks. Roughly in order of the levels they need.",
+    quests: [
+      q(
+        "salt-in-the-wound",
+        "Salt in the Wound",
+        "95,000 XP, including 45,000 Defence; more bound ammunition and runes in Daemonheim.",
+      ),
+      q(
+        "succession",
+        "Succession",
+        "110,000 XP: a 50,000 XP combat lamp and a 60,000 XP lamp for any skill; Infernal Puzzle Box on the tool belt.",
+      ),
+      q(
+        "kindred-spirits",
+        "Kindred Spirits",
+        "Four 25,000 XP lamps for Herblore, Crafting, Smithing and Agility; Linza, a new Barrows sister.",
+      ),
+      q(
+        "the-path-of-glouphrie",
+        "The Path of Glouphrie",
+        "60,000 XP, including 30,000 Strength; spirit trees teleport directly to each other.",
+      ),
+      q(
+        "the-prisoner-of-glouphrie",
+        "The Prisoner of Glouphrie",
+        "215,000 XP in Thieving, Agility, Construction and Runecrafting; Prifddinas spirit tree and a shortcut to Lletya.",
+        ["roving-elves"],
+      ),
+      q(
+        "do-no-evil",
+        "Do No Evil",
+        "170,000 XP; Ava's alerter, the cramulet and the monkey colony.",
+        ["monkey-madness", "icthlarins-little-helper", "desert-treasure"],
+      ),
+      q(
+        "stellar-born",
+        "Stellar Born",
+        "30,000 Mining and 30,000 Divination XP lamps; Zolarea, meteorite cannonballs and 5% more shooting star XP.",
+      ),
+      q(
+        "city-of-senntisten",
+        "City of Senntisten",
+        "200,000 XP across Archaeology, Slayer, Magic and a combat skill; four new Ancient Magicks spells.",
+      ),
+      q(
+        "the-elder-kiln",
+        "The Elder Kiln",
+        "180,000 XP, including a 100,000 XP combat lamp; the Fight Kiln and TokHaar-Kal capes.",
+      ),
+      q(
+        "blood-runs-deep",
+        "Blood Runs Deep",
+        "450,000 combat XP in three 150,000 XP lamps, and the Balmung for dagannoths.",
+        ["the-fremennik-trials", "lunar-diplomacy"],
+      ),
+      q(
+        "the-firemakers-curse",
+        "The Firemaker's Curse",
+        "186,000 XP: 80k Firemaking, 76k Constitution, 30k Agility; the Book of Char.",
+      ),
+      q(
+        "love-story",
+        "Love Story",
+        "180,000 XP in Construction, Magic, Smithing and Crafting; chipped Teleport to house tablets.",
+      ),
+      q(
+        "king-of-the-dwarves",
+        "King of the Dwarves",
+        "150,000 XP in Strength, Smithing and Mining; the Lava Flow Mine and golden mining suit.",
+        ["the-giant-dwarf", "troll-stronghold"],
+      ),
+      q(
+        "the-lord-of-vampyrium",
+        "The Lord of Vampyrium",
+        "175,000 XP plus a tome worth three 75,000 XP charges; the Myreque storyline finale.",
+        ["the-branches-of-darkmeyer"],
+      ),
+      q(
+        "the-mighty-fall",
+        "The Mighty Fall",
+        "285,000 XP, including 80,000 each in Attack and Strength; the Kyzaj and God Wars Dungeon Teleport.",
+        ["the-giant-dwarf", "death-to-the-dorgeshuun"],
       ),
     ],
   },

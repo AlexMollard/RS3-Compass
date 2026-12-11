@@ -588,7 +588,9 @@
                     /></button
                   >
                 {:else}
-                  <div class="strip">{@render strip()}</div>
+                  <div class="strip">
+                    {@render strip()}<span class="chevron-space"></span>
+                  </div>
                 {/if}
               </div>
               {#if isOpen}
@@ -1137,6 +1139,11 @@
     flex: none;
     color: var(--muted);
     transition: transform 150ms ease;
+  }
+  /* Keeps portraits in rows that can't unfold in line with rows that can. */
+  .chevron-space {
+    flex: none;
+    width: 18px;
   }
   li.open .strip :global(.chevron) {
     transform: rotate(180deg);
