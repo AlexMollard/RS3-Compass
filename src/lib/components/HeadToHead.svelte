@@ -9,7 +9,8 @@
     SPREAD_THRESHOLDS,
     statStandings,
     topSkillShare,
-  } from "../groupProgress";  import { playerColour } from "../playerColours";
+  } from "../groupProgress";
+  import { playerColour } from "../playerColours";
   import GameWindow from "./GameWindow.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
 
@@ -35,89 +36,157 @@
   const QUESTS_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
   const [, HIGH, TOP] = SPREAD_THRESHOLDS;
 
-  /** One row per stat, most telling first; `gap` words the distance behind the best value. */
-  const STATS: {
+  type Stat = {
     label: string;
     value: (p: Profile) => number | undefined;
-    show?: (n: number) => string;
+    /** The most this player could have; the value is shown as "n / of" and fills its bar against it. */
+    of?: (p: Profile) => number | undefined;
     /** A shorter form for narrow screens; the full value stays in the title and for screen readers. */
     brief?: (n: number) => string;
+    /** Words the distance behind the best value. */
     gap?: (n: number) => string;
     /** Context drawn under the value. */
     detail?: (p: Profile) => string | undefined;
     lowerIsBetter?: boolean;
-  }[] = [
+  };
+
+  /** Rows grouped by what they say about an account; each group's first row is its headline. */
+  const GROUPS: { label: string; stats: Stat[] }[] = [
     {
-      label: "Overall rank",
-      value: (p) => p.statistics?.overall.rank,
-      gap: (n) => full(n) + " places lower",
-      lowerIsBetter: true,
-    },
-    { label: "Total level", value: (p) => p.statistics?.overall.level },
-    {
-      label: `Skills at ${SPREAD_THRESHOLDS[0]}+`,
-      value: (p) => spread(p)?.atLeast[SPREAD_THRESHOLDS[0]],
-      detail: (p) => {
-        const s = spread(p);
-        return s && `${s.atLeast[HIGH]} at ${HIGH}+ · ${s.atLeast[TOP]} at ${TOP}+`;
-      },
-    },
-    { label: "Median skill level", value: (p) => spread(p)?.median },
-    {
-      label: "Lowest skill",
-      value: (p) => spread(p)?.lowest.level,
-      detail: (p) => {
-        const skills = spread(p)?.lowest.skills;
-        return skills && (skills.length > 2 ? `${skills[0]} +${skills.length - 1} more` : skills.join(", "));
-      },
+      label: "Account",
+      stats: [
+        {
+          label: "Overall rank",
+          value: (p) => p.statistics?.overall.rank,
+          gap: (n) => full(n) + " places lower",
+          lowerIsBetter: true,
+        },
+        { label: "Total level", value: (p) => p.statistics?.overall.level },
+      ],
     },
     {
-      label: "Total XP",
-      value: (p) => p.statistics?.overall.xp,
-      brief: compact,
-      gap: (n) => "−" + compact(n),
-      detail: (p) => {
-        const top = topSkillShare(p.statistics);
-        return top && `${Math.round(top.share * 100)}% from ${top.skill}`;
-      },
+      label: "Balance",
+      stats: [
+        {
+          label: `Skills at ${SPREAD_THRESHOLDS[0]}+`,
+          value: (p) => spread(p)?.atLeast[SPREAD_THRESHOLDS[0]],
+          of: (p) => Object.keys(p.hiscoresLevels ?? {}).length || undefined,
+          detail: (p) => {
+            const s = spread(p);
+            return s && `${s.atLeast[HIGH]} at ${HIGH}+ · ${s.atLeast[TOP]} at ${TOP}+`;
+          },
+        },
+        { label: "Median skill level", value: (p) => spread(p)?.median },
+        {
+          label: "Lowest skill",
+          value: (p) => spread(p)?.lowest.level,
+          detail: (p) => {
+            const skills = spread(p)?.lowest.skills;
+            return (
+              skills &&
+              (skills.length > 2 ? `${skills[0]} +${skills.length - 1} more` : skills.join(", "))
+            );
+          },
+        },
+      ],
     },
-    { label: "Quest points", value: (p) => p.questProgress?.questPoints },
     {
-      label: "Quests completed",
-      value: completed,
-      detail: (p) => {
-        const ready = readyQuestCount(p, QUESTS, QUESTS_BY_ID);
-        return ready === undefined ? undefined : `${ready} ready to start`;
-      },
+      label: "XP",
+      stats: [
+        {
+          label: "Total XP",
+          value: (p) => p.statistics?.overall.xp,
+          brief: compact,
+          gap: (n) => "−" + compact(n),
+          detail: (p) => {
+            const top = topSkillShare(p.statistics);
+            return top && `${Math.round(top.share * 100)}% from ${top.skill}`;
+          },
+        },
+      ],
+    },
+    {
+      label: "Quests",
+      stats: [
+        {
+          label: "Quest points",
+          value: (p) => p.questProgress?.questPoints,
+          of: (p) => p.questProgress?.maxQuestPoints || undefined,
+        },
+        {
+          label: "Quests completed",
+          value: completed,
+          of: (p) => p.questProgress?.records.length || undefined,
+          detail: (p) => {
+            const ready = readyQuestCount(p, QUESTS, QUESTS_BY_ID);
+            return ready === undefined ? undefined : `${ready} ready to start`;
+          },
+        },
+      ],
     },
   ];
 
-  let rows = $derived(
-    STATS.map((stat) => {
-      const values = profiles.map(stat.value);
-      const standings = statStandings(values, stat.lowerIsBetter);
-      return {
-        label: stat.label,
-        cells: values.map((value, i) => {
-          const s = standings[i];
-          return {
-            value,
-            detail: value === undefined ? undefined : stat.detail?.(profiles[i]),
-            text: value === undefined ? "Not recorded" : (stat.show ?? full)(value),
-            brief: value === undefined || !stat.brief ? undefined : stat.brief(value),
-            best: s.best,
-            note: s.best
-              ? s.tied
-                ? "Tied"
-                : "Leads"
-              : s.behind === undefined
-                ? ""
-                : (stat.gap ?? ((n: number) => "−" + full(n)))(s.behind),
-          };
-        }),
-      };
-    }),
+  function statRow(stat: Stat) {
+    const values = profiles.map(stat.value);
+    const standings = statStandings(values, stat.lowerIsBetter);
+    const known = values.filter((v): v is number => v !== undefined);
+    const best = stat.lowerIsBetter ? Math.min(...known) : Math.max(...known);
+    return {
+      label: stat.label,
+      cells: values.map((value, i) => {
+        const s = standings[i];
+        const of = value === undefined ? undefined : stat.of?.(profiles[i]);
+        // Against the player's own maximum when there is one, else against the leader.
+        const fill =
+          value === undefined
+            ? 0
+            : of
+              ? value / of
+              : stat.lowerIsBetter
+                ? best / value
+                : best
+                  ? value / best
+                  : 0;
+        return {
+          value,
+          detail: value === undefined ? undefined : stat.detail?.(profiles[i]),
+          text: value === undefined ? "Not recorded" : full(value),
+          of: of === undefined ? undefined : full(of),
+          brief: value === undefined || !stat.brief ? undefined : stat.brief(value),
+          fill: Math.min(1, Math.max(0, fill)),
+          best: s.best,
+          note: s.best
+            ? s.tied
+              ? "Tied"
+              : "Leads"
+            : s.behind === undefined
+              ? ""
+              : (stat.gap ?? ((n: number) => "−" + full(n)))(s.behind),
+        };
+      }),
+    };
+  }
+
+  let groups = $derived(
+    GROUPS.map((group) => ({ label: group.label, rows: group.stats.map(statRow) })),
   );
+  /** Per player, the groups whose headline row they lead or share the lead on. */
+  let aheadOn = $derived(
+    profiles.map((_, i) =>
+      groups.filter((g) => g.rows[0].cells[i].best).map((g) => g.label),
+    ),
+  );
+
+  /** Level bands for the skill strip, lowest first; a skill takes the last band it reaches. */
+  const BANDS = [
+    { from: 1, label: "Under 50", colour: "#2f3e48" },
+    { from: 50, label: "50+", colour: "#3f6f8c" },
+    { from: 70, label: "70+", colour: "#5aa0c8" },
+    { from: 90, label: "90+", colour: "#b98f3e" },
+    { from: 99, label: "99", colour: "var(--gold-bright)" },
+  ];
+  const band = (level: number | undefined) =>
+    level === undefined ? undefined : [...BANDS].reverse().find((b) => level >= b.from);
 
   let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
   let leads = $derived(leadSplit(profiles, SKILL_GAME_ORDER));
@@ -168,26 +237,74 @@
               </div>
             </div>
             <div class="status">{@render status(profile)}</div>
+            {#if profile.hiscoresLevels}
+              {@const s = spread(profile)}
+              <div
+                class="strip"
+                style:--skills={SKILL_GAME_ORDER.length}
+                role="img"
+                aria-label={s
+                  ? `Skill levels: ${s.atLeast[SPREAD_THRESHOLDS[0]]} at ${SPREAD_THRESHOLDS[0]}+, ${s.atLeast[HIGH]} at ${HIGH}+, ${s.atLeast[TOP]} at ${TOP}+`
+                  : "No published skill levels"}
+              >
+                {#each SKILL_GAME_ORDER as skill (skill)}
+                  {@const level = profile.hiscoresLevels[skill]}
+                  <span
+                    title={level === undefined ? `${skill}: not published` : `${skill} ${level}`}
+                    style:background={band(level)?.colour}
+                  ></span>
+                {/each}
+              </div>
+            {/if}
+            <p class="ahead">
+              {#if aheadOn[i].length}Ahead on <strong>{aheadOn[i].join(", ")}</strong
+                >{:else}Not ahead on any headline{/if}
+            </p>
           </div>
         {/each}
       </div>
-      {#each rows as row (row.label)}
-        <div class="row" role="row">
-          <span class="label" role="rowheader">{row.label}</span>
-          {#each row.cells as cell, i (i)}
-            <span class="cell" role="cell" class:best={cell.best}>
-              <strong class:unknown={cell.value === undefined} title={cell.brief ? cell.text : undefined}
-                >{#if cell.brief}<span class="long">{cell.text}</span><span class="brief" aria-hidden="true"
-                    >{cell.brief}</span
-                  >{:else}{cell.text}{/if}</strong
-              >
-              {#if cell.note}<span class="note">{cell.note}</span>{/if}
-              {#if cell.detail}<span class="detail-line">{cell.detail}</span>{/if}
-            </span>
+      {#each groups as group (group.label)}
+        <div class="group" role="rowgroup" aria-label={group.label}>
+          <div class="group-head" aria-hidden="true">{group.label}</div>
+          {#each group.rows as row (row.label)}
+            <div class="row" role="row">
+              <span class="label" role="rowheader">{row.label}</span>
+              {#each row.cells as cell, i (i)}
+                <span
+                  class="cell"
+                  role="cell"
+                  class:best={cell.best}
+                  style:--player={playerColour(i)}
+                >
+                  <span class="figure">
+                    <strong
+                      class:unknown={cell.value === undefined}
+                      title={cell.brief ? cell.text : undefined}
+                      >{#if cell.brief}<span class="long">{cell.text}</span><span
+                          class="brief"
+                          aria-hidden="true">{cell.brief}</span
+                        >{:else}{cell.text}{/if}{#if cell.of}<span class="of">&nbsp;/ {cell.of}</span
+                        >{/if}</strong
+                    >
+                    {#if cell.note}<span class="note">{cell.note}</span>{/if}
+                  </span>
+                  {#if cell.value !== undefined}<span class="meter" aria-hidden="true"
+                      ><span style:width={cell.fill * 100 + "%"}></span></span
+                    >{/if}
+                  {#if cell.detail}<span class="detail-line">{cell.detail}</span>{/if}
+                </span>
+              {/each}
+            </div>
           {/each}
         </div>
       {/each}
     </div>
+    <p class="strip-key">
+      <span>Skill strip, in game order:</span>
+      {#each BANDS as b (b.label)}<span class="key"
+          ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
+        >{/each}
+    </p>
     {#if ranked >= 2 && counted}
       <div class="leads">
         <div class="leads-head">
@@ -336,11 +453,86 @@
   }
   .cell {
     display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-left: 12px;
+  }
+  .figure {
+    display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 10px;
-    min-width: 0;
-    padding-left: 12px;
+  }
+  .of {
+    font-size: var(--font-caption);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .meter {
+    height: 4px;
+    max-width: 220px;
+    background: var(--well);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .meter span {
+    display: block;
+    height: 100%;
+    background: var(--player);
+    border-radius: 2px;
+  }
+  .cell.best .meter span {
+    background: var(--gold-bright);
+  }
+  .group-head {
+    padding: 14px 0 4px;
+    color: var(--heading);
+    font-size: var(--font-caption);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .row.head + .group .group-head {
+    padding-top: 6px;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(var(--skills), minmax(0, 1fr));
+    gap: 1px;
+    height: 12px;
+  }
+  .strip span {
+    border-radius: 1px;
+    background: var(--well);
+  }
+  .ahead {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .ahead strong {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .strip-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin: -6px 0 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
   }
   .cell strong {
     font-size: 1rem;
