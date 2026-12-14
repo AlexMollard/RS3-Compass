@@ -3,8 +3,57 @@ import assert from "node:assert/strict";
 import {
   groupPlayers,
   groupSkillSummary,
+  readyQuestCount,
+  skillSpread,
+  topSkillShare,
   widestGaps,
 } from "../src/lib/groupProgress.ts";
+import { QUESTS } from "../src/data.ts";
+
+test("ready quest count skips done, started and level-blocked quests", () => {
+  const byId = new Map(QUESTS.map((q) => [q.id, q]));
+  const familyCrest = byId.get("family-crest");
+  const record = (title, status) => ({ title, status, eligible: true });
+  const records = [
+    record("Plague's End", "NOT_STARTED"),
+    record(familyCrest.name, "NOT_STARTED"),
+    record("Cook's Assistant", "COMPLETED"),
+    record("Dragon Slayer", "STARTED"),
+  ];
+  const profile = (hiscoresLevels) => ({
+    questProgress: { records, questPoints: 0, maxQuestPoints: 0, fetchedAt: 1 },
+    hiscoresLevels,
+  });
+  assert.equal(readyQuestCount(profile({ Magic: 47 }), QUESTS, byId), 1);
+  assert.equal(readyQuestCount(profile({ Magic: 59 }), QUESTS, byId), 2);
+  assert.equal(readyQuestCount({}, QUESTS, byId), undefined);
+});
+
+test("skill spread counts thresholds, takes the median and names every lowest skill", () => {
+  assert.deepEqual(
+    skillSpread({ Attack: 99, Thieving: 72, Cooking: 50, Agility: 10, Mining: 10 }),
+    {
+      atLeast: { 50: 3, 70: 2, 90: 1 },
+      median: 50,
+      lowest: { level: 10, skills: ["Agility", "Mining"] },
+    },
+  );
+  assert.equal(skillSpread({ Attack: 40, Magic: 51 }).median, 45);
+  assert.equal(skillSpread({}), undefined);
+  assert.equal(skillSpread(undefined), undefined);
+});
+
+test("top skill share is the biggest skill's part of total XP", () => {
+  assert.deepEqual(
+    topSkillShare({
+      overall: { xp: 1000 },
+      skills: { Thieving: { xp: 710 }, Attack: { xp: 290 }, Magic: {} },
+    }),
+    { skill: "Thieving", share: 0.71 },
+  );
+  assert.equal(topSkillShare({ overall: {}, skills: {} }), undefined);
+  assert.equal(topSkillShare(undefined), undefined);
+});
 
 const group = {
   members: [{ name: "Alice" }, { name: "Bob" }, { name: "Missing" }],

@@ -1,6 +1,8 @@
-import type { Profile } from "../data.ts";
+import type { Profile, QuestRecord } from "../data.ts";
 import type { GroupLookup, GroupMember } from "./groupTypes.ts";
 import { playerKey } from "./playerName.ts";
+import type { PlayerStatistics } from "./playerTypes.ts";
+import { memberQuestState } from "./questPlanStatus.ts";
 
 /** Any player being compared: a group member or a saved player, by name. */
 export interface ComparedPlayer {
@@ -62,6 +64,61 @@ export function statStandings(
       ? { best: false, tied: false, behind: undefined }
       : { best: v === best, tied: v === best && tied, behind: Math.abs(v - best) },
   );
+}
+
+export interface SkillSpread {
+  /** Skills at or above each threshold in `SPREAD_THRESHOLDS`. */
+  atLeast: Record<number, number>;
+  median: number;
+  lowest: { level: number; skills: string[] };
+}
+
+export const SPREAD_THRESHOLDS = [50, 70, 90] as const;
+
+/** How rounded an account is, from its published levels; undefined with none. */
+export function skillSpread(
+  levels: Readonly<Record<string, number>> | undefined,
+): SkillSpread | undefined {
+  const entries = Object.entries(levels ?? {});
+  if (!entries.length) return undefined;
+  const sorted = entries.map(([, level]) => level).sort((x, y) => x - y);
+  const mid = sorted.length >> 1;
+  const lowest = sorted[0];
+  return {
+    atLeast: Object.fromEntries(
+      SPREAD_THRESHOLDS.map((t) => [t, sorted.filter((l) => l >= t).length]),
+    ),
+    median:
+      sorted.length % 2 ? sorted[mid] : Math.floor((sorted[mid - 1] + sorted[mid]) / 2),
+    lowest: {
+      level: lowest,
+      skills: entries.filter(([, l]) => l === lowest).map(([skill]) => skill),
+    },
+  };
+}
+
+/** The skill holding the most XP and its share of total XP; undefined without XP. */
+export function topSkillShare(
+  statistics: Pick<PlayerStatistics, "overall" | "skills"> | undefined,
+): { skill: string; share: number } | undefined {
+  const total = statistics?.overall.xp;
+  if (!total) return undefined;
+  let top: [string, number] | undefined;
+  for (const [skill, { xp }] of Object.entries(statistics.skills))
+    if (xp !== undefined && (!top || xp > top[1])) top = [skill, xp];
+  return top && { skill: top[0], share: top[1] / total };
+}
+
+/** Catalogue quests a player could start now; undefined without public quest data. */
+export function readyQuestCount(
+  profile: Profile | undefined,
+  quests: readonly QuestRecord[],
+  questsById: ReadonlyMap<string, QuestRecord>,
+): number | undefined {
+  if (!profile?.questProgress) return undefined;
+  return quests.filter(
+    (q) => memberQuestState({ title: q.name }, q, profile, questsById).kind === "ready",
+  ).length;
 }
 
 /**

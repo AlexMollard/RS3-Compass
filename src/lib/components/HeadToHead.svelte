@@ -1,9 +1,15 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { SKILL_GAME_ORDER } from "../../skillNames";
-  import type { Profile } from "../../data";
-  import { leadSplit, statStandings } from "../groupProgress";
-  import { playerColour } from "../playerColours";
+  import { QUESTS, type Profile } from "../../data";
+  import {
+    leadSplit,
+    readyQuestCount,
+    skillSpread,
+    SPREAD_THRESHOLDS,
+    statStandings,
+    topSkillShare,
+  } from "../groupProgress";  import { playerColour } from "../playerColours";
   import GameWindow from "./GameWindow.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
 
@@ -25,8 +31,11 @@
   const compact = (n: number) => compactFormat.format(n).toLowerCase();
   const completed = (p: Profile) =>
     p.questProgress?.records.filter((r) => r.status === "COMPLETED").length;
+  const spread = (p: Profile) => skillSpread(p.hiscoresLevels);
+  const QUESTS_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
+  const [, HIGH, TOP] = SPREAD_THRESHOLDS;
 
-  /** One row per stat; `gap` words the distance behind the best value. */
+  /** One row per stat, most telling first; `gap` words the distance behind the best value. */
   const STATS: {
     label: string;
     value: (p: Profile) => number | undefined;
@@ -34,22 +43,52 @@
     /** A shorter form for narrow screens; the full value stays in the title and for screen readers. */
     brief?: (n: number) => string;
     gap?: (n: number) => string;
+    /** Context drawn under the value. */
+    detail?: (p: Profile) => string | undefined;
     lowerIsBetter?: boolean;
   }[] = [
-    { label: "Total level", value: (p) => p.statistics?.overall.level },
-    {
-      label: "Total XP",
-      value: (p) => p.statistics?.overall.xp,
-      brief: compact,
-      gap: (n) => "−" + compact(n),
-    },
-    { label: "Quest points", value: (p) => p.questProgress?.questPoints },
-    { label: "Quests completed", value: completed },
     {
       label: "Overall rank",
       value: (p) => p.statistics?.overall.rank,
       gap: (n) => full(n) + " places lower",
       lowerIsBetter: true,
+    },
+    { label: "Total level", value: (p) => p.statistics?.overall.level },
+    {
+      label: `Skills at ${SPREAD_THRESHOLDS[0]}+`,
+      value: (p) => spread(p)?.atLeast[SPREAD_THRESHOLDS[0]],
+      detail: (p) => {
+        const s = spread(p);
+        return s && `${s.atLeast[HIGH]} at ${HIGH}+ · ${s.atLeast[TOP]} at ${TOP}+`;
+      },
+    },
+    { label: "Median skill level", value: (p) => spread(p)?.median },
+    {
+      label: "Lowest skill",
+      value: (p) => spread(p)?.lowest.level,
+      detail: (p) => {
+        const skills = spread(p)?.lowest.skills;
+        return skills && (skills.length > 2 ? `${skills[0]} +${skills.length - 1} more` : skills.join(", "));
+      },
+    },
+    {
+      label: "Total XP",
+      value: (p) => p.statistics?.overall.xp,
+      brief: compact,
+      gap: (n) => "−" + compact(n),
+      detail: (p) => {
+        const top = topSkillShare(p.statistics);
+        return top && `${Math.round(top.share * 100)}% from ${top.skill}`;
+      },
+    },
+    { label: "Quest points", value: (p) => p.questProgress?.questPoints },
+    {
+      label: "Quests completed",
+      value: completed,
+      detail: (p) => {
+        const ready = readyQuestCount(p, QUESTS, QUESTS_BY_ID);
+        return ready === undefined ? undefined : `${ready} ready to start`;
+      },
     },
   ];
 
@@ -63,6 +102,7 @@
           const s = standings[i];
           return {
             value,
+            detail: value === undefined ? undefined : stat.detail?.(profiles[i]),
             text: value === undefined ? "Not recorded" : (stat.show ?? full)(value),
             brief: value === undefined || !stat.brief ? undefined : stat.brief(value),
             best: s.best,
@@ -142,6 +182,7 @@
                   >{:else}{cell.text}{/if}</strong
               >
               {#if cell.note}<span class="note">{cell.note}</span>{/if}
+              {#if cell.detail}<span class="detail-line">{cell.detail}</span>{/if}
             </span>
           {/each}
         </div>
@@ -316,6 +357,11 @@
     color: var(--muted);
     font-size: var(--font-caption);
     font-variant-numeric: tabular-nums;
+  }
+  .detail-line {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: var(--font-caption);
   }
   .cell.best strong,
   .cell.best .note {
