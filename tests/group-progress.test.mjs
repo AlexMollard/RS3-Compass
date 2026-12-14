@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  achievementSummary,
   groupPlayers,
   groupSkillSummary,
   readyQuestCount,
@@ -9,6 +10,35 @@ import {
   widestGaps,
 } from "../src/lib/groupProgress.ts";
 import { QUESTS } from "../src/data.ts";
+
+test("achievement summary counts milestones and clue tiers", () => {
+  const s = achievementSummary({
+    hiscoresLevels: { Attack: 120, Thieving: 99, Cooking: 98 },
+    statistics: {
+      overall: {},
+      skills: { Attack: { xp: 200_000_000 }, Thieving: { xp: 13_034_431 } },
+      activities: [
+        { name: "RuneScore", score: 1780, rank: 488556 },
+        { name: "Clue Scrolls (easy)", score: 2 },
+        { name: "Clue Scrolls (master)", score: 1 },
+      ],
+    },
+  });
+  assert.deepEqual(
+    { ...s, clues: s.clues.map((c) => c.count) },
+    {
+      score: 1780,
+      rank: 488556,
+      skills: 3,
+      at99: 2,
+      at120: 1,
+      at200m: 1,
+      clues: [2, 0, 0, 0, 1],
+      clueTotal: 3,
+    },
+  );
+  assert.equal(achievementSummary({}), undefined);
+});
 
 test("ready quest count skips done, started and level-blocked quests", () => {
   const byId = new Map(QUESTS.map((q) => [q.id, q]));

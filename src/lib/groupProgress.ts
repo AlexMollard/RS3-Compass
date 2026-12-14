@@ -101,6 +101,35 @@ export function skillSpread(
   };
 }
 
+export const CLUE_TIERS = ["Easy", "Medium", "Hard", "Elite", "Master"] as const;
+
+/**
+ * What a player's public data says about achievements: Jagex publishes only the RuneScore
+ * total, so the rest is drawn from levels, XP and Hiscores activities. Undefined without levels.
+ */
+export function achievementSummary(p: Profile) {
+  const levels = Object.values(p.hiscoresLevels ?? {});
+  if (!levels.length) return undefined;
+  const activities = p.statistics?.activities ?? [];
+  const score = activities.find((a) => a.name === "RuneScore");
+  const clues = CLUE_TIERS.map((tier) => ({
+    tier,
+    count:
+      activities.find((a) => a.name === `Clue Scrolls (${tier.toLowerCase()})`)?.score ?? 0,
+  }));
+  return {
+    score: score?.score,
+    rank: score?.rank,
+    skills: levels.length,
+    at99: levels.filter((l) => l >= 99).length,
+    at120: levels.filter((l) => l >= 120).length,
+    at200m: Object.values(p.statistics?.skills ?? {}).filter((s) => (s.xp ?? 0) >= 200_000_000)
+      .length,
+    clues,
+    clueTotal: clues.reduce((sum, c) => sum + c.count, 0),
+  };
+}
+
 /** The skill holding the most XP and its share of total XP; undefined without XP. */
 export function topSkillShare(
   statistics: Pick<PlayerStatistics, "overall" | "skills"> | undefined,

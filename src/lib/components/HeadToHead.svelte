@@ -18,10 +18,13 @@
   let {
     profiles,
     status,
+    part,
   }: {
     profiles: Profile[];
     /** Each player's freshness chip, drawn under their name. */
     status: Snippet<[Profile]>;
+    /** The always-visible banner, or the detail rows shown on the Overview tab. */
+    part: "banner" | "detail";
   } = $props();
 
   const fullFormat = new Intl.NumberFormat("en");
@@ -124,7 +127,23 @@
         },
       ],
     },
+    {
+      label: "Achievements",
+      stats: [
+        {
+          label: "Achievement score",
+          value: (p) => runeScore(p)?.score,
+          detail: (p) => {
+            const rank = runeScore(p)?.rank;
+            return rank ? `RuneScore rank ${full(rank)}` : undefined;
+          },
+        },
+      ],
+    },
   ];
+  /** Jagex publishes achievements only as this total, not per achievement or area. */
+  const runeScore = (p: Profile) =>
+    p.statistics?.activities.find((a) => a.name === "RuneScore");
 
   function statRow(stat: Stat) {
     const values = profiles.map(stat.value);
@@ -215,6 +234,7 @@
   const pick = (label: string) => (active = active === label ? undefined : label);
 </script>
 
+{#if part === "banner"}
 <GameWindow title="Head to head" trailing="Gold marks the leader">
   <div class="banner" style:--players={profiles.length}>
     {#each profiles as profile, i (profile.id)}
@@ -278,13 +298,16 @@
       </section>
     {/each}
   </div>
+  <p class="strip-key">
+    <span>Skill strip, in game order:</span>
+    {#each BANDS as b (b.label)}<span class="key"
+        ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
+      >{/each}
+  </p>
+</GameWindow>
+{:else}
+<GameWindow title="Account breakdown" trailing="Gold marks the leader">
   <div class="h2h" style:--players={profiles.length}>
-    <p class="strip-key">
-      <span>Skill strip, in game order:</span>
-      {#each BANDS as b (b.label)}<span class="key"
-          ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
-        >{/each}
-    </p>
     <div class="grid" role="table" aria-label="Totals compared">
       <div class="row head" role="row">
         <span role="columnheader"><span class="sr-only">Stat</span></span>
@@ -384,6 +407,7 @@
     {/if}
   </div>
 </GameWindow>
+{/if}
 
 <style>
   .h2h {
@@ -619,6 +643,8 @@
     align-items: center;
     gap: 4px 14px;
     margin: 0;
+    padding: 10px 20px 12px;
+    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: var(--font-caption);
   }

@@ -2,7 +2,15 @@
   import { onMount, untrack } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { Hourglass, Play, TriangleAlert } from "@lucide/svelte";
+  import {
+    Award,
+    Crown,
+    Gem,
+    Hourglass,
+    Play,
+    TrendingUp,
+    TriangleAlert,
+  } from "@lucide/svelte";
   import {
     QUESTS,
     accountBadge,
@@ -15,8 +23,10 @@
   import { getCompass } from "../compassContext";
   import { fetchPlayer } from "../playerClient";
   import {
+    achievementSummary,
     questGaps,
     shortLabels,
+    statStandings,
     togglePick,
     type ComparedPlayer,
     type QuestGap,
@@ -51,6 +61,23 @@
       QUICK_GUIDES.has(page.replaceAll(" ", "_")) ? page + "/Quick guide" : page,
     );
   }
+  const TABS = [
+    { id: "overview", label: "Overview" },
+    { id: "skills", label: "Skills" },
+    { id: "quests", label: "Quests" },
+  ] as const;
+  type Tab = (typeof TABS)[number]["id"];
+  /** The open tab lives in ?tab= so a link can open straight to it. */
+  let tab = $derived<Tab>(
+    TABS.find((t) => t.id === page.url.searchParams.get("tab"))?.id ?? "overview",
+  );
+  function selectTab(id: Tab) {
+    const url = new URL(page.url.href);
+    if (id === "overview") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", id);
+    void goto(url, { replace: true, reset: false });
+  }
+
   /** Players whose quest column is shown in full, by id. */
   let showAllQuests = $state<Record<string, boolean>>({});
 
@@ -100,6 +127,30 @@
   let quests = $derived(questGaps(compared));
   let labels = $derived(shortLabels(compared.map((p) => p.name)));
   /** Per player with quest data, what the others have done that they haven't, by status, most QP first. */
+  /** Per compared player, their achievement summary, whether they lead on score, and latest log entries. */
+  let trophyColumns = $derived.by(() => {
+    const sums = compared.map(achievementSummary);
+    const scores = sums.map((s) => s?.score);
+    const standings = statStandings(scores);
+    const top = Math.max(0, ...scores.map((v) => v ?? 0));
+    return compared.map((profile, i) => {
+      const s = sums[i];
+      return {
+        profile,
+        s,
+        colour: playerColour(i),
+        standing: standings[i],
+        share: top && s?.score ? s.score / top : 0,
+        badges: s && [
+          { icon: Crown, value: s.at99 === s.skills ? "Yes" : "No", label: "Every skill 99", on: s.at99 === s.skills },
+          { icon: Award, value: s.at99, label: "Skills at 99", on: s.at99 > 0 },
+          { icon: Gem, value: s.at120, label: "Skills at 120", on: s.at120 > 0 },
+          { icon: TrendingUp, value: s.at200m, label: "Skills at 200m XP", on: s.at200m > 0 },
+        ],
+        log: (profile.eventLog?.events ?? []).slice(0, 3),
+      };
+    });
+  });
   let questColumns = $derived(
     compared.flatMap((profile, i) => {
       const gaps = quests?.[i];
@@ -137,6 +188,7 @@
     );
     const query = new URLSearchParams({ a: next[0] ?? "", b: next[1] ?? "" });
     if (next[2]) query.set("c", next[2]);
+    if (tab !== "overview") query.set("tab", tab);
     void goto(`/compare?${query}`, { replace: true, reset: false });
   }
   function cancelLookup() {
@@ -303,7 +355,26 @@
           label={"Checked " + relativeTime(snapshotFetchedAt(profile) ?? 0)}
         />{/if}
     {/snippet}
-    <HeadToHead profiles={compared} status={freshness} />
+    <HeadToHead part="banner" profiles={compared} status={freshness} />
+    <div class="compare-tabs" role="tablist" aria-label="Compare sections">
+      {#each TABS as t (t.id)}<button
+          type="button"
+          role="tab"
+          id={"compare-tab-" + t.id}
+          aria-controls="compare-panel"
+          aria-selected={tab === t.id}
+          onclick={() => selectTab(t.id)}>{t.label}</button
+        >{/each}
+    </div>
+    <div
+      id="compare-panel"
+      class="compare-panel"
+      role="tabpanel"
+      aria-labelledby={"compare-tab-" + tab}
+    >
+    {#if tab === "overview"}
+    <HeadToHead part="detail" profiles={compared} status={freshness} />
+    {:else if tab === "skills"}
     <SkillComparison
       {players}
       id="compare"
@@ -312,6 +383,7 @@
         : "Higher published level"}
       sourceNote="Each player's last check is shown under their name in Head to head."
     />
+    {:else}
     <GameWindow
       title="Quests to catch up on"
       icon="Quest.png"
@@ -432,6 +504,83 @@
         </p>
       {/if}
     </GameWindow>
+    {/if}
+    {#if tab === "overview"}
+    <GameWindow
+      title="Achievements"
+      icon="RuneScore.png"
+      trailing="From the Hiscores and each Adventurer's Log"
+    >
+      <div class="trophy-columns">
+        {#each trophyColumns as c (c.profile.id)}
+          <section
+            class="trophies"
+            style:--player={c.colour}
+            aria-label={"Achievements of " + c.profile.name}
+          >
+            <div class="catch-up-head">
+              <h3>{c.profile.name}</h3>
+              {#if c.s?.rank}<span class="caption">#{c.s.rank.toLocaleString("en")} in RuneScore</span
+                >{/if}
+            </div>
+            {#if c.s}
+              <div class="trophy-block">
+                <h4>Achievement score</h4>
+                <p class="score" class:best={c.standing.best}>
+                  <b>{c.s.score?.toLocaleString("en") ?? "Unranked"}</b>
+                  {#if c.standing.tied}<span>Tied</span>
+                  {:else if c.standing.best}<span>Leads</span>
+                  {:else if c.standing.behind}<span>−{c.standing.behind.toLocaleString("en")}</span>{/if}
+                </p>
+                <span class="meter"><i style:width={c.share * 100 + "%"}></i></span>
+              </div>
+              <div class="trophy-block">
+                <h4>Milestones</h4>
+                <ul class="badges">
+                  {#each c.badges ?? [] as b (b.label)}
+                    <li class:on={b.on}>
+                      <span class="badge-icon"><b.icon size={14} aria-hidden="true" /></span>
+                      <span><b>{b.value}</b><span class="caption">{b.label}</span></span>
+                    </li>
+                  {/each}
+                </ul>
+              </div>
+              <div class="trophy-block">
+                <h4>
+                  Clue scrolls <b>{c.s.clueTotal.toLocaleString("en")} opened</b>
+                </h4>
+                <span class="clue-bar" aria-hidden="true">
+                  {#each c.s.clues as clue (clue.tier)}<i
+                      class={"tier-" + clue.tier.toLowerCase()}
+                      style:flex-grow={clue.count}
+                    ></i>{/each}
+                </span>
+                <ul class="clue-key">
+                  {#each c.s.clues as clue (clue.tier)}
+                    <li><i class={"tier-" + clue.tier.toLowerCase()}></i>{clue.tier} {clue.count}</li>
+                  {/each}
+                </ul>
+              </div>
+            {:else}<p class="caption">No published Hiscores.</p>{/if}
+            <div class="trophy-block">
+              <h4>Latest from their log</h4>
+              {#if c.log.length}
+                <ul class="log">
+                  {#each c.log as e, k (k)}
+                    <li>
+                      <span class="caption">{relativeTime(Date.parse(e.date))}</span>
+                      <span>{e.text}</span>
+                    </li>
+                  {/each}
+                </ul>
+              {:else}<p class="caption">No public Adventurer's Log entries.</p>{/if}
+            </div>
+          </section>
+        {/each}
+      </div>
+    </GameWindow>
+    {/if}
+    </div>
     {@render lookupWindow()}
   {:else}
     <p class="empty-state">
@@ -452,6 +601,35 @@
   }
   .compare-page :global(.btn) {
     min-height: 44px;
+  }
+  /* Same look as the quest page tabs. */
+  .compare-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: -8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare-tabs > button {
+    min-height: 44px;
+    padding: 0 18px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font: 600 var(--font-ui) / 1 "DM Sans", sans-serif;
+    cursor: pointer;
+  }
+  .compare-tabs > button:hover,
+  .compare-tabs > button[aria-selected="true"] {
+    color: var(--gold-bright);
+  }
+  .compare-tabs > button[aria-selected="true"] {
+    border-bottom-color: var(--gold);
+  }
+  .compare-panel {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
   }
   /* One row: every saved player once; picked chips carry their slot colour. */
   .roster {
@@ -570,8 +748,178 @@
     padding: 16px 20px;
     border-top: 3px solid var(--player);
   }
-  .catch-up + .catch-up {
+  .catch-up + .catch-up,
+  .trophies + .trophies {
     border-left: 1px solid var(--line);
+  }
+  .trophy-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .trophies {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 16px 20px;
+    border-top: 3px solid var(--player);
+  }
+  .trophies h3 {
+    margin: 0;
+    font-family: "Cinzel", serif;
+    font-size: 1.05rem;
+    color: var(--heading);
+  }
+  .trophy-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .trophy-block h4 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .trophy-block h4 b {
+    color: var(--text);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .score {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .score b {
+    color: var(--text);
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .score.best,
+  .score.best b {
+    color: var(--gold-bright);
+  }
+  .meter {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--well);
+    overflow: hidden;
+  }
+  .meter i {
+    display: block;
+    height: 100%;
+    background: var(--player);
+  }
+  .score.best + .meter i {
+    background: var(--gold-bright);
+  }
+  .badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .badges li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--well);
+    color: var(--muted);
+  }
+  .badges li.on {
+    border-color: #6b5a36;
+    color: var(--gold-bright);
+  }
+  .badges li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .badge-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--panel-raised);
+  }
+  .badges li.on .badge-icon {
+    background: #3a3220;
+  }
+  .clue-bar {
+    display: flex;
+    gap: 2px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--well);
+    overflow: hidden;
+  }
+  .clue-bar i {
+    flex-basis: 0;
+  }
+  .tier-easy {
+    background: #8eb7a3;
+  }
+  .tier-medium {
+    background: #9cbacc;
+  }
+  .tier-hard {
+    background: #e8a462;
+  }
+  .tier-elite {
+    background: #f0948a;
+  }
+  .tier-master {
+    background: #c79be0;
+  }
+  .clue-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .clue-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .clue-key i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+  }
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-ui);
+  }
+  .log li {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
   }
   .catch-up-head {
     display: flex;
