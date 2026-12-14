@@ -1,35 +1,29 @@
 <script lang="ts">
-  import {
-    Ban,
-    Check,
-    CircleQuestionMark,
-    Dices,
-    Hash,
-    MapPin,
-    Radius,
-    SkipForward,
-    Star,
-  } from "@lucide/svelte";
+  import { Search } from "@lucide/svelte";
   import { skillByName, type Profile } from "../../data";
-  import { SLAYER_BLOCKS } from "../../slayerGuide";
+  import { SLAYER_BLOCKS, SLAYER_VERDICTS } from "../../slayerGuide";
   import {
     SLAYER_HELMET_IMAGE,
     SLAYER_TASK_EXTRAS,
     gearStyleFor,
     slayerGearMethod,
   } from "../../slayerGear";
-  import { canUseMaster, masterFor, mastersFor } from "../../slayerMasters";
+  import {
+    ALTERNATIVE_IDS,
+    byLadder,
+    canUseMaster,
+    masterFor,
+    mastersFor,
+  } from "../../slayerMasters";
   import {
     ALTERNATIVE_TRADEOFFS,
     groupedTasks,
     masterGaps,
-    masterRequirements,
-    skillIcon,
     slayerTaskCard,
-    taskNamed,
     type RequirementChip,
     type VerdictGroup,
   } from "../../slayerTaskView";
+  import type { SlayerMaster, SlayerTask } from "../../slayerTypes";
   import { wikiHref } from "../../wiki";
   import { getCompass } from "../compassContext";
   import CheckedSources from "./CheckedSources.svelte";
@@ -37,42 +31,37 @@
   import FallbackArt from "./FallbackArt.svelte";
   import GameArt from "./GameArt.svelte";
   import GameText from "./GameText.svelte";
-  import GameWindow from "./GameWindow.svelte";
-  import StatusChip from "./StatusChip.svelte";
   import TrainingEquipment from "./TrainingEquipment.svelte";
   import TrainingMap from "./TrainingMap.svelte";
-  import WikiAction from "./WikiAction.svelte";
 
   let { profile }: { profile: Profile } = $props();
   const compass = getCompass();
   const slayer = skillByName("Slayer");
+  const id = $props.id();
 
   const GROUP_LABEL: Record<VerdictGroup, string> = {
     prefer: "Prefer",
     do: "Do",
     skip: "Skip",
     block: "Block",
-    none: "No verdict yet",
+    none: "Not rated",
   };
-  const VERDICT_ICON = {
-    prefer: Star,
-    do: Check,
-    skip: SkipForward,
-    block: Ban,
-    none: CircleQuestionMark,
-  } satisfies Record<VerdictGroup, typeof Star>;
-  // The skill icon for each combat style; "any" gets none.
-  const STYLE_SKILL = {
-    melee: "Attack",
+  const STYLE_LABEL = {
+    melee: "Melee",
     ranged: "Ranged",
     magic: "Magic",
     necromancy: "Necromancy",
+    any: "Any style",
   } as const;
-  const TONE = { met: "ok", below: "bad", unknown: "warn" } as const;
-  const SUFFIX = { met: "met", below: "not met", unknown: "unknown" } as const;
+  const SUFFIX = { met: "", below: " · not met", unknown: " · unknown" } as const;
 
   const choice = $derived(masterFor(profile));
   const masters = $derived(mastersFor(profile));
+  // The ladder first, then the Wilderness masters, which are never the default.
+  const path = $derived([
+    ...masters.filter((m) => !ALTERNATIVE_IDS.includes(m.id)).sort(byLadder),
+    ...masters.filter((m) => ALTERNATIVE_IDS.includes(m.id)),
+  ]);
   // The master being read: the one the player picked a task from, else their own master, else the first they can use.
   let looking = $state<{ profile: string; master: string }>();
   const viewed = $derived(
@@ -92,6 +81,7 @@
       : "",
   );
   const groups = $derived(viewed ? groupedTasks(profile, viewed.id) : []);
+  const allTasks = $derived(groups.flatMap((g) => g.tasks));
   const card = $derived(
     viewed && saved ? slayerTaskCard(profile, viewed, saved) : undefined,
   );
@@ -110,12 +100,54 @@
   );
   const extras = $derived(card ? (SLAYER_TASK_EXTRAS[card.task.name] ?? []) : []);
 
-  function pickMaster(id: string) {
-    looking = { profile: profile.id, master: id };
+  // Task table: filter by verdict, and this master's own block / skip / prefer reasons over the general verdict.
+  let filter = $state<VerdictGroup | "all">("all");
+  const listReason = $derived(
+    new Map(
+      lists
+        ? [...lists.prefer, ...lists.block, ...lists.skip].map((e) => [e.task, e.reason])
+        : [],
+    ),
+  );
+  const preferRank = $derived(
+    new Map(lists ? lists.prefer.map((e, i) => [e.task, i + 1]) : []),
+  );
+  const shownGroups = $derived(
+    groups
+      .filter((g) => filter === "all" || g.group === filter)
+      .map((g) => ({
+        ...g,
+        tasks:
+          g.group === "prefer"
+            ? [...g.tasks].sort(
+                (a, b) => (preferRank.get(a.name) ?? 99) - (preferRank.get(b.name) ?? 99),
+              )
+            : g.tasks,
+      })),
+  );
+  const reasonFor = (task: SlayerTask) =>
+    listReason.get(task.name) ?? SLAYER_VERDICTS[task.name]?.reason ?? "";
+
+  const req = (m: SlayerMaster) =>
+    m.slayer > 1 ? `Slayer ${m.slayer}` : m.combat > 0 ? `Combat ${m.combat}` : "Start";
+  const gapText = (chips: RequirementChip[]) =>
+    chips.map((c) => c.label + SUFFIX[c.status]).join(", ");
+
+  function pickMaster(masterId: string) {
+    looking = { profile: profile.id, master: masterId };
   }
-  function pickTask(event: Event) {
-    const id = (event.currentTarget as HTMLSelectElement).value;
-    if (viewed && id) compass.setSlayerTask({ master: viewed.id, task: id });
+  function setTask(taskId: string) {
+    if (viewed) compass.setSlayerTask({ master: viewed.id, task: taskId });
+  }
+  function typedTask(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const name = input.value.trim().toLowerCase();
+    const task = allTasks.find((t) => t.name.toLowerCase() === name);
+    if (task) {
+      setTask(task.id);
+      input.value = "";
+      input.blur();
+    }
   }
 </script>
 
@@ -123,344 +155,236 @@
     (opens a new tab)</span
   >{/snippet}
 
-{#snippet chipRow(chips: RequirementChip[])}
-  {#if chips.length}
-    <ul class="chips">
-      {#each chips as chip (chip.label)}
-        <li>
-          {#if chip.wiki}<a
-              class="chip-link"
-              href={wikiHref(chip.wiki)}
-              target="_blank"
-              rel="noopener noreferrer"
-              ><StatusChip
-                tone={TONE[chip.status]}
-                image={chip.icon}
-                label={`${chip.label} · ${SUFFIX[chip.status]}`}
-              /><span class="sr-only"> (opens a new tab)</span></a
-            >{:else}<StatusChip
-              tone={TONE[chip.status]}
-              image={chip.icon}
-              label={`${chip.label} · ${SUFFIX[chip.status]}`}
-            />{/if}
-        </li>
-      {/each}
-    </ul>
-  {:else}
-    <p class="cap">No requirements.</p>
-  {/if}
-{/snippet}
-
 {#snippet verdictBadge(group: VerdictGroup)}
-  {@const Icon = VERDICT_ICON[group]}
-  <span class="verdict v-{group}"
-    ><Icon size={15} aria-hidden="true" />{GROUP_LABEL[group]}</span
-  >
+  <span class="verdict v-{group}">{GROUP_LABEL[group]}</span>
 {/snippet}
 
-{#snippet listHeading(group: VerdictGroup, text: string)}
-  {@const Icon = VERDICT_ICON[group]}
-  <h4 class="list-heading v-{group}"><Icon size={15} aria-hidden="true" />{text}</h4>
-{/snippet}
-
-{#snippet entries(
-  masterId: string,
-  list: { task: string; reason: string }[],
-  empty: string,
-  ordered = false,
-)}
-  {#if list.length}
-    <svelte:element this={ordered ? "ol" : "ul"} class="entries art-entries">
-      {#each list as entry (entry.task)}
-        {@const task = taskNamed(masterId, entry.task)}
-        <li>
-          <FallbackArt file={task?.image} size={40} thumbnail className="entry-art" />
-          <div class="entry-copy">
-            <b
-              >{#if task}<a
-                  href={wikiHref(task.wiki)}
-                  target="_blank"
-                  rel="noopener noreferrer">{entry.task}{@render newTab()}</a
-                >{:else}{entry.task}{/if}</b
-            ><span>{entry.reason}</span>
-          </div>
-        </li>
-      {/each}
-    </svelte:element>
-  {:else}
-    <p class="cap">{empty}</p>
-  {/if}
+{#snippet chips(list: RequirementChip[])}
+  {#each list as chip, i (chip.label)}{#if i}{", "}{/if}<span class="req s-{chip.status}"
+      >{#if chip.wiki}<a href={wikiHref(chip.wiki)} target="_blank" rel="noopener noreferrer"
+          >{chip.label}</a
+        >{:else}{chip.label}{/if}{SUFFIX[chip.status]}</span
+    >{/each}
 {/snippet}
 
 {#if viewed}
   <div class="slayer-guide">
-    <GameWindow title="Your Slayer master" trailing={profile.mode === "members" ? "Members" : "F2P"}>
-      <div class="body">
-        {#if choice.unrecorded}
-          <p class="prompt" role="status">
-            <a href="/levels">Record your {choice.unrecorded.join(", ")} level</a>
-            to see your real master.{#if choice.master}
-              Until then this is the best master your recorded levels allow.{/if}
-          </p>
-        {/if}
-        {#if choice.master}
-          <div class="master">
-            <FallbackArt file={choice.master.image} size={64} className="chathead" />
-            <div class="master-copy">
-              <a
-                class="name"
-                href={wikiHref(choice.master.wiki)}
-                target="_blank"
-                rel="noopener noreferrer"
-                >{choice.master.name} {@render newTab()}</a
-              >
-              {#if choice.master.location}
-                <span class="cap place"
-                  ><MapPin size={14} aria-hidden="true" />{choice.master.location}</span
-                >
-              {/if}
-            </div>
-          </div>
-          {@render chipRow(masterRequirements(profile, choice.master))}
-        {:else if !choice.unrecorded}
-          <p class="cap">No Slayer master is available for your levels yet.</p>
-        {/if}
-        {#if choice.next}
-          <p class="next">
-            <span class="label">Next</span>
-            <FallbackArt file={choice.next.image} size={32} className="chathead" />
-            <span
-              ><a
-                href={wikiHref(choice.next.wiki)}
-                target="_blank"
-                rel="noopener noreferrer">{choice.next.name}{@render newTab()}</a
-              >{#if nextMissing.length}, once you have:{:else}: you meet every requirement we can check.{/if}</span
-            >
-          </p>
-          {#if nextMissing.length}{@render chipRow(nextMissing)}{/if}
-        {/if}
-        {#if choice.alternatives.length}
-          <h4>Wilderness alternatives</h4>
-          <p class="cap">Open to you, but never the default.</p>
-          <ul class="entries art-entries">
-            {#each choice.alternatives as alt (alt.id)}
-              <li>
-                <FallbackArt file={alt.image} size={40} className="entry-art chathead" />
-                <div class="entry-copy">
-                  <b
-                    ><a
-                      href={wikiHref(alt.wiki)}
-                      target="_blank"
-                      rel="noopener noreferrer">{alt.name}{@render newTab()}</a
-                    ></b
-                  >
-                  {@render chipRow(masterRequirements(profile, alt))}
-                  <span>{ALTERNATIVE_TRADEOFFS[alt.id] ?? ""}</span>
-                </div>
-              </li>
-            {/each}
-          </ul>
-        {/if}
-        <ChoiceStrip
-          label="Master to read"
-          name="slayer-master"
-          value={viewed.id}
-          choices={masters.map((m) => ({
-            value: m.id,
-            label: m.name,
-            image: m.image,
-            detail: canUseMaster(profile, m) ? undefined : "locked",
-            description:
-              m.name +
-              (m.location ? " · " + m.location : "") +
-              (canUseMaster(profile, m) ? "" : " (locked: requirements not met)"),
-          }))}
-          onChange={pickMaster}
-        />
+    <section class="masters" aria-labelledby="{id}-masters">
+      <header>
+        <h2 id="{id}-masters">Masters</h2>
+        <span class="meta">
+          {#if choice.master}yours: {choice.master.name}{/if}
+          {#if choice.next}
+            · next: {choice.next.name}{#if nextMissing.length}, needs {gapText(nextMissing)}{/if}
+          {/if}
+        </span>
+      </header>
+      {#if choice.unrecorded}
+        <p class="prompt" role="status">
+          <a href="/levels">Record your {choice.unrecorded.join(", ")} level</a> to see your
+          real master.
+        </p>
+      {/if}
+      <div class="path" role="radiogroup" aria-label="Master to read">
+        {#each path as m (m.id)}
+          {@const usable = canUseMaster(profile, m)}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={m.id === viewed.id}
+            class:on={m.id === viewed.id}
+            class:yours={m.id === choice.master?.id}
+            class:locked={!usable}
+            class:wild={ALTERNATIVE_IDS.includes(m.id)}
+            title={(m.location ? m.name + " · " + m.location : m.name) +
+              (ALTERNATIVE_IDS.includes(m.id) ? " · Wilderness" : "") +
+              (usable ? "" : " · requirements not met")}
+            onclick={() => pickMaster(m.id)}
+            ><b>{m.name}</b><span>{req(m)}</span></button
+          >
+        {/each}
       </div>
-    </GameWindow>
+      {#if viewedGaps.length}
+        <p class="note">
+          Not your master yet: {viewed.name} needs {gapText(viewedGaps)}.
+        </p>
+      {:else if ALTERNATIVE_TRADEOFFS[viewed.id]}
+        <p class="note">Wilderness: {ALTERNATIVE_TRADEOFFS[viewed.id]}</p>
+      {/if}
+    </section>
 
-    <GameWindow title="Your task" trailing={viewed.name}>
-      <div class="body">
-        {#if viewedGaps.length}
-          <div class="prompt" role="status">
-            <p>
-              You don't meet {viewed.name}'s requirements yet, so this isn't
-              your master. You still need:
-            </p>
-            {@render chipRow(viewedGaps)}
-          </div>
+    <section class="flat-section" aria-labelledby="{id}-task">
+      <header>
+        <h2 id="{id}-task">Your task from {viewed.name}</h2>
+        <span class="meta">kept for this character</span>
+      </header>
+      <label class="find search-field">
+        <span class="sr-only">Find your task</span>
+        <Search size={16} aria-hidden="true" />
+        <input
+          type="search"
+          list="{id}-tasks"
+          placeholder={card ? `Change from ${card.task.name}` : "Type your current task"}
+          onchange={typedTask}
+        />
+      </label>
+      <datalist id="{id}-tasks">
+        {#each allTasks as task (task.id)}<option value={task.name}></option>{/each}
+      </datalist>
+
+      {#if card}
+        {@const { task, verdict } = card}
+        <article class="card" aria-label={task.name}>
+          <header>
+            <FallbackArt file={task.image} size={56} thumbnail className="monster" />
+            <div>
+              <h3>
+                <a href={wikiHref(task.wiki)} target="_blank" rel="noopener noreferrer"
+                  >{task.name}</a
+                >
+                {@render verdictBadge(verdict?.verdict ?? "none")}
+              </h3>
+              {#if verdict}<p class="reason"><GameText text={reasonFor(task)} /></p>{/if}
+            </div>
+          </header>
+          <dl class="facts">
+            <div><dt>Amount</dt><dd>{task.amount[0]}–{task.amount[1]}</dd></div>
+            <div><dt>Slayer</dt><dd>{task.slayer}</dd></div>
+            {#if verdict}<div><dt>Style</dt><dd>{STYLE_LABEL[verdict.fastest.style]}{verdict.fastest.aoe ? " · area" : ""}</dd></div>
+              <div class="wide"><dt>Best at</dt><dd>{verdict.fastest.where}</dd></div>{/if}
+          </dl>
+          {#if card.requirements.length}<p class="needs">
+              Needs {@render chips(card.requirements)}
+            </p>{/if}
+        </article>
+
+        {#if verdict}
+          <section class="sub" aria-labelledby="{id}-how">
+            <h3 id="{id}-how">How to do it fastest</h3>
+            <p><GameText text={verdict.fastest.notes} /></p>
+            {#if verdict.feeds.length}<p class="note">
+                Also feeds {#each verdict.feeds as skill, i (skill)}{#if i}{", "}{/if}<a
+                    href={"/skills/" + encodeURIComponent(skill)}>{skill}</a
+                  >{/each}.
+              </p>{/if}
+            {#if card.showMainNote && verdict.mainNote}
+              <p class="note"><b>On a regular account:</b> <GameText text={verdict.mainNote} /></p>
+            {/if}
+            {#if gearMethod?.sites.length}
+              <div class="map"><TrainingMap method={gearMethod} {profile} /></div>
+            {/if}
+          </section>
+        {:else}
+          <p class="note">Compass hasn't rated this task yet.</p>
         {/if}
-        <label class="picker"
-          >Task from {viewed.name}
-          <select value={saved} onchange={pickTask}>
-            <option value="" disabled>Choose your current task</option>
-            {#each groups as { group, tasks } (group)}
-              <optgroup label={GROUP_LABEL[group]}>
-                {#each tasks as task (task.id)}
-                  <option value={task.id}>{task.name}</option>
-                {/each}
-              </optgroup>
-            {/each}
-          </select>
-        </label>
-        <p class="cap">
-          Jagex doesn't publish your current task, so pick it. Compass keeps it
-          for this character.
+
+        {#if extras.length}
+          <section class="sub" aria-labelledby="{id}-bring">
+            <h3 id="{id}-bring">Bring for this task</h3>
+            <ul class="bring">
+              {#each extras as extra (extra.item)}
+                <li>
+                  <span class="cell-art"><GameArt file={extra.image} size={28} /></span>
+                  <span
+                    ><a href={wikiHref(extra.item)} target="_blank" rel="noopener noreferrer"
+                      >{extra.item}</a
+                    >
+                    <span class="note"
+                      >{extra.why}{#if extra.helmet}
+                        <GameArt file={SLAYER_HELMET_IMAGE} size={14} /> A Slayer helmet covers it.{/if}</span
+                    ></span
+                  >
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+
+        <p class="links meta">
+          <a href={wikiHref(task.wiki)} target="_blank" rel="noopener noreferrer"
+            >{task.name} on the Wiki {@render newTab()}</a
+          >
+          {#if verdict}<CheckedSources checked={verdict.checked} sources={verdict.sources} />{/if}
         </p>
 
-        {#if card}
-          {@const { task, verdict } = card}
-          <article class="card" aria-label={task.name}>
-            <header>
-              <FallbackArt file={task.image} size={72} thumbnail className="monster" />
-              <h3>
-                <a
-                  href={wikiHref(task.wiki)}
-                  target="_blank"
-                  rel="noopener noreferrer">{task.name} {@render newTab()}</a
-                >
-              </h3>
-              {@render verdictBadge(verdict?.verdict ?? "none")}
-            </header>
-            {#if verdict}
-              <p><GameText text={verdict.reason} /></p>
-              {#if verdict.feeds.length}
-                <div class="feeds">
-                  <span class="label">Feeds</span>
-                  <ul class="tags">
-                    {#each verdict.feeds as skill (skill)}
-                      <li>
-                        <a class="tag" href={"/skills/" + encodeURIComponent(skill)}
-                          ><GameArt file={skillIcon(skill)} size={18} />{skill}</a
-                        >
-                      </li>
-                    {/each}
-                  </ul>
-                  <span class="cap">as well as Slayer and combat.</span>
-                </div>
-              {/if}
-              {#if card.showMainNote && verdict.mainNote}
-                <p class="main-note"><b>On a regular account:</b> <GameText text={verdict.mainNote} /></p>
-              {/if}
-              <h4>Fastest way</h4>
-              <ul class="tags">
-                <li class="tag"><MapPin size={16} aria-hidden="true" />{verdict.fastest.where}</li>
-                <li class="tag">
-                  {#if verdict.fastest.style === "any"}Any combat style works{:else}<GameArt
-                      file={skillIcon(STYLE_SKILL[verdict.fastest.style])}
-                      size={18}
-                    />Use {verdict.fastest.style}{/if}
-                </li>
-                {#if verdict.fastest.aoe}
-                  <li class="tag"><Radius size={16} aria-hidden="true" />Area attacks</li>
-                {/if}
-              </ul>
-              <p class="cap"><GameText text={verdict.fastest.notes} /></p>
-              {#if gearMethod?.sites.length}
-                <div class="map"><TrainingMap method={gearMethod} {profile} /></div>
-              {/if}
-            {:else}
-              <p><b>No verdict yet.</b> Compass hasn't rated this task, so there's no recommendation to show.</p>
-            {/if}
-
-            <h4>You need</h4>
-            {@render chipRow(card.requirements)}
-
-            <h4>Task facts</h4>
-            <ul class="tags">
-              <li class="tag"><Hash size={16} aria-hidden="true" />Amount {task.amount[0]}–{task.amount[1]}</li>
-              <li class="tag"><Dices size={16} aria-hidden="true" />Weighting {task.weight ?? "unknown"}</li>
-              {#if task.members}<li class="tag"><GameArt file="P2P_icon.png" size={16} />Members only</li>{/if}
-            </ul>
-
-            {#if extras.length}
-              <h4>Bring for this task</h4>
-              <ul class="entries art-entries">
-                {#each extras as extra (extra.item)}
-                  <li>
-                    <GameArt file={extra.image} size={36} className="entry-art" />
-                    <div class="entry-copy">
-                      <b
-                        ><a
-                          href={wikiHref(extra.item)}
-                          target="_blank"
-                          rel="noopener noreferrer">{extra.item}{@render newTab()}</a
-                        ></b
-                      ><span
-                        >{extra.why}
-                        {#if extra.helmet}
-                          <span class="helmet"
-                            ><GameArt file={SLAYER_HELMET_IMAGE} size={16} />A
-                            <a
-                              href={wikiHref("Slayer helmet")}
-                              target="_blank"
-                              rel="noopener noreferrer">Slayer helmet{@render newTab()}</a
-                            > covers it.</span
-                          >
-                        {/if}
-                        <a
-                          href={wikiHref(extra.source)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          >Wiki<span class="sr-only"
-                            >: {extra.source} on RuneScape Wiki (opens a new tab)</span
-                          ></a
-                        ></span
-                      >
-                    </div>
-                  </li>
-                {/each}
-              </ul>
-            {/if}
-
-            <p class="cap links">
-              <WikiAction page={task.wiki} label="Task on the Wiki" />
-              {#if verdict}
-                ·
-                <CheckedSources
-                  checked={verdict.checked}
-                  sources={verdict.sources}
-                />
-              {/if}
-            </p>
-          </article>
-
-          {#if verdict && gearMethod && slayer}
-            {#key card.task.id}
-              <TrainingEquipment
-                skill={slayer}
-                method={gearMethod}
-                {profile}
-                defaultStyle={gearStyleFor(verdict.fastest.style)}
-                omitExtras={extras.map((extra) => extra.item)}
-              />
-            {/key}
-          {/if}
-        {:else}
-          <p class="cap">Pick a task to see the verdict, how to do it fastest and what you need.</p>
+        {#if verdict && gearMethod && slayer}
+          {#key card.task.id}
+            <TrainingEquipment
+              skill={slayer}
+              method={gearMethod}
+              {profile}
+              defaultStyle={gearStyleFor(verdict.fastest.style)}
+              omitExtras={extras.map((extra) => extra.item)}
+            />
+          {/key}
         {/if}
-      </div>
-    </GameWindow>
+      {:else}
+        <p class="note">Pick it from the list below, or type its name.</p>
+      {/if}
+    </section>
 
-    <GameWindow title="Block, skip and prefer" trailing={viewed.name}>
-      <div class="body">
-        {#if lists}
-          {@render listHeading("prefer", "Prefer, best first")}
-          <p class="cap">You have up to 8 prefer slots; spend them in this order.</p>
-          {@render entries(viewed.id, lists.prefer, "Nothing here is worth a prefer slot.", true)}
-          {@render listHeading("block", "Block first")}
-          {@render entries(viewed.id, lists.block, "This master assigns nothing worth a block.")}
-          {@render listHeading("skip", "Skip if you have points")}
-          {@render entries(viewed.id, lists.skip, "This master assigns nothing worth a skip.")}
-          <p class="cap">
-            <CheckedSources checked={lists.checked} sources={lists.sources} />
-          </p>
-        {:else}
-          <p class="cap">No block, skip or prefer list for {viewed.name} yet.</p>
-        {/if}
-      </div>
-    </GameWindow>
+    <section class="flat-section" aria-labelledby="{id}-all">
+      <header>
+        <h2 id="{id}-all">Every task {viewed.name} gives</h2>
+        <span class="meta">{allTasks.length} tasks{lists ? " · prefer in rank order" : ""}</span>
+      </header>
+      {#if groups.length > 1}<ChoiceStrip
+          label="Verdict"
+          legend="hidden"
+          name="{id}-verdict"
+          value={filter}
+          choices={[
+            { value: "all", label: "All" },
+            ...groups.map((g) => ({
+              value: g.group,
+              label: `${GROUP_LABEL[g.group]} · ${g.tasks.length}`,
+            })),
+          ]}
+          onChange={(value) => (filter = value as VerdictGroup | "all")}
+        />{/if}
+      <table class="data-table tasks">
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Verdict</th>
+            <th scope="col" class="num">Slayer</th>
+            <th scope="col">Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each shownGroups as group (group.group)}
+            {#each group.tasks as task (task.id)}
+              {@const mine = task.id === saved}
+              <tr class:mine>
+                <th scope="row">
+                  <button
+                    type="button"
+                    class="task"
+                    aria-pressed={mine}
+                    title={mine ? "Your current task" : "Set as your task"}
+                    onclick={() => setTask(task.id)}
+                    ><span class="cell-art"
+                      ><FallbackArt file={task.image} size={28} thumbnail /></span
+                    ><span>{task.name}</span>{#if mine}<span class="meta">your task</span
+                      >{/if}</button
+                  >
+                </th>
+                <td>
+                  {@render verdictBadge(group.group)}{#if preferRank.get(task.name)}<span
+                      class="meta rank">#{preferRank.get(task.name)}</span
+                    >{/if}
+                </td>
+                <td class="num">{task.slayer}</td>
+                <td class="why"><GameText text={reasonFor(task)} /></td>
+              </tr>
+            {/each}
+          {/each}
+        </tbody>
+      </table>
+      {#if lists}<p class="meta">
+          <CheckedSources checked={lists.checked} sources={lists.sources} />
+        </p>{/if}
+    </section>
   </div>
 {/if}
 
@@ -468,203 +392,220 @@
   .slayer-guide {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
     min-width: 0;
   }
-  .body {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px 16px;
-    min-width: 0;
-  }
-  .cap {
+  p {
     margin: 0;
-    font-size: var(--font-caption);
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .body p {
-    margin: 0;
+    line-height: 1.6;
     overflow-wrap: anywhere;
   }
-  .body :global(.choice-fieldset) {
-    margin: 0;
-  }
-  .master {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-  .master-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .place,
-  .tag,
-  .list-heading,
-  .helmet {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  /* Chatheads and monster art are tall or wide; keep each in a square box. */
-  .body :global(:is(.chathead, .monster, .entry-art)) {
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-  }
-  .body :global(.chathead) {
-    border: 1px solid var(--frame-line);
-    border-radius: 4px;
-    background: var(--panel-raised);
-  }
-  .next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-  }
-  .chip-link {
-    text-decoration: none !important;
-  }
-  .chip-link:hover :global(.status-chip) {
-    background: var(--panel-raised);
-  }
-  .name {
-    font: 600 18px var(--font-sans);
-    color: var(--heading);
-  }
-  .label,
-  h4 {
-    font-size: var(--font-caption);
-    font-weight: 600;
+  .note {
     color: var(--muted);
   }
-  h3,
-  h4 {
-    margin: 0;
-  }
-  h4 {
-    margin-top: 6px;
-  }
-  .body a {
-    color: var(--gold-bright);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .prompt {
+  .masters {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 8px 10px;
-    border: 1px solid var(--warn);
-    border-radius: 3px;
-    background: var(--well);
+    gap: 12px;
   }
-  .chips {
+  .masters header,
+  .sub h3 {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .masters h2 {
     margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .chips :global(.status-chip) {
-    white-space: normal;
-  }
-  .picker {
-    display: grid;
-    gap: 6px;
-  }
-  .picker {
+    font-size: 15px;
     font-weight: 600;
   }
-  .picker select {
-    width: 100%;
+  .prompt a,
+  .note a,
+  .needs a {
+    color: var(--acct);
+  }
+  .path {
+    display: flex;
+    gap: 2px;
+  }
+  .path button {
+    flex: 1 1 0;
     min-width: 0;
+    height: 48px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .path button.locked {
+    background: var(--card);
+    color: var(--faint);
+  }
+  .path button.wild {
+    border-style: dashed;
+  }
+  .path button.yours {
+    box-shadow: inset 0 -2px 0 var(--acct);
+  }
+  .path button:hover {
+    border-color: var(--faint);
+    color: var(--text);
+  }
+  .path button.on {
+    border-color: var(--acc);
+    background: var(--raised);
+    color: var(--text);
+  }
+  .path button:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .path b {
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .path span {
+    font: 11px var(--font-mono);
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .find input {
     min-height: 44px;
+    font-size: 15px;
   }
   .card {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px;
-    min-width: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--well);
+    gap: 14px;
   }
   .card header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-  }
-  .card header h3 {
-    flex: 1 1 140px;
-    min-width: 0;
+    gap: 14px;
+    align-items: flex-start;
   }
   .card :global(.monster) {
+    flex: none;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
     padding: 4px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--panel);
+    background: var(--raised);
+    border-radius: 3px;
   }
-  .verdict {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 10px;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-  .list-heading.v-prefer,
-  .list-heading.v-block,
-  .list-heading.v-skip {
-    margin-top: 10px;
-  }
-  .feeds {
+  .card h3 {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 8px;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    gap: 6px 10px;
     margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .tag {
-    min-height: 28px;
-    padding: 2px 9px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--panel);
-    font-size: var(--font-caption);
+    font-size: 20px;
     font-weight: 600;
-    overflow-wrap: anywhere;
   }
-  .body a.tag {
+  .card h3 a {
     color: var(--text);
     text-decoration: none;
   }
-  .body a.tag:hover {
-    border-color: var(--gold);
+  .card h3 a:hover {
+    color: var(--acct);
   }
-  .tag :global(svg) {
-    flex: none;
+  .reason {
+    margin-top: 4px;
     color: var(--muted);
   }
-  .v-prefer,
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    margin: 0;
+  }
+  .facts dt {
+    font-size: var(--font-caption);
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font: 500 18px var(--font-mono);
+  }
+  .facts .wide dd {
+    font: 500 15px var(--font-ui, inherit);
+  }
+  .needs {
+    font-size: var(--font-caption);
+    color: var(--muted);
+  }
+  .req.s-met {
+    color: var(--good);
+  }
+  .req.s-below {
+    color: var(--bad);
+  }
+  .req.s-unknown {
+    color: var(--warn);
+  }
+  .sub {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sub h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .map {
+    min-width: 0;
+  }
+  .bring {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .bring li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .bring a {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .bring .note {
+    display: block;
+    font-size: var(--font-caption);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .verdict {
+    display: inline-block;
+    padding: 0 7px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font: 500 12px/1.6 var(--font-mono);
+    white-space: nowrap;
+  }
+  .v-prefer {
+    color: var(--good);
+  }
   .v-do {
-    color: var(--green);
+    color: var(--text);
+    border-color: var(--line-strong);
   }
   .v-skip {
     color: var(--warn);
@@ -674,66 +615,60 @@
   }
   .v-none {
     color: var(--muted);
+    border-color: var(--line);
   }
-  .main-note {
-    padding: 8px 0;
+  .tasks tbody th {
+    padding: 4px 16px 4px 0;
+    font-weight: 400;
   }
-  .map {
-    min-width: 0;
+  .tasks td {
+    vertical-align: middle;
+    white-space: nowrap;
   }
-  .entries {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding-left: 0;
-    list-style: none;
+  .tasks td.why {
+    white-space: normal;
   }
-  ol.entries {
-    counter-reset: rank;
+  .tasks tr.mine th,
+  .tasks tr.mine td {
+    background: var(--raised);
   }
-  ol.entries li::before {
-    counter-increment: rank;
-    content: counter(rank);
-    flex: none;
-    width: 1.6em;
-    padding-top: 10px;
-    color: var(--gold-bright);
-    font-weight: 600;
-    text-align: right;
+  .task {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
   }
-  .entries li {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-    overflow-wrap: anywhere;
+  .task:hover span:nth-child(2) {
+    color: var(--acct);
   }
-  .entries li > span,
-  .entry-copy > span {
+  .task:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .rank {
+    margin-left: 6px;
+  }
+  .why {
     color: var(--muted);
     font-size: var(--font-caption);
-    line-height: 1.5;
   }
-  .art-entries li {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .entry-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-  .art-entries :global(.entry-art) {
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--panel);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+  @media (max-width: 760px) {
+    .path {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .path button {
+      flex: 0 0 96px;
+    }
+    .tasks th:nth-child(4),
+    .tasks td.why {
+      display: none;
+    }
   }
 </style>
