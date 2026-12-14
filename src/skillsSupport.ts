@@ -1,5 +1,9 @@
 import type { ItemReference, SkillRecord } from "./data.ts";
 import type { LocationRecord } from "./locations.ts";
+import { AGILITY } from "./skills/agility.ts";
+import { THIEVING } from "./skills/thieving.ts";
+import { CONSTRUCTION } from "./skills/construction.ts";
+import { DUNGEONEERING } from "./skills/dungeoneering.ts";
 
 export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
   "Burthorpe Agility Course": {
@@ -677,128 +681,6 @@ const stage = (
   supplies: [] as string[],
 });
 
-const burthorpe = opt(
-  "burthorpe-course",
-  "Burthorpe course",
-  "Burthorpe Agility Course",
-  "Burthorpe_Agility_Course.png",
-  "Burthorpe Agility Course",
-  "Complete all obstacles in order for the lap bonus.",
-  "Learn courses and gain early shortcut access.",
-);
-const barbarian = opt(
-  "barbarian-course",
-  "Barbarian Outpost course",
-  "Barbarian Outpost Agility Course",
-  "Barbarian_Outpost_Agility_Course.png",
-  "Barbarian Outpost Agility Course",
-  "Complete the course and claim the lap bonus.",
-  "Advance shortcut access.",
-  true,
-  ["35 Agility", "Bar Crawl"],
-  "Failed obstacles deal damage.",
-  ["Food"],
-);
-const wilderness = opt(
-  "wilderness-course",
-  "Wilderness course",
-  "Wilderness Agility Course",
-  "Agility-icon.png",
-  "Wilderness Agility Course",
-  "Complete laps of the course.",
-  "A higher-level course without the Prifddinas quest requirement.",
-  true,
-  ["52 Agility"],
-  "Dangerous Wilderness monsters; check PvP settings.",
-  ["Food"],
-);
-const prifCourse = opt(
-  "prifddinas-course",
-  "Prifddinas course",
-  "Prifddinas Agility Course",
-  "Agility-icon.png",
-  "Prifddinas Agility Course",
-  "Complete rooftop laps.",
-  "Earn course rewards while training towards 99.",
-  true,
-  ["77 Agility", "Plague's End"],
-);
-const men = opt(
-  "men",
-  "Pickpocket townspeople",
-  "Man",
-  "Thieving-icon.png",
-  "Lumbridge",
-  "Pickpocket men and women and heal when caught.",
-  "Coins fund early supplies.",
-  false,
-  [],
-  "Failure stuns and damages you.",
-  ["Food"],
-);
-const farmers = opt(
-  "farmers",
-  "Pickpocket farmers",
-  "Farmer",
-  "Thieving-icon.png",
-  "Lumbridge",
-  "Pickpocket the farmer at Seth Groats' farm north of Lumbridge and bank seeds.",
-  "Seeds support Farming and Herblore.",
-  true,
-  ["10 Thieving"],
-  "Failure can damage and stun.",
-  ["Food"],
-);
-const master = opt(
-  "master-farmer",
-  "Master farmer",
-  "Master farmer",
-  "Thieving-icon.png",
-  "Draynor Village",
-  "Pickpocket the master farmer and bank seeds.",
-  "Collect seeds for Farming.",
-  true,
-  ["38 Thieving"],
-  "Failure can damage and stun.",
-  ["Food"],
-);
-const guards = opt(
-  "guards",
-  "Pickpocket guards",
-  "Guard",
-  "Thieving-icon.png",
-  "Falador",
-  "Pickpocket guards and bank loot.",
-  "A straightforward source of coins and clues.",
-  true,
-  ["40 Thieving"],
-  "Failure can damage and stun.",
-  ["Food"],
-);
-const market = opt(
-  "menaphite-marketeer",
-  "Menaphite marketeers",
-  "Menaphite marketeer",
-  "Thieving-icon.png",
-  "Menaphos market",
-  "Pickpocket marketeers in Menaphos.",
-  "Build Menaphos reputation and collect loot.",
-  true,
-  ["46 Thieving", "Jack of Spades"],
-);
-const tither = opt(
-  "vyrewatch-tither",
-  "Vyrewatch tithers",
-  "Vyrewatch tither",
-  "Thieving-icon.png",
-  "Darkmeyer",
-  "Pickpocket tithers in lower Darkmeyer.",
-  "Collect blood and death runes and congealed blood.",
-  true,
-  ["100 Thieving", "Partial completion of The Branches of Darkmeyer"],
-  "Failed attempts damage and stun.",
-  ["Food"],
-);
 const span = opt(
   "lower-runespan",
   "Lower Runespan",
@@ -831,58 +713,6 @@ const spanMember = opt(
   "More islands and nodes than the free route, but runes become points on exit.",
   true,
   ["33 Runecrafting for middle floor", "66 Runecrafting for upper floor"],
-);
-const house = opt(
-  "crude-chairs",
-  "Crude wooden chairs",
-  "Crude wooden chair",
-  "Crude_wooden_chair.png",
-  "Rimmington",
-  "Start There's No Place Like Home with Alfred Stonemason and build chairs at the furniture workbench.",
-  "The tutorial grants a house and chairs provide trial XP.",
-  false,
-  [],
-  "Building consumes materials.",
-  ["Planks", "Steel nails"],
-);
-const oak = opt(
-  "oak-furniture",
-  "Oak furniture",
-  "Oak plank",
-  "Oak_plank.png",
-  "Rimmington",
-  "Make unlocked oak furniture at the furniture workbench; keep, bank or disassemble the finished pieces.",
-  "Convert self-made planks into Construction XP and useful furnishings.",
-  true,
-  ["15 Construction for oak chairs"],
-  "Furniture consumes planks.",
-  ["Oak plank", "Hammer", "Saw"],
-);
-const mahogany = opt(
-  "mahogany-furniture",
-  "Mahogany long tables",
-  "Mahogany long table",
-  "Mahogany_plank.png",
-  "Rimmington",
-  "Make mahogany long tables at the furniture workbench; bank, place or disassemble the furniture.",
-  "A high-level use for self-supplied mahogany planks.",
-  true,
-  ["72 Construction"],
-  "Planks are consumed.",
-  ["Mahogany plank", "Hammer", "Saw"],
-);
-const dungeon = opt(
-  "daemonheim-floors",
-  "Daemonheim floors",
-  "Dungeoneering",
-  "Daemonheim_entrance.png",
-  "Daemonheim",
-  "Get a ring of kinship from the tutor, form a party, complete accessible floors and reset progress once all accessible floors are marked complete. Repeat for prestige.",
-  "Free players can reach 120 and earn tokens for accessible rewards; floor availability is not an XP cap.",
-  false,
-  [],
-  "Bosses and rooms can kill you; free floors and rewards are restricted.",
-  ["Ring of kinship"],
 );
 const pale = opt(
   "pale-wisps",
@@ -1228,31 +1058,6 @@ const attuner: Option = {
   ),
   locations: [],
 };
-const oakTrial: Option = { ...oak, members: false };
-const teak: Option = {
-  ...oak,
-  id: "teak-tables",
-  title: "Teak long tables",
-  wiki: "Teak long table",
-  image: "Teak_long_table.png",
-  requirements: ["56 Construction"],
-  method:
-    "Make teak long tables at the furniture workbench, using eight teak planks per table.",
-  benefit:
-    "Use self-supplied teak planks for substantial XP; bank, place or disassemble the furniture.",
-};
-const eternal: Option = {
-  ...oak,
-  id: "eternal-tables",
-  title: "Eternal long tables",
-  wiki: "Eternal long table",
-  image: "Eternal_long_table.png",
-  requirements: ["110 Construction"],
-  method:
-    "Make eternal long tables at the furniture workbench with eight eternal planks.",
-  benefit:
-    "Convert late-game timber into high-level Construction XP; mahogany remains an alternative.",
-};
 const glowing = opt(
   "glowing-wisps",
   "Glowing wisps",
@@ -1297,33 +1102,6 @@ const luminous = opt(
   true,
   ["90 Divination"],
 );
-const safecrack: Option = {
-  ...market,
-  id: "safecracking",
-  title: "Misthalin safecracking",
-  wiki: "Safecracking",
-  image: "Safe_(looted).png",
-  locations: ["Lumbridge"],
-  sites: [
-    {
-      label: "Lumbridge upstairs safe",
-      wiki: "Safe",
-      image: "Safe_(looted).png",
-      map: { x: 3229, y: 3238, plane: 1, mapId: 28 },
-      access:
-        "62 Thieving; complete the Thieves' Guild quest series and collect a loot bag and stethoscope. Other safes can be added to your route.",
-    },
-  ],
-  requirements: [
-    "62 Thieving",
-    "Complete the Thieves' Guild quest series for the trainer and loot bag",
-  ],
-  method:
-    "Crack the upstairs safes in Lumbridge, then add other unlocked Misthalin safes to your route. Take collected valuables to the Thieves' Guild fence.",
-  benefit:
-    "Earn pilfer points for guild rewards while training; low-level safes are useful for filling the loot bag.",
-  supplies: ["Stethoscope", "Small loot bag"],
-};
 const corpse = opt(
   "coffin",
   "Dragonkin coffins",
@@ -1380,32 +1158,6 @@ const warTable = opt(
   undefined,
   ["Mattock"],
 );
-const floorOption = (title: string, instruction: string): Option => ({
-  ...dungeon,
-  title,
-  method: instruction,
-});
-const frozen = floorOption(
-  "Frozen floors",
-  "Clear newly unlocked frozen floors; complete all accessible marked floors before resetting ring progress to establish prestige.",
-);
-const abandoned = floorOption(
-  "Abandoned and furnished floors",
-  "Continue unlocking and clearing floors; reset after all accessible floors are marked. Build gear inside and bind useful items.",
-);
-const lateFloors = floorOption(
-  "Repeat accessible floors",
-  "Free players can complete floors 1–35 and reset for prestige, even above level 69; members unlock deeper floors. Dungeon completion awards tokens.",
-);
-const memberFloors: Option = {
-  ...lateFloors,
-  id: "member-deep-floors",
-  title: "Members' deeper floors",
-  members: true,
-  method:
-    "Clear newly unlocked floors 36 and above, then reset after completing all accessible floors; repeat earlier floors to maintain prestige.",
-  benefit: "Members can unlock occult and warped floors and higher prestige.",
-};
 const earlyGear: Option = {
   ...disassemble,
   method:
@@ -1423,49 +1175,8 @@ const levelTwelve: Option = {
 };
 
 export const SUPPORT_SKILLS: SkillRecord[] = [
-  {
-    name: "Agility",
-    category: "Support",
-    icon: "Agility-icon.png",
-    description: "Run courses and unlock shortcuts.",
-    goal: 30,
-    maxLevel: 99,
-    payoff: "Unlock shortcuts and courses.",
-    freeToPlayCap: 5,
-    wiki: "Agility",
-    trainingWiki: "Agility_training",
-    membersNote: "Free training is a level 5 trial.",
-    stages: [
-      stage(1, 5, "Beginner course", [burthorpe]),
-      stage(5, 35, "Continue Burthorpe", [burthorpe], true),
-      stage(35, 52, "Barbarian course", [barbarian], true),
-      stage(52, 77, "Wilderness course", [wilderness, barbarian], true),
-      stage(77, 99, "Advanced courses", [prifCourse, wilderness], true),
-    ],
-  },
-  {
-    name: "Thieving",
-    category: "Support",
-    icon: "Thieving-icon.png",
-    description: "Pick pockets and unlock theft targets.",
-    goal: 40,
-    maxLevel: 120,
-    payoff: "Collect coins, seeds and other supplies.",
-    freeToPlayCap: 5,
-    wiki: "Thieving",
-    trainingWiki: "Thieving_training",
-    membersNote: "Free training is a level 5 trial.",
-    stages: [
-      stage(1, 5, "Pickpocket townspeople", [men]),
-      stage(5, 10, "Continue pickpocketing", [men], true),
-      stage(10, 38, "Collect farmer seeds", [farmers], true),
-      stage(38, 40, "Master farmers", [master], true),
-      stage(40, 46, "Guards and seeds", [guards, master], true),
-      stage(46, 62, "Menaphos and seeds", [market, master], true),
-      stage(62, 100, "Safes and marketeers", [safecrack, market, master], true),
-      stage(100, 120, "High-level pickpocketing", [tither, safecrack], true),
-    ],
-  },
+  AGILITY,
+  THIEVING,
   {
     name: "Runecrafting",
     category: "Artisan",
@@ -1502,50 +1213,8 @@ export const SUPPORT_SKILLS: SkillRecord[] = [
       ]),
     ],
   },
-  {
-    name: "Construction",
-    category: "Artisan",
-    icon: "Construction-icon.png",
-    description: "Build furniture and improve your house.",
-    goal: 40,
-    maxLevel: 120,
-    payoff: "Unlock house rooms and furniture.",
-    freeToPlayCap: 20,
-    wiki: "Construction",
-    trainingWiki: "Construction_training",
-    membersNote: "Free training is a level 20 trial.",
-    stages: [
-      stage(1, 15, "Housing tutorial", [house]),
-      stage(15, 20, "Oak chairs trial", [oakTrial, house]),
-      stage(20, 56, "Oak chairs", [oak], true),
-      stage(56, 72, "Teak tables", [teak, oak], true),
-      stage(72, 110, "Mahogany tables", [mahogany, teak], true),
-      stage(110, 120, "Eternal tables", [eternal, mahogany], true),
-    ],
-  },
-  {
-    name: "Dungeoneering",
-    category: "Support",
-    icon: "Dungeoneering-icon.png",
-    description: "Explore Daemonheim floors alone or with a party.",
-    goal: 40,
-    maxLevel: 120,
-    payoff: "Earn tokens and unlock deeper floors.",
-    wiki: "Dungeoneering",
-    trainingWiki: "Free-to-play Dungeoneering training",
-    membersNote:
-      "Free players can reach 120, although some floors, rooms and rewards are members-only.",
-    stages: [
-      stage(1, 23, "Frozen floors", [frozen]),
-      stage(23, 69, "Unlock more floors", [abandoned]),
-      stage(69, 71, "Free floor 35", [lateFloors]),
-      stage(71, 95, "Prestige and deeper floors", [lateFloors, memberFloors]),
-      stage(95, 120, "Repeat or unlock warped floors", [
-        lateFloors,
-        memberFloors,
-      ]),
-    ],
-  },
+  CONSTRUCTION,
+  DUNGEONEERING,
   {
     name: "Divination",
     category: "Gathering",
