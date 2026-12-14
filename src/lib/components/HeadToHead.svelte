@@ -4,6 +4,7 @@
   import { QUESTS, type Profile } from "../../data";
   import {
     leadSplit,
+    playerTitles,
     readyQuestCount,
     skillSpread,
     SPREAD_THRESHOLDS,
@@ -185,6 +186,9 @@
     { from: 90, label: "90+", colour: "#b98f3e" },
     { from: 99, label: "99", colour: "var(--gold-bright)" },
   ];
+  let titles = $derived(playerTitles(profiles));
+  /** Per player id, the strip cell being hovered or tapped, as "Skill level". */
+  let readout = $state<Record<string, string>>({});
   const band = (level: number | undefined) =>
     level === undefined ? undefined : [...BANDS].reverse().find((b) => level >= b.from);
 
@@ -234,12 +238,22 @@
                   >{profile.name}</a
                 >
                 <span class="kind">{profile.kind}</span>
+                <span class="player-title" title={titles[i].reason}
+                  >{titles[i].title}<span class="sr-only">: {titles[i].reason}</span></span
+                >
               </div>
             </div>
             <div class="status">{@render status(profile)}</div>
             {#if profile.hiscoresLevels}
               {@const s = spread(profile)}
+              <div class="strip-head" aria-hidden="true">
+                <span>Skill levels</span>
+                <span class="readout">{readout[profile.id] ?? "Hover a cell"}</span>
+              </div>
+              <!-- Pointer-only readout; the strip's label carries the summary for screen readers. -->
+              <!-- svelte-ignore a11y_no_static_element_interactions -->
               <div
+                onpointerleave={() => delete readout[profile.id]}
                 class="strip"
                 style:--skills={SKILL_GAME_ORDER.length}
                 role="img"
@@ -249,9 +263,14 @@
               >
                 {#each SKILL_GAME_ORDER as skill (skill)}
                   {@const level = profile.hiscoresLevels[skill]}
+                  {@const text = level === undefined ? `${skill}: not published` : `${skill} ${level}`}
+                  <!-- svelte-ignore a11y_click_events_have_key_events -->
                   <span
-                    title={level === undefined ? `${skill}: not published` : `${skill} ${level}`}
+                    title={text}
+                    class:on={readout[profile.id] === text}
                     style:background={band(level)?.colour}
+                    onpointerenter={() => (readout[profile.id] = text)}
+                    onclick={() => (readout[profile.id] = text)}
                   ></span>
                 {/each}
               </div>
@@ -505,6 +524,34 @@
   .strip span {
     border-radius: 1px;
     background: var(--well);
+    cursor: default;
+  }
+  .strip span.on {
+    outline: 1px solid var(--text);
+    outline-offset: 1px;
+  }
+  .player-title {
+    margin-top: 4px;
+    padding: 1px 8px;
+    color: var(--gold-bright);
+    font-size: var(--font-caption);
+    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--gold-bright) 45%, transparent);
+    border-radius: 999px;
+    cursor: help;
+  }
+  .strip-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: -4px;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .readout {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .ahead {
     margin: 0;

@@ -39,8 +39,39 @@ test("skill spread counts thresholds, takes the median and names every lowest sk
     },
   );
   assert.equal(skillSpread({ Attack: 40, Magic: 51 }).median, 45);
+  // Invention is left out of the lowest skill, unless it is all there is.
+  assert.deepEqual(skillSpread({ Invention: 1, Attack: 30 }).lowest, { level: 30, skills: ["Attack"] });
+  assert.deepEqual(skillSpread({ Invention: 1 }).lowest, { level: 1, skills: ["Invention"] });
   assert.equal(skillSpread({}), undefined);
   assert.equal(skillSpread(undefined), undefined);
+});
+
+test("player titles give each player their highest-priority lead, else a fallback", async () => {
+  const { playerTitles } = await import("../src/lib/groupProgress.ts");
+  const p = ({ rank, xp, qp, runescore = 0, clues = 0, skills = { Thieving: xp } }) => ({
+    hiscoresLevels: { Attack: 50, Magic: 50 },
+    questProgress: { questPoints: qp, records: [] },
+    statistics: {
+      overall: { rank, xp },
+      skills: Object.fromEntries(Object.entries(skills).map(([s, x]) => [s, { xp: x }])),
+      activities: [
+        { name: "RuneScore", score: runescore },
+        { name: "Clue Scrolls (easy)", score: clues },
+        { name: "Castle Wars Games", score: 0 },
+      ],
+    },
+  });
+  const best = p({ rank: 10, xp: 100, qp: 300, runescore: 9000, skills: { Attack: 50, Magic: 50 } });
+  const grinder = p({ rank: 900, xp: 5000, qp: 100, clues: 5 });
+  const titles = playerTitles([best, grinder]);
+  assert.equal(titles[0].title, "Best overall");
+  assert.match(titles[0].reason, /quest points.*RuneScore/);
+  assert.equal(titles[1].title, "XP grinder");
+  // Leading nothing falls back to a specialist title, then to Rising adventurer.
+  const third = p({ rank: 950, xp: 80, qp: 10 });
+  assert.equal(playerTitles([best, grinder, third])[2].title, "Thieving specialist");
+  third.statistics.skills = { Thieving: { xp: 40 }, Attack: { xp: 40 } };
+  assert.equal(playerTitles([best, grinder, third])[2].title, "Rising adventurer");
 });
 
 test("top skill share is the biggest skill's part of total XP", () => {

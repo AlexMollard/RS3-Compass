@@ -84,7 +84,10 @@ export function skillSpread(
   if (!entries.length) return undefined;
   const sorted = entries.map(([, level]) => level).sort((x, y) => x - y);
   const mid = sorted.length >> 1;
-  const lowest = sorted[0];
+  // Invention is an unlock on its own XP curve, so its 1 says nothing about neglect.
+  const rated = entries.filter(([skill]) => skill !== "Invention");
+  const pool = rated.length ? rated : entries;
+  const lowest = Math.min(...pool.map(([, level]) => level));
   return {
     atLeast: Object.fromEntries(
       SPREAD_THRESHOLDS.map((t) => [t, sorted.filter((l) => l >= t).length]),
@@ -93,7 +96,7 @@ export function skillSpread(
       sorted.length % 2 ? sorted[mid] : Math.floor((sorted[mid - 1] + sorted[mid]) / 2),
     lowest: {
       level: lowest,
-      skills: entries.filter(([, l]) => l === lowest).map(([skill]) => skill),
+      skills: pool.filter(([, l]) => l === lowest).map(([skill]) => skill),
     },
   };
 }
@@ -108,6 +111,77 @@ export function topSkillShare(
   for (const [skill, { xp }] of Object.entries(statistics.skills))
     if (xp !== undefined && (!top || xp > top[1])) top = [skill, xp];
   return top && { skill: top[0], share: top[1] / total };
+}
+
+/** Hiscore activities that are not minigames, for counting minigames played. */
+const NOT_MINIGAMES = /^(RuneScore|Clue Scrolls|Leagues|Cow tips|Rats Slaughtered)/;
+const activity = (p: Profile, test: (name: string) => boolean) => {
+  const found = p.statistics?.activities.filter((a) => test(a.name));
+  return found?.length ? found : undefined;
+};
+
+/** Titles in priority order: a player who leads several takes the first. */
+const TITLES: {
+  title: string;
+  reason: string;
+  value: (p: Profile) => number | undefined;
+  lowerIsBetter?: boolean;
+}[] = [
+  { title: "Best overall", reason: "Best overall rank", value: (p) => p.statistics?.overall.rank, lowerIsBetter: true },
+  { title: "Best quester", reason: "Most quest points", value: (p) => p.questProgress?.questPoints },
+  {
+    title: "Achievement hunter",
+    reason: "Highest RuneScore",
+    value: (p) => activity(p, (n) => n === "RuneScore")?.[0].score,
+  },
+  {
+    title: "Most well-rounded",
+    reason: "Highest median skill level",
+    value: (p) => skillSpread(p.hiscoresLevels)?.median,
+  },
+  { title: "XP grinder", reason: "Most total XP", value: (p) => p.statistics?.overall.xp },
+  {
+    title: "Clue chaser",
+    reason: "Most clue scrolls",
+    value: (p) =>
+      activity(p, (n) => n.startsWith("Clue Scrolls"))?.reduce((s, a) => s + (a.score ?? 0), 0),
+  },
+  {
+    title: "The social gamer",
+    reason: "Played the most minigames",
+    value: (p) =>
+      activity(p, (n) => !NOT_MINIGAMES.test(n))?.filter((a) => (a.score ?? 0) > 0).length,
+  },
+];
+
+/**
+ * One title per player: the first title they lead outright, else a specialist title when one
+ * skill holds over half their XP, else "Rising adventurer". Nobody leads with a zero or a tie.
+ */
+export function playerTitles(
+  profiles: readonly Profile[],
+): { title: string; reason: string }[] {
+  const won = profiles.map(() => [] as { title: string; reason: string }[]);
+  for (const t of TITLES) {
+    const s = statStandings(profiles.map(t.value), t.lowerIsBetter);
+    const i = s.findIndex((x) => x.best && !x.tied);
+    if (i !== -1 && (t.lowerIsBetter || t.value(profiles[i])! > 0))
+      won[i].push({ title: t.title, reason: t.reason });
+  }
+  return profiles.map((p, i) => {
+    if (won[i].length)
+      return {
+        title: won[i][0].title,
+        reason: won[i].map((w) => w.reason).join(" · "),
+      };
+    const top = topSkillShare(p.statistics);
+    return top && top.share > 0.5
+      ? {
+          title: `${top.skill} specialist`,
+          reason: `${Math.round(top.share * 100)}% of their XP is ${top.skill}`,
+        }
+      : { title: "Rising adventurer", reason: "Doesn't lead a category yet" };
+  });
 }
 
 /** Catalogue quests a player could start now; undefined without public quest data. */
