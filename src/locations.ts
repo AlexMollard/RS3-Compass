@@ -1,6 +1,9 @@
 import { CORE_LOCATIONS } from "./skillsCore.ts";
 import { COMBAT_LOCATIONS } from "./skillsCombat.ts";
 import { ARTISAN_LOCATIONS } from "./skillsArtisan.ts";
+import { CRAFTING_LOCATIONS } from "./skills/crafting.ts";
+import { FARMING_LOCATIONS } from "./skills/farming.ts";
+import { HUNTER_LOCATIONS } from "./skills/hunter.ts";
 import { SUPPORT_LOCATIONS } from "./skillsSupport.ts";
 import { FOUNDATION_LOCATIONS } from "./questsFoundations.ts";
 import { UNLOCK_LOCATIONS } from "./questsUnlocks.ts";
@@ -170,5 +173,8 @@ export const LOCATIONS: Record<string, LocationRecord> = {
   ...CORE_LOCATIONS,
   ...COMBAT_LOCATIONS,
   ...ARTISAN_LOCATIONS,
+  ...CRAFTING_LOCATIONS,
+  ...FARMING_LOCATIONS,
+  ...HUNTER_LOCATIONS,
   ...SUPPORT_LOCATIONS,
 };

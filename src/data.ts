@@ -139,6 +139,8 @@ export interface TrainingOption {
   wiki: string;
   image: string;
   members?: boolean;
+  /** "ironman" for methods only an Ironman would pick; "regular" for ones that rely on the Grand Exchange. */
+  account?: "ironman" | "regular";
   locations: string[];
   sites: TrainingSite[];
   locationNote?: string;
