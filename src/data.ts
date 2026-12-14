@@ -139,6 +139,8 @@ export interface TrainingOption {
   wiki: string;
   image: string;
   members?: boolean;
+  /** "ironman" for methods only an Ironman guide recommends; "regular" for GE-reliant methods an Ironman can't use. Unset when both use it. */
+  account?: "ironman" | "regular";
   locations: string[];
   sites: TrainingSite[];
   locationNote?: string;

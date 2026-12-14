@@ -5,6 +5,10 @@ import type {
   TrainingSite,
 } from "./data.ts";
 import type { LocationRecord } from "./locations.ts";
+import { COOKING } from "./skills/cooking.ts";
+import { FIREMAKING } from "./skills/firemaking.ts";
+import { FLETCHING } from "./skills/fletching.ts";
+import { WOODCUTTING } from "./skills/woodcutting.ts";
 
 // Sources: https://runescape.wiki/w/Free-to-play_Cooking_training and /w/Taverley
 // /w/Free-to-play_Woodcutting_training and /w/Fletching (2026 re-tiered levels)
@@ -12,58 +16,6 @@ import type { LocationRecord } from "./locations.ts";
 // /w/Unfinished_potions, /w/Potato_patch, /w/Falador_farm and /w/Bird_snare
 // /w/Taverley_Hunter_area, /w/Feldip_Hunter_area and /w/Free-to-play
 const ARTISAN_BASE = [
-  {
-    name: "Cooking",
-    category: "Artisan",
-    icon: "Cooking-icon.png",
-    goal: 99,
-    description:
-      "Cook your catch into food; the required Cooking level and the level needed to catch it are not always the same.",
-    payoff: "Prepare food for combat and quests.",
-    wiki: "Cooking",
-    trainingWiki: "Free-to-play Cooking training",
-    membersNote:
-      "Cooking is available throughout free play; members have additional foods and training spots.",
-  },
-  {
-    name: "Woodcutting",
-    category: "Gathering",
-    icon: "Woodcutting-icon.png",
-    goal: 110,
-    description:
-      "Cut trees for materials used in Firemaking and Fletching; current tree tiers differ from older guides.",
-    payoff: "Supply logs and unlock higher-tier trees.",
-    wiki: "Woodcutting",
-    trainingWiki: "Free-to-play Woodcutting training",
-    membersNote:
-      "Free players can train to 110 with yews or other accessible trees, but cannot cut magic or eternal magic trees.",
-  },
-  {
-    name: "Fletching",
-    category: "Artisan",
-    icon: "Fletching-icon.png",
-    goal: 110,
-    description:
-      "Shape logs into bows and prepare ammunition; Fletching is a full free-to-play skill.",
-    payoff: "Make ranged weapons and ammunition from gathered materials.",
-    wiki: "Fletching",
-    trainingWiki: "Free-to-play Fletching training",
-    membersNote:
-      "Free players can train to 110 using acadia bows, but yew and higher bows are members-only and late progression is slower.",
-  },
-  {
-    name: "Firemaking",
-    category: "Artisan",
-    icon: "Firemaking-icon.png",
-    goal: 110,
-    description:
-      "Light fires or feed a bonfire with logs gathered through Woodcutting.",
-    payoff: "Make cooking fires and unlock higher-tier burning materials.",
-    wiki: "Firemaking",
-    trainingWiki: "Free-to-play Firemaking training",
-    membersNote:
-      "Free players can burn self-cut yews through 110; members can gather magic and eternal magic logs.",
-  },
   {
     name: "Crafting",
     category: "Artisan",
@@ -410,80 +362,6 @@ const stage = (
   supplies: [] as string[],
 });
 
-const cook = (id: string, fish: string, level: number, fishing: string) =>
-  option(
-    id,
-    `Cook ${fish}`,
-    `Raw ${fish}`,
-    `Raw_${fish}.png`,
-    "Lumbridge Castle",
-    `Cook Raw ${fish} on a player-lit fire, or use the castle range after Cook's Assistant. Bank the successful fish.`,
-    "Keep the cooked fish for combat; higher Cooking reduces burns.",
-    [`${level} Cooking`, fishing],
-    false,
-    [`Raw ${fish}`, "Logs and Tinderbox if making your own fire"],
-    "Raw fish can burn.",
-    "A player-lit fire has no fixed position; the map marks the optional castle range.",
-  );
-const tree = (
-  id: string,
-  title: string,
-  wiki: string,
-  image: string,
-  location: string,
-  level: number,
-  members = false,
-) =>
-  option(
-    id,
-    title,
-    wiki,
-    optionSites[id]?.[0]?.image ?? image,
-    location,
-    "Cut the trees and bank the logs for later processing.",
-    "Banked logs support Fletching or Firemaking rather than being dropped.",
-    [`${level} Woodcutting`],
-    members,
-    ["Hatchet"],
-  );
-const bow = (
-  id: string,
-  title: string,
-  wiki: string,
-  image: string,
-  logs: string,
-  level: number,
-  members = false,
-) =>
-  option(
-    id,
-    title,
-    wiki,
-    image,
-    "Lumbridge Castle",
-    `Use a Knife on ${logs}, then add Bowstring to the unstrung bows.`,
-    "Cutting and stringing each grant experience; the finished bows can be used or converted to coins.",
-    [`${level} Fletching`],
-    members,
-    [logs, "Knife", "Bowstring"],
-    undefined,
-    portableLocation,
-  );
-const fire = (id: string, logs: string, level: number, members = false) =>
-  option(
-    id,
-    `Burn ${logs}`,
-    logs,
-    `${logs.replaceAll(" ", "_")}.png`,
-    "Lumbridge",
-    `Add ${logs} to a bonfire near the bank.`,
-    "Turn Woodcutting harvests into Firemaking experience and a fire for cooking.",
-    [`${level} Firemaking`],
-    members,
-    [logs, "Tinderbox"],
-    undefined,
-    portableLocation,
-  );
 const gem = (id: string, gemName: string, level: number) =>
   option(
     id,
@@ -569,47 +447,6 @@ const hunt = (
     risks,
   );
 
-const trout = cook("trout", "trout", 15, "20 Fishing to catch trout");
-const lobster = cook("lobster", "lobster", 40, "40 Fishing to catch lobster");
-const swordfish = cook(
-  "swordfish",
-  "swordfish",
-  45,
-  "50 Fishing to catch swordfish",
-);
-const willow = tree(
-  "willow",
-  "Draynor willows",
-  "Willow",
-  "Willow_logs.png",
-  "Draynor Village",
-  20,
-);
-const maple = tree(
-  "maple",
-  "Varrock maples",
-  "Maple tree",
-  "Maple_logs.png",
-  "Varrock",
-  40,
-);
-const yew = tree(
-  "yew",
-  "Rimmington yews",
-  "Yew",
-  "Yew_logs.png",
-  "Rimmington",
-  70,
-);
-const mapleBow = bow(
-  "maple-shortbow",
-  "Maple shortbows",
-  "Maple shortbow",
-  "Maple_shortbow.png",
-  "Maple logs",
-  40,
-);
-const yewFire = fire("yew-bonfire", "Yew logs", 60);
 const diamond = gem("diamond", "diamond", 43);
 const antipoison = potion(
   "antipoison",
@@ -709,219 +546,6 @@ const jadinko = hunt(
 );
 
 const ARTISAN_STAGES = [
-  [
-    stage(1, 15, "Starter catch", [
-      cook("crayfish", "crayfish", 1, "1 Fishing to catch crayfish"),
-    ]),
-    stage(15, 40, "River fish", [trout]),
-    stage(40, 45, "Cook lobsters", [lobster]),
-    stage(45, 62, "Swordfish and lobsters", [swordfish, lobster]),
-    stage(62, 80, "Monkfish and free-play food", [
-      swordfish,
-      lobster,
-      option(
-        "monkfish",
-        "Cook monkfish",
-        "Raw monkfish",
-        "Raw_monkfish.png",
-        "Lumbridge Castle",
-        "Cook Raw monkfish on the castle range and bank the successful fish.",
-        "A useful self-caught food upgrade.",
-        [
-          "62 Cooking",
-          "62 Fishing and Swan Song to catch monkfish",
-          "Cook's Assistant",
-        ],
-        true,
-        ["Raw monkfish"],
-      ),
-    ]),
-    stage(80, 99, "High-level food", [
-      swordfish,
-      lobster,
-      option(
-        "shark",
-        "Cook sharks",
-        "Raw shark",
-        "Raw_shark.png",
-        "Lumbridge Castle",
-        "Cook Raw shark on the castle range; bank successful catches.",
-        "Sharks make stronger combat food; obtain them through Fishing.",
-        [
-          "80 Cooking",
-          "76 Fishing to catch sharks",
-          "Cook's Assistant",
-          "Members",
-        ],
-        true,
-        ["Raw shark"],
-        "Burns remain possible.",
-      ),
-    ]),
-  ],
-  [
-    stage(1, 10, "Regular logs", [
-      tree(
-        "trees",
-        "Varrock dying trees",
-        "Dying tree",
-        "Dying_tree.png",
-        "Varrock",
-        1,
-      ),
-    ]),
-    stage(10, 20, "Oak trees", [
-      tree(
-        "oak",
-        "Rimmington oak trees",
-        "Oak",
-        "Oak_tree.png",
-        "Rimmington",
-        10,
-      ),
-    ]),
-    stage(20, 40, "Willow trees", [willow]),
-    stage(40, 50, "Maple and willow", [maple, willow]),
-    stage(50, 70, "Acadia and maple", [
-      tree(
-        "acadia",
-        "Het's Oasis acadia trees",
-        "Acadia tree",
-        "Acadia_tree.png",
-        "Het's Oasis",
-        50,
-      ),
-      maple,
-    ]),
-    stage(70, 80, "Yew and maple", [yew, maple]),
-    stage(80, 100, "Yew or magic", [
-      yew,
-      tree(
-        "magic",
-        "Magic trees",
-        "Magic tree",
-        "Magic_tree.png",
-        "Seers' Village",
-        80,
-        true,
-      ),
-    ]),
-    stage(100, 110, "Eternal magic or yew", [
-      yew,
-      tree(
-        "eternal-magic",
-        "Eternal magic trees",
-        "Eternal magic tree",
-        "Eternal_magic_logs.png",
-        "Eternal magic grove",
-        100,
-        true,
-      ),
-    ]),
-  ],
-  [
-    stage(1, 10, "Shafts", [
-      option(
-        "shafts",
-        "Arrow shafts",
-        "Shaft",
-        "Shaft_5.png",
-        "Lumbridge Castle",
-        "Cut Logs into Shaft with a Knife; add feathers for headless shafts.",
-        "Prepare ammunition from trees and feathers gathered yourself.",
-        ["1 Fletching"],
-        false,
-        ["Logs", "Knife"],
-        undefined,
-        portableLocation,
-      ),
-    ]),
-    stage(10, 20, "Oak bows", [
-      bow(
-        "oak-shortbow",
-        "Oak shortbows",
-        "Oak shortbow",
-        "Oak_shortbow.png",
-        "Oak logs",
-        10,
-      ),
-    ]),
-    stage(20, 40, "Willow bows", [
-      bow(
-        "willow-shortbow",
-        "Willow shortbows",
-        "Willow shortbow",
-        "Willow_shortbow.png",
-        "Willow logs",
-        20,
-      ),
-    ]),
-    stage(40, 50, "Maple bows", [mapleBow]),
-    stage(50, 70, "Acadia bows", [
-      bow(
-        "acadia-shortbow",
-        "Acadia shortbows",
-        "Acadia shortbow",
-        "Acadia_shortbow.png",
-        "Acadia logs",
-        50,
-      ),
-      mapleBow,
-    ]),
-    stage(70, 100, "Acadia or yew bows", [
-      bow(
-        "acadia-shortbow",
-        "Acadia shortbows",
-        "Acadia shortbow",
-        "Acadia_shortbow.png",
-        "Acadia logs",
-        50,
-      ),
-      bow(
-        "yew-shortbow",
-        "Yew shortbows",
-        "Yew shortbow",
-        "Yew_shortbow.png",
-        "Yew logs",
-        70,
-        true,
-      ),
-    ]),
-    stage(100, 110, "Eternal magic or acadia", [
-      bow(
-        "acadia-shortbow",
-        "Acadia shortbows",
-        "Acadia shortbow",
-        "Acadia_shortbow.png",
-        "Acadia logs",
-        50,
-      ),
-      bow(
-        "eternal-shortbow",
-        "Eternal magic shortbows",
-        "Eternal magic shortbow",
-        "Eternal_magic_shortbow.png",
-        "Eternal magic logs",
-        100,
-        true,
-      ),
-    ]),
-  ],
-  [
-    stage(1, 15, "Regular logs", [fire("logs-bonfire", "Logs", 1)]),
-    stage(15, 30, "Oak logs", [fire("oak-bonfire", "Oak logs", 15)]),
-    stage(30, 45, "Willow logs", [fire("willow-bonfire", "Willow logs", 30)]),
-    stage(45, 60, "Maple logs", [fire("maple-bonfire", "Maple logs", 45)]),
-    stage(60, 75, "Yew logs", [yewFire]),
-    stage(75, 100, "Yew or magic", [
-      yewFire,
-      fire("magic-bonfire", "Magic logs", 75, true),
-    ]),
-    stage(100, 110, "Eternal magic or yew", [
-      yewFire,
-      fire("eternal-bonfire", "Eternal magic logs", 100, true),
-    ]),
-  ],
   [
     stage(1, 20, "Spin flax", [
       option(
@@ -1428,11 +1052,17 @@ const ARTISAN_STAGES = [
   ],
 ];
 
-export const ARTISAN_SKILLS = ARTISAN_BASE.map((skill, index) => ({
-  ...skill,
-  maxLevel: skill.goal,
-  stages: ARTISAN_STAGES[index],
-})) as SkillRecord[];
+export const ARTISAN_SKILLS = [
+  COOKING,
+  WOODCUTTING,
+  FLETCHING,
+  FIREMAKING,
+  ...(ARTISAN_BASE.map((skill, index) => ({
+    ...skill,
+    maxLevel: skill.goal,
+    stages: ARTISAN_STAGES[index],
+  })) as SkillRecord[]),
+];
 
 // Location images are the files shown by their linked Wiki articles.
 export const ARTISAN_LOCATIONS: Record<string, LocationRecord> = {
