@@ -67,7 +67,7 @@
   );
   const number = (value: number) => value.toLocaleString();
   const sourceUrl = (g: GroupLookup) =>
-    `https://rs.runescape.com/hiscores/group-ironman/${g.isCompetitive ? "competitive" : "regular"}/${g.size}/${encodeURIComponent(g.name)}`;
+    `https://rs.runescape.com/hiscores/group-ironman/${g.isCompetitive ? "competitive" : "regular"}/group/${encodeURIComponent(g.name)}`;
   function cancelLookup() {
     request?.abort();
     request = undefined;

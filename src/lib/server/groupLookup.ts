@@ -77,165 +77,81 @@ function document(html: string): Node {
   return parse(html) as unknown as Node;
 }
 
-// Next's flight stream contains JSON strings, not executable application code. Parse only JSON records.
-export function parseGroupListing(
-  html: string,
-  query: GroupQuery,
-): {
-  id: number;
-  name: string;
-  size: GroupQuery["size"];
-  isCompetitive: boolean;
-  founder: boolean;
-  totalLevel: number;
-  totalXp: number;
-  rank?: number;
-} {
-  const candidates: RecordValue[] = [];
-  for (const node of nodes(document(html))) {
-    if (node.nodeName !== "script") continue;
-    const text =
-      node.childNodes?.map((child) => child.value ?? "").join("") ?? "";
-    const prefix = "self.__next_f.push(";
-    if (!text.startsWith(prefix) || !text.endsWith(")")) continue;
-    let envelope: unknown;
-    try {
-      envelope = JSON.parse(text.slice(prefix.length, -1));
-    } catch {
-      continue;
-    }
-    if (
-      !Array.isArray(envelope) ||
-      envelope[0] !== 1 ||
-      typeof envelope[1] !== "string"
-    )
-      continue;
-    for (const line of envelope[1].split("\n")) {
-      const colon = line.indexOf(":");
-      if (colon < 1 || !/^[0-9a-f]+$/i.test(line.slice(0, colon))) continue;
-      let value: unknown;
-      try {
-        value = JSON.parse(line.slice(colon + 1));
-      } catch {
-        continue;
-      }
-      const stack: unknown[] = [value];
-      let visited = 0;
-      while (stack.length) {
-        const item = stack.pop();
-        if (++visited > 100_000) throw unavailable();
-        if (Array.isArray(item)) stack.push(...item);
-        else if (isRecord(item)) {
-          if (
-            isRecord(item.data) &&
-            isRecord(item.data.groups) &&
-            item.groupSize === query.size &&
-            item.mode === (query.isCompetitive ? "competitive" : "regular")
-          )
-            candidates.push(item.data.groups);
-          stack.push(...Object.values(item));
-        }
-      }
-    }
-  }
-  if (candidates.length !== 1) throw unavailable();
-  const groups = candidates[0];
-  if (
-    !Array.isArray(groups.content) ||
-    typeof groups.empty !== "boolean" ||
-    !isSafeInteger(groups.numberOfElements) ||
-    groups.numberOfElements !== groups.content.length ||
-    groups.empty !== (groups.content.length === 0) ||
-    !isSafeInteger(groups.pageNumber) ||
-    !isSafeInteger(groups.size) ||
-    !isSafeInteger(groups.totalElements) ||
-    !isSafeInteger(groups.totalPages) ||
-    (!groups.empty && groups.totalPages === 0) ||
-    typeof groups.first !== "boolean" ||
-    typeof groups.last !== "boolean"
-  )
-    throw unavailable();
-  const matches = groups.content.filter(
-    (v: unknown) =>
-      isRecord(v) && typeof v.name === "string" && sameName(v.name, query.name),
-  );
-  if (matches.length === 0) {
-    if (groups.empty) throw notFound();
-    throw unavailable();
-  }
-  if (matches.length !== 1) throw unavailable();
-  const group = matches[0] as RecordValue;
-  if (
-    !isSafeInteger(group.id, 1) ||
-    typeof group.name !== "string" ||
-    // A group that gained or lost members moves size; the search then answers with its current size.
-    ![2, 3, 4, 5].includes(group.size as number) ||
-    group.isCompetitive !== query.isCompetitive ||
-    typeof group.founder !== "boolean" ||
-    !isSafeInteger(group.groupTotalLevel, 1) ||
-    !isSafeInteger(group.groupTotalXp) ||
-    group.toHighlight !== true
-  )
-    throw unavailable();
-  const index = groups.content.indexOf(matches[0]);
-  const rank = groups.pageNumber * groups.size + index + 1;
-  if (!isSafeInteger(rank, 1)) throw unavailable();
-  return {
-    id: group.id,
-    name: group.name,
-    size: group.size as GroupQuery["size"],
-    isCompetitive: query.isCompetitive,
-    founder: group.founder,
-    totalLevel: group.groupTotalLevel,
-    totalXp: group.groupTotalXp,
-    rank,
-  };
-}
+const text = (node: Node): string =>
+  node.nodeName === "#text"
+    ? (node.value ?? "")
+    : node.nodeName === "script" || node.nodeName === "style"
+      ? ""
+      : (node.childNodes ?? []).map(text).join("");
+const integer = (value: string) =>
+  /^\d{1,3}(,\d{3})*$|^\d+$/.test(value.trim())
+    ? Number(value.trim().replace(/,/g, ""))
+    : NaN;
 
-export function parseGroupRoster(
+/** The name search on a scores listing: the group's name as RuneScape writes it, which its own page needs. */
+export function parseGroupSearch(
   html: string,
   name: string,
-  size: number,
-): { name: string }[] {
+  isCompetitive: boolean,
+): string {
+  const prefix = `/hiscores/group-ironman/${isCompetitive ? "competitive" : "regular"}/group/`;
+  const names = nodes(document(html)).flatMap((node) => {
+    const href = node.nodeName === "a" ? attr(node, "href") : undefined;
+    if (!href?.startsWith(prefix)) return [];
+    try {
+      return [decodeURIComponent(href.slice(prefix.length))];
+    } catch {
+      throw unavailable();
+    }
+  });
+  if (names.length === 0) throw notFound();
+  const matches = names.filter((found) => sameName(found, name));
+  if (matches.length !== 1) throw unavailable();
+  return matches[0];
+}
+
+/** The group's public page: its overall rank and totals, and the members in its header. */
+export function parseGroupPage(html: string): {
+  rank: number;
+  totalLevel: number;
+  totalXp: number;
+  members: { name: string }[];
+} {
   const all = nodes(document(html));
-  const sections = all.filter(
-    (node) =>
-      node.nodeName === "section" &&
-      nodes(node).some(
-        (child) =>
-          child.nodeName === "h1" &&
-          attr(child, "data-testid") === "Heading" &&
-          child.childNodes?.some(
-            (text) =>
-              text.nodeName === "#text" &&
-              typeof text.value === "string" &&
-              sameName(text.value, name),
-          ),
-      ),
-  );
-  if (sections.length !== 1) throw unavailable();
-  const images = nodes(sections[0]).filter((node) => {
-    if (node.nodeName !== "img" || attr(node, "data-testid") !== "AvatarImage")
+  const overall = all.filter((node) => {
+    if (attr(node, "role") !== "row") return false;
+    const cells = (node.childNodes ?? []).filter(
+      (cell) => attr(cell, "role") === "cell",
+    );
+    return cells.length === 4 && text(cells[1]).trim() === "Overall";
+  });
+  const images = all.filter((node) => {
+    if (node.nodeName !== "img" || !attr(node, "src")?.includes("/m=avatar-rs/"))
       return false;
     // Member accordions repeat avatars; the roster is the header outside those details.
-    for (
-      let parent = node.parentNode;
-      parent && parent !== sections[0];
-      parent = parent.parentNode
-    )
+    for (let parent = node.parentNode; parent; parent = parent.parentNode)
       if (parent.nodeName === "details") return false;
     return true;
   });
-  if (images.length < 1 || images.length > size) throw unavailable();
+  // A name not written exactly as RuneScape has it renders the page shell without scores.
+  if (overall.length !== 1 || images.length < 1 || images.length > 5)
+    throw unavailable();
+  const [rank, , totalLevel, totalXp] = (overall[0].childNodes ?? [])
+    .filter((cell) => attr(cell, "role") === "cell")
+    .map((cell) => integer(text(cell)));
+  if (
+    !isSafeInteger(rank, 1) ||
+    !isSafeInteger(totalLevel, 1) ||
+    !isSafeInteger(totalXp)
+  )
+    throw unavailable();
   const names = new Set<string>();
-  return images.map((image) => {
-    const source = attr(image, "src");
-    const title = attr(image, "title");
-    if (!source || !title) throw unavailable();
-    let url: URL;
+  const members = images.map((image) => {
+    const alt = attr(image, "alt");
+    if (!alt) throw unavailable();
     let parsedName: string;
     try {
-      url = new URL(source);
+      const url = new URL(attr(image, "src")!);
       if (
         url.origin !== "https://secure.runescape.com" ||
         !url.pathname.startsWith("/m=avatar-rs/") ||
@@ -247,15 +163,66 @@ export function parseGroupRoster(
           url.pathname.slice("/m=avatar-rs/".length, -"/chat.png".length),
         ),
       );
-      if (playerKey(title) !== playerKey(parsedName)) throw unavailable();
+      if (playerKey(alt) !== playerKey(parsedName)) throw unavailable();
     } catch {
       throw unavailable();
     }
     const key = playerKey(parsedName);
     if (names.has(key)) throw unavailable();
     names.add(key);
-    return { name: normalizePlayerName(title) };
+    return { name: normalizePlayerName(alt) };
   });
+  return { rank, totalLevel, totalXp, members };
+}
+
+export const SCORES_PAGE = 20;
+
+/** One page of RuneScape's Group Ironman scores JSON, searched for the named group. */
+export function parseGroupScores(
+  json: string,
+  name: string,
+  isCompetitive: boolean,
+): {
+  id: number;
+  name: string;
+  size: GroupQuery["size"];
+  isCompetitive: boolean;
+  founder: boolean;
+  totalLevel: number;
+  totalXp: number;
+} {
+  let page: unknown;
+  try {
+    page = JSON.parse(json);
+  } catch {
+    throw unavailable();
+  }
+  if (!isRecord(page) || !Array.isArray(page.content)) throw unavailable();
+  const matches = page.content.filter(
+    (v: unknown) =>
+      isRecord(v) && typeof v.name === "string" && sameName(v.name, name),
+  );
+  if (matches.length !== 1) throw unavailable();
+  const group = matches[0] as RecordValue;
+  if (
+    !isSafeInteger(group.id, 1) ||
+    typeof group.name !== "string" ||
+    ![2, 3, 4, 5].includes(group.size as number) ||
+    group.isCompetitive !== isCompetitive ||
+    typeof group.founder !== "boolean" ||
+    !isSafeInteger(group.groupTotalLevel, 1) ||
+    !isSafeInteger(group.groupTotalXp)
+  )
+    throw unavailable();
+  return {
+    id: group.id,
+    name: group.name,
+    size: group.size as GroupQuery["size"],
+    isCompetitive,
+    founder: group.founder,
+    totalLevel: group.groupTotalLevel,
+    totalXp: group.groupTotalXp,
+  };
 }
 
 export function createGroupLookupService(
@@ -266,12 +233,12 @@ export function createGroupLookupService(
   const pending = new Map<string, Promise<GroupLookup>>();
   const takeUpstream = createWindowLimiter(MAX_PER_MINUTE);
   const takeClient = createClientLimiter();
-  async function request(url: URL): Promise<string> {
+  async function request(url: URL, accept: string): Promise<string> {
     const wait = takeUpstream(now());
     if (wait !== undefined) throw busy(wait);
     const response = await fetcher(
       url,
-      upstreamInit("text/html", "RS3 Compass public Group Ironman lookup"),
+      upstreamInit(accept, "RS3 Compass public Group Ironman lookup"),
     );
     if (response.status === 429) {
       await response.body?.cancel();
@@ -336,19 +303,39 @@ export function createGroupLookupService(
       try {
         const mode = query.isCompetitive ? "competitive" : "regular";
         const base = `https://rs.runescape.com/hiscores/group-ironman/${mode}`;
-        const listingUrl = new URL(`${base}/${query.size}`);
-        listingUrl.searchParams.set("name", query.name);
-        listingUrl.searchParams.set("page", "1");
-        const listing = parseGroupListing(await request(listingUrl), query);
-        const detailUrl = new URL(
-          `${base}/${listing.size}/${encodeURIComponent(listing.name)}`,
+        // The search ignores case and answers from the group's current size; its page needs the exact name.
+        const searchUrl = new URL(`${base}/${query.size}`);
+        searchUrl.searchParams.set("name", query.name);
+        const name = parseGroupSearch(
+          await request(searchUrl, "text/html"),
+          query.name,
+          query.isCompetitive,
         );
-        const members = parseGroupRoster(
-          await request(detailUrl),
-          listing.name,
-          listing.size,
+        const pageUrl = new URL(`${base}/group/${encodeURIComponent(name)}`);
+        const page = parseGroupPage(await request(pageUrl, "text/html"));
+        // The page carries no id; the scores page holding its rank does.
+        const scoresUrl = new URL(
+          "https://secure.runescape.com/m=runescape_gim_hiscores/v1/groupScores",
         );
-        const result = { ...listing, members, fetchedAt: now() };
+        scoresUrl.searchParams.set("groupSize", String(page.members.length));
+        scoresUrl.searchParams.set("size", String(SCORES_PAGE));
+        scoresUrl.searchParams.set(
+          "page",
+          String(Math.floor((page.rank - 1) / SCORES_PAGE)),
+        );
+        scoresUrl.searchParams.set("isCompetitive", String(query.isCompetitive));
+        const listing = parseGroupScores(
+          await request(scoresUrl, "application/json"),
+          name,
+          query.isCompetitive,
+        );
+        if (page.members.length > listing.size) throw unavailable();
+        const result = {
+          ...listing,
+          rank: page.rank,
+          members: page.members,
+          fetchedAt: now(),
+        };
         if (!isGroupLookup(result)) throw unavailable();
         cache.set(key, result);
         const alias = `${query.size}:${query.isCompetitive}:${listing.name.toLocaleLowerCase("en")}`;

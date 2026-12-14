@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import {
   createGroupLookupService,
   GroupLookupError,
-  parseGroupListing,
-  parseGroupRoster,
+  parseGroupPage,
+  parseGroupScores,
+  parseGroupSearch,
   GROUP_CACHE_MS,
 } from "../src/lib/server/groupLookup.ts";
 
@@ -17,30 +18,44 @@ const entry = {
   founder: true,
   groupTotalLevel: 3517,
   groupTotalXp: 25446861,
-  toHighlight: true,
+  toHighlight: false,
 };
-function listing(content = [entry], totalPages = 1, groupSize = 3) {
-  const groups = {
-    content,
-    empty: !content.length,
-    first: true,
-    last: true,
-    numberOfElements: content.length,
-    pageNumber: 0,
-    size: content.length,
-    totalElements: content.length,
-    totalPages,
-  };
-  const flight = `34:${JSON.stringify(["$", "$L4c", null, { data: { groups }, groupSize, mode: "competitive" }])}\n`;
-  return `<script>self.__next_f.push(${JSON.stringify([1, flight])})</script>`;
+const link = (name, mode = "competitive") =>
+  `<a href="/hiscores/group-ironman/${mode}/group/${encodeURIComponent(name)}"><span>${name}</span></a>`;
+function search(names = ["ironmanies"]) {
+  return names.length
+    ? `<div role="table">${names.map((name) => `<div role="row"><div role="cell">${link(name)}</div></div>`).join("")}</div>`
+    : `<div role="table"><p>No results found.</p></div>`;
 }
-function detail(names = ["Warmiar", "Ariatsa", "sunakyu"]) {
-  return `<section><h1 data-testid="Heading">ironmanies</h1>${names.map((name) => `<div data-testid="GroupMember"><img data-testid="AvatarImage" title="${name}" src="https://secure.runescape.com/m=avatar-rs/${name}/chat.png?h=80&amp;w=80"></div>`).join("")}</section>`;
+const avatar = (name) =>
+  `<img alt="${name}" src="https://secure.runescape.com/m=avatar-rs/${name}/chat.png?w=48&amp;h=48">`;
+function page(names = ["Warmiar", "Ariatsa", "sunakyu"], rank = "1") {
+  const overall = `<div role="table"><div role="row"><div role="cell">Rank</div><div role="cell">Skill</div><div role="cell">Level</div><div role="cell">XP</div></div><div role="row"><div role="cell"><div>${rank}</div></div><div role="cell">Overall</div><div role="cell"><div>3,517</div></div><div role="cell"><div>25,446,861</div></div></div></div>`;
+  return `<div>${names.map(avatar).join("")}</div>${overall}${names.map((name) => `<details><summary>${avatar(name)}${name}</summary></details>`).join("")}`;
 }
+const scores = (content = [entry]) => JSON.stringify({ content, size: 20 });
 const response = (body, status = 200) => new Response(body, { status });
+/** Answers each of the three lookup requests from the given bodies. */
+const routes =
+  ({ found = search(), detail = page(), json = scores() } = {}) =>
+  async (url) =>
+    response(
+      url.hostname === "secure.runescape.com"
+        ? json
+        : url.pathname.includes("/group/")
+          ? detail
+          : found,
+    );
 
-test("official flight records and semantic avatar identities produce group data", () => {
-  assert.deepEqual(parseGroupListing(listing(), query), {
+test("the search, the group page and the scores page produce group data", () => {
+  assert.equal(parseGroupSearch(search(["iron", "IronManies"]), "ironmanies", true), "IronManies");
+  assert.deepEqual(parseGroupPage(page()), {
+    rank: 1,
+    totalLevel: 3517,
+    totalXp: 25446861,
+    members: [{ name: "Warmiar" }, { name: "Ariatsa" }, { name: "sunakyu" }],
+  });
+  assert.deepEqual(parseGroupScores(scores(), "ironmanies", true), {
     id: 422362,
     name: "ironmanies",
     size: 3,
@@ -48,58 +63,79 @@ test("official flight records and semantic avatar identities produce group data"
     founder: true,
     totalLevel: 3517,
     totalXp: 25446861,
-    rank: 1,
   });
-  assert.deepEqual(parseGroupRoster(detail(), "ironmanies", 3), [
-    { name: "Warmiar" },
-    { name: "Ariatsa" },
-    { name: "sunakyu" },
-  ]);
 });
 
-test("empty search is not found; malformed or mismatched sources fail closed", () => {
+test("an empty search is not found; malformed or mismatched sources fail closed", () => {
   assert.throws(
-    () => parseGroupListing(listing([]), query),
+    () => parseGroupSearch(search([]), "ironmanies", true),
     (error) => error instanceof GroupLookupError && error.status === 404,
   );
-  assert.throws(
-    () => parseGroupListing(listing([], 0), query),
-    (error) => error instanceof GroupLookupError && error.status === 404,
+  for (const html of [search(["other"]), search(["ironmanies"]).replaceAll("competitive", "regular")])
+    assert.throws(
+      () => parseGroupSearch(html, "ironmanies", true),
+      (error) => error instanceof GroupLookupError && error.status === (html.includes("regular") ? 404 : 502),
+    );
+  for (const json of [
+    "not json",
+    scores([]),
+    scores([{ ...entry, founder: undefined }]),
+    scores([{ ...entry, isCompetitive: false }]),
+    scores([{ ...entry, size: 6 }]),
+    scores([{ ...entry, name: "other" }]),
+  ])
+    assert.throws(
+      () => parseGroupScores(json, "ironmanies", true),
+      (error) => error instanceof GroupLookupError && error.status === 502,
+    );
+  for (const html of [
+    page([]),
+    page(["Warmiar", "warmiar"]),
+    page(["A", "B", "C", "D", "E", "F"]),
+    page(undefined, "-"),
+    page().replace(/<div role="row"><div role="cell"><div>1.*?<\/div><\/div><\/div>/, ""),
+    page().replace("secure.runescape.com", "example.org"),
+    page().replace('alt="Ariatsa"', 'alt="Someone"'),
+  ])
+    assert.throws(
+      () => parseGroupPage(html),
+      (error) => error instanceof GroupLookupError && error.status === 502,
+    );
+});
+
+test("the group page needs the scores page that holds its rank and no more members than its size", async () => {
+  const urls = [];
+  const service = createGroupLookupService(async (url) => {
+    urls.push(url);
+    return routes({ detail: page(undefined, "1,213") })(url);
+  });
+  const found = await service.lookup({ ...query, name: "IRONMANIES" });
+  assert.equal(found.rank, 1213);
+  assert.equal(found.name, "ironmanies");
+  assert.equal(urls[1].pathname, "/hiscores/group-ironman/competitive/group/ironmanies");
+  assert.deepEqual(Object.fromEntries(urls[2].searchParams), {
+    groupSize: "3",
+    size: "20",
+    page: "60",
+    isCompetitive: "true",
+  });
+  const crowded = createGroupLookupService(
+    routes({ json: scores([{ ...entry, size: 2 }]) }),
   );
-  for (const html of [
-    "<html></html>",
-    listing([{ ...entry, founder: undefined }]),
-    listing([{ ...entry, isCompetitive: false }]),
-    listing([{ ...entry, name: "other" }]),
-  ]) {
-    assert.throws(
-      () => parseGroupListing(html, query),
-      (error) => error instanceof GroupLookupError && error.status === 502,
-    );
-  }
-  for (const html of [
-    detail([]),
-    detail(["Warmiar", "warmiar"]),
-    detail(["A", "B", "C", "D"]),
-    detail().replace("secure.runescape.com", "example.org"),
-  ]) {
-    assert.throws(
-      () => parseGroupRoster(html, "ironmanies", 3),
-      (error) => error instanceof GroupLookupError && error.status === 502,
-    );
-  }
+  await assert.rejects(crowded.lookup(query), { status: 502 });
 });
 
 test("coalesces aliases, caches successes and does not cache failed source data", async () => {
   let calls = 0;
   let time = 1000;
   let broken = false;
+  const answer = routes();
   const service = createGroupLookupService(
     async (url) => {
       calls++;
-      return response(
-        url.searchParams.has("name") ? (broken ? "bad" : listing()) : detail(),
-      );
+      return broken && !url.pathname.includes("/group/") && url.hostname !== "secure.runescape.com"
+        ? response("bad")
+        : answer(url);
     },
     () => time,
   );
@@ -108,56 +144,52 @@ test("coalesces aliases, caches successes and does not cache failed source data"
     service.lookup({ ...query, name: "  IRONMANIES  " }),
   ]);
   assert.deepEqual(a, b);
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
   await service.lookup(query);
-  assert.equal(calls, 2);
+  assert.equal(calls, 3);
   time += GROUP_CACHE_MS;
   broken = true;
   await assert.rejects(service.lookup(query));
   broken = false;
   await service.lookup(query);
-  assert.equal(calls, 5);
+  assert.equal(calls, 7);
 });
 
 test("a group that changed size is found under its current size", async () => {
   // RuneScape's name search at the old size answers with the page from the group's current size.
-  const moved = listing([entry], 1, 2);
-  const stale = { ...query, size: 2 };
-  assert.equal(parseGroupListing(moved, stale).size, 3);
-  for (const size of [1, 6, "3"])
-    assert.throws(
-      () => parseGroupListing(listing([{ ...entry, size }], 1, 2), stale),
-      (error) => error instanceof GroupLookupError && error.status === 502,
-    );
   const urls = [];
+  const answer = routes();
   const service = createGroupLookupService(async (url) => {
-    urls.push(url.pathname);
-    return response(url.searchParams.has("name") ? moved : detail());
+    urls.push(url.pathname + (url.searchParams.has("groupSize") ? `?${url.searchParams.get("groupSize")}` : ""));
+    return answer(url);
   });
-  const found = await service.lookup(stale);
+  const found = await service.lookup({ ...query, size: 2 });
   assert.equal(found.size, 3);
   assert.equal(found.members.length, 3);
   assert.deepEqual(urls, [
     "/hiscores/group-ironman/competitive/2",
-    "/hiscores/group-ironman/competitive/3/ironmanies",
+    "/hiscores/group-ironman/competitive/group/ironmanies",
+    "/m=runescape_gim_hiscores/v1/groupScores?3",
   ]);
 });
 
 test("every group request names its source and carries its own timeout", async () => {
   const inits = [];
+  const answer = routes();
   const service = createGroupLookupService(async (url, init) => {
     inits.push(init);
-    return response(url.searchParams.has("name") ? listing() : detail());
+    return answer(url);
   });
   await service.lookup(query);
-  assert.equal(inits.length, 2);
-  for (const init of inits)
-    assert.deepEqual(init.headers, {
-      accept: "text/html",
+  assert.deepEqual(
+    inits.map((init) => init.headers),
+    ["text/html", "text/html", "application/json"].map((accept) => ({
+      accept,
       "user-agent": "RS3 Compass public Group Ironman lookup",
-    });
+    })),
+  );
   assert.ok(inits.every((i) => i.signal instanceof AbortSignal && !i.signal.aborted));
-  assert.notEqual(inits[0].signal, inits[1].signal);
+  assert.equal(new Set(inits.map((i) => i.signal)).size, 3);
 });
 
 test("an upstream 429 is reported as busy, not as invalid data", async () => {
@@ -176,7 +208,7 @@ test("one client's share leaves the group budget for others", async () => {
   const service = createGroupLookupService(
     async () => {
       calls++;
-      return response(listing([]));
+      return response(search([]));
     },
     () => time,
   );
@@ -201,52 +233,51 @@ test("the shared group budget allows 60 requests a minute and expires each at ex
   const service = createGroupLookupService(
     async () => {
       calls++;
-      return response(listing([]));
+      return response(search([]));
     },
     () => time,
   );
-  const search = (name) => service.lookup({ ...query, name });
-  for (let i = 0; i < 30; i++) await assert.rejects(search("a" + i), { status: 404 });
+  const lookup = (name) => service.lookup({ ...query, name });
+  for (let i = 0; i < 30; i++) await assert.rejects(lookup("a" + i), { status: 404 });
   time = 30_000;
-  for (let i = 0; i < 30; i++) await assert.rejects(search("b" + i), { status: 404 });
+  for (let i = 0; i < 30; i++) await assert.rejects(lookup("b" + i), { status: 404 });
   time = 59_999;
-  await assert.rejects(search("c"), { status: 429, retryAfter: 1 });
+  await assert.rejects(lookup("c"), { status: 429, retryAfter: 1 });
   time = 60_000;
-  for (let i = 0; i < 30; i++) await assert.rejects(search("c" + i), { status: 404 });
-  await assert.rejects(search("d"), { status: 429, retryAfter: 30 });
+  for (let i = 0; i < 30; i++) await assert.rejects(lookup("c" + i), { status: 404 });
+  await assert.rejects(lookup("d"), { status: 429, retryAfter: 30 });
   assert.equal(calls, 90);
 });
 
 test("the group cache keeps the 128 most recently used searches", async () => {
   let time = 0;
   let calls = 0;
-  const named = (name) =>
-    `<section><h1 data-testid="Heading">${name}</h1><div data-testid="GroupMember"><img data-testid="AvatarImage" title="Alice" src="https://secure.runescape.com/m=avatar-rs/Alice/chat.png"></div></section>`;
   const service = createGroupLookupService(
     async (url) => {
       calls++;
       const name = url.searchParams.get("name");
-      return response(
-        name
-          ? listing([{ ...entry, name }])
-          : named(decodeURIComponent(url.pathname.split("/").pop())),
-      );
+      if (name) return response(search([name]));
+      if (url.hostname === "secure.runescape.com") return response(scores([{ ...entry, name: last }]));
+      last = decodeURIComponent(url.pathname.split("/").pop());
+      return response(page(["Alice"]));
     },
     () => time,
   );
-  const search = (name) => service.lookup({ ...query, name });
+  let last = "";
+  const lookup = (name) => service.lookup({ ...query, name });
+  // Each lookup makes three requests, so twenty fill a minute's budget.
   for (let i = 0; i < 128; i++) {
-    if (i % 30 === 0) time += 60_000;
-    await search("g" + i);
+    if (i % 20 === 0) time += 60_000;
+    await lookup("g" + i);
   }
-  await search("g0");
+  await lookup("g0");
   time += 60_000;
-  await search("g128");
+  await lookup("g128");
   const before = calls;
-  await search("g0");
+  await lookup("g0");
   assert.equal(calls, before);
-  await search("g1");
-  assert.equal(calls, before + 2);
+  await lookup("g1");
+  assert.equal(calls, before + 3);
 });
 
 test("rejects oversized streaming responses before reading further", async () => {
@@ -270,20 +301,9 @@ test("rejects oversized streaming responses before reading further", async () =>
   assert.ok(reads <= 3);
 });
 
-test("reads the public roster header without confusing repeated member-detail avatars", () => {
-  const avatar = (name) =>
-    `<img data-testid="AvatarImage" title="${name}" src="https://secure.runescape.com/m=avatar-rs/${name}/chat.png?h=80&amp;w=80">`;
-  const html = `<header>${avatar("Other Player")}</header><section><h1 data-testid="Heading">ironmanies</h1><nav>${avatar("Warmiar")}${avatar("Ariatsa")}${avatar("sunakyu")}</nav><details data-testid="GroupMemberTotal">${avatar("Warmiar")}</details></section>`;
-  assert.deepEqual(parseGroupRoster(html, "ironmanies", 3), [
-    { name: "Warmiar" },
-    { name: "Ariatsa" },
-    { name: "sunakyu" },
-  ]);
-});
-
 test("member names written with non-breaking spaces read as ordinary names", () => {
   assert.deepEqual(
-    parseGroupRoster(detail(["GIM Invoker", "Ariatsa", "Iron Name"]), "ironmanies", 3),
+    parseGroupPage(page(["GIM Invoker", "Ariatsa", "Iron Name"])).members,
     [{ name: "GIM Invoker" }, { name: "Ariatsa" }, { name: "Iron Name" }],
   );
 });
