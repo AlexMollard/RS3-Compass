@@ -140,7 +140,7 @@ const desertSole = method({
   pages: [P2P, "Raw desert sole", "Fishing spot (Menaphos)"],
 });
 const ghostlySole = method({
-  id: "ghostly-sole",
+  id: "cook-ghostly-sole",
   title: "Cook ghostly sole",
   wiki: "Raw ghostly sole",
   image: "Raw_ghostly_sole.png",

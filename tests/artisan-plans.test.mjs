@@ -22,7 +22,7 @@ test("Cooking adds salmon, tuna and the Menaphos and Um soles at the Wiki levels
   assert.ok(at("Cooking", 25, "f2p").includes("salmon"));
   assert.ok(at("Cooking", 30, "f2p").includes("tuna"));
   assert.ok(at("Cooking", 55).includes("desert-sole"));
-  assert.ok(at("Cooking", 70).includes("ghostly-sole"));
+  assert.ok(at("Cooking", 70).includes("cook-ghostly-sole"));
   assert.ok(at("Cooking", 96).includes("cook-blue-blubber"));
   assert.ok(!at("Cooking", 96, "f2p").includes("cook-blue-blubber"));
 });
