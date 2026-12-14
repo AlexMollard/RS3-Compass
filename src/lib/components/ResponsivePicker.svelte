@@ -169,7 +169,7 @@
       min-height: 44px;
       padding: 0 10px;
       border: 1px solid var(--edge);
-      border-radius: 4px;
+      border-radius: 3px;
       background: var(--bg);
       color: var(--text);
       font: 600 15px "IBM Plex Sans", sans-serif;
@@ -194,12 +194,12 @@
       flex: none;
     }
     .picker-trigger:focus-visible {
-      outline: 2px solid var(--gold-bright);
+      outline: 2px solid var(--acc);
       outline-offset: 2px;
     }
     .open .picker-trigger {
-      border-color: var(--gold);
-      background: var(--panel-raised);
+      border-color: var(--acc);
+      background: var(--raised);
     }
     .picker-sheet {
       display: none;
@@ -215,11 +215,10 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 12px;
-      background: var(--panel);
-      border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
       border-top: 0;
       border-radius: 0 0 4px 4px;
-      box-shadow: none;
     }
     .picker-backdrop {
       position: fixed;

@@ -757,8 +757,7 @@
     color: var(--warn);
   }
   .main-note {
-    padding: 8px 10px;
-    border-left: 3px solid var(--gold);
+    padding: 8px 0;
   }
   .chips,
   .icons,
@@ -862,8 +861,7 @@
   }
   .ladder .current a {
     border-color: var(--gold-bright);
-    color: var(--gold-bright);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
+    color: var(--acct);
     font-weight: 600;
   }
   .next-step,
@@ -918,8 +916,7 @@
     bottom: 0;
     font-size: 11px;
     font-weight: 600;
-    color: var(--gold-bright);
-    text-shadow: 0 0 2px var(--deep);
+    color: var(--acct);
   }
   .targets {
     display: flex;

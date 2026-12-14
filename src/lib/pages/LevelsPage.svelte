@@ -1,12 +1,12 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { ChevronLeft, Info } from "@lucide/svelte";
+  import { ChevronLeft } from "@lucide/svelte";
   import { skillByName } from "../../data";
   import { SKILL_GAME_ORDER } from "../../skillNames";
   import { activeProfile, getCompass } from "../compassContext";
   import { applyLevelChanges, levelChanges, parseLevel } from "../levelChanges";
   import GameArt from "../components/GameArt.svelte";
-  import GameWindow from "../components/GameWindow.svelte";
+  import PageHeading from "../components/PageHeading.svelte";
 
   const controller = getCompass();
   const saved = controller.state;
@@ -72,62 +72,60 @@
     save();
   }}
 >
-  <div class="levels-head">
-    <a class="btn btn-quiet" href="/"
-      ><ChevronLeft size={16} aria-hidden="true" />Back</a
-    >
-    <span class="cap"
-      >{profile.name} · {profile.kind} · {profile.source === "hiscores"
-        ? "public player"
-        : "sample"}</span
-    >
-  </div>
-  <div>
-    <h1>Update recorded levels</h1>
-    <p class="levels-intro">
-      Levels you type here plan {profile.name}'s guides. Leave a skill blank if
-      you don't know it; blank means unknown, never zero.
-    </p>
-  </div>
-  <div class="levels-info">
-    <Info size={16} aria-hidden="true" /><span
-      >Public players also have published Hiscores levels. Group comparisons
-      use only those, never what's typed here.</span
-    >
-  </div>
-
-  <GameWindow
-    title="Skills"
-    trailing={`In-game order · ${recorded} of ${skills.length} recorded`}
+  <PageHeading
+    title="Update recorded levels"
+    subtitle={`${profile.name} · ${recorded} of ${skills.length} recorded`}
   >
-    <div class="levels-grid">
+    {#snippet trailing()}
+      <a class="btn btn-quiet" href="/"
+        ><ChevronLeft size={16} aria-hidden="true" />Back</a
+      >
+    {/snippet}
+  </PageHeading>
+  <p class="cap">
+    Leave a skill blank if you don't know it; blank means unknown, never zero.
+    Group comparisons use published Hiscores levels, never what's typed here.
+  </p>
+
+  <table class="data-table levels-table">
+    <thead>
+      <tr>
+        <th scope="col">Skill</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="num">Level</th>
+      </tr>
+    </thead>
+    <tbody>
       {#each skills as skill (skill.name)}
-        <div
-          class="level-row"
+        <tr
           class:changed={changed.has(skill.name)}
           class:invalid={invalid(skill.name, skill.maxLevel)}
         >
-          <GameArt file={skill.icon} size={32} />
-          <label for={"level-" + skill.name}
-            >{skill.name}<br /><span class="cap"
-              >{note(skill.name, skill.maxLevel)}</span
-            ></label
+          <td
+            ><span class="cell-art"
+              ><GameArt file={skill.icon} size={24} /><label
+                for={"level-" + skill.name}>{skill.name}</label
+              ></span
+            ></td
           >
-          <input
-            id={"level-" + skill.name}
-            class="level-input"
-            inputmode="numeric"
-            autocomplete="off"
-            maxlength="3"
-            placeholder="?"
-            aria-invalid={invalid(skill.name, skill.maxLevel) || undefined}
-            value={edits[skill.name] ?? profile.levels[skill.name] ?? ""}
-            oninput={(event) => edit(skill.name, event.currentTarget.value)}
-          />
-        </div>
+          <td class="note">{note(skill.name, skill.maxLevel)}</td>
+          <td class="num"
+            ><input
+              id={"level-" + skill.name}
+              class="level-input num"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="3"
+              placeholder="?"
+              aria-invalid={invalid(skill.name, skill.maxLevel) || undefined}
+              value={edits[skill.name] ?? profile.levels[skill.name] ?? ""}
+              oninput={(event) => edit(skill.name, event.currentTarget.value)}
+            /></td
+          >
+        </tr>
       {/each}
-    </div>
-  </GameWindow>
+    </tbody>
+  </table>
 
   <div class="levels-bar">
     <span class="levels-summary" role="status"
@@ -158,75 +156,37 @@
     font-size: var(--font-caption);
     color: var(--muted);
   }
-  .levels-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-  h1 {
+  .cap {
     margin: 0;
-    font: 600 30px/36px var(--font-title);
-    letter-spacing: 0.3px;
+    max-width: 680px;
+  }
+  .levels-table td {
+    height: 44px;
+  }
+  .levels-table .note {
+    font-size: var(--font-caption);
+  }
+  tr.changed .note {
     color: var(--acct);
   }
-  .levels-intro {
-    margin: 4px 0 0;
-    max-width: 680px;
-    color: var(--text);
-  }
-  .levels-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 1px solid var(--blue);
-    border-radius: 3px;
-    color: var(--blue);
-  }
-  .levels-info :global(svg) {
-    flex: none;
-  }
-  .levels-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 8px;
-    padding: 16px;
-  }
-  .level-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 56px;
-    padding: 6px 10px;
-    background: var(--well);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-  }
-  .level-row.changed {
-    border-color: var(--gold);
-    background: var(--card);
-  }
-  .level-row.invalid {
-    border-color: var(--bad);
-  }
-  .level-row.invalid .cap {
+  tr.invalid .note {
     color: var(--bad);
   }
-  .level-row label {
-    flex-grow: 1;
-    font-weight: 500;
+  .levels-table label {
+    color: var(--text);
   }
   .level-input {
     width: 64px;
     height: var(--control-size);
     border: 1px solid var(--edge);
-    border-radius: 4px;
+    border-radius: 3px;
     background: var(--deep);
     color: var(--text);
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
+    text-align: right;
+    font-size: 14px;
+  }
+  tr.invalid .level-input {
+    border-color: var(--bad);
   }
   .level-input::placeholder {
     color: var(--muted);
@@ -241,7 +201,7 @@
     gap: 12px;
     padding: 14px 16px;
     background: color-mix(in srgb, var(--bg) 95%, transparent);
-    border-top: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
+    border-top: 1px solid var(--line);
   }
   .levels-summary {
     flex-grow: 1;

@@ -676,8 +676,7 @@
     color: var(--muted);
   }
   .main-note {
-    padding: 8px 10px;
-    border-left: 3px solid var(--gold);
+    padding: 8px 0;
   }
   .map {
     min-width: 0;

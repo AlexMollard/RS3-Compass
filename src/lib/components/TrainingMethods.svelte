@@ -30,10 +30,7 @@
   } = $props();
   const options = $derived(availableTrainingOptions(stage, profile.mode));
   const selected = $derived(trainingMethod(skill, profile, stage, selectedId));
-  const rangeLabel = $derived(
-    trainingRangeLabel(skill, stage, profile.mode) +
-      (profile.mode === "members" ? " · Members" : " · F2P"),
-  );
+  const rangeLabel = $derived(trainingRangeLabel(skill, stage, profile.mode));
   // Computed from the profile's levels, not the range: it shows once the player can use Vannaka or above.
   const route = $derived(efficientSlayerRoute(skill.name, profile));
 </script>
@@ -79,8 +76,7 @@
                     ><GameText text={option.method} /></span
                   >{/if}
               </span>
-              {#if isSelected}<StatusChip tone="ok" label="Selected" />
-              {:else if profile.mode === "members" && option.members && !stage.members}<StatusChip
+              {#if !isSelected && profile.mode === "members" && option.members && !stage.members}<StatusChip
                   label="Members"
                 />{/if}
             </label>
@@ -189,22 +185,19 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    padding: 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--well);
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
     cursor: pointer;
   }
   .method-card:hover {
     border-color: var(--faint);
   }
   .method-card.selected {
-    border-color: var(--gold);
-    background: var(--panel-raised);
-    box-shadow: none;
+    border-color: var(--acc);
   }
   .method-card:has(input:focus-visible) {
-    outline: 2px solid var(--gold-bright);
+    outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
   .method-card input {
@@ -221,9 +214,8 @@
     width: 56px;
     height: 56px;
     object-fit: contain;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
+    background: var(--raised);
+    border-radius: 2px;
   }
   .method-copy {
     flex: 1 1 auto;
@@ -243,7 +235,7 @@
     color: var(--text);
   }
   .method-title a:hover {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .method-description {
     color: var(--text);
@@ -274,7 +266,7 @@
     text-decoration: none;
   }
   .route-card:focus-visible {
-    outline: 2px solid var(--gold-bright);
+    outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
   .route-feeds {
@@ -287,17 +279,13 @@
     text-underline-offset: 3px;
   }
   .route-card:hover .route-link {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .method-benefit {
     display: flex;
     gap: 10px;
     align-items: flex-start;
     margin: 0;
-    padding: 12px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--well);
     line-height: 1.6;
   }
   .method-benefit :global(.game-art) {
@@ -309,8 +297,6 @@
   .method-risk {
     margin: 0;
     line-height: 1.6;
-    border-left: 2px solid var(--gold);
-    padding-left: 0.75rem;
   }
   .method-risk > strong {
     color: var(--text);

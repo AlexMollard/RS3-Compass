@@ -23,9 +23,13 @@
   import Button from "../components/Button.svelte";
   import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import GameArt from "../components/GameArt.svelte";
+  import GameStat from "../components/GameStat.svelte";
   import GameText from "../components/GameText.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import ItemList from "../components/ItemList.svelte";
+  import LevelBar from "../components/LevelBar.svelte";
+  import NextUp from "../components/NextUp.svelte";
+  import PageHeading from "../components/PageHeading.svelte";
   import SkillGrid from "../components/SkillGrid.svelte";
   import ResponsivePicker from "../components/ResponsivePicker.svelte";
   import SearchField from "../components/SearchField.svelte";
@@ -100,11 +104,13 @@
   let filtered = $derived(
     SKILLS.filter((s) => s.name.toLowerCase().includes(search.toLowerCase())),
   );
-  let ratio = $derived(
-    current == null || !target
-      ? 0
-      : Math.min(100, Math.round((current / target) * 100)),
+  let xp = $derived(profile.statistics?.skills[skill.name]?.xp);
+  let heading = $derived(
+    "Level " +
+      (current ?? "?") +
+      (xp == null ? "" : " · " + xp.toLocaleString() + " XP"),
   );
+  let showNext = $derived(!!stage && !!method && !isSlayer);
   function saveLevel(event: SubmitEvent) {
     event.preventDefault();
     const n = parseLevel(level, skill.maxLevel);
@@ -206,16 +212,36 @@
   </div>
 {/snippet}
 
+{#snippet sessionActions()}
+  <Button
+    variant={done ? "success" : "primary"}
+    aria-pressed={done}
+    disabled={(!stage || !method || needsMembership) && !done}
+    onclick={complete}
+  >
+    {done ? "Recorded complete · undo" : "Mark session complete"}
+  </Button>
+  {#if done && next}<Button
+      variant="link"
+      onclick={() => void goto(questPath(next!.id))}
+      >Open next quest →</Button
+    >{/if}
+{/snippet}
+
 <div class="skill-page page-enter">
-  <div class="skill-toolbar">
-    <Button
-      variant="quiet"
-      aria-pressed={$compact}
-      onclick={() => compact.update((value) => !value)}
-    >
-      {$compact ? "Expand workspace" : "Compact training"}
-    </Button>
-  </div>
+  <PageHeading title={skill.name} subtitle={heading} id="skill-title">
+    {#snippet trailing()}
+      <span class="skill-toolbar"
+        ><Button
+          variant="quiet"
+          aria-pressed={$compact}
+          onclick={() => compact.update((value) => !value)}
+        >
+          {$compact ? "Expand workspace" : "Compact training"}
+        </Button></span
+      >
+    {/snippet}
+  </PageHeading>
   <div class="skill-layout">
     <ResponsivePicker
       label="Skill"
@@ -224,17 +250,12 @@
       mode="panel"
     >
       <aside class="tool-window skill-picker" aria-label="Skills">
-        <span class="eye picker-title">Skills</span>
         <SearchField
           label="Filter skills"
           placeholder="Filter skills"
           value={search}
           onChange={(v) => (search = v)}
         />
-        <div class="picker-meta">
-          <span class="cap">In-game order · {profile.name}</span>
-          <span class="cap">? = not recorded</span>
-        </div>
         <SkillGrid
           skills={filtered}
           levels={profile.levels}
@@ -242,15 +263,12 @@
           compact
           label="Skills"
         />
-        <span class="cap picker-hint"
-          >Tap a skill to open its guide. Your range, method and packing for
-          each skill are kept.</span
-        >
+        <span class="cap">? = not recorded</span>
       </aside>
     </ResponsivePicker>
 
     <div class="skill-centre">
-      <section class="tool-window skill-hero" aria-labelledby="skill-title">
+      <section class="skill-hero" aria-label={skill.name + " progress"}>
         <div class="skill-hero-main">
           <a
             class="skill-hero-icon"
@@ -258,34 +276,22 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label={skill.name + " on RuneScape Wiki"}
-            ><GameArt file={skill.icon} size={72} /></a
+            ><GameArt file={skill.icon} size={48} /></a
           >
-          <div class="skill-hero-copy">
-            <span class="eye">{skill.category}</span>
-            <h1 id="skill-title">{skill.name}</h1>
-            <p><GameText text={skill.description} /></p>
+          <div class="stat-row">
+            <GameStat label="Recorded level" value={current ?? "?"} />
+            {#if target}<GameStat label="Session target" value={target} />{/if}
+            {#if current != null && target}<GameStat
+                label="Levels to go"
+                value={Math.max(0, target - current)}
+              />{/if}
           </div>
-          <div class="skill-progress">
-            <span class="cap">Recorded level → session target</span>
-            <div class="skill-progress-levels">
-              {current ?? "?"}{#if target}{" "}<span class="arrow">→</span
-                >{" " + target}{/if}
-            </div>
-            {#if target}<div class="skill-progress-bar">
-                <span style:width={ratio + "%"}></span>
-              </div>{/if}
-            <span class="cap"
-              >{current == null
-                ? "Not recorded · record your level to personalise the guide"
-                : !target
-                  ? "Level progress, not XP"
-                  : current >= target
-                    ? "Session target reached · level progress, not XP"
-                    : target -
-                      current +
-                      (target - current === 1 ? " level" : " levels") +
-                      " to go · level progress, not XP"}</span
-            >
+        </div>
+        {#if target}<div class="skill-progress">
+            <LevelBar value={current ?? 0} max={target} />
+          </div>{/if}
+        <p class="skill-description"><GameText text={skill.description} /></p>
+        <div class="skill-progress-details">
             <details class="level-update">
               <summary>Update level</summary>
               <PlayerStatistics {profile} skill={skill.name} />
@@ -304,17 +310,25 @@
                 ><Button type="submit">Save level</Button>
               </form>
               <p class="form-message" role="status">
-                <GameText
-                  text={message || "Manual entry · update your recorded level"}
-                />
+                <GameText text={message} />
               </p>
             </details>
-          </div>
         </div>
         {#if stage && method && !isSlayer}
           {@render rangeStrip(stage)}
         {/if}
       </section>
+
+      {#if showNext && method}
+        <NextUp
+          title={"Next: " + method.title}
+          detail={done
+            ? "Session recorded. Levels, XP and supplies are not changed."
+            : "Marking a session complete doesn't add XP or change levels."}
+          image={method.image}
+          actions={sessionActions}
+        />
+      {/if}
 
       {#if isSlayer}
         {#await import("../components/SlayerGuide.svelte")}
@@ -440,44 +454,23 @@
           }));
         }}
       />
-      <div class="skill-actions">
-        <Button
-          variant={done ? "success" : "primary"}
-          aria-pressed={done}
-          disabled={(!stage || !method || needsMembership) && !done}
-          onclick={complete}
-        >
-          {done ? "Recorded complete · undo" : "Mark session complete"}
-        </Button>
-        <p class="cap">Doesn't add XP or change levels.</p>
-        {#if done && next}<Button
-            variant="link"
-            onclick={() => void goto(questPath(next!.id))}
-            >Open next quest →</Button
-          >{/if}
-        {#if done}<p class="training-completion" role="status">
-            Session recorded. Levels, XP and supplies are not changed.
-          </p>{/if}
-      </div>
+      {#if !showNext}
+        <div class="skill-actions">
+          {@render sessionActions()}
+          {#if done}<p class="training-completion" role="status">
+              Session recorded. Levels, XP and supplies are not changed.
+            </p>{/if}
+        </div>
+      {/if}
     </aside>
   </div>
 </div>
 
 <style>
-  .skill-toolbar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 12px;
-  }
   .cap {
     margin: 0;
     font-size: var(--font-caption);
     line-height: 1.5;
-    color: var(--muted);
-  }
-  .eye {
-    font-size: var(--font-caption);
-    font-weight: 600;
     color: var(--muted);
   }
 
@@ -542,36 +535,24 @@
     gap: 8px;
     padding: 10px;
   }
-  .picker-title {
-    padding: 2px 4px;
-  }
-  .picker-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
   .skill-picker :global(.skill-grid.compact) {
     gap: 4px;
   }
   @media (min-width: 1001px) {
-    .picker-meta > :first-child,
-    .picker-hint {
-      display: none;
-    }
     .skill-picker :global(.compact .skill-tile) {
       min-height: 44px;
       padding: 0 6px;
       grid-template-columns: auto minmax(0, 1fr);
       background: var(--deep);
-      border-color: var(--line-strong);
+      border-color: var(--line);
+      border-radius: 3px;
     }
     .skill-picker :global(.compact .skill-tile.selected) {
-      border-color: var(--gold-bright);
-      background: var(--panel-raised);
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
+      border-color: var(--acc);
+      background: var(--raised);
     }
     .skill-picker :global(.compact .skill-tile:hover) {
-      border-color: var(--gold);
+      border-color: var(--faint);
     }
     .skill-picker :global(.compact .skill-name) {
       display: none;
@@ -594,89 +575,48 @@
       box-shadow: none;
       overflow: visible;
     }
-    .picker-title {
-      display: none;
-    }
     .skill-picker :global(.search-field) {
       min-height: 44px;
     }
     .skill-picker :global(.compact .skill-tile.selected) {
-      background: var(--panel-raised);
-      box-shadow: none;
+      background: var(--raised);
     }
   }
 
   /* Header and progress */
+  .skill-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
   .skill-hero-main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 18px;
-    padding: 20px 22px;
+    gap: 16px 24px;
   }
   .skill-hero-icon {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
-    height: 72px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
+    width: 56px;
+    height: 56px;
+    background: var(--raised);
     border-radius: 3px;
   }
   .skill-hero-icon :global(.game-art) {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
   }
-  .skill-hero-copy {
-    flex: 1 1 200px;
-    min-width: 0;
-  }
-  .skill-hero-copy h1 {
+  .skill-description {
     margin: 0;
-    font: 600 30px/36px var(--font-title);
-    letter-spacing: 0.3px;
-    color: var(--heading);
-  }
-  .skill-hero-copy p {
-    margin: 2px 0 0;
-    color: var(--text);
-  }
-  .skill-progress {
-    flex: 0 1 240px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 12px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--well);
-  }
-  .skill-progress-levels {
-    font: 500 28px/1.3 var(--font-mono);
-    letter-spacing: 0.3px;
-    color: var(--heading);
-  }
-  .arrow {
-    color: var(--gold);
-  }
-  .skill-progress-bar {
-    height: 6px;
-    margin: 6px 0;
-    background: var(--deep);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .skill-progress-bar > span {
-    display: block;
-    height: 100%;
-    background: var(--acc);
+    color: var(--muted);
+    max-width: 680px;
   }
   .level-update {
-    margin-top: 6px;
+    margin-top: 0;
   }
   .level-update > summary {
     display: inline-flex;
@@ -688,7 +628,7 @@
     cursor: pointer;
   }
   .level-update > summary:hover {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .level-update :global(.level-form) {
     margin-top: 8px;
@@ -698,8 +638,7 @@
     max-width: 120px;
   }
   .skill-range {
-    padding: 14px 22px 18px;
-    border-top: 1px solid var(--line-strong);
+    padding-top: 4px;
   }
   .skill-range :global(.choice-fieldset) {
     margin: 0;
@@ -726,14 +665,11 @@
     align-items: center;
     min-height: 44px;
     padding: 6px 10px;
-    margin-bottom: 8px;
-    border: 1px solid var(--edge);
-    border-radius: 3px;
-    background: var(--well);
+    border-bottom: 1px solid var(--line);
   }
   .skill-aside :global(.skill-pack .pack-row input) {
     margin-top: 0;
-    accent-color: var(--gold);
+    accent-color: var(--acc);
     width: 18px;
     height: 18px;
   }
@@ -766,7 +702,7 @@
     justify-content: center;
   }
   .training-completion {
-    color: var(--green);
+    color: var(--good);
     margin: 0;
   }
 
@@ -780,27 +716,6 @@
     .skill-centre,
     .skill-aside {
       gap: 16px;
-    }
-    .skill-hero-main {
-      gap: 14px;
-      padding: 16px;
-    }
-    .skill-hero-icon {
-      width: 64px;
-      height: 64px;
-    }
-    .skill-hero-copy {
-      flex-basis: calc(100% - 78px);
-    }
-    .skill-hero-copy h1 {
-      font-size: 28px;
-      line-height: 32px;
-    }
-    .skill-progress {
-      flex: 1 1 100%;
-    }
-    .skill-range {
-      padding: 14px 16px 16px;
     }
     .skill-actions :global(.btn) {
       min-height: 48px;

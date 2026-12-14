@@ -92,7 +92,7 @@
     min-height: 44px;
     padding: 0.4rem 0.65rem;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 3px;
     color: var(--muted);
     cursor: pointer;
   }
@@ -101,12 +101,11 @@
     color: var(--text);
   }
   .choice-option.selected {
-    border-color: var(--gold);
+    border-color: var(--acc);
     color: var(--text);
-    background: var(--panel);
   }
   .choice-option:has(input:focus-visible) {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
   input {
@@ -131,9 +130,8 @@
     gap: 0;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--well);
+    border: 1px solid var(--line);
+    border-radius: 3px;
   }
   .joined .choice-option {
     /* Equal cells; a long label ("100–110") keeps its width instead of clipping. */
@@ -143,7 +141,7 @@
     justify-content: center;
     padding: 0 8px;
     border: 0;
-    border-right: 1px solid var(--line-strong);
+    border-right: 1px solid var(--line);
     border-radius: 0;
     font-size: var(--font-caption);
     font-weight: 600;
@@ -158,11 +156,10 @@
   }
   .joined .choice-option.selected {
     color: var(--acct);
-    background: var(--panel-raised);
-    box-shadow: none;
+    background: var(--raised);
   }
   .joined .choice-option:has(input:focus-visible) {
-    outline-color: var(--gold-bright);
+    outline-color: var(--acc);
     outline-offset: -3px;
   }
   small {
