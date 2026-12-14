@@ -21,8 +21,10 @@ export type MemberQuestState =
 export type GroupVerdict = "done" | "ready" | "waiting" | "unknown";
 
 /**
- * One player's standing on a quest, from public Jagex data only: their quest log decides
- * done, started and ready; the catalogue only explains why a player is not ready yet.
+ * One player's standing on a quest. Their quest log decides done and started. Ready also
+ * needs published levels that meet the catalogue's requirements, because Jagex's eligible
+ * flag counts boostable levels as met (Family Crest's boostable Magic 59 shows eligible at
+ * 47 Magic).
  */
 export function memberQuestState(
   plan: PlanQuest,
@@ -37,7 +39,6 @@ export function memberQuestState(
   if (!record) return { kind: "unknown" };
   if (record.status === "COMPLETED") return { kind: "done" };
   if (record.status === "STARTED") return { kind: "started" };
-  if (record.eligible) return { kind: "ready" };
   const levels: Blockers["levels"] = [];
   const published = profile?.hiscoresLevels ?? {};
   for (const { skill, level: need, recommended } of quest?.requirements ?? []) {
@@ -45,6 +46,11 @@ export function memberQuestState(
     if (!recommended && have !== undefined && have < need)
       levels.push({ skill, have, need });
   }
+  // Jagex's flag does cover earlier quests and quest points, so trust it for those.
+  if (record.eligible)
+    return levels.length
+      ? { kind: "blocked", levels, quests: [] }
+      : { kind: "ready" };
   const quests = (quest?.questRequirements ?? []).flatMap((id) => {
     const earlier = questsById.get(id);
     if (!earlier) return [];

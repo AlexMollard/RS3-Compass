@@ -56,6 +56,28 @@ test("Jagex decides done, started and ready", () => {
   assert.equal(state("NOT_STARTED", true), "ready");
 });
 
+test("Jagex's eligible flag is not ready while a published level is short", () => {
+  const familyCrest = byId.get("family-crest");
+  const crestPlan = { id: "family-crest", title: familyCrest.name };
+  const state = (magic) =>
+    memberQuestState(
+      crestPlan,
+      familyCrest,
+      profile([record(familyCrest.name, "NOT_STARTED", true)], {
+        Magic: magic,
+      }),
+      byId,
+    );
+  assert.deepEqual(state(47), {
+    kind: "blocked",
+    levels: [{ skill: "Magic", have: 47, need: 59 }],
+    quests: [],
+  });
+  assert.equal(state(59).kind, "ready");
+  // An unpublished level is not counted against the player.
+  assert.equal(state(undefined).kind, "ready");
+});
+
 test("a blocked player lists published levels short and earlier quests not done", () => {
   const need = plagueEnd.requirements.find((r) => !r.recommended);
   const earlier = byId.get(plagueEnd.questRequirements[0]);
