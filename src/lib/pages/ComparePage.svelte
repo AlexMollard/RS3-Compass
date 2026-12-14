@@ -47,6 +47,7 @@
   import SourceBanner from "../components/SourceBanner.svelte";
   import StatusChip from "../components/StatusChip.svelte";
   import SkillComparison from "../components/SkillComparison.svelte";
+  import XpBreakdown from "../components/XpBreakdown.svelte";
   import { playerColour } from "../playerColours";
   import Button from "../components/Button.svelte";
   import Tabs from "../components/Tabs.svelte";
@@ -362,6 +363,7 @@
     {#if tab === "overview"}
     <HeadToHead part="detail" profiles={compared} status={freshness} />
     {:else if tab === "skills"}
+    <XpBreakdown {players} />
     <SkillComparison
       {players}
       id="compare"

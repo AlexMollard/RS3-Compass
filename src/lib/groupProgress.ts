@@ -401,6 +401,19 @@ export function publishedIn(
   });
 }
 
+/** A player's published XP per skill, in `order`, skipping zero; undefined without XP data. */
+export function xpBySkill(
+  profile: Pick<Profile, "statistics"> | undefined,
+  order: readonly string[],
+): { total: number; skills: { skill: string; xp: number }[] } | undefined {
+  const skills = order.flatMap((skill) => {
+    const xp = profile?.statistics?.skills?.[skill]?.xp;
+    return xp ? [{ skill, xp }] : [];
+  });
+  if (!skills.length) return undefined;
+  return { total: skills.reduce((sum, s) => sum + s.xp, 0), skills };
+}
+
 /**
  * "game" order; widest XP "gap" or "level-gap" first; `trails:<index>` for that
  * player's deepest deficits first; `leads:<index>` for their widest leads first.

@@ -8,6 +8,7 @@ import {
   skillSpread,
   topSkillShare,
   widestGaps,
+  xpBySkill,
 } from "../src/lib/groupProgress.ts";
 import { QUESTS } from "../src/data.ts";
 
@@ -512,4 +513,19 @@ test("quest gaps list what each player is missing", async () => {
   // Players without quest data are left out of everyone's comparison.
   assert.deepEqual(questGaps([a, {}, b]).map(titles), [["Blood Pact"], undefined, ["Dragon Slayer"]]);
   assert.equal(questGaps([a, {}]), undefined);
+});
+
+test("XP by skill keeps the given order, skips zero and totals the rest", () => {
+  const profile = {
+    statistics: { overall: {}, skills: { Attack: { xp: 300 }, Mining: { xp: 0 }, Cooking: { xp: 100 } }, activities: [] },
+  };
+  assert.deepEqual(xpBySkill(profile, ["Cooking", "Mining", "Attack", "Magic"]), {
+    total: 400,
+    skills: [
+      { skill: "Cooking", xp: 100 },
+      { skill: "Attack", xp: 300 },
+    ],
+  });
+  assert.equal(xpBySkill({}, ["Attack"]), undefined);
+  assert.equal(xpBySkill(undefined, ["Attack"]), undefined);
 });
