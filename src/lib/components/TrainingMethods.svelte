@@ -57,6 +57,7 @@
               <td>
                 <label class="method">
                   <input
+                    class="sr-only"
                     type="radio"
                     name={`training-method-${skill.name}`}
                     value={option.id}
@@ -68,9 +69,6 @@
                   <span class="cell-art"><GameArt file={option.image} size={32} /></span>
                   <span class="method-copy">
                     <b>{option.title}</b>
-                    {#if profile.mode === "members" && option.members && !stage.members}<span
-                        class="meta">Members</span
-                      >{/if}
                     {#if isSelected}<span class="method-description"
                         ><GameText text={option.method} /></span
                       >{/if}
@@ -147,8 +145,22 @@
   .methods td {
     vertical-align: top;
   }
-  .methods tr.selected td {
+  .methods :is(th, td):first-child {
+    padding-left: 12px;
+    padding-right: 28px;
+  }
+  .methods :is(th, td):last-child {
+    padding-right: 12px;
+  }
+  .methods tbody tr:has(input):hover td {
+    background: color-mix(in srgb, var(--raised) 50%, transparent);
+  }
+  .methods tr.selected td,
+  .methods tr.selected:hover td {
     background: var(--raised);
+  }
+  .methods tr.selected td:first-child {
+    box-shadow: inset 2px 0 0 var(--acc);
   }
   .method {
     display: flex;
@@ -157,11 +169,6 @@
     cursor: pointer;
     color: var(--text);
     text-decoration: none;
-  }
-  .method input {
-    margin: 10px 0 0;
-    accent-color: var(--acc);
-    flex: none;
   }
   .method:has(input:focus-visible) {
     outline: 2px solid var(--acc);
