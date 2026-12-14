@@ -135,14 +135,46 @@
   function setTask(taskId: string) {
     if (viewed) compass.setSlayerTask({ master: viewed.id, task: taskId });
   }
-  function typedTask(event: Event) {
+  // Task search: matches show under the box while typing; names that start with the text come first.
+  let query = $state("");
+  let open = $state(false);
+  let active = $state(0);
+  const needle = $derived(query.trim().toLowerCase());
+  const matches = $derived(
+    needle
+      ? shownAll()
+          .filter(({ task }) => task.name.toLowerCase().includes(needle))
+          .sort(
+            (a, b) =>
+              Number(!a.task.name.toLowerCase().startsWith(needle)) -
+              Number(!b.task.name.toLowerCase().startsWith(needle)),
+          )
+          .slice(0, 8)
+      : [],
+  );
+  function shownAll() {
+    return groups.flatMap((g) => g.tasks.map((task) => ({ task, group: g.group })));
+  }
+  function choose(taskId: string, input?: HTMLInputElement) {
+    setTask(taskId);
+    query = "";
+    open = false;
+    input?.blur();
+  }
+  function onSearchKey(event: KeyboardEvent) {
+    if (event.isComposing) return;
     const input = event.currentTarget as HTMLInputElement;
-    const name = input.value.trim().toLowerCase();
-    const task = allTasks.find((t) => t.name.toLowerCase() === name);
-    if (task) {
-      setTask(task.id);
-      input.value = "";
-      input.blur();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      open = true;
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      active = (active + step + matches.length) % Math.max(matches.length, 1);
+    } else if (event.key === "Enter" && matches[active]) {
+      event.preventDefault();
+      choose(matches[active].task.id, input);
+    } else if (event.key === "Escape") {
+      if (open && query) event.preventDefault();
+      open = false;
     }
   }
 </script>
@@ -214,19 +246,54 @@
         <h2 id="{id}-task">Your task from {viewed.name}</h2>
         <span class="meta">kept for this character</span>
       </header>
-      <label class="find search-field">
-        <span class="sr-only">Find your task</span>
-        <Search size={16} aria-hidden="true" />
-        <input
-          type="search"
-          list="{id}-tasks"
-          placeholder={card ? `Change from ${card.task.name}` : "Type your current task"}
-          onchange={typedTask}
-        />
-      </label>
-      <datalist id="{id}-tasks">
-        {#each allTasks as task (task.id)}<option value={task.name}></option>{/each}
-      </datalist>
+      <div class="find">
+        <label class="search-field">
+          <span class="sr-only">Find your task</span>
+          <Search size={16} aria-hidden="true" />
+          <input
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            spellcheck="false"
+            aria-expanded={open && matches.length > 0}
+            aria-controls="{id}-matches"
+            aria-activedescendant={open && matches.length ? `${id}-m-${active}` : undefined}
+            placeholder={card ? `Change from ${card.task.name}` : "Type your current task"}
+            bind:value={query}
+            oninput={() => {
+              open = true;
+              active = 0;
+            }}
+            onfocus={() => (open = true)}
+            onblur={() => (open = false)}
+            onkeydown={onSearchKey}
+          />
+        </label>
+        {#if open && needle}
+          <ul class="matches" id="{id}-matches" role="listbox" aria-label="Matching tasks">
+            {#each matches as { task, group }, i (task.id)}
+              {@const xp = xpOf(task)}
+              <!-- svelte-ignore a11y_click_events_have_key_events (the combobox input handles the keys) -->
+              <li
+                id="{id}-m-{i}"
+                role="option"
+                aria-selected={i === active}
+                class:active={i === active}
+                onmousedown={(event) => event.preventDefault()}
+                onclick={() => choose(task.id)}
+                onmousemove={() => (active = i)}
+              >
+                <span class="cell-art"><FallbackArt file={task.image} size={24} thumbnail /></span>
+                <span class="m-name">{task.name}</span>
+                {@render verdictBadge(group)}
+                <span class="meta m-xp">{xp ? compact.format(xp) + "/hr" : ""}</span>
+              </li>
+            {:else}
+              <li class="m-empty" role="presentation">No {viewed.name} task matches “{query.trim()}”.</li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
 
       {#if card}
         {@const { task, verdict } = card}
@@ -480,9 +547,48 @@
     color: var(--faint);
     white-space: nowrap;
   }
+  .find {
+    position: relative;
+  }
   .find input {
     min-height: 44px;
     font-size: 15px;
+  }
+  .matches {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+  }
+  .matches li[role="option"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  .matches li.active {
+    background: var(--raised);
+  }
+  .m-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .m-xp {
+    width: 72px;
+    text-align: right;
+  }
+  .m-empty {
+    padding: 8px 12px;
+    color: var(--muted);
   }
   .card {
     display: flex;
