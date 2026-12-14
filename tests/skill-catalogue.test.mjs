@@ -343,11 +343,11 @@ test("Ranged trains at the Bandit Camp and with waterfiends; Defence and Constit
 
 test("A stored member method survives mode changes without being recommended in the free trial", () => {
   const skill = SKILLS.find((skill) => skill.name === "Herblore");
-  const p = { ...profile("Herblore", 30), trainingRanges: { Herblore: 13 } };
-  assert.equal(trainingStage(skill, p).from, 13);
+  const p = { ...profile("Herblore", 30), trainingRanges: { Herblore: 12 } };
+  assert.equal(trainingStage(skill, p).from, 12);
   assert.equal(trainingStage(skill, { ...p, mode: "f2p" }).from, 1);
   assert.equal(skillNeedsMembership(skill, { ...p, mode: "f2p" }), true);
-  assert.equal(trainingStage(skill, p).from, 13);
+  assert.equal(trainingStage(skill, p).from, 12);
 });
 
 test("Runecrafting ranges follow the members guide and keep a free route", () => {

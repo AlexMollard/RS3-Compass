@@ -66,6 +66,19 @@ test("account-tagged methods show only for their kind of account", () => {
   assert.deepEqual(ids(undefined), ["both", "iron", "main"]);
 });
 
+test("every visible stage keeps a method for every account kind in both modes", () => {
+  const gaps = [];
+  for (const skill of SKILLS)
+    for (const stage of skill.stages)
+      for (const mode of ["members", "f2p"]) {
+        if (mode === "f2p" && (stage.members || (skill.freeToPlayCap ?? Infinity) <= stage.from)) continue;
+        for (const kind of ["Regular account", "Solo Ironman"])
+          if (!availableTrainingOptions(stage, mode, kind).length)
+            gaps.push(`${skill.name} ${stage.from}-${stage.to} ${mode} ${kind}`);
+      }
+  assert.deepEqual(gaps, []);
+});
+
 test("packing combines common kit and selected-method ingredients without duplicate checks", () => {
   const range = { supplies: ["Food", "Coins"] };
   const choice = { supplies: ["Food", "Feathers"] };
