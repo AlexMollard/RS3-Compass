@@ -18,7 +18,8 @@ export type MemberQuestState =
   /** No public quest data, or Jagex does not list the quest for this player. */
   | { kind: "unknown" };
 
-export type GroupVerdict = "done" | "ready" | "waiting" | "unknown";
+/** "split": some players have finished a quest the group meant to do together. */
+export type GroupVerdict = "done" | "split" | "ready" | "waiting" | "unknown";
 
 /**
  * One player's standing on a quest. Their quest log decides done and started. Ready also
@@ -62,14 +63,16 @@ export function memberQuestState(
 }
 
 /**
- * The group's standing: done when everyone is, waiting while anyone is blocked, unknown
- * when someone's data is missing and nobody is blocked, otherwise ready.
+ * The group's standing: done when everyone is, split when only some are, waiting while
+ * anyone is blocked, unknown when someone's data is missing and nobody is blocked,
+ * otherwise ready.
  */
 export function groupVerdict(
   states: readonly MemberQuestState[],
 ): GroupVerdict {
   if (!states.length) return "unknown";
   if (states.every((s) => s.kind === "done")) return "done";
+  if (states.some((s) => s.kind === "done")) return "split";
   if (states.some((s) => s.kind === "blocked")) return "waiting";
   if (states.some((s) => s.kind === "unknown")) return "unknown";
   return "ready";

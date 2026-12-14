@@ -128,7 +128,10 @@ test("the group verdict waits on anyone blocked before admitting unknowns", () =
   const blocked = { kind: "blocked", levels: [], quests: [] };
   const unknown = { kind: "unknown" };
   assert.equal(groupVerdict([done, done]), "done");
-  assert.equal(groupVerdict([done, ready, { kind: "started" }]), "ready");
+  assert.equal(groupVerdict([ready, ready, { kind: "started" }]), "ready");
+  // Anyone done while others are not is a split, whatever else is going on.
+  assert.equal(groupVerdict([done, ready, { kind: "started" }]), "split");
+  assert.equal(groupVerdict([done, blocked, unknown]), "split");
   assert.equal(groupVerdict([ready, unknown, blocked]), "waiting");
   assert.equal(groupVerdict([ready, unknown]), "unknown");
   assert.equal(groupVerdict([]), "unknown");

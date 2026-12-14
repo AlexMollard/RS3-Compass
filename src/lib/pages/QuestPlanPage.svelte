@@ -185,9 +185,10 @@
     skillByName(skill)?.icon ?? `${skill}.png`;
   const VERDICT: Record<
     GroupVerdict,
-    { tone: "ok" | "info" | "warn" | "neutral"; label: string }
+    { tone: "ok" | "bad" | "info" | "warn" | "neutral"; label: string }
   > = {
     done: { tone: "ok", label: "Done by everyone" },
+    split: { tone: "bad", label: "Done by only some" },
     ready: { tone: "info", label: "Ready together" },
     waiting: { tone: "warn", label: "Waiting on someone" },
     unknown: { tone: "neutral", label: "Can't tell yet" },
@@ -211,11 +212,40 @@
     const of = (v: GroupVerdict) => verdicts.filter((x) => x === v).length;
     return {
       done: of("done"),
+      split: of("split"),
       ready: of("ready"),
       waiting: of("waiting"),
       total: plans.length,
     };
   }
+  /** Who has and hasn't finished a split group quest, by name. */
+  function splitNames(row: MemberQuestState[]) {
+    const done = players.filter((_, i) => row[i]?.kind === "done");
+    const rest = players.filter((_, i) => row[i]?.kind !== "done");
+    return {
+      done: done.map((p) => p.name),
+      rest: rest.map((p) => p.name),
+    };
+  }
+  /** The verdict chip; a split names who is ahead so it reads at a glance. */
+  function verdictChip(row: MemberQuestState[]) {
+    const verdict = groupVerdict(row);
+    if (verdict !== "split") return VERDICT[verdict];
+    const { done } = splitNames(row);
+    return {
+      tone: "bad" as const,
+      label:
+        done.length === 1
+          ? `Only ${done[0]} has done it`
+          : `${done.length} of ${players.length} have done it`,
+    };
+  }
+  /** Group quests that some players finished without the rest, across every section. */
+  let splits = $derived(
+    GROUP_PLANS.filter((plan) => groupVerdict(statesFor(plan)) === "split").map(
+      (plan) => ({ plan, ...splitNames(statesFor(plan)) }),
+    ),
+  );
   /**
    * A quest row's players: those not blocked one by one, and blocked players grouped
    * by identical reasons, so a shared blocker is listed once.
@@ -513,23 +543,57 @@
     <h2 class="part">
       <GameArt file="Group_Ironman_helm.png" size={28} />Do these together
     </h2>
+    {#if splits.length}
+      <section class="split-alert" aria-labelledby="split-alert-title">
+        <h3 id="split-alert-title">
+          <TriangleAlert size={20} aria-hidden="true" />
+          {splits.length === 1
+            ? "1 group quest is done by only some of you"
+            : `${splits.length} group quests are done by only some of you`}
+        </h3>
+        <ul>
+          {#each splits as item (item.plan.title)}
+            <li>
+              <a class="split-quest" href={href(item.plan)}
+                ><GameArt
+                  file={questOf(item.plan)?.icon ?? "Quest.png"}
+                  size={22}
+                />{item.plan.title}</a
+              >
+              <span class="split-who"
+                ><span class="who-done"
+                  ><Check size={14} aria-hidden="true" />{item.done.join(
+                    ", ",
+                  )}</span
+                ><span class="who-rest">not yet: {item.rest.join(", ")}</span
+                ></span
+              >
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
     {#each GROUP_SECTIONS as section (section.id)}
       {@const t = tally(section.quests)}
       <GameWindow
         title={section.title}
         icon={section.icon}
-        trailing={`${t.done}/${t.total} done`}
+        trailing={`${t.done}/${t.total} done` +
+          (t.split ? ` · ${t.split} split` : "")}
       >
         <div class="section-head">
           <p>{section.why}</p>
           <div class="progress" aria-hidden="true">
             <i class="bar-done" style:width={pct(t.done, t.total)}></i><i
-              class="bar-ready"
-              style:width={pct(t.ready, t.total)}
-            ></i>
+              class="bar-split"
+              style:width={pct(t.split, t.total)}
+            ></i><i class="bar-ready" style:width={pct(t.ready, t.total)}></i>
           </div>
           <span class="legend"
             ><i class="dot bar-done"></i>{t.done} done
+            {#if t.split}<i class="dot bar-split"></i><strong
+                class="split-count">{t.split} done by only some</strong
+              >{/if}
             <i class="dot bar-ready"></i>{t.ready}
             ready together <i class="dot bar-waiting"></i>{t.waiting} waiting</span
           >
@@ -537,7 +601,7 @@
         <ul class="group-rows">
           {#each section.quests as plan (plan.title)}
             {@const row = statesFor(plan)}
-            {@const verdict = VERDICT[groupVerdict(row)]}
+            {@const verdict = verdictChip(row)}
             {@const quest = questOf(plan)}
             {@const split = rowGroups(row)}
             {@const unlisted =
@@ -953,6 +1017,72 @@
   .bar-waiting {
     background: var(--state-blocked);
   }
+  .bar-split {
+    background: var(--bad);
+  }
+  .split-count {
+    color: var(--bad);
+  }
+  /* Summary of group quests some players finished without the rest. */
+  .split-alert {
+    display: grid;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--bad);
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f0948a22, #f0948a0a);
+  }
+  .split-alert h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--bad);
+    font-size: 1rem;
+  }
+  .split-alert ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .split-alert li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+  }
+  .split-quest {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 220px;
+    color: var(--gold-bright);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .split-quest:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .split-who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: var(--font-caption);
+  }
+  .who-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--state-done);
+    font-weight: 600;
+  }
+  .who-rest {
+    color: var(--text);
+  }
   .player-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1156,6 +1286,15 @@
   }
   .group-rows li.verdict-done {
     border-left-color: var(--state-done);
+  }
+  /* Someone went ahead on a group quest: the loudest row on the page. */
+  .group-rows li.verdict-split {
+    border-left: 4px solid var(--bad);
+    background: linear-gradient(90deg, #f0948a26, #f0948a08 70%);
+  }
+  .group-rows li.verdict-split .verdict :global(.status-chip) {
+    font-weight: 700;
+    box-shadow: 0 0 0 1px var(--bad);
   }
   /* The unfolded panel: an inset well holding a three-column blocker table. */
   .panel {
