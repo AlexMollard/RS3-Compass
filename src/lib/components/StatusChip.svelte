@@ -30,13 +30,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 24px;
-    padding: 2px 9px;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    background: var(--well);
+    min-height: 22px;
+    padding: 1px 6px;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 2px;
     font-size: var(--font-caption);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
     white-space: nowrap;
   }

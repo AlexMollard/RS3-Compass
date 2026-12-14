@@ -570,7 +570,6 @@
   >
     <div class="dialog-heading">
       <div>
-        <span class="eyebrow">RS3 COMPASS</span>
         <h2 id="about-title">About Compass</h2>
       </div>
       <IconButton
@@ -635,12 +634,7 @@
         onclick={closeLookup}><X size={20} /></IconButton
       >
     </div>
-    <p>
-      Import public Hiscores and available Adventurer's Log quest and event
-      data. Unavailable data will not erase your manual checks or last
-      successful snapshot. The Ironman Hiscores show whether a player is an
-      Ironman; Group Ironman membership can't be detected, so choose it here.
-    </p>
+    <p class="muted">Imports public Hiscores and Adventurer's Log data. Your checks and notes are kept.</p>
     <form
       onsubmit={(event) => {
         event.preventDefault();
@@ -660,18 +654,10 @@
         >Account type<select bind:value={lookupKind} disabled={lookupLoading}
           ><option value="Regular account"
             >Detect regular or Ironman from Hiscores</option
-          ><option value="Group Ironman">Group Ironman</option></select
+          ><option value="Group Ironman">Group Ironman (can't be detected)</option></select
         ></label
       >
-      <p>
-        Access: {lookupMode === "f2p" ? "F2P" : "Members"} (change it
-        with the F2P/Members switch or on Players after import).
-      </p>
-      <p>
-        Public data is cached for up to ten minutes; Jagex caching can add
-        delay. Refreshing keeps your planning settings, packing checks and
-        notes.
-      </p>
+      <p class="meta">Planning as {lookupMode === "f2p" ? "F2P" : "Members"} · change it later from the player menu</p>
       {#if lookupError}<p role="alert">{lookupError}</p>{/if}
       {#if lookupLoading}<p role="status">Looking up player…</p>{/if}
       <div class="detail-actions">
