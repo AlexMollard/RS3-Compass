@@ -96,9 +96,12 @@
           </div>
           <p class="readout" aria-hidden="true">
             {#if active?.row === row}<strong>{active.skill}</strong>
-              {fullFormat.format(active.xp)} XP · {active.share.toFixed(1)}%{:else}Largest:
-              {xp.skills.reduce((a, b) => (b.xp > a.xp ? b : a)).skill}
-              {compact(Math.max(...xp.skills.map((s) => s.xp)))}{/if}
+              {fullFormat.format(active.xp)} XP · {active.share.toFixed(1)}%{:else}Top:
+              {xp.skills
+                .toSorted((a, b) => b.xp - a.xp)
+                .slice(0, 3)
+                .map((s) => `${s.skill} ${compact(s.xp)}`)
+                .join(" · ")}{/if}
           </p>
         {:else}
           <p class="none">No XP data</p>
