@@ -167,6 +167,43 @@ export const LOCATIONS: Record<string, LocationRecord> = {
       "A village on the River Lum with fly-fishing spots and pottery facilities.",
     access: "Trout requires 20 Fishing; salmon requires 30.",
   },
+  "Fenmoor Totems": {
+    name: "Fenmoor Totems",
+    wiki: "Fenmoor Totems",
+    image: "Fenmoor_Totems.png",
+    members: true,
+    summary:
+      "A Havenhythe activity where you cut petrified roots, bark and wood and carve them into totems.",
+    access:
+      "Partial Heralds of Crimson; speak to Mossteeth near Linbog Village. World 16 is the official world.",
+  },
+  "Jadinko Lair": {
+    name: "Jadinko Lair",
+    wiki: "Jadinko Lair",
+    image: "Jadinko_Lair.png",
+    members: true,
+    summary:
+      "A cave of mutated jadinkos, with curly jade roots to chop and firepits to burn them in.",
+    access: "Curly roots need 83 Woodcutting and 83 Firemaking.",
+  },
+  "Uncharted Isles": {
+    name: "Uncharted Isles",
+    wiki: "Uncharted Isles",
+    image: "Uncharted_Isles.png",
+    members: true,
+    summary:
+      "Random islands reached by voyage from The Arc; some have golden bamboo trees.",
+    access: "Impressing the Locals to reach The Arc, and Flag Fall to claim an island.",
+  },
+  "Crystal trees": {
+    name: "Crystal trees",
+    wiki: "Crystal tree",
+    image: "Crystal_tree.png",
+    members: true,
+    summary:
+      "One crystal tree is active at a time and the active tree moves every two hours.",
+    access: "94 Woodcutting. Use Look at on an inactive tree to find the active one.",
+  },
   ...CORE_LOCATIONS,
   ...COMBAT_LOCATIONS,
   ...ARTISAN_LOCATIONS,

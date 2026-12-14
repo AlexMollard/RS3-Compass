@@ -325,12 +325,21 @@ export const SKILLING_EQUIPMENT: Partial<Record<SkillName, EquipmentGuide>> = {
     items: [
       tool(
         "Cooking gauntlets",
-        "Wear for reduced burning on certain fish, including monkfish and shark; not every fish benefits.",
+        "Wear for reduced burning on certain fish, including lobster, swordfish, desert sole, beltfish, sharks and everything above them; sharks, giant crayfish and rocktails never stop burning without them.",
         {
           optional: true,
           members: true,
           unlocks: ["Complete Family Crest and obtain the cooking enchantment"],
-          methods: ["monkfish", "shark"],
+          methods: [
+            "lobster",
+            "swordfish",
+            "desert-sole",
+            "beltfish",
+            "shark",
+            "giant-crayfish",
+            "rocktail",
+            "cook-blue-blubber",
+          ],
         },
       ),
       tool(
