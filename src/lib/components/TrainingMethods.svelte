@@ -40,7 +40,6 @@
         <h2 id={`stage-${skill.name}`}>{stage.title}</h2>
         <span class="meta">{rangeLabel}</span>
       </header>
-      <p class="lead"><GameText text={selected.benefit} /></p>
       <table class="data-table methods">
         <thead>
           <tr>
@@ -110,6 +109,7 @@
         <strong>{selected.title}:</strong>
         <GameText text={selected.method} />
       </p>
+      <p class="lead"><GameText text={selected.benefit} /></p>
       {#if selected.risks}<p class="risk">
           <strong>Take care:</strong>
           <GameText text={selected.risks} />
