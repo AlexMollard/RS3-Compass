@@ -38,7 +38,7 @@
 <div class="players-page page-enter">
   <PageHeading
     title="Players"
-    subtitle="Each character keeps its own notes, packing and plans."
+    subtitle={`${$saved.profiles.length} ${$saved.profiles.length === 1 ? "player" : "players"}`}
   >
     {#snippet trailing()}<div class="head-actions">
         <a class="btn btn-quiet" href="/groups">Group Ironman</a>

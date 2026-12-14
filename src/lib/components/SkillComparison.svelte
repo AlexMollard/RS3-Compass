@@ -125,11 +125,7 @@
   }
 </script>
 
-<GameWindow
-  title="Skill comparison"
-  icon="Mining.png"
-  trailing={"Gold marks the " + highestLabel.toLowerCase()}
->
+<GameWindow title="Skill comparison" icon="Mining.png">
   <div class="comparisons">
     <div class="comparison-toolbar" role="group" aria-label="Sort and filter skills">
       <div class="field">
@@ -373,11 +369,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 10px 20px;
-    padding: 10px 12px;
+    padding: 0 0 12px;
     margin-bottom: 8px;
-    background: var(--well);
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
+    border-bottom: 1px solid var(--line);
   }
   .field {
     display: flex;
@@ -388,7 +382,6 @@
   .field label {
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 600;
   }
   .field select {
     height: 36px;
@@ -410,19 +403,18 @@
     height: 36px;
     flex: none;
     color: var(--text);
-    background: var(--panel-raised);
-    border: 1px solid var(--edge);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
     border-left: 0;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 3px 3px 0;
     cursor: pointer;
   }
   .direction:hover,
   .direction:focus-visible {
-    color: var(--gold-bright);
-    border-color: var(--gold);
+    color: var(--acct);
   }
   .direction[aria-pressed="true"] {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .check {
     display: flex;
@@ -437,7 +429,6 @@
   .field-label {
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 600;
   }
   .view button {
     display: flex;
@@ -446,29 +437,25 @@
     height: 36px;
     padding: 0 12px;
     color: var(--muted);
-    background: var(--panel-raised);
-    border: 1px solid var(--edge);
+    background: transparent;
+    border: 1px solid var(--line-strong);
     font: inherit;
     font-size: var(--font-ui);
     cursor: pointer;
   }
   .view button:first-child {
-    border-radius: 4px 0 0 4px;
+    border-radius: 3px 0 0 3px;
   }
   .view button:last-child {
     border-left: 0;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 3px 3px 0;
   }
   .view button:hover {
     color: var(--text);
   }
   .view button[aria-pressed="true"] {
-    color: var(--gold-bright);
-    background: var(--card);
-    border-color: var(--gold);
-  }
-  .view button[aria-pressed="true"] + button {
-    border-left: 1px solid var(--gold);
+    color: var(--text);
+    background: var(--raised);
   }
   .count {
     margin: 0 0 0 auto;
@@ -506,9 +493,9 @@
     gap: 6px;
     padding: 8px;
     min-width: 0;
-    background: var(--well);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
   }
   /* One line, so every card in a row starts its boxes at the same height. */
   .skill-head {
@@ -537,7 +524,7 @@
   .xp-gap {
     flex: none;
     color: var(--muted);
-    font-size: 0.6875rem;
+    font: 0.75rem var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
   .skill-title {
@@ -545,13 +532,13 @@
     align-items: center;
     gap: 8px;
     min-width: 0;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-size: var(--font-ui);
+    font-weight: 500;
     color: var(--text);
     text-decoration: none;
   }
   .skill-title:hover {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .wiki-arrow {
     font-weight: 400;
@@ -580,8 +567,7 @@
     text-align: center;
   }
   .lv strong {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font: 500 0.9375rem var(--font-mono);
   }
   .lv small {
     font-size: 0.625rem;
@@ -604,21 +590,18 @@
   .xp-bar span {
     display: block;
     height: 100%;
-    background: var(--player);
+    background: var(--faint);
   }
   .lv .behind {
-    font-size: 0.6875rem;
-    font-style: normal;
-    font-weight: 600;
-    color: var(--warn);
+    font: 0.6875rem var(--font-mono);
+    color: var(--muted);
   }
   button.lv:hover {
     border-color: var(--faint);
   }
   .lv.top {
     color: var(--acct);
-    border-color: var(--gold);
-    background: var(--card);
+    border-color: var(--acc);
   }
   .lv.unk {
     color: var(--muted);
@@ -651,8 +634,6 @@
   }
   .skill-table thead .player-col {
     color: var(--text);
-    border-top: 3px solid var(--player);
-    padding-top: 6px;
   }
   .short-name,
   .gap-word {
@@ -662,7 +643,7 @@
     border-top: 1px solid var(--line);
   }
   .skill-table tbody tr:hover {
-    background: rgb(255 255 255 / 0.025);
+    background: var(--card);
   }
   .skill-table tbody th,
   .skill-table td {
@@ -696,11 +677,11 @@
   }
   button.cell:hover,
   button.cell:focus-visible {
-    background: rgb(255 255 255 / 0.04);
-    border-color: var(--edge);
+    background: var(--raised);
+    border-color: var(--line-strong);
   }
   .cell.top strong {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .cell.unk {
     color: var(--muted);
@@ -710,7 +691,7 @@
     display: block;
     height: 4px;
     border-radius: 2px;
-    background: var(--bg);
+    background: var(--raised);
   }
   .cell .xp-bar span {
     border-radius: 2px;
@@ -724,26 +705,23 @@
     min-width: 0;
   }
   .cell strong {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font: 500 0.9375rem var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
   .cell .xp {
-    font-size: 0.75rem;
+    font: 0.75rem var(--font-mono);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
   .cell .behind {
     margin-left: auto;
-    font-size: 0.75rem;
-    font-style: normal;
-    font-weight: 600;
-    color: var(--warn);
+    font: 0.75rem var(--font-mono);
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
   .gap-cell {
     color: var(--muted);
-    font-size: var(--font-caption);
+    font: var(--font-caption) var(--font-mono);
     font-variant-numeric: tabular-nums;
     text-align: right !important;
   }

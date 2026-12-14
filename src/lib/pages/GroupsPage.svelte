@@ -12,7 +12,6 @@
     isSnapshotStale,
     isSyncBusy,
     rateLimitNotice,
-    snapshotFetchedAt,
   } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
   import SkillComparison from "../components/SkillComparison.svelte";
@@ -26,7 +25,6 @@
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import SourceBanner from "../components/SourceBanner.svelte";
   import StatusChip from "../components/StatusChip.svelte";
-  import { wikiHref } from "../../wiki";
   import Button from "../components/Button.svelte";
 
   const controller = getCompass();
@@ -68,7 +66,6 @@
     ),
   );
   const number = (value: number) => value.toLocaleString();
-  const date = (value: number) => new Date(value).toLocaleString();
   const sourceUrl = (g: GroupLookup) =>
     `https://rs.runescape.com/hiscores/group-ironman/${g.isCompetitive ? "competitive" : "regular"}/${g.size}/${encodeURIComponent(g.name)}`;
   function cancelLookup() {
@@ -190,7 +187,7 @@
 <div class="groups-page page-enter">
   <PageHeading
     title="Group Ironman"
-    subtitle="Public rosters, progression and individual preparation gaps."
+    subtitle={`${groups.length} saved ${groups.length === 1 ? "group" : "groups"}`}
   >
     {#snippet trailing()}{#if groups.length}<Button
           onclick={() => {
@@ -275,43 +272,30 @@
         />
       </div>{/if}
     <section
-      class="group-banner tool-window"
+      class="group-banner flat-section"
       aria-label={group.name + " overview"}
     >
-      <a
-        class="enclave-art"
-        href={wikiHref("Iron Enclave")}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <GameArt
-          file="Iron_Enclave_camp.png"
-          size={360}
-          alt="The camp at the Iron Enclave, the Group Ironman hub"
-        />
-        <span>Iron Enclave ↗</span>
-      </a>
       <div class="banner-body">
         <span class="helm">
           <GameArt
             file={group.isCompetitive
               ? "Competitive_Group_Ironman_helm.png"
               : "Group_Ironman_helm.png"}
-            size={56}
+            size={40}
           />
         </span>
         <div class="banner-title">
-          <span class="eyebrow"
-            >Group Ironman · {group.isCompetitive ? "Competitive" : "Regular"} · {group.size}
+          <span class="meta"
+            >{group.isCompetitive ? "Competitive" : "Regular"} · {group.size}
             players{group.founder ? " · Founder group" : ""}</span
           >
           <h2>{group.name}</h2>
         </div>
         <div class="banner-actions">
-          <StatusChip
-            tone={Date.now() - group.fetchedAt > 86_400_000 ? "warn" : "ok"}
-            label={"Roster checked " + relativeTime(group.fetchedAt)}
-          />
+          {#if Date.now() - group.fetchedAt > 86_400_000}<StatusChip
+              tone="warn"
+              label={"Roster checked " + relativeTime(group.fetchedAt)}
+            />{/if}
           <Button
             disabled={refreshing || memberBusy}
             onclick={() => void refresh(false)}
@@ -332,7 +316,7 @@
           >
         </div>
       </div>
-      <div class="totals">
+      <div class="stat-row">
         <GameStat
           label="Group total level"
           value={number(group.totalLevel)}
@@ -343,12 +327,12 @@
           value={group.rank == null ? "Not reported" : number(group.rank)}
         />
       </div>
-      <div class="group-source source">
-        <span>Group snapshot · {date(group.fetchedAt)}</span>
-        <a href={sourceUrl(group)} target="_blank" rel="noopener noreferrer"
-          >Official Hiscores ↗</a
-        >
-      </div>
+      <a
+        class="official-link"
+        href={sourceUrl(group)}
+        target="_blank"
+        rel="noopener noreferrer">Official Hiscores ↗</a
+      >
     </section>
     {#if failures[group.id]}<SourceBanner
         notice={{
@@ -375,14 +359,14 @@
         {@const active = profile?.id === $saved.activeId}
         {@const stale = profile ? isSnapshotStale(profile, memberSync) : false}
         <article
-          class="member-card game-surface"
+          class="member-card"
           class:selected={active}
           style:--player={playerColour(index)}
           role="listitem"
           aria-label={member.member.name}
         >
           <div class="member-heading">
-            <PlayerPortrait name={member.member.name} size={72} />
+            <PlayerPortrait name={member.member.name} size={56} />
             <div>
               <a
                 class="member-name"
@@ -412,25 +396,21 @@
                     tone="neutral"
                     label="No published levels"
                   />
-                {:else if active}<StatusChip tone="ok" label="Planning as" />
-                {:else}<StatusChip tone="neutral" label="Group member" />{/if}
+                {/if}
               </div>
             </div>
           </div>
-          <dl class="member-stats">
-            <div class="stat">
-              <dt>Total</dt>
-              <dd>{profile?.statistics?.overall.level ?? "?"}</dd>
-            </div>
-            <div class="stat">
-              <dt>Quest pts</dt>
-              <dd>{profile?.questProgress?.questPoints ?? "?"}</dd>
-            </div>
-            <div class="stat">
-              <dt>Highest</dt>
-              <dd>{highestCounts[index] ?? "?"}</dd>
-            </div>
-          </dl>
+          <div class="stat-row">
+            <GameStat
+              label="Total"
+              value={profile?.statistics?.overall.level ?? "?"}
+            />
+            <GameStat
+              label="Quest pts"
+              value={profile?.questProgress?.questPoints ?? "?"}
+            />
+            <GameStat label="Highest" value={highestCounts[index] ?? "?"} />
+          </div>
           {#if memberSync?.state === "error"}<SourceBanner
               notice={memberSync.rateLimited
                 ? rateLimitNotice(memberSync.nextRefreshAt)
@@ -445,20 +425,6 @@
               Player not loaded. Use Load missing players above.
             </p>{/if}
           {#if profile}
-            <details class="source source-times">
-              <summary
-                >Public lookup · {snapshotFetchedAt(profile) != null
-                  ? date(snapshotFetchedAt(profile)!)
-                  : "Not fetched"}</summary
-              >
-              <p>
-                Hiscores: {profile.hiscoresFetchedAt != null
-                  ? date(profile.hiscoresFetchedAt)
-                  : "Unrecorded"}<br />Quests: {profile.questProgress
-                  ? date(profile.questProgress.fetchedAt)
-                  : "Unrecorded"}
-              </p>
-            </details>
             <div class="member-actions">
               <Button
                 disabled={active}
@@ -482,10 +448,6 @@
       />
       <aside class="side-panels">
         <GameWindow title="Latest from the group">
-          <p class="side-copy">
-            Recent levels and quest completions for each member are on the
-            Activity page.
-          </p>
           <a class="side-link" href={"/activity?group=" + group.id}
             >Open the group feed</a
           >
@@ -513,13 +475,8 @@
         >{/if}
     </div>
   {:else}<p class="empty-state">
-      Add a group to compare its members and follow their public activity. Group
-      snapshots and preparation plans stay on this device.
+      Add a group to compare its members and follow their public activity.
     </p>{/if}
-  <p class="source">
-    Group lookup does not expose shared storage or private inventories. This is
-    a public-data dashboard, not a shared editable board or cloud backup.
-  </p>
 </div>
 
 <style>
@@ -532,7 +489,7 @@
     min-height: 44px;
   }
   .groups-page a {
-    color: var(--gold-bright);
+    color: var(--acct);
     text-underline-offset: 4px;
   }
   .groups-page a.btn {
@@ -554,8 +511,8 @@
     width: 100%;
     padding: 8px 12px;
     color: var(--text);
-    background: var(--panel);
-    border: 1px solid var(--line);
+    background: var(--deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   .group-form .actions,
@@ -565,79 +522,30 @@
   .form-notice :global(.source-banner) {
     margin-top: 0;
   }
-  .group-banner {
-    overflow: hidden;
-    padding-bottom: 20px;
-  }
-  .enclave-art {
-    display: block;
-    position: relative;
-    height: 150px;
-    overflow: hidden;
-  }
-  .enclave-art :global(img) {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 180ms ease;
-  }
-  .enclave-art::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--card) 1%, transparent);
-    pointer-events: none;
-  }
-  .enclave-art:hover :global(img) {
-    transform: scale(1.025);
-  }
-  .enclave-art span {
-    position: absolute;
-    top: 10px;
-    right: 14px;
-    z-index: 1;
-    padding: 4px 10px;
-    color: var(--text);
-    background: color-mix(in srgb, var(--deep) 78%, transparent);
-    border-radius: 3px;
-    font-size: var(--font-caption);
-  }
   .banner-body {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    align-items: flex-end;
-    padding: 0 22px;
-    margin-top: -36px;
+    align-items: center;
   }
   .helm {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 72px;
-    height: 72px;
-    background: var(--panel);
-    border: 1px solid var(--gold);
+    width: 48px;
+    height: 48px;
+    background: var(--raised);
     border-radius: 3px;
   }
   .banner-title {
     flex: 1 1 260px;
     min-width: 0;
   }
-  .eyebrow {
-    color: var(--muted);
-    font-size: var(--font-caption);
-    font-weight: 600;
-  }
   .banner-title h2 {
     margin: 0;
-    font-size: 2rem;
-    line-height: 1.2;
-    color: var(--heading);
+    font: 500 1.125rem var(--font-sans);
+    color: var(--text);
     overflow-wrap: anywhere;
   }
   .banner-actions,
@@ -647,34 +555,25 @@
     align-items: center;
     gap: 10px;
   }
-  .totals {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 20px 22px 14px;
-  }
-  .group-source {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    padding: 0 22px;
+  .official-link {
+    align-self: flex-start;
+    font-size: var(--font-caption);
   }
   .roster-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 18px;
+    gap: 32px;
   }
   .member-card {
-    padding: 16px;
+    padding-top: 16px;
     display: flex;
     flex-direction: column;
     gap: 14px;
     min-width: 0;
-    border-top: 3px solid var(--player);
+    border-top: 1px solid var(--line);
   }
   .member-card.selected {
-    border-color: var(--gold);
-    border-top-color: var(--player);
+    border-top-color: var(--acc);
   }
   .member-heading {
     display: flex;
@@ -685,48 +584,19 @@
     min-width: 0;
   }
   .member-name {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--text);
     overflow-wrap: anywhere;
   }
   .member-chip {
     margin-top: 6px;
   }
-  .member-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    margin: 0;
-  }
-  .stat {
-    display: flex;
-    flex-direction: column;
-    padding: 8px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--well);
-  }
-  .stat dt {
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
-  .stat dd {
-    margin: 0;
-    font-size: 1.125rem;
-    color: var(--heading);
-  }
-  .source-times {
-    margin-top: auto;
-  }
-  .source-times summary {
-    cursor: pointer;
-    min-height: 32px;
-  }
-  .source-times p {
-    margin: 8px 0;
+  .member-chip:empty {
+    display: none;
   }
   .member-actions {
+    margin-top: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -749,16 +619,10 @@
     gap: 20px;
     min-width: 0;
   }
-  .side-copy {
-    margin: 0;
-    padding: 12px 16px 14px;
-    color: var(--muted);
-    font-size: var(--font-ui);
-  }
   .side-link {
     display: block;
-    padding: 0 16px 16px;
-    font-weight: 600;
+    padding: 12px 16px;
+    font-weight: 500;
   }
   .remove-group {
     padding-top: 4px;
@@ -772,31 +636,6 @@
     .group-form {
       grid-template-columns: 1fr;
       padding: 16px;
-    }
-    .banner-body {
-      padding: 0 16px;
-    }
-    .banner-title h2 {
-      font-size: 1.5rem;
-    }
-    .totals {
-      grid-template-columns: 1fr 1fr;
-      margin: 16px 16px 12px;
-    }
-    .totals > :global(.game-stat:nth-child(2)) {
-      grid-column: 1 / -1;
-      order: 3;
-    }
-    .group-source {
-      padding: 0 16px;
-    }
-    .member-card {
-      padding: 12px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .enclave-art :global(img) {
-      transition: none;
     }
   }
 </style>

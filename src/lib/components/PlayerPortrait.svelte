@@ -36,9 +36,8 @@
     align-items: center;
     justify-content: center;
     border: 1px solid var(--line);
-    background: var(--panel-raised);
-    box-shadow: none;
-    border-radius: 4px;
+    background: var(--raised);
+    border-radius: 3px;
     overflow: hidden;
   }
   img {

@@ -122,20 +122,20 @@
 <div class="feed" aria-busy={resolving}>
   {#if !framed}{#each scopedSources as source (source.playerId)}
     <div class="source">
-      <strong>{source.name}</strong> ·
-      <a
-        href={"https://secure.runescape.com/m=adventurers-log/api/v1/playerEvents/" +
-          encodeURIComponent(source.name)}
-        target="_blank"
-        rel="noopener noreferrer">Jagex source ↗</a
-      >
-      {#if source.fetchedAt != null}
-        <span>
-          · {source.status === "available"
-            ? "Fetched"
-            : "Last available snapshot"}
-          {date(source.fetchedAt)}</span
+      <strong>{source.name}</strong>
+      {#if source.status !== "available"}
+        ·
+        <a
+          href={"https://secure.runescape.com/m=adventurers-log/api/v1/playerEvents/" +
+            encodeURIComponent(source.name)}
+          target="_blank"
+          rel="noopener noreferrer">Jagex source ↗</a
         >
+      {/if}
+      {#if source.fetchedAt != null}
+        {#if source.status !== "available"}
+          <span> · Last available snapshot {date(source.fetchedAt)}</span>
+        {/if}
       {:else if !source.status}
         <span> · Refresh this player to load public activity.</span>
       {/if}
@@ -295,11 +295,14 @@
   {:else if framed}
     <p class="source">No public events yet for the players in scope.</p>
   {/if}
-  <p class="source">
-    Jagex returns each player's latest 20 events, and Jagex and Compass can each
-    cache them for up to 10 minutes. The log shows what happened, not what a
-    player holds now.
-  </p>
+  <details class="help">
+    <summary>About this log</summary>
+    <p class="source">
+      Jagex returns each player's latest 20 events, and Jagex and Compass can
+      each cache them for up to 10 minutes. The log shows what happened, not
+      what a player holds now.
+    </p>
+  </details>
   {#if !framed}<details class="help">
       <summary>Event settings</summary>
       <p>
@@ -357,14 +360,13 @@
     margin: 16px 0 0;
     padding: 8px 0;
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 15px;
     font-weight: 600;
     color: var(--text);
     border-bottom: 1px solid var(--line);
   }
   .day span {
-    font-size: var(--font-caption);
-    font-weight: 400;
+    font: var(--font-caption) var(--font-mono);
     color: var(--muted);
   }
   .categories {
@@ -383,11 +385,8 @@
     padding: 0;
   }
   .levels li {
-    padding: 0 8px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--panel-raised);
-    font-size: var(--font-caption);
+    font: var(--font-caption) var(--font-mono);
+    color: var(--muted);
     line-height: 22px;
   }
   .highlight {
@@ -395,13 +394,8 @@
     align-items: center;
     gap: 4px;
     margin-left: 6px;
-    padding: 0 6px;
-    border: 1px solid var(--gold);
-    border-radius: 4px;
     font-size: var(--font-caption);
-    line-height: 18px;
-    font-weight: 600;
-    color: var(--gold-bright);
+    color: var(--acct);
     vertical-align: 1px;
   }
   .feed-body {
@@ -428,8 +422,7 @@
     height: 40px;
     box-sizing: border-box;
     padding: 3px;
-    background: var(--well);
-    border: 1px solid var(--line);
+    background: var(--raised);
     border-radius: 3px;
     color: var(--muted);
   }
@@ -448,7 +441,7 @@
     gap: 4px 12px;
   }
   .title strong {
-    color: var(--gold-bright);
+    font-weight: 600;
     margin-right: 4px;
   }
   .title {

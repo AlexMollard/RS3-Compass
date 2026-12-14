@@ -37,7 +37,6 @@
   import {
     isSnapshotStale,
     isSyncBusy,
-    snapshotFetchedAt,
   } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
   import { wikiHref } from "../../wiki";
@@ -50,6 +49,7 @@
   import SkillComparison from "../components/SkillComparison.svelte";
   import { playerColour } from "../playerColours";
   import Button from "../components/Button.svelte";
+  import Tabs from "../components/Tabs.svelte";
 
   /** Quests shown per status group until a column is expanded. */
   const GROUP_LIMIT = 5;
@@ -254,9 +254,17 @@
 </script>
 
 <div class="compare-page page-enter">
+  {#snippet pageTabs()}<Tabs
+      variant="page"
+      label="Compare sections"
+      items={TABS.map((t) => ({ value: t.id, label: t.label }))}
+      value={tab}
+      onChange={(id) => selectTab(id as Tab)}
+    />{/snippet}
   <PageHeading
     title="Compare players"
-    subtitle="Two or three public players, side by side: levels, gaps and quests."
+    subtitle={`${compared.length} of ${candidates.length} players`}
+    tabs={a && b ? pageTabs : undefined}
   />
   {#if candidates.length >= 2}
     <div class="roster" role="group" aria-labelledby="roster-label">
@@ -313,10 +321,7 @@
           >{loading ? "Looking up…" : "Look up and compare"}</Button
         >{#if loading}<Button onclick={cancelLookup}>Cancel</Button>{/if}
       </div>
-      <p class="caption">
-        Public Hiscores and Adventurer's Log only. The player is saved on this
-        device and appears on Players; who you are planning as doesn't change.
-      </p>
+      <p class="caption">Public profiles only</p>
       {#if lookupError}<div class="form-notice">
           <SourceBanner
             notice={{
@@ -350,28 +355,10 @@
           tone="neutral"
           label="No published levels"
         />
-      {:else}<StatusChip
-          tone="ok"
-          label={"Checked " + relativeTime(snapshotFetchedAt(profile) ?? 0)}
-        />{/if}
+      {/if}
     {/snippet}
     <HeadToHead part="banner" profiles={compared} status={freshness} />
-    <div class="compare-tabs" role="tablist" aria-label="Compare sections">
-      {#each TABS as t (t.id)}<button
-          type="button"
-          role="tab"
-          id={"compare-tab-" + t.id}
-          aria-controls="compare-panel"
-          aria-selected={tab === t.id}
-          onclick={() => selectTab(t.id)}>{t.label}</button
-        >{/each}
-    </div>
-    <div
-      id="compare-panel"
-      class="compare-panel"
-      role="tabpanel"
-      aria-labelledby={"compare-tab-" + tab}
-    >
+    <div id="compare-panel" class="compare-panel">
     {#if tab === "overview"}
     <HeadToHead part="detail" profiles={compared} status={freshness} />
     {:else if tab === "skills"}
@@ -387,7 +374,6 @@
     <GameWindow
       title="Quests to catch up on"
       icon="Quest.png"
-      trailing={quests ? "What each of you is missing that another has done" : undefined}
     >
       {#if quests}
         <div class="quest-columns">
@@ -406,12 +392,6 @@
                 >
               </div>
               {#if column.rows.length}
-                <div class="mix" aria-hidden="true">
-                  {#each column.groups as g (g.kind)}<span
-                      class={"mix-" + g.kind}
-                      style:flex-grow={g.rows.length}
-                    ></span>{/each}
-                </div>
                 <div id={"quests-" + column.profile.id} class="status-groups">
                   {#each column.groups as g (g.kind)}
                     <div class="status-group">
@@ -509,7 +489,6 @@
     <GameWindow
       title="Achievements"
       icon="RuneScore.png"
-      trailing="From the Hiscores and each Adventurer's Log"
     >
       <div class="trophy-columns">
         {#each trophyColumns as c (c.profile.id)}
@@ -602,30 +581,6 @@
   .compare-page :global(.btn) {
     min-height: 44px;
   }
-  /* Same look as the quest page tabs. */
-  .compare-tabs {
-    display: flex;
-    gap: 4px;
-    margin-bottom: -8px;
-    border-bottom: 1px solid var(--line);
-  }
-  .compare-tabs > button {
-    min-height: 44px;
-    padding: 0 18px;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    color: var(--muted);
-    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
-    cursor: pointer;
-  }
-  .compare-tabs > button:hover,
-  .compare-tabs > button[aria-selected="true"] {
-    color: var(--gold-bright);
-  }
-  .compare-tabs > button[aria-selected="true"] {
-    border-bottom-color: var(--gold);
-  }
   .compare-panel {
     display: grid;
     gap: 20px;
@@ -650,10 +605,6 @@
   .roster-hint {
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 600;
-  }
-  .roster-hint {
-    font-weight: 400;
   }
   .roster-chip {
     display: flex;
@@ -664,10 +615,9 @@
     color: var(--muted);
     font: inherit;
     font-size: var(--font-ui);
-    background: var(--well);
+    background: transparent;
     border: 1px solid var(--line-strong);
-    border-left: 4px solid var(--line-strong);
-    border-radius: 4px;
+    border-radius: 3px;
     cursor: pointer;
   }
   .roster-chip:hover {
@@ -676,9 +626,7 @@
   }
   .roster-chip.picked {
     color: var(--text);
-    background: var(--panel-raised);
-    border-color: var(--edge);
-    border-left-color: var(--player);
+    background: var(--raised);
   }
   .roster-chip[aria-disabled="true"] {
     cursor: default;
@@ -688,10 +636,9 @@
     place-items: center;
     width: 20px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: 3px;
     color: var(--text);
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font: 500 0.6875rem var(--font-mono);
     border: 2px solid var(--player);
   }
   .lookup-form {
@@ -710,8 +657,8 @@
     width: 100%;
     padding: 8px 12px;
     color: var(--text);
-    background: var(--panel);
-    border: 1px solid var(--line);
+    background: var(--deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   .actions {
@@ -742,7 +689,6 @@
     gap: 14px;
     min-width: 0;
     padding: 16px 20px;
-    border-top: 3px solid var(--player);
   }
   .catch-up + .catch-up,
   .trophies + .trophies {
@@ -758,12 +704,11 @@
     gap: 18px;
     min-width: 0;
     padding: 16px 20px;
-    border-top: 3px solid var(--player);
   }
   .trophies h3 {
     margin: 0;
-    font-size: 1.05rem;
-    color: var(--heading);
+    font: 500 1.125rem var(--font-sans);
+    color: var(--text);
   }
   .trophy-block {
     display: flex;
@@ -775,13 +720,13 @@
     justify-content: space-between;
     margin: 0;
     color: var(--muted);
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: var(--font-caption);
+    font-weight: 400;
   }
   .trophy-block h4 b {
     color: var(--text);
-    letter-spacing: 0;
-    text-transform: none;
+    font-family: var(--font-mono);
+    font-weight: 400;
   }
   .score {
     display: flex;
@@ -793,26 +738,26 @@
   }
   .score b {
     color: var(--text);
-    font-size: 1.6rem;
+    font: 500 1.75rem var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
   .score.best,
   .score.best b {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .meter {
-    height: 5px;
-    border-radius: 3px;
-    background: var(--well);
+    height: 4px;
+    border-radius: 2px;
+    background: var(--raised);
     overflow: hidden;
   }
   .meter i {
     display: block;
     height: 100%;
-    background: var(--player);
+    background: var(--faint);
   }
   .score.best + .meter i {
-    background: var(--gold-bright);
+    background: var(--acc);
   }
   .badges {
     display: grid;
@@ -826,39 +771,37 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--well);
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
     color: var(--muted);
   }
   .badges li.on {
-    border-color: var(--acc-deep);
-    color: var(--gold-bright);
+    color: var(--text);
   }
   .badges li > span:last-child {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
+  .badges li b {
+    font: 500 var(--font-ui) var(--font-mono);
+  }
   .badge-icon {
     display: grid;
     flex: none;
     place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--panel-raised);
+    width: 20px;
+    height: 20px;
   }
   .badges li.on .badge-icon {
-    background: var(--raised);
+    color: var(--acct);
   }
   .clue-bar {
     display: flex;
     gap: 2px;
-    height: 8px;
-    border-radius: 3px;
-    background: var(--well);
+    height: 6px;
+    border-radius: 2px;
+    background: var(--raised);
     overflow: hidden;
   }
   .clue-bar i {
@@ -923,33 +866,8 @@
   }
   .catch-up h3 {
     margin: 0;
-    font-size: 1.05rem;
-    color: var(--heading);
-  }
-  .mix {
-    display: flex;
-    gap: 2px;
-    height: 6px;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .mix span {
-    flex-basis: 0;
-  }
-  .mix-ready,
-  .group-ready {
-    --state: var(--blue);
-  }
-  .mix-started,
-  .group-started {
-    --state: var(--gold-bright);
-  }
-  .mix-blocked,
-  .group-blocked {
-    --state: var(--warn);
-  }
-  .mix span {
-    background: var(--state);
+    font: 500 1.125rem var(--font-sans);
+    color: var(--text);
   }
   .status-groups {
     display: flex;
@@ -962,7 +880,7 @@
     margin: 0 0 2px;
     padding-bottom: 4px;
     border-bottom: 1px solid var(--line);
-    color: var(--state);
+    color: var(--text);
     font-size: var(--font-caption);
     font-weight: 600;
   }
@@ -1007,29 +925,24 @@
     gap: 3px;
   }
   .done-by span {
-    padding: 1px 4px;
-    border-radius: 3px;
-    color: var(--bg);
-    background: var(--player);
-    font-size: 0.625rem;
-    font-weight: 600;
+    color: var(--player);
+    font: 500 var(--font-caption) var(--font-mono);
   }
   .qp {
     flex: none;
     width: 3.5em;
     text-align: right;
     color: var(--muted);
-    font-size: var(--font-caption);
-    font-variant-numeric: tabular-nums;
+    font: var(--font-caption) var(--font-mono);
   }
   .show-all {
     min-height: 32px;
     padding: 0;
-    color: var(--gold-bright);
+    color: var(--acct);
     background: none;
     border: 0;
     font: inherit;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
   }
   .show-all:hover {
@@ -1042,8 +955,8 @@
     padding: 0;
   }
   .quest-main a {
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
+    font-weight: 500;
     text-underline-offset: 4px;
   }
   .show-all {

@@ -71,9 +71,6 @@
     void sources;
     return Date.now();
   });
-  let lastFetched = $derived(
-    Math.max(0, ...watched.map((p) => p.eventLog?.fetchedAt ?? 0)),
-  );
   let totals = $derived(weeklyTotals(sources, now));
   let eventCounts = $derived(
     new Map(sources.map((s) => [s.playerId, mergeActivity([s]).length])),
@@ -184,18 +181,12 @@
 <div class="page-enter activity-page">
   <PageHeading
     title="Activity"
-    subtitle="What your players did recently, from their public Adventurer's Logs."
+    subtitle={plural(profiles.length, "player")}
   >
-    {#snippet trailing()}<span class="refresh"
-        >{#if lastFetched}<span class="updated"
-            >Updated <time title={new Date(lastFetched).toLocaleString()}
-              >{relativeTime(lastFetched, now)}</time
-            ></span
-          >{/if}<Button
-          onclick={() => refresh(false)}
-          disabled={!sourceIds.length || !!refreshing || !!queued}
-          >Refresh activity</Button
-        ></span
+    {#snippet trailing()}<Button
+        onclick={() => refresh(false)}
+        disabled={!sourceIds.length || !!refreshing || !!queued}
+        >Refresh activity</Button
       >{/snippet}
   </PageHeading>
   {#if groups.length}<ChoiceStrip
@@ -213,8 +204,7 @@
       }}
     />{/if}
   {#if selectedGroup}<p class="source">
-      Roster fetched {new Date(selectedGroup.fetchedAt).toLocaleString()} · {profiles.length}/{selectedGroup
-        .members.length} member players loaded.
+      {profiles.length}/{selectedGroup.members.length} member players loaded.
       <a href="/groups">Load missing members</a>.
     </p>{/if}
   {#if !profiles.length}<p>No saved public players in this scope.</p>
@@ -259,22 +249,22 @@
       />
       <div class="side">
         {#if totals.length}<GameWindow title="Last 7 days">
-            <table class="week">
+            <table class="data-table week">
               <thead>
                 <tr>
                   <th scope="col">Player</th>
-                  <th scope="col">Levels</th>
-                  <th scope="col">Quests</th>
-                  <th scope="col">Drops</th>
+                  <th scope="col" class="num">Levels</th>
+                  <th scope="col" class="num">Quests</th>
+                  <th scope="col" class="num">Drops</th>
                 </tr>
               </thead>
               <tbody>
                 {#each totals as row (row.playerId)}
                   <tr>
                     <th scope="row">{row.name}</th>
-                    <td>{row.levels}</td>
-                    <td>{row.quests}</td>
-                    <td>{row.drops}</td>
+                    <td class="num">{row.levels}</td>
+                    <td class="num">{row.quests}</td>
+                    <td class="num">{row.drops}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -379,16 +369,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .refresh {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-  .updated {
-    font-size: var(--font-caption);
-    color: var(--muted);
-  }
   .side {
     display: grid;
     gap: 20px;
@@ -406,33 +386,14 @@
   .week {
     width: calc(100% - 32px);
     margin: 8px 16px 0;
-    border-collapse: collapse;
-    font-size: var(--font-ui);
-  }
-  .week th,
-  .week td {
-    padding: 6px 0;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .week thead th {
-    font-size: var(--font-caption);
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .week th:first-child {
-    text-align: left;
-  }
-  .week tbody tr {
-    border-top: 1px solid var(--line);
   }
   details.note summary {
     cursor: pointer;
     min-height: 36px;
     display: flex;
     align-items: center;
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
+    font-weight: 500;
   }
   details.note p {
     margin: 0;

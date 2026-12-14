@@ -18,6 +18,7 @@
   import GameArt from "./GameArt.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
   import StatusChip from "./StatusChip.svelte";
+  import GameStat from "./GameStat.svelte";
   import Button from "./Button.svelte";
   import SearchField from "./SearchField.svelte";
   import ChoiceStrip from "./ChoiceStrip.svelte";
@@ -104,7 +105,7 @@
     {@const fetched = snapshotFetchedAt(player)}
     {@const stale = isSnapshotStale(player, status)}
     <section
-      class="player-card game-surface"
+      class="player-card"
       class:selected
       aria-label={player.name}
     >
@@ -121,34 +122,29 @@
               : "sample, entered by hand"}
           </p>
         </div>
-        {#if selected}<StatusChip tone="ok" label="Selected" />{/if}
+        {#if selected}<span class="meta">Selected</span>{/if}
       </div>
-      <div class="stats">
+      <div class="stat-row">
         {#if isPublic}
-          <span class="stat"
-            ><span>Total level</span><b
-              >{number(player.statistics?.overall.level)}</b
-            ></span
-          >
-          <span class="stat"
-            ><span>Quest points</span><b
-              >{number(player.questProgress?.questPoints)}</b
-            ></span
-          >
+          <GameStat
+            label="Total level"
+            value={number(player.statistics?.overall.level)}
+          />
+          <GameStat
+            label="Quest points"
+            value={number(player.questProgress?.questPoints)}
+          />
         {:else}
-          <span class="stat"
-            ><span>Recorded</span><b
-              >{Object.keys(player.levels).length} / {SKILLS.length}</b
-            ></span
-          >
-          <span class="stat"
-            ><span>Activities</span><b>{activities(player)}</b></span
-          >
+          <GameStat
+            label="Recorded"
+            value={`${Object.keys(player.levels).length} / ${SKILLS.length}`}
+          />
+          <GameStat label="Activities" value={activities(player)} />
         {/if}
-        <span class="stat"
-          ><span>Planning</span><b>{player.mode === "f2p" ? "F2P" : "Members"}</b
-          ></span
-        >
+        <GameStat
+          label="Planning"
+          value={player.mode === "f2p" ? "F2P" : "Members"}
+        />
       </div>
       <div class="chips">
         {#if isPublic}
@@ -156,9 +152,6 @@
             {#if stale}<StatusChip
                 tone="warn"
                 label={"Hiscores from " + relativeTime(fetched)}
-              />{:else}<StatusChip
-                tone="ok"
-                label={"Updated " + relativeTime(fetched)}
               />{/if}
           {:else}<StatusChip label="No public snapshot" />{/if}
           {#if player.questImportStatus === "private-or-unavailable"}<StatusChip
@@ -322,7 +315,6 @@
     }}
   >
     <h2 id="add-player">Add a player</h2>
-    <p>Look up a public RuneScape name. No login, no API key.</p>
     <label for="add-player-name">RuneScape name</label>
     <div class="add-row">
       <input
@@ -333,10 +325,7 @@
       />
       <Button type="submit" variant="primary">Look up</Button>
     </div>
-    <p class="note">
-      Reads Hiscores, quests and recent activity. Your bank and inventory stay
-      private.
-    </p>
+    <p class="note">Public profiles only</p>
   </form>
 </div>
 
@@ -354,8 +343,8 @@
   }
   .seg {
     display: inline-flex;
-    border: 1px solid var(--edge);
-    border-radius: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
     overflow: hidden;
   }
   .seg button {
@@ -365,12 +354,12 @@
     background: transparent;
     color: var(--muted);
     font-size: var(--font-ui);
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
   }
   .seg button[aria-pressed="true"] {
-    background: var(--gold);
-    color: var(--card);
+    background: var(--raised);
+    color: var(--text);
   }
   .how-refresh {
     margin-left: auto;
@@ -392,19 +381,22 @@
   .player-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 18px;
+    gap: 32px;
     align-items: stretch;
   }
   .player-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
     gap: 12px;
   }
   .player-card.selected {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
+    border-top-color: var(--acc);
+  }
+  .chips:empty {
+    display: none;
   }
   .player-heading {
     display: flex;
@@ -417,37 +409,14 @@
   }
   h2 {
     margin: 0;
-    font: 600 18px var(--font-sans);
-    color: var(--acct);
+    font: 500 18px var(--font-sans);
+    color: var(--text);
     overflow-wrap: anywhere;
   }
   .player-heading p {
     margin: 2px 0 0;
     color: var(--muted);
     font-size: var(--font-caption);
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .stat {
-    display: flex;
-    flex-direction: column;
-    padding: 8px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    background: var(--well);
-    min-width: 0;
-  }
-  .stat span {
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
-  .stat b {
-    font: 500 18px var(--font-mono);
-    color: var(--acct);
-    white-space: nowrap;
   }
   .chips {
     display: flex;
@@ -509,13 +478,12 @@
     flex-direction: column;
     gap: 12px;
     padding: 18px;
-    border: 1px dashed var(--edge);
-    border-radius: 3px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 4px;
     background: var(--card);
   }
   .add-card h2 {
     font-size: 18px;
-    color: var(--acct);
   }
   .add-card p {
     margin: 0;
@@ -537,10 +505,10 @@
     min-width: 0;
     height: 40px;
     box-sizing: border-box;
-    border: 1px solid var(--edge);
-    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    background: var(--deep);
     color: var(--text);
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 0 12px;
     font: inherit;
   }
@@ -550,9 +518,6 @@
     }
     .player-list {
       grid-template-columns: 1fr;
-    }
-    .stat b {
-      font-size: 15px;
     }
     .player-tools :global(.player-search) {
       flex-basis: 100%;

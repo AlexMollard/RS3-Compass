@@ -193,11 +193,11 @@
 
   /** Level bands for the skill strip, lowest first; a skill takes the last band it reaches. */
   const BANDS = [
-    { from: 1, label: "Under 50", colour: "#2f3e48" },
-    { from: 50, label: "50+", colour: "#3f6f8c" },
-    { from: 70, label: "70+", colour: "#5aa0c8" },
-    { from: 90, label: "90+", colour: "#b98f3e" },
-    { from: 99, label: "99", colour: "var(--gold-bright)" },
+    { from: 1, label: "Under 50", colour: "var(--raised)" },
+    { from: 50, label: "50+", colour: "var(--faint)" },
+    { from: 70, label: "70+", colour: "var(--muted)" },
+    { from: 90, label: "90+", colour: "var(--acct)" },
+    { from: 99, label: "99", colour: "var(--acc)" },
   ];
   let titles = $derived(playerTitles(profiles));
   /** Per player id, the strip cell being hovered or tapped, as "Skill level". */
@@ -224,7 +224,7 @@
       label: "Tied at the top",
       summary: "Tied at the top in",
       skills: leads.tied,
-      colour: "#4b5f6d",
+      colour: "var(--faint)",
     },
   ]);
   let counted = $derived(segments.reduce((sum, s) => sum + s.skills.length, 0));
@@ -235,7 +235,7 @@
 </script>
 
 {#if part === "banner"}
-<GameWindow title="Head to head" trailing="Gold marks the leader">
+<GameWindow title="Head to head">
   <div class="banner" style:--players={profiles.length}>
     {#each profiles as profile, i (profile.id)}
       <section class="champ" style:--player={playerColour(i)} aria-label={profile.name}>
@@ -306,7 +306,7 @@
   </p>
 </GameWindow>
 {:else}
-<GameWindow title="Account breakdown" trailing="Gold marks the leader">
+<GameWindow title="Account breakdown">
   <div class="h2h" style:--players={profiles.length}>
     <div class="grid" role="table" aria-label="Totals compared">
       <div class="row head" role="row">
@@ -440,17 +440,14 @@
     min-width: 0;
     padding-left: 8px;
     overflow-wrap: break-word;
-    color: var(--heading);
+    color: var(--text);
     font-size: var(--font-caption);
     font-weight: 600;
-    border-left: 3px solid var(--player);
   }
-  /* One dark band of players, divided by rules rather than boxed. */
+  /* Players side by side, divided by a hairline. */
   .banner {
     display: grid;
     grid-template-columns: repeat(var(--players), minmax(0, 1fr));
-    background: var(--well);
-    border-bottom: 1px solid var(--line);
   }
   .champ {
     container-type: inline-size;
@@ -459,15 +456,13 @@
     gap: 14px;
     min-width: 0;
     padding: 16px 20px;
-    border-top: 3px solid var(--player);
   }
   .champ + .champ {
     border-left: 1px solid var(--line);
   }
   .kicker {
-    color: var(--gold-bright);
-    font-size: 0.6875rem;
-    font-weight: 600;
+    color: var(--muted);
+    font-size: var(--font-caption);
     cursor: help;
   }
   .headline {
@@ -478,17 +473,16 @@
   }
   .headline dt {
     color: var(--muted);
-    font-size: 0.6875rem;
+    font-size: var(--font-caption);
   }
   .headline dd {
     margin: 0;
     color: var(--text);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font: 500 1.25rem var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
   .headline .best dd {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .headline dd.unknown {
     font-size: var(--font-ui);
@@ -549,9 +543,9 @@
   .name {
     max-width: 100%;
     overflow-wrap: break-word;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--text);
     text-underline-offset: 4px;
   }
   .caption {
@@ -582,22 +576,22 @@
   .meter {
     height: 4px;
     max-width: 220px;
-    background: var(--well);
+    background: var(--raised);
     border-radius: 2px;
     overflow: hidden;
   }
   .meter span {
     display: block;
     height: 100%;
-    background: var(--player);
+    background: var(--faint);
     border-radius: 2px;
   }
   .cell.best .meter span {
-    background: var(--gold-bright);
+    background: var(--acc);
   }
   .group-head {
     padding: 14px 0 4px;
-    color: var(--heading);
+    color: var(--text);
     font-size: var(--font-caption);
     font-weight: 600;
   }
@@ -612,7 +606,7 @@
   }
   .strip span {
     border-radius: 1px;
-    background: var(--well);
+    background: var(--raised);
     cursor: default;
   }
   .strip span.on {
@@ -654,14 +648,12 @@
     border-radius: 2px;
   }
   .cell strong {
-    font-size: 1rem;
-    font-weight: 600;
+    font: 500 1rem var(--font-mono);
     font-variant-numeric: tabular-nums;
     color: var(--text);
   }
   .cell strong.unknown {
-    font-size: var(--font-ui);
-    font-weight: 400;
+    font: 400 var(--font-ui) var(--font-sans);
     color: var(--muted);
   }
   .note {
@@ -676,7 +668,7 @@
   }
   .cell.best strong,
   .cell.best .note {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .leads {
     display: flex;
@@ -694,7 +686,7 @@
     margin: 0;
     font-size: var(--font-ui);
     font-weight: 600;
-    color: var(--heading);
+    color: var(--text);
   }
   .bar {
     display: flex;
@@ -711,7 +703,8 @@
     opacity: 0.35;
   }
   .bar span.on {
-    box-shadow: 0 0 0 1px var(--gold-bright);
+    outline: 1px solid var(--text);
+    outline-offset: 1px;
   }
   .legend {
     display: flex;
@@ -737,7 +730,7 @@
   }
   .legend button:hover:not(:disabled),
   .legend button.on {
-    background: var(--panel-raised);
+    background: var(--raised);
     border-color: var(--line-strong);
   }
   .legend button.dim {
@@ -764,7 +757,7 @@
   }
   .detail strong {
     font-weight: 600;
-    color: var(--heading);
+    color: var(--text);
   }
   .hint {
     color: var(--muted);
