@@ -6,6 +6,20 @@ import type {
 } from "./data.ts";
 import type { LocationRecord } from "./locations.ts";
 
+const W = "https://runescape.wiki/w/";
+const checked = (...pages: string[]) => ({
+  checked: "2026-12-15",
+  sources: pages.map((page) => W + page),
+});
+// Stamps every option that doesn't carry its own sources with the skill's training guides.
+const sourced = (skill: SkillRecord, ...pages: string[]): SkillRecord => ({
+  ...skill,
+  stages: skill.stages.map((stage) => ({
+    ...stage,
+    options: stage.options.map((option) => ({ ...checked(...pages), ...option })),
+  })),
+});
+
 // Target art follows the individual rock articles, not a generic Mining icon.
 const rockArt: Record<string, string> = {
   "Copper rock": "Copper_rock.png",
@@ -81,6 +95,30 @@ const sites: Record<string, TrainingSite[]> = {
     site("Anachronia light animica rock", "Light animica rock", 3802, 4171),
     site("Anachronia dark animica rock", "Dark animica rock", 4077, 4093),
   ],
+  "corrupted-ore": [
+    site("Trahaearn district Seren stones", "Seren stone", 2221, 3301, 231),
+  ],
+  "knights-sword": [
+    {
+      label: "Squire Asrol, White Knights' Castle",
+      wiki: "Squire Asrol",
+      map: { x: 2977, y: 3342, plane: 0, mapId: 28 },
+    },
+  ],
+  // Random or instanced spots, or burial forges without a Wiki marker: no pin.
+  "adamant-burial": [],
+  "rune-burial": [],
+  "orikalkum-burial": [],
+  "necronium-burial": [],
+  "bane-burial": [],
+  "elder-rune-burial": [],
+  "primal-burial": [],
+  "corrupted-smelting": [],
+  "shooting-star": [],
+  "alaea-crablets": [],
+  "barbarian-fishing": [],
+  "croesus-front": [],
+  wobbegongs: [],
   "primal-ores": [
     site("Novite rock", "Novite rock", 3440, 3641),
     site("Bathus rock", "Bathus rock", 3473, 3665),
@@ -130,16 +168,26 @@ const sites: Record<string, TrainingSite[]> = {
     site("Menaphos port fishing spot", "Fishing spot (Menaphos)", 3212, 2625),
   ],
   "deep-sea-swarm": [site("Deep sea swarm", "Swarm", 108, 103, 704)],
-  "blue-blubber": [
+  "wendlewick-farm": [
+    site("Wendlewick fish farm", "Wendlewick fish farm", 4074, 3294),
+  ],
+  "ghostly-sole": [
+    site("Reflection Pool ghostly sole spot", "Ghostly sole spot", 1134, 1726, -1),
+  ],
+  waterfall: [
     site(
-      "Blue blubber spot",
-      "Blue blubber jellyfish (fishing spot)",
-      106,
-      150,
-      704,
+      "Waterfall tier 1 spot (93 Fishing)",
+      "Prifddinas Waterfall Fishing",
+      2274,
+      3403,
     ),
   ],
-  sailfish: [site("Sailfish spot", "Sailfish (fishing spot)", 160, 160, 704)],
+  "fishing-frenzy": [
+    {
+      ...site("Goomah, Fishing Guild", "Deep Sea Fishing", 2601, 3411),
+      access: "Talk to Goomah to reach the Deep Sea Fishing hub.",
+    },
+  ],
 };
 // Training ranges are half-open, except for the final cap.
 const recipeSupplies: Record<string, string[]> = {
@@ -301,6 +349,71 @@ export const CORE_LOCATIONS: Record<string, LocationRecord> = {
     summary: "Deep sea fishing spots and a nearby bank.",
     access: "68 Fishing and talk to Goomah in the Fishing Guild.",
   },
+  "Trahaearn district": {
+    name: "Trahaearn district",
+    wiki: "Trahaearn district",
+    image: "Prifddinas_Trahaearn_district.png",
+    members: true,
+    summary: "The Prifddinas district with the Seren stones and runite mine.",
+    access: "Complete Plague's End to enter Prifddinas.",
+  },
+  "Croesus Front": {
+    name: "Croesus Front",
+    wiki: "Croesus Front",
+    image: "Croesus_Front.png",
+    members: true,
+    summary: "A Senntisten graveyard with fishing and mining nodes.",
+    access:
+      "No requirement to enter; 88 Fishing for the colonised guards, 92 for the enriched ones.",
+  },
+  "Prifddinas Waterfall": {
+    name: "Prifddinas Waterfall",
+    wiki: "Prifddinas Waterfall Fishing",
+    image: "Prifddinas_waterfall.png",
+    members: true,
+    summary: "Three crystal urchin fishing spots at the top of a waterfall.",
+    access:
+      "Plague's End and 90 Agility, Strength and Ranged for the grapple shortcut.",
+  },
+  "Uncharted Isles": {
+    name: "Uncharted Isles",
+    wiki: "Uncharted Isles",
+    image: "Uncharted_Isles.png",
+    members: true,
+    summary: "Voyage islands in the Arc with random gathering nodes.",
+    access: "Complete Impressing the Locals to reach the Arc.",
+  },
+  "Chaos Temple (Wilderness)": {
+    name: "Chaos Temple (Wilderness)",
+    wiki: "Chaos Temple (Wilderness)",
+    image: "Chaostemple.png",
+    members: false,
+    summary: "A level 12 Wilderness temple with an altar for offering bones.",
+    access: "Turn off PvP before you go; Simon outside the walls is a banker.",
+  },
+  "Hefin Cathedral": {
+    name: "Hefin Cathedral",
+    wiki: "Hefin Cathedral",
+    image: "Hefin_Cathedral_(shop)_exterior.png",
+    members: true,
+    summary: "Prifddinas cathedral that sells cleansing crystals.",
+    access: "Complete Plague's End to enter Prifddinas.",
+  },
+  "Legends' Guild": {
+    name: "Legends' Guild",
+    wiki: "Legends' Guild",
+    image: "Legends'_Guild_exterior.png",
+    members: true,
+    summary: "The guild near the dig where The World Wakes begins.",
+  },
+  "Player-owned house": {
+    name: "Player-owned house",
+    wiki: "Player-owned house",
+    image: "Player-owned_house_(initial).png",
+    members: true,
+    summary: "Your own house, where a gilded altar can be built.",
+    access: "75 Construction to build a gilded altar.",
+  },
 };
 
 export const CORE_ITEMS: ItemReference[] = [
@@ -424,15 +537,14 @@ const runite = option(
 );
 const runeSmith = option(
   "rune-equipment",
-  "Rune equipment and burial",
+  "Rune equipment",
   "Rune bar",
   "Rune_bar.png",
   ["Artisans' Workshop"],
-  "Smelt one runite ore with one luminite per rune bar, then smith and upgrade equipment; optionally turn fully upgraded armour into burial equipment.",
-  "Keep equipment for use or sacrifice upgraded armour for extra XP; F2P can repeat this to 110, although the material demand is substantial.",
+  "Smelt one runite ore with one luminite per rune bar, then smith and upgrade equipment.",
+  "Keep the equipment. F2P can repeat this to 110, although the material demand is substantial.",
   {
-    requirements: ["50 Smithing", "Burial requires fully upgraded armour"],
-    risks: "Burial consumes the equipment and all invested bars.",
+    requirements: ["50 Smithing"],
   },
 );
 const fly = option(
@@ -441,8 +553,8 @@ const fly = option(
   "Fly fishing",
   "Raw_trout.png",
   ["Gunnarsgrunn", "Lumbridge"],
-  "Lure river fishing spots with a fly fishing rod and feathers. Salmon joins the catch at 30 Fishing.",
-  "Drop fish for more continuous XP or bank and cook them for supplies; viable all the way to 99 in F2P.",
+  "Use the lure option on river fishing spots with a fly fishing rod and feathers. Salmon joins the catch at 30 Fishing. Drop the fish; dropping from the action bar doesn't interrupt fishing.",
+  "The Wiki's F2P pick from 20 to 99: 17,000 XP an hour at 20, 57,000 at 69 and up to 67,000 at 99. Members can add Crystallise and Light Form from 70 for up to 118,000.",
   {
     supplies: ["Fly fishing rod", "Feathers"],
     requirements: ["20 Fishing; salmon at 30"],
@@ -450,15 +562,15 @@ const fly = option(
 );
 const sea = option(
   "tuna-swordfish",
-  "Tuna and swordfish",
+  "Tuna, lobster and swordfish",
   "Raw swordfish",
   "Raw_swordfish.png",
   ["Musa Point"],
-  "Harpoon raw tuna and, from 50 Fishing, raw swordfish; both remain in the catch. Use Stiles to note fish or make bank trips.",
-  "Keep the mixed catch for food; swordfish cannot be selected separately.",
+  "Fish the Musa Point dock with a harpoon for tuna and swordfish, or a lobster pot for lobsters. Stiles notes fish for bank notes.",
+  "The F2P guide's way to train without feathers, saved for Fletching. Slower than fly fishing, and the Wiki doesn't rank it.",
   {
-    supplies: ["Harpoon"],
-    requirements: ["35 Fishing for tuna; 50 for swordfish"],
+    supplies: ["Harpoon", "Lobster pot"],
+    requirements: ["35 Fishing for tuna; 40 for lobster; 50 for swordfish"],
     risks: "Karamja banking and boat travel take time and coins.",
   },
 );
@@ -469,7 +581,7 @@ const menaphos = option(
   "Raw_desert_sole.png",
   ["Menaphos Port district"],
   "Catch desert sole, then catfish and beltfish as your level rises, and bank nearby.",
-  "Bank food while earning Menaphos reputation; an alternative to discarding river fish.",
+  "An AFK alternative: 20,000 to 30,000 XP an hour in the 45 to 70 range, up to 85,000 at 99. You also get food and Menaphos reputation. The Wiki lists it from 72.",
   {
     members: true,
     requirements: [
@@ -480,8 +592,348 @@ const menaphos = option(
   },
 );
 
-export const CORE_SKILLS: SkillRecord[] = [
+const SMITHING_GUIDES = [
+  "Pay-to-play_Smithing_training",
+  "Free-to-play_Smithing_training",
+  "Ironman_Mode/Guide/Smithing",
+];
+const knightsSword = option(
+  "knights-sword",
+  "The Knight's Sword",
+  "The Knight's Sword",
+  "The_Knight's_Sword.png",
+  ["Falador"],
+  "Finish the quest for a Smithing lamp worth 12,725 XP, which takes you from level 1 to 29. Then smith steel items up to 30.",
+  "A free quest that skips bronze and iron. The Wiki recommends it to every smither.",
   {
+    requirements: [
+      "10 Mining",
+      "10 Cooking for the redberry pie",
+      "10 Smithing to smelt the two iron bars yourself; the F2P guide says only Ironman accounts need this",
+    ],
+    risks: "Ice warriors and ice giants attack in the dungeon where you mine the blurite.",
+    ...checked(
+      "Free-to-play_Smithing_training",
+      "Pay-to-play_Smithing_training",
+      "The_Knight's_Sword",
+      "Ironman_Mode/Guide/Smithing",
+    ),
+  },
+);
+// Bars in a fully upgraded set: 12 at standard quality, doubled for every upgrade.
+const burial = (
+  id: string,
+  tier: string,
+  level: number,
+  bar: string,
+  bars: number,
+  note: string,
+  members = false,
+) =>
+  option(
+    id,
+    `${tier} burial sets`,
+    "Burial equipment",
+    `${bar}.png`,
+    ["Artisans' Workshop"],
+    `Make ${tier.toLowerCase()} armour, upgrade each piece to its maximum, then turn the set into burial equipment at the burial forge and anvil in the east half of the Artisans' Workshop. A fully upgraded set takes ${bars} bars.${note}`,
+    "The fastest Smithing XP in the game: it gives 50% more XP per bar than forging and upgrading, and a full set gives 5% more again. It destroys the armour and is the most expensive method.",
+    {
+      ...(members ? { members: true } : {}),
+      locationNote:
+        "The burial forge and anvil are in the east half of the Artisans' Workshop.",
+      requirements: [`${level} Smithing`],
+      risks: "Burial destroys the armour and every bar in it.",
+      supplies: ["Fully upgraded armour pieces"],
+      ...checked(
+        "Pay-to-play_Smithing_training",
+        "Free-to-play_Smithing_training",
+        "Burial_equipment",
+        "Ironman_Mode/Guide/Smithing",
+      ),
+    },
+  );
+const adamantBurial = burial("adamant-burial", "Adamant", 40, "Adamant_bar", 48, "");
+const runeBurial = burial("rune-burial", "Rune", 50, "Rune_bar", 96, "");
+const orikalkumBurial = burial(
+  "orikalkum-burial",
+  "Orikalkum",
+  60,
+  "Orikalkum_bar",
+  96,
+  " The Ironman guide skips orikalkum: the ores take about twice as long to mine as runite for less XP an hour.",
+  true,
+);
+const necroniumBurial = burial("necronium-burial", "Necronium", 70, "Necronium_bar", 192, "", true);
+const baneBurial = burial("bane-burial", "Bane", 80, "Bane_bar", 192, "", true);
+const elderBurial = burial("elder-rune-burial", "Elder rune", 90, "Elder_rune_bar", 384, "", true);
+const primalBurial = burial(
+  "primal-burial",
+  "Primal",
+  100,
+  "Primal_bar",
+  384,
+  " The Wiki puts a primal set at 282,240 XP, the best rate. The Ironman guide says primal can be slower than elder rune once mining time counts.",
+  true,
+);
+const corruptedSmelting = option(
+  "corrupted-smelting",
+  "Corrupted ore",
+  "Corrupted ore",
+  "Corrupted_ore_detail.png",
+  ["Trahaearn district"],
+  "Smelt the corrupted ore you mined in Prifddinas; each ore gives 160 XP, or 192 with the Voice of Seren in the Trahaearn district. Superheat Form speeds it up.",
+  "Slow but AFK. The Ironman guide says it has been nerfed and is about half as efficient as bane or elder rune once mining time counts, so use ore you got elsewhere.",
+  {
+    members: true,
+    locationNote: "Any furnace works.",
+    requirements: ["89 Smithing", "Plague's End"],
+    ...checked("Pay-to-play_Smithing_training", "Ironman_Mode/Guide/Smithing"),
+  },
+);
+
+const MINING_GUIDES = [
+  "Pay-to-play_Mining_training",
+  "Free-to-play_Mining_training",
+  "Ironman_Mode/Guide/Mining",
+];
+const banite = option(
+  "banite",
+  "Banite ore",
+  "Banite ore",
+  "Banite_ore.png",
+  ["Pirates' Hideout mine", "Arctic (azure) habitat mine"],
+  "Mine banite at the Pirates' Hideout mine in the Wilderness, where a forge and anvil sit beside the rocks, or at the Arctic habitat and note or carry the ore to a bank.",
+  "About 105,000 XP an hour. The Wiki calls the Pirates' Hideout mine the most convenient site: no requirements and no banking trip.",
+  {
+    members: true,
+    requirements: ["80 Mining"],
+    risks:
+      "The Pirates' Hideout mine is in level 54 Wilderness. The Arctic habitat is far from a metal bank.",
+  },
+);
+const animica = option(
+  "animica",
+  "Light and dark animica",
+  "Light animica",
+  "Light_animica_detail.png",
+  ["Anachronia south-west mine", "Anachronia Swamp mine"],
+  "Mine both animica types and save rune bars to smelt elder rune.",
+  "About 100,000 XP an hour at 90, rising to about 160,000 at 99. Feeds elder rune upgrades and late-game Smithing.",
+  {
+    members: true,
+    requirements: ["90 Mining", "90 Smithing for elder rune bars"],
+  },
+);
+const primalOres = option(
+  "primal-ores",
+  "Surface primal ores",
+  "Primal bar",
+  "Promethium_ore.png",
+  ["Promethium Mine"],
+  "Mine promethium on the peninsula and the other nine surface primal ores around Daemonheim; one of each yields five primal bars. The Wiki suggests starting at 103 Mining for the double ore chance.",
+  "From 105 Mining the Wiki puts it at 250,000 XP an hour or more. Supplies primal equipment and the 100-tier pickaxe; unlike rune this is members-only.",
+  {
+    members: true,
+    requirements: ["100 Mining"],
+    risks: "The ten ores are spread across multiple mines.",
+  },
+);
+const shootingStar = option(
+  "shooting-star",
+  "Shooting Star",
+  "Shooting Star",
+  "Crashed_star_(size_4).png",
+  ["Wizards' Tower"],
+  "Find a crashed star with a telescope, mine it down and talk to the star sprite. You need Mining level 10 times the star's size; free worlds only get sizes 1 to 5.",
+  "The Wiki's F2P guide puts it at about 117,000 XP an hour from 50 Mining, the best F2P method; the Ironman guide says it can take you to 99. Stamina doesn't drain and there is no daily limit.",
+  {
+    locationNote:
+      "Stars land at random; check a telescope in the Wizards' Tower, the Varrock Palace library or the Observatory.",
+    requirements: ["10 Mining per star size; a size 5 star needs 50 Mining"],
+    supplies: ["A strong mining urn is optional"],
+    ...checked("Free-to-play_Mining_training", "Shooting_Star"),
+  },
+);
+const corruptedOre = option(
+  "corrupted-ore",
+  "Corrupted ore",
+  "Corrupted ore",
+  "Corrupted_ore_detail.png",
+  ["Trahaearn district"],
+  "Mine the Seren stones in the Trahaearn district of Prifddinas. The ore stacks and uses no stamina, so you can mine it AFK.",
+  "About 150,000 XP an hour from 89 Mining, up to 270,000 at 110 with boosts, and it is the Wiki's pick for 89 to 97. The ore is untradeable; you can smelt it for Smithing XP.",
+  {
+    members: true,
+    requirements: ["89 Mining", "Plague's End"],
+    ...checked("Pay-to-play_Mining_training", "Corrupted_ore"),
+  },
+);
+const alaea = option(
+  "alaea-crablets",
+  "Alaea crablets",
+  "Alaea crablet",
+  "Alaea_crablet.png",
+  ["Uncharted Isles"],
+  "Voyage to an Uncharted Isle in the Arc and mine the alaea crablets. Claim the island with a flag so you can return. Each colony gives about 35 minutes of mining a day.",
+  "The Wiki's pick from 97 Mining at about 190,000 to 207,000 XP an hour. The salt it drops pays for the supplies on later voyages.",
+  {
+    members: true,
+    locationNote:
+      "The islands are random; claim one that has crablet colonies and return to it.",
+    requirements: [
+      "97 Mining",
+      "Impressing the Locals",
+      "Flag Fall is recommended to claim an island",
+    ],
+    ...checked("Pay-to-play_Mining_training", "Alaea_crablet"),
+  },
+);
+const wendlewickFarm = option(
+  "wendlewick-farm",
+  "Wendlewick fish farm",
+  "Wendlewick fish farm",
+  "Wendlewick_fish_farm.png",
+  ["Wendlewick"],
+  "Stock and feed up to four pools, clear the algae with clams, then catch the lobsters, swordfish, sharks and giant crayfish the pools produce.",
+  "The Wiki's pick from 45: about 60,000 XP an hour at 45, 90,000 at 55 and up to 250,000 at 84, with plenty of food. The Ironman guide calls it the best method for ironmen.",
+  {
+    members: true,
+    requirements: [
+      "45 Fishing, not boostable",
+      "25 Farming",
+      "Trader Woes, which needs Visions of Havenhythe",
+      "Net repairs for the other pools: swordfish pool 55 Fishing and 50 Construction, shark pool 79 and 70, giant crayfish pool 84 and 80",
+    ],
+    supplies: ["Lobster pot", "Harpoon", "Raw fish to stock the pools"],
+    ...checked("Pay-to-play_Fishing_training", "Wendlewick_fish_farm", "Ironman_Mode/Guide/Fishing"),
+  },
+);
+const barbarianFishing = option(
+  "barbarian-fishing",
+  "Barbarian fishing",
+  "Barbarian Fishing",
+  "Leaping_sturgeon_detail.png",
+  ["Baxtorian Falls"],
+  "Catch leaping trout, salmon and sturgeon with a heavy fishing rod in the lake by Otto Godblessed's hut at the top of Baxtorian Falls.",
+  "Fly fishing and barbarian fishing give similar XP between 58 and 70; from 70 it gives about 63,000 XP an hour plus Strength and Agility XP.",
+  {
+    members: true,
+    locationNote:
+      "The lake near Otto Godblessed's hut at the top of Baxtorian Falls.",
+    requirements: [
+      "58 Fishing for leaping trout and salmon; 70 for sturgeon",
+      "30 Strength and 30 Agility (45 of each for all three fish)",
+      "The part of Barbarian Training that unlocks the heavy fishing rod",
+    ],
+    supplies: ["Heavy fishing rod", "Feathers or fishing bait"],
+    ...checked("Pay-to-play_Fishing_training", "Barbarian_Fishing"),
+  },
+);
+const ghostlySole = option(
+  "ghostly-sole",
+  "Ghostly sole",
+  "Raw ghostly sole",
+  "Raw_ghostly_sole.png",
+  ["City of Um"],
+  "Fish the ghostly sole spot at the Reflection Pool in the City of Um. It never moves, so you can stay AFK with signs of the porter or a fury shark outfit.",
+  "The longest AFK method: up to 100,000 XP an hour at 99 Fishing.",
+  {
+    members: true,
+    requirements: ["66 Fishing", "Necromancy!"],
+    supplies: ["Fishing rod", "Fishing bait"],
+    ...checked("Pay-to-play_Fishing_training", "Ghostly_sole_spot", "Ironman_Mode/Guide/Fishing"),
+  },
+);
+const croesusFront = option(
+  "croesus-front",
+  "Croesus Front",
+  "Croesus Front",
+  "Croesus_Front.png",
+  ["Croesus Front"],
+  "Fish the colonised guards in the pond on the south side of the front. Enriched nodes need 92 Fishing.",
+  "120,000 to 200,000 XP an hour at 99 with boosts, but it gives no food. The Wiki suggests a full shark outfit to consume the algae.",
+  {
+    members: true,
+    locationNote:
+      "The Senntisten pond on the south side of the front; enter through the cathedral's eastern door.",
+    requirements: ["88 Fishing for the plain nodes; 92 for the enriched ones"],
+    ...checked("Pay-to-play_Fishing_training", "Croesus_Front"),
+  },
+);
+const waterfall = option(
+  "waterfall",
+  "Prifddinas Waterfall Fishing",
+  "Prifddinas Waterfall Fishing",
+  "Large_crystal_urchin_detail.png",
+  ["Prifddinas Waterfall"],
+  "Grapple up the waterfall and fish crystal urchins. The tier 1 spot takes 93 Fishing, tier 2 takes 95 and tier 3 takes 97.",
+  "About 130,000 XP an hour at 99. At 93 the Ironman guide says to stay until you can buy the crystal fishing rod with 3,000 urchin points.",
+  {
+    members: true,
+    requirements: [
+      "93 Fishing",
+      "Plague's End",
+      "90 Agility, 90 Strength and 90 Ranged for the grapple shortcut",
+    ],
+    supplies: ["Mithril grapple and a crossbow, or an enhanced grappling hook"],
+    ...checked("Pay-to-play_Fishing_training", "Prifddinas_Waterfall_Fishing", "Ironman_Mode/Guide/Fishing"),
+  },
+);
+const frenzy = option(
+  "fishing-frenzy",
+  "Fishing Frenzy",
+  "Fishing Frenzy",
+  "Fish_(Fishing_frenzy).png",
+  ["Deep Sea Fishing hub"],
+  "Click the fast-moving fish spots at the Deep Sea Fishing hub to build a streak. Stay on the spots and skip the random events or you lose it.",
+  "The fastest Fishing XP: over 285,000 an hour at 99, with up to 20% more from the streak. It gives no fish, and it is very active.",
+  {
+    members: true,
+    requirements: ["94 Fishing", "Talk to Goomah in the Fishing Guild"],
+    supplies: ["Fishing rod; a crystal rod catches faster"],
+    ...checked("Pay-to-play_Fishing_training", "Fishing_Frenzy", "Ironman_Mode/Guide/Fishing"),
+  },
+);
+const swarm = option(
+  "deep-sea-swarm",
+  "Deep sea swarm",
+  "Swarm",
+  "Swarm.png",
+  ["Deep Sea Fishing hub"],
+  "Net the swarm at the Deep Sea Fishing hub. It never moves, though your net sometimes snags and you click it again.",
+  "Fully AFK for up to 130,000 XP an hour at 99. It also gives high-tier food such as sailfish.",
+  {
+    members: true,
+    requirements: ["68 Fishing", "Talk to Goomah in the Fishing Guild"],
+    supplies: ["Big fishing net"],
+    ...checked("Ironman_Mode/Guide/Fishing", "Swarm"),
+  },
+);
+const wobbegong = option(
+  "wobbegongs",
+  "Wobbegongs",
+  "Raw wobbegong",
+  "Raw_wobbegong.png",
+  ["Uncharted Isles"],
+  "Find an Uncharted Isle with wobbegong spots, claim it with a flag and fish them. A spot gives about 100 fish a day.",
+  "About 137,000 XP an hour at 99. A spot takes around 30 minutes and gives about 68,500 XP. Cook them at 96 Cooking for wobbegong oil.",
+  {
+    members: true,
+    locationNote:
+      "The islands are random; claim one that has wobbegong spots and return to it.",
+    requirements: [
+      "96 Fishing",
+      "Impressing the Locals",
+      "Flag Fall to claim an island",
+    ],
+    supplies: ["Fishing rod"],
+    ...checked("Pay-to-play_Fishing_training", "Raw_wobbegong", "Ironman_Mode/Guide/Fishing"),
+  },
+);
+
+export const CORE_SKILLS: SkillRecord[] = [
+  sourced({
     name: "Mining",
     category: "Gathering",
     icon: "Mining.png",
@@ -492,7 +944,7 @@ export const CORE_SKILLS: SkillRecord[] = [
     trainingWiki: "Free-to-play Mining training",
     wiki: "Mining",
     membersNote:
-      "Both modes can reach 110; higher-tier ores after runite are members-only. Upgrade pickaxes and ore boxes only when obtained; refresh stamina and follow rockertunities.",
+      "Both modes can reach 110: F2P mines runite and Shooting Stars; ores after runite are members-only. Upgrade pickaxes and ore boxes only when obtained; refresh stamina and follow rockertunities.",
     stages: [
       stage(
         1,
@@ -605,29 +1057,30 @@ export const CORE_SKILLS: SkillRecord[] = [
         ],
         miningKit,
       ),
-      stage(50, 60, "Runite ore", [runite], miningKit),
+      stage(50, 60, "Runite ore", [runite, shootingStar], miningKit),
       stage(
         60,
         70,
         "Orichalcite and drakolith",
         [
-          runite,
           option(
             "orikalkum-ores",
             "Orichalcite and drakolith",
             "Orichalcite ore",
             "Orichalcite_ore_detail.png",
             ["Mining Guild"],
-            "Mine orichalcite in the guild and drakolith in its resource dungeon.",
-            "Save both for orikalkum bars and the next pickaxe tier.",
+            "Mine orichalcite in the Mining Guild and drakolith in the guild's resource dungeon; the Wiki lists other drakolith mines too.",
+            "About 70,000 XP an hour. The Ironman guide says orikalkum bars give poor Smithing XP for the mining time, so mine only enough for a pickaxe, ore box and hatchet and keep mining runite.",
             {
               members: true,
               requirements: [
                 "60 Mining",
-                "45 Dungeoneering for the drakolith resource dungeon",
+                "45 Dungeoneering for the Mining Guild resource dungeon's drakolith",
               ],
             },
           ),
+          runite,
+          shootingStar,
         ],
         miningKit,
       ),
@@ -636,15 +1089,14 @@ export const CORE_SKILLS: SkillRecord[] = [
         80,
         "Necrite and phasmatite",
         [
-          runite,
           option(
             "necronium-ores",
             "Necrite and phasmatite",
             "Necrite ore",
             "Necrite_ore_detail.png",
             ["Uzer mine", "Port Phasmatys south mine"],
-            "Gather both ores at their respective mines for necronium bars.",
-            "Supplies level-70 smithing materials rather than repeating rune.",
+            "Gather both ores at their respective mines for necronium bars. The Ironman guide keeps mining runite until 75 so necrite and phasmatite can crit, then switches.",
+            "About 90,000 XP an hour, more than runite.",
             {
               members: true,
               requirements: ["70 Mining"],
@@ -652,80 +1104,42 @@ export const CORE_SKILLS: SkillRecord[] = [
                 "Desert travel needs preparation; check the route to Morytania.",
             },
           ),
+          runite,
+          shootingStar,
         ],
         miningKit,
       ),
       stage(
         80,
-        90,
+        89,
         "Banite",
-        [
-          runite,
-          option(
-            "banite",
-            "Banite ore",
-            "Banite ore",
-            "Banite_ore.png",
-            ["Arctic (azure) habitat mine"],
-            "Mine banite at the Arctic habitat and carry or note the ore for banking.",
-            "Gather bane materials without deep Wilderness travel or quest prerequisites.",
-            {
-              members: true,
-              requirements: ["80 Mining"],
-              risks: "The mine is far from a metal bank.",
-            },
-          ),
-        ],
+        [banite, runite, shootingStar],
         miningKit,
       ),
       stage(
-        90,
+        89,
+        97,
+        "Corrupted ore and animica",
+        [corruptedOre, animica, runite, shootingStar],
+        miningKit,
+      ),
+      stage(
+        97,
         100,
-        "Animica and elder rune",
-        [
-          runite,
-          option(
-            "animica",
-            "Light and dark animica",
-            "Light animica",
-            "Light_animica_detail.png",
-            ["Anachronia south-west mine", "Anachronia Swamp mine"],
-            "Mine both animica types and save rune bars to smelt elder rune.",
-            "Feeds elder rune upgrades and late-game Smithing.",
-            {
-              members: true,
-              requirements: ["90 Mining", "90 Smithing for elder rune bars"],
-            },
-          ),
-        ],
+        "Alaea crablets",
+        [alaea, corruptedOre, animica, runite, shootingStar],
         miningKit,
       ),
       stage(
         100,
         110,
         "Primal ores",
-        [
-          runite,
-          option(
-            "primal-ores",
-            "Surface primal ores",
-            "Primal bar",
-            "Promethium_ore.png",
-            ["Promethium Mine"],
-            "Mine promethium on the peninsula and the other nine surface primal ores around Daemonheim; one of each yields five primal bars.",
-            "Supplies primal equipment and the 100-tier pickaxe; unlike rune this is members-only.",
-            {
-              members: true,
-              requirements: ["100 Mining"],
-              risks: "The ten ores are spread across multiple mines.",
-            },
-          ),
-        ],
+        [primalOres, alaea, corruptedOre, runite, shootingStar],
         miningKit,
       ),
     ],
-  },
-  {
+  }, ...MINING_GUIDES),
+  sourced({
     name: "Smithing",
     category: "Artisan",
     icon: "Smithing.png",
@@ -743,6 +1157,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         10,
         "Bronze foundations",
         [
+          knightsSword,
           option(
             "bronze",
             "Bronze equipment",
@@ -760,6 +1175,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         20,
         "Iron equipment",
         [
+          knightsSword,
           option(
             "iron-equipment",
             "Iron equipment",
@@ -767,13 +1183,8 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Iron_bar.png",
             ["Artisans' Workshop"],
             "Smelt two iron ore per iron bar, forge and upgrade equipment, and make an iron ore box.",
-            "Keep useful upgrades and prepare two iron bars for The Knight's Sword.",
-            {
-              requirements: [
-                "10 Smithing",
-                "The Knight's Sword requires 10 Mining; its icy dungeon contains aggressive monsters",
-              ],
-            },
+            "Keep useful upgrades. It doesn't matter which item you make for XP, so pick the one that needs the fewest clicks.",
+            { requirements: ["10 Smithing"] },
           ),
         ],
         smithKit,
@@ -783,6 +1194,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         30,
         "Steel supply",
         [
+          knightsSword,
           option(
             "steel",
             "Steel equipment",
@@ -817,31 +1229,29 @@ export const CORE_SKILLS: SkillRecord[] = [
       stage(
         40,
         50,
-        "Adamant equipment",
+        "Adamant equipment and burial",
         [
+          adamantBurial,
           option(
             "adamant-equipment",
-            "Adamant equipment and burial",
+            "Adamant equipment",
             "Adamant bar",
             "Adamant_bar.png",
             ["Artisans' Workshop"],
-            "Smelt one adamantite ore and one luminite per adamant bar; forge and upgrade armour, or bury fully upgraded pieces at the workshop.",
-            "Keep gear and an adamant ore box, or sacrifice armour for more Smithing XP.",
-            {
-              requirements: ["40 Smithing"],
-              risks: "Burial consumes the upgraded equipment.",
-            },
+            "Smelt one adamantite ore and one luminite per adamant bar; forge and upgrade armour.",
+            "Keep the gear and make an adamant ore box. Forging from bars is generally profitable and takes much longer than burial.",
+            { requirements: ["40 Smithing"] },
           ),
         ],
         smithKit,
       ),
-      stage(50, 60, "Rune equipment", [runeSmith], smithKit),
+      stage(50, 60, "Rune equipment and burial", [runeBurial, runeSmith], smithKit),
       stage(
         60,
         70,
-        "Orikalkum",
+        "Orikalkum or rune",
         [
-          runeSmith,
+          orikalkumBurial,
           option(
             "orikalkum",
             "Orikalkum equipment",
@@ -849,13 +1259,14 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Orikalkum_bar.png",
             ["Artisans' Workshop"],
             "Smelt one orichalcite ore and one drakolith per bar, then forge and upgrade equipment.",
-            "Make a better pickaxe and armour, or use fully upgraded armour for burial.",
+            "Make a better pickaxe and armour. The Ironman guide only makes enough for a pickaxe, ore box and hatchet and keeps making rune.",
             {
               members: true,
               requirements: ["60 Smithing", "60 Mining for both ores"],
-              risks: "Burial destroys the armour.",
             },
           ),
+          runeBurial,
+          runeSmith,
         ],
         smithKit,
       ),
@@ -864,7 +1275,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         80,
         "Necronium",
         [
-          runeSmith,
+          necroniumBurial,
           option(
             "necronium",
             "Necronium equipment",
@@ -872,12 +1283,14 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Necronium_bar.png",
             ["Artisans' Workshop"],
             "Smelt one necrite ore and one phasmatite per bar, then forge and upgrade necronium equipment.",
-            "Make your next pickaxe and armour or spend fully upgraded pieces on burial XP.",
+            "Make your next pickaxe and armour.",
             {
               members: true,
               requirements: ["70 Smithing", "70 Mining for both ores"],
             },
           ),
+          runeBurial,
+          runeSmith,
         ],
         smithKit,
       ),
@@ -886,7 +1299,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         90,
         "Bane",
         [
-          runeSmith,
+          baneBurial,
           option(
             "bane",
             "Bane equipment",
@@ -894,12 +1307,15 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Bane_bar.png",
             ["Artisans' Workshop"],
             "Smelt two banite ore per bane bar and forge bane equipment, upgrading it with additional bars.",
-            "Progress your equipment and pickaxe; burial trades upgraded armour for XP.",
+            "Progress your equipment and pickaxe.",
             {
               members: true,
               requirements: ["80 Smithing", "80 Mining for banite"],
             },
           ),
+          corruptedSmelting,
+          runeBurial,
+          runeSmith,
         ],
         smithKit,
       ),
@@ -908,7 +1324,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         100,
         "Elder rune",
         [
-          runeSmith,
+          elderBurial,
           option(
             "elder-rune",
             "Elder rune equipment",
@@ -916,12 +1332,15 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Elder_rune_bar.png",
             ["Artisans' Workshop"],
             "Combine one light animica, one dark animica and one rune bar per elder rune bar; forge and upgrade equipment.",
-            "Create late-game gear and a stronger pickaxe; burial consumes the upgraded armour.",
+            "Create late-game gear and a stronger pickaxe.",
             {
               members: true,
               requirements: ["90 Smithing", "90 Mining for animica"],
             },
           ),
+          corruptedSmelting,
+          runeBurial,
+          runeSmith,
         ],
         smithKit,
       ),
@@ -930,7 +1349,7 @@ export const CORE_SKILLS: SkillRecord[] = [
         110,
         "Primal equipment",
         [
-          runeSmith,
+          primalBurial,
           option(
             "primal",
             "Primal equipment",
@@ -938,7 +1357,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Primal_bar.png",
             ["Artisans' Workshop"],
             "Smelt one each of all ten surface primal ores into five primal bars, then forge and upgrade primal equipment.",
-            "The level-100 metal supplies a primal pickaxe and high-tier gear; burial trades gear for XP.",
+            "The level-100 metal supplies a primal pickaxe and high-tier gear.",
             {
               members: true,
               requirements: [
@@ -947,12 +1366,15 @@ export const CORE_SKILLS: SkillRecord[] = [
               ],
             },
           ),
+          elderBurial,
+          runeBurial,
+          runeSmith,
         ],
         smithKit,
       ),
     ],
-  },
-  {
+  }, ...SMITHING_GUIDES),
+  sourced({
     name: "Fishing",
     category: "Gathering",
     icon: "Fishing.png",
@@ -963,7 +1385,7 @@ export const CORE_SKILLS: SkillRecord[] = [
     trainingWiki: "Free-to-play Fishing training",
     wiki: "Fishing",
     membersNote:
-      "F2P fly fishing remains viable to 99. Members can choose Menaphos food or bankable deep-sea catches after their unlocks.",
+      "F2P fly fishing goes from 20 to 99. Members move to the Wendlewick fish farm at 45 and to ghostly sole, the swarm, the waterfall, Fishing Frenzy and wobbegongs later.",
     stages: [
       stage(
         1,
@@ -976,107 +1398,56 @@ export const CORE_SKILLS: SkillRecord[] = [
             "Raw crayfish",
             "Raw_crayfish.png",
             ["Lumbridge"],
-            "Use a crayfish cage at Lumbridge's crayfish spots, then cook and bank the catch.",
-            "Build an early food reserve while training.",
+            "Use a crayfish cage at the crayfish spots east of Lumbridge Church, or on the north shore of the Taverley lake. It needs no bait.",
+            "The Wiki's pick for 1 to 20: about 11,500 XP an hour, around 23 minutes in all. Crayfish are the first food you can catch and cook.",
             { supplies: ["Crayfish cage"] },
           ),
-          option(
-            "shrimps",
-            "Shrimps and anchovies",
-            "Raw shrimps",
-            "Raw_shrimps.png",
-            ["Draynor Village"],
-            "Net raw shrimps; raw anchovies join the catch at level 15.",
-            "Bank and cook the mixed catch near Draynor.",
-            { supplies: ["Small fishing net"] },
-          ),
         ],
         fishKit,
       ),
-      stage(20, 35, "Fly-fishing loop", [fly], fishKit),
-      stage(35, 52, "River XP or sea food", [fly, sea], fishKit),
+      stage(20, 45, "Fly fishing", [fly, sea], fishKit),
       stage(
-        52,
-        68,
-        "Bank food or train quickly",
-        [fly, sea, menaphos],
+        45,
+        66,
+        "Wendlewick fish farm",
+        [wendlewickFarm, menaphos, barbarianFishing, fly, sea],
         fishKit,
       ),
       stage(
-        68,
-        91,
-        "Deep sea alternatives",
-        [
-          fly,
-          sea,
-          menaphos,
-          option(
-            "deep-sea-swarm",
-            "Deep sea swarm",
-            "Swarm",
-            "Swarm.png",
-            ["Deep Sea Fishing hub"],
-            "Net the swarm and bank the mixed catch at the hub.",
-            "A convenient banked-food alternative; fish depend on your Fishing level.",
-            {
-              members: true,
-              requirements: ["68 Fishing to enter the hub"],
-              supplies: ["Big fishing net"],
-            },
-          ),
-        ],
+        66,
+        88,
+        "Ghostly sole and the swarm",
+        [wendlewickFarm, ghostlySole, swarm, menaphos, barbarianFishing, fly, sea],
         fishKit,
       ),
       stage(
-        91,
-        97,
-        "Blue blubber or river fishing",
-        [
-          fly,
-          sea,
-          menaphos,
-          option(
-            "blue-blubber",
-            "Blue blubber jellyfish",
-            "Raw blue blubber jellyfish",
-            "Raw_blue_blubber_jellyfish.png",
-            ["Deep Sea Fishing hub"],
-            "Catch blue blubber jellyfish at the deep sea hub and bank them.",
-            "Bank useful multi-bite combat food rather than maximizing river XP.",
-            {
-              members: true,
-              requirements: ["91 Fishing", "68 Fishing for the hub"],
-              supplies: ["Fishing rod"],
-            },
-          ),
-        ],
+        88,
+        93,
+        "Croesus Front",
+        [croesusFront, wendlewickFarm, ghostlySole, swarm, menaphos, fly, sea],
         fishKit,
       ),
       stage(
-        97,
+        93,
+        94,
+        "Prifddinas Waterfall",
+        [waterfall, croesusFront, wendlewickFarm, ghostlySole, swarm, menaphos, fly],
+        fishKit,
+      ),
+      stage(
+        94,
+        96,
+        "Fishing Frenzy",
+        [frenzy, waterfall, croesusFront, wendlewickFarm, ghostlySole, swarm, fly],
+        fishKit,
+      ),
+      stage(
+        96,
         99,
-        "Sailfish or river fishing",
-        [
-          fly,
-          sea,
-          menaphos,
-          option(
-            "sailfish",
-            "Sailfish",
-            "Raw sailfish",
-            "Raw_sailfish.png",
-            ["Deep Sea Fishing hub"],
-            "Catch sailfish at the deep sea hub and bank them.",
-            "Build a high-healing food supply; banking is slower than dropping catches.",
-            {
-              members: true,
-              requirements: ["97 Fishing", "68 Fishing for the hub"],
-              supplies: ["Fishing rod"],
-            },
-          ),
-        ],
+        "Fishing Frenzy or wobbegongs",
+        [frenzy, wobbegong, waterfall, croesusFront, wendlewickFarm, ghostlySole, swarm, fly],
         fishKit,
       ),
     ],
-  },
+  }, "Pay-to-play_Fishing_training", "Free-to-play_Fishing_training", "Ironman_Mode/Guide/Fishing"),
 ];
