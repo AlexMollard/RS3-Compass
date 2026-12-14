@@ -53,34 +53,44 @@
     const of = (names: GearRowName[]) =>
       gear.rows.filter((row) => names.includes(row.row));
     return [
-      { label: "Two-handed", rows: of(["2h"]) },
+      // The 2h row's slot already says "Two-handed", so its group needs no label.
+      { label: "", rows: of(["2h"]) },
       { label: "Or dual wield", rows: of(["main hand", "off hand"]) },
       { label: "Armour", rows: of(["head", "body", "legs", "hands", "feet"]) },
       { label: "", rows: of(["tool"]) },
     ].filter((group) => group.rows.length);
   });
+  // A set's pieces share one route; print it once, on the first row.
+  const repeatedNote = $derived(
+    new Set(
+      gear.rows
+        .filter((row, i) => i > 0 && row.best && row.best.route.note === gear.rows[i - 1].best?.route.note)
+        .map((row) => row.row),
+    ),
+  );
   const questTitle = (id: string) =>
     QUESTS.find((quest) => quest.id === id)?.name ?? id;
 </script>
 
 {#snippet gaps(label: string, levels: LevelGap[], quests: string[])}
   {#if levels.length || quests.length}<p class="gaps">
-      <span class="gap-label">{label}</span>
-      {#each levels as gap (gap.skill)}<span
+      {label}:
+      {#each levels as gap, i (gap.skill)}{#if i}{", "}{/if}<span
           class="gap"
           class:unknown={gap.recorded === undefined}
           title={gap.recorded === undefined
             ? `${gap.skill} not recorded`
             : `Recorded ${gap.recorded}`}>{gap.skill} {gap.level}</span
-        >{/each}
-      {#each quests as quest (quest)}<span class="gap">{questTitle(quest)}</span
+        >{/each}{#each quests as quest, i (quest)}{#if i || levels.length}{", "}{/if}<span
+          class="gap">{questTitle(quest)}</span
         >{/each}
     </p>{/if}
 {/snippet}
 
-{#snippet itemLink(item: { name: string; wiki: string; image?: string })}
+{#snippet itemLink(item: { name: string; wiki: string; image?: string }, hint?: string)}
   <a
     class="gear-item"
+    title={hint}
     href={wikiHref(item.wiki)}
     target="_blank"
     rel="noopener noreferrer"
@@ -90,12 +100,10 @@
   >
 {/snippet}
 
-{#snippet pick(choice: GearPick)}
-  {@render itemLink(choice.item)}
-  <p class="route"><GameText text={choice.route.note} images={false} /></p>
-  {#if choice.route.unlocks?.length}<p class="route">
-      Needs: {choice.route.unlocks.join(" · ")}
-    </p>{/if}
+{#snippet pick(choice: GearPick, detail = false)}
+  {@const hint = [choice.route.note, ...(choice.route.unlocks?.length ? ["Needs: " + choice.route.unlocks.join(" · ")] : [])].join("\n")}
+  {@render itemLink(choice.item, detail ? undefined : hint)}
+  {#if detail}<p class="route" title={hint}><GameText text={choice.route.note} images={false} /></p>{/if}
   {@render gaps("To wear", choice.missing, choice.missingQuests)}
   {@render gaps("To get", choice.routeMissing, choice.routeMissingQuests)}
 {/snippet}
@@ -107,6 +115,7 @@
       {#if chooseStyle}
         <ChoiceStrip
           label="Combat style"
+          legend="hidden"
           name={`equipment-style-${skill.name}`}
           value={style}
           choices={styleChoices}
@@ -117,11 +126,7 @@
       {/if}
       {#if gear.note}<p class="cap"><GameText text={gear.note} /></p>{/if}
       {#if showMinimum && method.gear}<p class="cap">
-          Wear at least is <span class="our-pick">our pick</span>: {method
-            .gear.reason}
-          <a href={wikiHref(method.wiki)} target="_blank" rel="noopener noreferrer"
-            >Wiki</a
-          >
+          Our pick: {method.gear.reason}
         </p>{/if}
       {#if gear.rows.length}
         <table class="gear-table">
@@ -131,10 +136,10 @@
               <th scope="col">Slot</th>
               <th scope="col">Best you can have</th>
               <th scope="col">Easier to get</th>
-              {#if showMinimum}<th scope="col">Wear at least</th>{/if}
+              {#if showMinimum}<th scope="col">Our pick</th>{/if}
             </tr>
           </thead>
-          {#each groups as group (group.label)}
+          {#each groups as group (group.rows[0].row)}
             <tbody>
               {#if group.label}<tr class="group-row"
                   ><th scope="rowgroup" colspan={columns}>{group.label}</th></tr
@@ -148,20 +153,19 @@
                     </td>
                   {:else}
                     <td data-label="Best you can have">
-                      {#if row.best}{@render pick(row.best)}
+                      {#if row.best}{@render pick(row.best, !repeatedNote.has(row.row))}
                       {:else}<p class="cap">Nothing you can wear yet</p>{/if}
                       {#if row.next}<p class="next">
-                          <span class="gap-label">Next</span>
-                          <a
+                          Next: <a
                             href={wikiHref(row.next.item.wiki)}
                             target="_blank"
                             rel="noopener noreferrer">{row.next.item.name}</a
-                          >
-                          {#each row.next.missing as gap (gap.skill)}<span
-                              class="gap"
-                              class:unknown={gap.recorded === undefined}
-                              >{gap.skill} {gap.level}</span
-                            >{/each}
+                          >{#if row.next.missing.length}
+                            at {#each row.next.missing as gap, i (gap.skill)}{#if i}{", "}{/if}<span
+                                class="gap"
+                                class:unknown={gap.recorded === undefined}
+                                >{gap.skill} {gap.level}</span
+                              >{/each}{/if}
                         </p>{/if}
                     </td>
                     <td data-label="Easier to get">
@@ -170,9 +174,8 @@
                           >—</span
                         >{/if}
                     </td>
-                    {#if showMinimum}<td data-label="Wear at least">
-                        {#if row.atLeast}<span class="our-pick">Our pick</span
-                          >{@render pick(row.atLeast)}
+                    {#if showMinimum}<td data-label="Our pick">
+                        {#if row.atLeast}{@render pick(row.atLeast)}
                         {:else}<span class="none" aria-label="No minimum">—</span
                           >{/if}
                       </td>{/if}
@@ -205,8 +208,7 @@
     {@render itemLink(item)}
     <p class="route"><GameText text={item.condition ?? item.note} /></p>
     {#if missing.length}<p class="gaps">
-        <span class="gap-label">To use</span>
-        {#each missing as gap (gap.skill)}<span
+        To use: {#each missing as gap, i (gap.skill)}{#if i}{", "}{/if}<span
             class="gap"
             class:unknown={gap.status === "unknown"}>{gap.skill} {gap.level}</span
           >{/each}
@@ -292,35 +294,18 @@
     color: inherit;
     text-underline-offset: 3px;
   }
-  .gaps,
-  .next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 6px;
-  }
-  .gap-label {
-    font-weight: 600;
+  .route {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .gap {
-    padding: 1px 6px;
-    border: 1px solid var(--warn);
-    border-radius: 3px;
     color: var(--warn);
   }
   .gap.unknown {
-    border-color: var(--edge);
     color: var(--muted);
-  }
-  .our-pick {
-    display: inline-block;
-    margin-right: 6px;
-    font-size: var(--font-caption);
-    font-weight: 600;
-    color: var(--gold);
-  }
-  td > .our-pick {
-    display: block;
   }
   .record a {
     color: var(--gold-bright);
