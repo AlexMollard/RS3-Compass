@@ -43,7 +43,6 @@
   import GameText from "../components/GameText.svelte";
   import ItemList from "../components/ItemList.svelte";
   import PageHeading from "../components/PageHeading.svelte";
-  import QuestBar from "../components/QuestBar.svelte";
   import QuestLine from "../components/QuestLine.svelte";
   import WorldMap from "../components/WorldMap.svelte";
 
@@ -306,9 +305,6 @@
 {/snippet}
 
 <div class="quest-page page-enter">
-  <!-- Desktop shows this bar in the app top bar; phones keep it in the page. -->
-  <div class="quest-bar-phone"><QuestBar {profile} {selectedId} /></div>
-
     <PageHeading id="quest-title" title={quest.name} {subtitle}>
       {#snippet trailing()}
         <div class="quest-actions">
@@ -517,9 +513,6 @@
     font-size: var(--font-caption);
     color: var(--muted);
   }
-  .quest-bar-phone {
-    display: none;
-  }
   .quest-why {
     margin: -12px 0 0;
     max-width: 72ch;
@@ -697,9 +690,6 @@
     }
   }
   @media (max-width: 760px) {
-    .quest-bar-phone {
-      display: flex;
-    }
     .data-table th:nth-child(4),
     .data-table td:nth-child(4) {
       display: none;

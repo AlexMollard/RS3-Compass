@@ -41,7 +41,6 @@
   import Button from "./components/Button.svelte";
   import SourceBanner from "./components/SourceBanner.svelte";
   import FirstVisit from "./components/FirstVisit.svelte";
-  import QuestBar from "./components/QuestBar.svelte";
   import BossBar from "./components/BossBar.svelte";
   import { profileSourceNotice } from "./sourceStatus";
   import { startVisibleRefresh } from "./visibleRefresh";
@@ -78,10 +77,6 @@
       !page.error &&
       (($saved.welcomed === false && !$storageError) ||
         (!profile && !peopleRoute)),
-  );
-  // The quest bar belongs to a single quest; the quests home keeps the plain search.
-  let questBar = $derived(
-    route === "quests" && !!page.params.id && !page.error && !showFirstVisit && !!profile,
   );
   let bossBar = $derived(
     route === "bossing" && !!page.params.id && !page.error && !showFirstVisit && !!profile,
@@ -121,7 +116,7 @@
   }
   let section = $derived(PHONE_TABS.find((tab) => tab.matches.includes(route)));
   let sectionLinks = $derived(
-    !page.error && !showFirstVisit && !questBar && !bossBar && section
+    !page.error && !showFirstVisit && !bossBar && section
       ? SECTION_LINKS[section.id]
       : undefined,
   );
@@ -428,9 +423,7 @@
           >
         {/if}
       </div>
-      {#if questBar && profile}<div class="topbar-quest">
-          <QuestBar {profile} selectedId={page.params.id ?? ""} />
-        </div>{:else if bossBar && profile}<div class="topbar-quest">
+      {#if bossBar && profile}<div class="topbar-quest">
           <BossBar {profile} selectedId={page.params.id ?? ""} />
         </div>{/if}
       {#if sectionLinks}<nav class="topbar-sub" aria-label="{section?.label} pages">
