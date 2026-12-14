@@ -457,13 +457,6 @@ const sites: Record<string, Option["sites"]> = {
       map: { x: 2964, y: 3391, plane: 0 },
     },
   ],
-  "vyrewatch-tither": [
-    {
-      label: "Vyrewatch tither",
-      wiki: "Vyrewatch tither",
-      map: { x: 3616, y: 3392, plane: 0 },
-    },
-  ],
   "lower-runespan": [
     {
       label: "Lower-level air essling",
@@ -639,30 +632,6 @@ const sites: Record<string, Option["sites"]> = {
       map: { x: 1122, y: 149, plane: 2, mapId: -1 },
     },
   ],
-  munitions: [
-    {
-      label: "Ancient magick munitions",
-      wiki: "Ancient magick munitions",
-      image: "Ancient_magick_munitions.png",
-      map: { x: 28, y: 35, plane: 0, mapId: 722 },
-    },
-  ],
-  praetorian: [
-    {
-      label: "Praetorian remains",
-      wiki: "Praetorian remains",
-      image: "Praetorian_remains.png",
-      map: { x: 27, y: 17, plane: 0, mapId: 722 },
-    },
-  ],
-  "war-table": [
-    {
-      label: "War table debris",
-      wiki: "War table debris",
-      image: "War_table_debris.png",
-      map: { x: 29, y: 28, plane: 0, mapId: 722 },
-    },
-  ],
   "body-runes": [
     {
       label: "Body altar",
@@ -710,7 +679,6 @@ const art: Record<string, string> = {
   "master-farmer": "Master_Farmer.png",
   guards: "Guard_(Falador,_sword).png",
   "menaphite-marketeer": "Menaphite_marketeer.png",
-  "vyrewatch-tither": "Vyrewatch_tither_(1).png",
   "wilderness-course": "Wilderness_Agility_course.png",
   "prifddinas-course": "Hefin_Agility_Course.png",
   "sparkling-wisps": "Sparkling_wisp.png",

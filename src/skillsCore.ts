@@ -145,14 +145,6 @@ const sites: Record<string, TrainingSite[]> = {
   crayfish: [
     site("Lumbridge crayfish spot", "Fishing spot (crayfish)", 3259, 3205),
   ],
-  shrimps: [
-    site(
-      "Draynor small-net spot",
-      "Fishing spot (small fishing net, bait)",
-      3085,
-      3230,
-    ),
-  ],
   "fly-fishing": [
     site(
       "Gunnarsgrunn river lure spot",
