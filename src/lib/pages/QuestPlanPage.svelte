@@ -247,8 +247,8 @@
       tone: "bad" as const,
       label:
         done.length === 1
-          ? `Only ${done[0]} has done it`
-          : `${done.length} of ${players.length} have done it`,
+          ? `Only ${done[0]} done`
+          : `${done.length} of ${players.length} done`,
     };
   }
   /** Group quests that some players finished without the rest, across every section. */
@@ -1297,7 +1297,7 @@
   /* One fixed-height line per quest; blockers unfold below on demand. */
   .row-line {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 170px auto;
+    grid-template-columns: minmax(0, 1fr) 190px auto;
     align-items: center;
     gap: 8px 16px;
     min-height: 64px;
@@ -1394,6 +1394,15 @@
   .group-rows li.verdict-split .verdict :global(.status-chip) {
     font-weight: 700;
     box-shadow: 0 0 0 1px var(--bad);
+  }
+  /* A long player name wraps inside the fixed verdict column instead of spilling into the portraits. */
+  .row-line .verdict {
+    min-width: 0;
+  }
+  .row-line .verdict :global(.status-chip) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   /* The unfolded panel: an inset well holding a three-column blocker table. */
   .panel {
