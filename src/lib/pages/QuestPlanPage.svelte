@@ -135,11 +135,22 @@
     plans.filter((plan) => kinds.includes(statesFor(plan)[player]?.kind))
       .length;
 
-  function navigate(query: Record<string, string>) {
-    void goto(`/group-quests?${new URLSearchParams(query)}`, {
+  /** Group quests or solo quests; kept in the URL so links and reloads keep the tab. */
+  let tab = $derived<"group" | "solo">(
+    param("tab") === "solo" ? "solo" : "group",
+  );
+  function navigate(query: Record<string, string>, nextTab = tab) {
+    const params = new URLSearchParams(query);
+    if (nextTab === "solo") params.set("tab", "solo");
+    void goto(`/group-quests?${params}`, {
       replace: true,
       reset: false,
     });
+  }
+  function chooseTab(next: "group" | "solo") {
+    const query = Object.fromEntries(page.url.searchParams);
+    delete query.tab;
+    navigate(query, next);
   }
   function choose(value: string) {
     if (value === "pick") navigate({ players: pickedIds.join(",") });
@@ -540,265 +551,303 @@
       >
     </div>
 
-    <h2 class="part">
-      <GameArt file="Group_Ironman_helm.png" size={28} />Do these together
-    </h2>
-    {#if splits.length}
-      <section class="split-alert" aria-labelledby="split-alert-title">
-        <h3 id="split-alert-title">
-          <TriangleAlert size={20} aria-hidden="true" />
-          {splits.length === 1
-            ? "1 group quest is done by only some of you"
-            : `${splits.length} group quests are done by only some of you`}
-        </h3>
-        <ul>
-          {#each splits as item (item.plan.title)}
-            <li>
-              <a class="split-quest" href={href(item.plan)}
-                ><GameArt
-                  file={questOf(item.plan)?.icon ?? "Quest.png"}
-                  size={22}
-                />{item.plan.title}</a
-              >
-              <span class="split-who"
-                ><span class="who-done"
-                  ><Check size={14} aria-hidden="true" />{item.done.join(
-                    ", ",
-                  )}</span
-                ><span class="who-rest">not yet: {item.rest.join(", ")}</span
-                ></span
-              >
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-    {#each GROUP_SECTIONS as section (section.id)}
-      {@const t = tally(section.quests)}
-      <GameWindow
-        title={section.title}
-        icon={section.icon}
-        trailing={`${t.done}/${t.total} done` +
-          (t.split ? ` · ${t.split} split` : "")}
+    <div class="plan-tabs" role="tablist" aria-label="Quest lists">
+      <button
+        type="button"
+        role="tab"
+        id="plan-tab-group"
+        aria-controls="plan-panel"
+        aria-selected={tab === "group"}
+        onclick={() => chooseTab("group")}
+        ><GameArt file="Group_Ironman_helm.png" size={24} />Do together<span
+          class="tab-count">{GROUP_PLANS.length}</span
+        >{#if splits.length}<span class="tab-split"
+            >{splits.length}{" "}<span class="split-long"
+              >done by only some</span
+            ><span class="split-short">split</span></span
+          >{/if}</button
+      ><button
+        type="button"
+        role="tab"
+        id="plan-tab-solo"
+        aria-controls="plan-panel"
+        aria-selected={tab === "solo"}
+        onclick={() => chooseTab("solo")}
+        ><GameArt file="Antique_lamp.png" size={24} />Solo<span
+          class="tab-count">{SOLO_PLANS.length}</span
+        ></button
       >
-        <div class="section-head">
-          <p>{section.why}</p>
-          <div class="progress" aria-hidden="true">
-            <i class="bar-done" style:width={pct(t.done, t.total)}></i><i
-              class="bar-split"
-              style:width={pct(t.split, t.total)}
-            ></i><i class="bar-ready" style:width={pct(t.ready, t.total)}></i>
-          </div>
-          <span class="legend"
-            ><i class="dot bar-done"></i>{t.done} done
-            {#if t.split}<i class="dot bar-split"></i><strong
-                class="split-count">{t.split} done by only some</strong
-              >{/if}
-            <i class="dot bar-ready"></i>{t.ready}
-            ready together <i class="dot bar-waiting"></i>{t.waiting} waiting</span
+    </div>
+    <div
+      id="plan-panel"
+      class="plan-panel"
+      role="tabpanel"
+      aria-labelledby={tab === "group" ? "plan-tab-group" : "plan-tab-solo"}
+    >
+      {#if tab === "group"}
+        {#if splits.length}
+          <section class="split-alert" aria-labelledby="split-alert-title">
+            <h3 id="split-alert-title">
+              <TriangleAlert size={20} aria-hidden="true" />
+              {splits.length === 1
+                ? "1 group quest is done by only some of you"
+                : `${splits.length} group quests are done by only some of you`}
+            </h3>
+            <ul>
+              {#each splits as item (item.plan.title)}
+                <li>
+                  <a class="split-quest" href={href(item.plan)}
+                    ><GameArt
+                      file={questOf(item.plan)?.icon ?? "Quest.png"}
+                      size={22}
+                    />{item.plan.title}</a
+                  >
+                  <span class="split-who"
+                    ><span class="who-done"
+                      ><Check size={14} aria-hidden="true" />{item.done.join(
+                        ", ",
+                      )}</span
+                    ><span class="who-rest"
+                      >not yet: {item.rest.join(", ")}</span
+                    ></span
+                  >
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
+        {#each GROUP_SECTIONS as section (section.id)}
+          {@const t = tally(section.quests)}
+          <GameWindow
+            title={section.title}
+            icon={section.icon}
+            trailing={`${t.done}/${t.total} done` +
+              (t.split ? ` · ${t.split} split` : "")}
           >
-        </div>
-        <ul class="group-rows">
-          {#each section.quests as plan (plan.title)}
-            {@const row = statesFor(plan)}
-            {@const verdict = verdictChip(row)}
-            {@const quest = questOf(plan)}
-            {@const split = rowGroups(row)}
-            {@const unlisted =
-              players.length > 0 &&
-              players.every((p) => p.profile?.questProgress) &&
-              row.every((s) => s.kind === "unknown")}
-            {@const expandable = split.blocked.length > 0 || unlisted}
-            {@const isOpen = expandable && open.has(plan.title)}
-            <li class="verdict-{groupVerdict(row)}" class:open={isOpen}>
-              <div class="row-line">
-                {@render questTitle(plan, quest, plan.why)}
-                <div class="verdict">
-                  <StatusChip tone={verdict.tone} label={verdict.label} />
-                </div>
-                {#snippet strip()}
-                  {#each players as player, i (player.name)}
-                    {@const s = row[i]}
-                    <span
-                      class="mini state-{s.kind}"
-                      style:--player={playerColour(i)}
-                      title={player.name + ": " + STATE_LABEL[s.kind]}
-                    >
-                      <span class="avatar"
-                        ><PlayerPortrait
-                          name={player.name}
-                          size={30}
-                        />{@render badge(s)}</span
-                      >
-                      <span class="sr-only">{player.name}:</span>
-                      <span class="state-text"
-                        >{s.kind === "blocked"
-                          ? missingCount(s) + " missing"
-                          : STATE_LABEL[s.kind]}</span
-                      >
-                    </span>
-                  {/each}
-                {/snippet}
-                {#if expandable}
-                  <button
-                    type="button"
-                    class="strip"
-                    aria-expanded={isOpen}
-                    onclick={() => toggleRow(plan.title)}
-                    >{@render strip()}<ChevronDown
-                      class="chevron"
-                      size={18}
-                      aria-hidden="true"
-                    /></button
-                  >
-                {:else}
-                  <div class="strip">
-                    {@render strip()}<span class="chevron-space"></span>
-                  </div>
-                {/if}
+            <div class="section-head">
+              <p>{section.why}</p>
+              <div class="progress" aria-hidden="true">
+                <i class="bar-done" style:width={pct(t.done, t.total)}></i><i
+                  class="bar-split"
+                  style:width={pct(t.split, t.total)}
+                ></i><i class="bar-ready" style:width={pct(t.ready, t.total)}
+                ></i>
               </div>
-              {#if isOpen}
-                <div class="panel">
-                  {#if plan.why}<p class="panel-note">
-                      <GameArt
-                        file="Lumbridge_lodestone_icon.png"
-                        size={18}
-                      />{plan.why}
-                    </p>{/if}
-                  {#if split.blocked.length}
-                    <div
-                      class="blocker-grid"
-                      role="table"
-                      aria-label={"What's missing for " + plan.title}
-                    >
-                      <div class="grid-head" role="row">
-                        <span role="columnheader">Who</span>
-                        <span role="columnheader">Levels to train</span>
-                        <span role="columnheader">Quests to finish first</span>
-                      </div>
-                      {#each split.blocked as who (who.join())}
-                        {@const s = row[who[0]]}
-                        {#if s.kind === "blocked"}
-                          <div class="grid-row" role="row">
-                            <span class="who" role="cell">
-                              <span class="faces">
-                                {#each who as i (i)}
-                                  <span
-                                    class="face"
-                                    style:--player={playerColour(i)}
-                                    ><PlayerPortrait
-                                      name={players[i].name}
-                                      size={24}
-                                    /></span
-                                  >
-                                {/each}
-                              </span>
-                              <span class="member-name"
-                                >{who.length > 1 &&
-                                who.length === players.length
-                                  ? "Everyone"
-                                  : who
-                                      .map((i) => players[i].name)
-                                      .join(", ")}</span
-                              >
-                            </span>
-                            <span class="reqs" role="cell"
-                              >{#if s.levels.length}{@render levelChips(
-                                  s.levels,
-                                )}{:else}<span class="none">—</span>{/if}</span
-                            >
-                            <span class="reqs" role="cell"
-                              >{#if s.quests.length}{@render questChips(
-                                  s.quests,
-                                )}{:else if !s.levels.length}<span class="req"
-                                  >Jagex says requirements not met</span
-                                >{:else}<span class="none">—</span>{/if}</span
-                            >
-                          </div>
-                        {/if}
-                      {/each}
-                    </div>
-                  {/if}
-                  {#if unlisted}
-                    <p class="caption">
-                      Jagex's quest log doesn't list this quest yet; check it
-                      in-game.
-                    </p>
-                  {/if}
-                </div>
-              {/if}
-            </li>
-          {/each}
-        </ul>
-      </GameWindow>
-    {/each}
-
-    <h2 class="part">
-      <GameArt file="Antique_lamp.png" size={28} />Solo quests worth doing early
-    </h2>
-    {#each SOLO_SECTIONS as section (section.id)}
-      <GameWindow title={section.title} icon={section.icon}>
-        <div class="section-head"><p>{section.why}</p></div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Quest</th>
-                {#each players as player, i (player.name)}
-                  <th
-                    scope="col"
-                    style:--player={playerColour(i)}
-                    class="player-col"
-                  >
-                    <span class="col-head"
-                      ><PlayerPortrait
-                        name={player.name}
-                        size={26}
-                      />{player.name}</span
-                    >
-                  </th>
-                {/each}
-              </tr>
-            </thead>
-            <tbody>
+              <span class="legend"
+                ><i class="dot bar-done"></i>{t.done} done
+                {#if t.split}<i class="dot bar-split"></i><strong
+                    class="split-count">{t.split} done by only some</strong
+                  >{/if}
+                <i class="dot bar-ready"></i>{t.ready}
+                ready together <i class="dot bar-waiting"></i>{t.waiting} waiting</span
+              >
+            </div>
+            <ul class="group-rows">
               {#each section.quests as plan (plan.title)}
                 {@const row = statesFor(plan)}
-                <tr>
-                  <th scope="row">
-                    {@render questTitle(plan, questOf(plan))}
-                    {#if plan.why}<span class="unlock">{plan.why}</span>{/if}
-                    {#if plan.after}<span class="after"
-                        ><span>After group quest:</span
-                        >{#each plan.after as id (id)}<a
-                            class="req req-quest"
-                            href={questPath(id)}
-                            ><GameArt
-                              file={BY_ID.get(id)?.icon ?? "Quest.png"}
-                              size={18}
-                            />{BY_ID.get(id)?.name ?? id}</a
-                          >{/each}</span
-                      >{/if}
-                  </th>
-                  {#each row as s, i (players[i].name)}
-                    <td>
-                      <div class="cell state-{s.kind}">
-                        {#if s.kind === "blocked"}
-                          {@render reasons(s)}
-                        {:else}
-                          {@render badge(s, 14)}<span
-                            >{STATE_LABEL[s.kind]}</span
+                {@const verdict = verdictChip(row)}
+                {@const quest = questOf(plan)}
+                {@const split = rowGroups(row)}
+                {@const unlisted =
+                  players.length > 0 &&
+                  players.every((p) => p.profile?.questProgress) &&
+                  row.every((s) => s.kind === "unknown")}
+                {@const expandable = split.blocked.length > 0 || unlisted}
+                {@const isOpen = expandable && open.has(plan.title)}
+                <li class="verdict-{groupVerdict(row)}" class:open={isOpen}>
+                  <div class="row-line">
+                    {@render questTitle(plan, quest, plan.why)}
+                    <div class="verdict">
+                      <StatusChip tone={verdict.tone} label={verdict.label} />
+                    </div>
+                    {#snippet strip()}
+                      {#each players as player, i (player.name)}
+                        {@const s = row[i]}
+                        <span
+                          class="mini state-{s.kind}"
+                          style:--player={playerColour(i)}
+                          title={player.name + ": " + STATE_LABEL[s.kind]}
+                        >
+                          <span class="avatar"
+                            ><PlayerPortrait
+                              name={player.name}
+                              size={30}
+                            />{@render badge(s)}</span
                           >
-                        {/if}
+                          <span class="sr-only">{player.name}:</span>
+                          <span class="state-text"
+                            >{s.kind === "blocked"
+                              ? missingCount(s) + " missing"
+                              : STATE_LABEL[s.kind]}</span
+                          >
+                        </span>
+                      {/each}
+                    {/snippet}
+                    {#if expandable}
+                      <button
+                        type="button"
+                        class="strip"
+                        aria-expanded={isOpen}
+                        onclick={() => toggleRow(plan.title)}
+                        >{@render strip()}<ChevronDown
+                          class="chevron"
+                          size={18}
+                          aria-hidden="true"
+                        /></button
+                      >
+                    {:else}
+                      <div class="strip">
+                        {@render strip()}<span class="chevron-space"></span>
                       </div>
-                    </td>
-                  {/each}
-                </tr>
+                    {/if}
+                  </div>
+                  {#if isOpen}
+                    <div class="panel">
+                      {#if plan.why}<p class="panel-note">
+                          <GameArt
+                            file="Lumbridge_lodestone_icon.png"
+                            size={18}
+                          />{plan.why}
+                        </p>{/if}
+                      {#if split.blocked.length}
+                        <div
+                          class="blocker-grid"
+                          role="table"
+                          aria-label={"What's missing for " + plan.title}
+                        >
+                          <div class="grid-head" role="row">
+                            <span role="columnheader">Who</span>
+                            <span role="columnheader">Levels to train</span>
+                            <span role="columnheader"
+                              >Quests to finish first</span
+                            >
+                          </div>
+                          {#each split.blocked as who (who.join())}
+                            {@const s = row[who[0]]}
+                            {#if s.kind === "blocked"}
+                              <div class="grid-row" role="row">
+                                <span class="who" role="cell">
+                                  <span class="faces">
+                                    {#each who as i (i)}
+                                      <span
+                                        class="face"
+                                        style:--player={playerColour(i)}
+                                        ><PlayerPortrait
+                                          name={players[i].name}
+                                          size={24}
+                                        /></span
+                                      >
+                                    {/each}
+                                  </span>
+                                  <span class="member-name"
+                                    >{who.length > 1 &&
+                                    who.length === players.length
+                                      ? "Everyone"
+                                      : who
+                                          .map((i) => players[i].name)
+                                          .join(", ")}</span
+                                  >
+                                </span>
+                                <span class="reqs" role="cell"
+                                  >{#if s.levels.length}{@render levelChips(
+                                      s.levels,
+                                    )}{:else}<span class="none">—</span
+                                    >{/if}</span
+                                >
+                                <span class="reqs" role="cell"
+                                  >{#if s.quests.length}{@render questChips(
+                                      s.quests,
+                                    )}{:else if !s.levels.length}<span
+                                      class="req"
+                                      >Jagex says requirements not met</span
+                                    >{:else}<span class="none">—</span
+                                    >{/if}</span
+                                >
+                              </div>
+                            {/if}
+                          {/each}
+                        </div>
+                      {/if}
+                      {#if unlisted}
+                        <p class="caption">
+                          Jagex's quest log doesn't list this quest yet; check
+                          it in-game.
+                        </p>
+                      {/if}
+                    </div>
+                  {/if}
+                </li>
               {/each}
-            </tbody>
-          </table>
-        </div>
-      </GameWindow>
-    {/each}
+            </ul>
+          </GameWindow>
+        {/each}
+      {:else}
+        {#each SOLO_SECTIONS as section (section.id)}
+          <GameWindow title={section.title} icon={section.icon}>
+            <div class="section-head"><p>{section.why}</p></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Quest</th>
+                    {#each players as player, i (player.name)}
+                      <th
+                        scope="col"
+                        style:--player={playerColour(i)}
+                        class="player-col"
+                      >
+                        <span class="col-head"
+                          ><PlayerPortrait
+                            name={player.name}
+                            size={26}
+                          />{player.name}</span
+                        >
+                      </th>
+                    {/each}
+                  </tr>
+                </thead>
+                <tbody>
+                  {#each section.quests as plan (plan.title)}
+                    {@const row = statesFor(plan)}
+                    <tr>
+                      <th scope="row">
+                        {@render questTitle(plan, questOf(plan))}
+                        {#if plan.why}<span class="unlock">{plan.why}</span
+                          >{/if}
+                        {#if plan.after}<span class="after"
+                            ><span>After group quest:</span
+                            >{#each plan.after as id (id)}<a
+                                class="req req-quest"
+                                href={questPath(id)}
+                                ><GameArt
+                                  file={BY_ID.get(id)?.icon ?? "Quest.png"}
+                                  size={18}
+                                />{BY_ID.get(id)?.name ?? id}</a
+                              >{/each}</span
+                          >{/if}
+                      </th>
+                      {#each row as s, i (players[i].name)}
+                        <td>
+                          <div class="cell state-{s.kind}">
+                            {#if s.kind === "blocked"}
+                              {@render reasons(s)}
+                            {:else}
+                              {@render badge(s, 14)}<span
+                                >{STATE_LABEL[s.kind]}</span
+                              >
+                            {/if}
+                          </div>
+                        </td>
+                      {/each}
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          </GameWindow>
+        {/each}
+      {/if}
+    </div>
   {:else}
     <p class="empty-state">
       Add your Group Ironman on <a href="/groups">Group Ironman</a>, or look up
@@ -1092,14 +1141,64 @@
   }
 
   /* Section headings and windows. */
-  .part {
+  /* Group and solo tabs, styled like the Quest page's tabs. */
+  .plan-tabs {
     display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan-tabs > button {
+    display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin: 12px 0 0;
-    font-family: "Cinzel", serif;
-    font-size: 1.35rem;
+    min-height: 52px;
+    padding: 0 18px;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font:
+      600 1.05rem / 1 "Cinzel",
+      serif;
+    cursor: pointer;
+  }
+  .plan-tabs > button:hover {
+    color: var(--gold-bright);
+  }
+  .plan-tabs > button[aria-selected="true"] {
     color: var(--heading);
+    border-bottom-color: var(--gold);
+    background: linear-gradient(transparent, #c5a46b14);
+  }
+  .plan-tabs > button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+  .tab-count {
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--well);
+    color: var(--muted);
+    font:
+      600 var(--font-caption) / 1.4 "DM Sans",
+      sans-serif;
+  }
+  .tab-split {
+    padding: 2px 8px;
+    border: 1px solid var(--bad);
+    border-radius: 10px;
+    background: #f0948a1f;
+    color: var(--bad);
+    font:
+      700 var(--font-caption) / 1.4 "DM Sans",
+      sans-serif;
+  }
+  .plan-panel {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
   }
   .section-head {
     display: grid;
@@ -1573,6 +1672,34 @@
     .unlock,
     .after {
       margin-left: 0;
+    }
+  }
+  .split-short {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    /* Both tabs share one row on a phone. */
+    .plan-tabs {
+      flex-wrap: nowrap;
+    }
+    .plan-tabs > button {
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 6px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .plan-tabs > button > :global(:first-child),
+    .tab-count {
+      display: none;
+    }
+    .split-long {
+      display: none;
+    }
+    .split-short {
+      display: inline;
     }
   }
 </style>
