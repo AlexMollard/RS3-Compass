@@ -37,6 +37,7 @@
     rewardTileArt,
   } from "../questRewards";
   import { levelForXp } from "../xpLevels";
+  import { combatLevel } from "../combatLevel";
   import { LOCATIONS } from "../../locations";
   import Button from "../components/Button.svelte";
   import GameArt from "../components/GameArt.svelte";
@@ -95,7 +96,7 @@
 
   // Can you do it? One row per need, with the player's side and what it means for them.
   type Need = {
-    kind: "skill" | "quest" | "fight" | "access";
+    kind: "skill" | "quest" | "access";
     label: string;
     href?: string;
     external?: boolean;
@@ -164,6 +165,7 @@
     }
     return rows;
   });
+  let myCombat = $derived(combatLevel(profile.levels));
   let fights = $derived(
     (
       [
@@ -171,19 +173,17 @@
         [combat?.hazards ?? [], true],
       ] as const
     ).flatMap(([list, optional]) =>
-      list.map(
-        (enemy): Need => ({
-          kind: "fight",
-          label: enemy.name,
-          href: wikiHref(enemy.wiki),
-          external: true,
-          art: enemy.image,
-          needed: typeof enemy.level === "number" ? String(enemy.level) : enemy.level,
-          you: "",
-          verdict: optional ? "Optional" : enemy.name === toughest ? "Toughest" : "",
-          tone: "info",
-        }),
-      ),
+      list.map((enemy) => ({
+        // Tag says optional, so drop the Wiki suffix that repeats it.
+        name: enemy.name.replace(/\s*[-·]\s*optional fight$/i, ""),
+        href: wikiHref(enemy.wiki),
+        art: enemy.image,
+        level: enemy.level,
+        // Only worth calling out when there is more than one fight to compare.
+        tag: optional ? "Optional" : (combat?.required.length ?? 0) > 1 && enemy.name === toughest ? "Toughest" : "",
+        // At or above your combat level is the one to prepare for.
+        tough: typeof enemy.level === "number" && myCombat !== undefined && enemy.level >= myCombat,
+      })),
     ),
   );
   let gaps = $derived(needs.filter((n) => n.tone === "gap").length);
@@ -265,24 +265,20 @@
 {/snippet}
 
 {#snippet fightTable()}
-  <table class="data-table">
-    <thead>
-      <tr>
-        <th scope="col">Enemy</th>
-        <th scope="col" class="num">Combat level</th>
-        <th scope="col"></th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each fights as fight, index (index)}
-        <tr>
-          <td>{@render needCell(fight)}</td>
-          <td class="num">{fight.needed}</td>
-          <td>{fight.verdict}</td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+  <ul class="fights">
+    {#each fights as fight, index (index)}
+      <li class:tough={fight.tough}>
+        <span class="tile">{#if fight.art}<GameArt file={fight.art} size={28} />{/if}</span>
+        <span class="gain-text">
+          <a href={fight.href} target="_blank" rel="noopener noreferrer">{fight.name}</a>
+          <small
+            >{typeof fight.level === "number" ? "Level " + fight.level : fight.level}{#if myCombat !== undefined && typeof fight.level === "number"}{` · you're ${myCombat}`}{/if}</small
+          >
+        </span>
+        {#if fight.tag}<span class="fight-tag">{fight.tag}</span>{/if}
+      </li>
+    {/each}
+  </ul>
 {/snippet}
 
 {#snippet packList()}
@@ -621,6 +617,45 @@
   }
   .start-map :global(.world-map-canvas) {
     height: 200px;
+  }
+  .fights {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fights li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fights .tile {
+    width: 40px;
+    height: 40px;
+  }
+  .fights .tile :global(img) {
+    width: 30px;
+    height: 30px;
+  }
+  .fights small {
+    white-space: nowrap;
+    font: 400 var(--font-caption) / 1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .fights .tough small {
+    color: var(--warn);
+  }
+  .fight-tag {
+    flex: none;
+    padding: 1px 6px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    font: 400 11px / 1.5 var(--font-mono);
+    color: var(--muted);
   }
   .gains {
     margin: 0;
