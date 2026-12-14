@@ -43,7 +43,7 @@
   <ol bind:this={track} aria-label={`${name} storyline, in order`}>
     {#each quests as q, index (q.id)}
       {@const s = status(q)}
-      <li class={s.tone}>
+      <li class={s.tone} class:complete={completed.includes(q.id)}>
         <span class="node" aria-hidden="true"
           >{#if s.tone === "done"}<Check size={11} strokeWidth={3.5} />{:else}{index + 1}{/if}</span
         >
@@ -109,7 +109,7 @@
     right: auto;
     width: 20px;
   }
-  li.done::before {
+  li.complete::before {
     background: var(--good);
   }
   .node {
