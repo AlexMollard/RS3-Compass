@@ -69,9 +69,6 @@
                   <span class="cell-art"><GameArt file={option.image} size={32} /></span>
                   <span class="method-copy">
                     <b>{option.title}</b>
-                    {#if isSelected}<span class="method-description"
-                        ><GameText text={option.method} /></span
-                      >{/if}
                   </span>
                 </label>
               </td>
@@ -109,6 +106,10 @@
           {/if}
         </tbody>
       </table>
+      <p class="method-detail">
+        <strong>{selected.title}:</strong>
+        <GameText text={selected.method} />
+      </p>
       {#if selected.risks}<p class="risk">
           <strong>Take care:</strong>
           <GameText text={selected.risks} />
@@ -143,7 +144,18 @@
     max-width: 760px;
   }
   .methods td {
-    vertical-align: top;
+    vertical-align: middle;
+  }
+  .methods .cell-art :global(img) {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .method-detail {
+    max-width: 760px;
+  }
+  .method-detail strong {
+    font-weight: 600;
   }
   .methods :is(th, td):first-child {
     padding-left: 12px;
@@ -165,7 +177,7 @@
   .method {
     display: flex;
     gap: 12px;
-    align-items: flex-start;
+    align-items: center;
     cursor: pointer;
     color: var(--text);
     text-decoration: none;
