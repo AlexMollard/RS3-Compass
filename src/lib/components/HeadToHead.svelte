@@ -51,20 +51,24 @@
     lowerIsBetter?: boolean;
   };
 
-  /** Rows grouped by what they say about an account; each group's first row is its headline. */
-  const GROUPS: { label: string; stats: Stat[] }[] = [
+  /** The big numbers in each player's banner; gold marks the leader, the gap is in the tooltip. */
+  const HEADLINES: Stat[] = [
     {
-      label: "Account",
-      stats: [
-        {
-          label: "Overall rank",
-          value: (p) => p.statistics?.overall.rank,
-          gap: (n) => full(n) + " places lower",
-          lowerIsBetter: true,
-        },
-        { label: "Total level", value: (p) => p.statistics?.overall.level },
-      ],
+      label: "Overall rank",
+      value: (p) => p.statistics?.overall.rank,
+      gap: (n) => full(n) + " places lower",
+      lowerIsBetter: true,
     },
+    { label: "Total level", value: (p) => p.statistics?.overall.level },
+    {
+      label: "Quest points",
+      value: (p) => p.questProgress?.questPoints,
+      of: (p) => p.questProgress?.maxQuestPoints || undefined,
+    },
+  ];
+
+  /** Detail rows under the banner, grouped by what they say about an account. */
+  const GROUPS: { label: string; stats: Stat[] }[] = [
     {
       label: "Balance",
       stats: [
@@ -109,11 +113,6 @@
     {
       label: "Quests",
       stats: [
-        {
-          label: "Quest points",
-          value: (p) => p.questProgress?.questPoints,
-          of: (p) => p.questProgress?.maxQuestPoints || undefined,
-        },
         {
           label: "Quests completed",
           value: completed,
@@ -168,14 +167,9 @@
     };
   }
 
+  let headlines = $derived(HEADLINES.map(statRow));
   let groups = $derived(
     GROUPS.map((group) => ({ label: group.label, rows: group.stats.map(statRow) })),
-  );
-  /** Per player, the groups whose headline row they lead or share the lead on. */
-  let aheadOn = $derived(
-    profiles.map((_, i) =>
-      groups.filter((g) => g.rows[0].cells[i].best).map((g) => g.label),
-    ),
   );
 
   /** Level bands for the skill strip, lowest first; a skill takes the last band it reaches. */
@@ -222,29 +216,34 @@
 </script>
 
 <GameWindow title="Head to head" trailing="Gold marks the leader">
-  <div class="h2h" style:--players={profiles.length}>
-    <div class="grid" role="table" aria-label="Totals compared">
-      <div class="row head" role="row">
-        <!-- The label column's header keeps its grid cell; only its text is hidden. -->
-        <span role="columnheader"><span class="sr-only">Stat</span></span>
-        {#each profiles as profile, i (profile.id)}
-          <div class="player" role="columnheader" style:--player={playerColour(i)}>
-            <div class="identity">
-              <PlayerPortrait name={profile.name} size={40} />
-              <div class="who">
-                <a
-                  class="name"
-                  href={"/activity?player=" + encodeURIComponent(profile.id)}
-                  >{profile.name}</a
-                >
-                <span class="kind">{profile.kind}</span>
-                <span class="player-title" title={titles[i].reason}
-                  >{titles[i].title}<span class="sr-only">: {titles[i].reason}</span></span
-                >
-              </div>
+  <div class="banner" style:--players={profiles.length}>
+    {#each profiles as profile, i (profile.id)}
+      <section class="champ" style:--player={playerColour(i)} aria-label={profile.name}>
+        <div class="identity">
+          <PlayerPortrait name={profile.name} size={44} />
+          <div class="who">
+            <span class="kicker" title={titles[i].reason}
+              >{titles[i].title}<span class="sr-only">: {titles[i].reason}</span></span
+            >
+            <a class="name" href={"/activity?player=" + encodeURIComponent(profile.id)}
+              >{profile.name}</a
+            >
+          </div>
+        </div>
+        <dl class="headline">
+          {#each headlines as row (row.label)}
+            {@const cell = row.cells[i]}
+            <div class:best={cell.best} title={cell.note || undefined}>
+              <dt>{row.label}</dt>
+              <dd class:unknown={cell.value === undefined}>
+                {cell.text}{#if cell.of}<span class="of">&nbsp;/ {cell.of}</span>{/if}{#if cell.note}<span
+                    class="sr-only">, {cell.note}</span
+                  >{/if}
+              </dd>
             </div>
-            <div class="status">{@render status(profile)}</div>
-            {#if profile.hiscoresLevels}
+          {/each}
+        </dl>
+        {#if profile.hiscoresLevels}
               {@const s = spread(profile)}
               <div class="strip-head" aria-hidden="true">
                 <span>Skill levels</span>
@@ -275,11 +274,24 @@
                 {/each}
               </div>
             {/if}
-            <p class="ahead">
-              {#if aheadOn[i].length}Ahead on <strong>{aheadOn[i].join(", ")}</strong
-                >{:else}Not ahead on any headline{/if}
-            </p>
-          </div>
+        <div class="status">{@render status(profile)}</div>
+      </section>
+    {/each}
+  </div>
+  <div class="h2h" style:--players={profiles.length}>
+    <p class="strip-key">
+      <span>Skill strip, in game order:</span>
+      {#each BANDS as b (b.label)}<span class="key"
+          ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
+        >{/each}
+    </p>
+    <div class="grid" role="table" aria-label="Totals compared">
+      <div class="row head" role="row">
+        <span role="columnheader"><span class="sr-only">Stat</span></span>
+        {#each profiles as profile, i (profile.id)}
+          <span class="col-name" role="columnheader" style:--player={playerColour(i)}
+            >{profile.name}</span
+          >
         {/each}
       </div>
       {#each groups as group (group.label)}
@@ -318,12 +330,6 @@
         </div>
       {/each}
     </div>
-    <p class="strip-key">
-      <span>Skill strip, in game order:</span>
-      {#each BANDS as b (b.label)}<span class="key"
-          ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
-        >{/each}
-    </p>
     {#if ranked >= 2 && counted}
       <div class="leads">
         <div class="leads-head">
@@ -403,21 +409,69 @@
     border-top: 1px solid var(--line);
   }
   .row.head {
-    align-items: stretch;
     padding-top: 0;
     border-top: 0;
   }
-  .player {
+  .col-name {
+    min-width: 0;
+    padding-left: 8px;
+    overflow-wrap: break-word;
+    color: var(--heading);
+    font-size: var(--font-caption);
+    font-weight: 700;
+    border-left: 3px solid var(--player);
+  }
+  /* One dark band of players, divided by rules rather than boxed. */
+  .banner {
+    display: grid;
+    grid-template-columns: repeat(var(--players), minmax(0, 1fr));
+    background: var(--well);
+    border-bottom: 1px solid var(--line);
+  }
+  .champ {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 14px;
     min-width: 0;
-    padding: 10px 12px;
-    background: var(--panel-raised);
-    border: 1px solid #34444f;
+    padding: 16px 20px;
     border-top: 3px solid var(--player);
-    border-radius: 3px;
+  }
+  .champ + .champ {
+    border-left: 1px solid var(--line);
+  }
+  .kicker {
+    color: var(--gold-bright);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: help;
+  }
+  .headline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+  }
+  .headline dt {
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+  .headline dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .headline .best dd {
+    color: var(--gold-bright);
+  }
+  .headline dd.unknown {
+    font-size: var(--font-ui);
+    font-weight: 400;
+    color: var(--muted);
   }
   .identity {
     display: flex;
@@ -434,6 +488,23 @@
       flex-direction: column;
       align-items: start;
       gap: 6px;
+    }
+  }
+  /* Phone-width banner columns: no portrait, smaller name and numbers. */
+  @container (max-width: 160px) {
+    .identity > :global(:first-child) {
+      display: none;
+    }
+    .name {
+      font-size: 0.875rem;
+    }
+    .headline dd {
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 760px) {
+    .champ {
+      padding: 12px;
     }
   }
   .status {
@@ -457,12 +528,11 @@
     max-width: 100%;
     overflow-wrap: break-word;
     font-family: "Cinzel", serif;
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 600;
     color: var(--heading);
     text-underline-offset: 4px;
   }
-  .kind,
   .caption {
     color: var(--muted);
     font-size: var(--font-caption);
@@ -530,16 +600,6 @@
     outline: 1px solid var(--text);
     outline-offset: 1px;
   }
-  .player-title {
-    margin-top: 4px;
-    padding: 1px 8px;
-    color: var(--gold-bright);
-    font-size: var(--font-caption);
-    font-weight: 600;
-    border: 1px solid color-mix(in srgb, var(--gold-bright) 45%, transparent);
-    border-radius: 999px;
-    cursor: help;
-  }
   .strip-head {
     display: flex;
     justify-content: space-between;
@@ -553,21 +613,12 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .ahead {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
-  .ahead strong {
-    color: var(--gold-bright);
-    font-weight: 600;
-  }
   .strip-key {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 14px;
-    margin: -6px 0 0;
+    margin: 0;
     color: var(--muted);
     font-size: var(--font-caption);
   }
@@ -713,17 +764,8 @@
       grid-column: 1 / -1;
       font-size: var(--font-caption);
     }
-    .row.head > :first-child,
-    .identity > :global(:first-child),
-    .kind {
+    .row.head > :first-child {
       display: none;
-    }
-    .player {
-      gap: 6px;
-      padding: 8px;
-    }
-    .name {
-      font-size: 0.75rem;
     }
     .cell {
       padding-left: 0;

@@ -451,7 +451,7 @@ test("short labels drop a shared prefix only when four letters would clash", asy
   assert.deepEqual(shortLabels(["Bob", "Bobby"]), ["BOB", "BOBB"]);
 });
 
-test("quest gaps list what each player is missing and what nobody has done", async () => {
+test("quest gaps list what each player is missing", async () => {
   const { questGaps } = await import("../src/lib/groupProgress.ts");
   const TITLES = ["Blood Pact", "Cook's Assistant", "Dragon Slayer", "Druidic Ritual", "Ernest the Chicken"];
   const quests = (done, started = []) => ({
@@ -469,18 +469,17 @@ test("quest gaps list what each player is missing and what nobody has done", asy
   const a = quests(["Cook's Assistant", "Dragon Slayer"]);
   const b = quests(["Cook's Assistant", "Blood Pact"], ["Dragon Slayer"]);
   const two = questGaps([a, b]);
-  assert.deepEqual(two.missing.map(titles), [["Blood Pact"], ["Dragon Slayer"]]);
-  assert.deepEqual(two.missing[1][0].startedBy, [1]);
-  assert.deepEqual(titles(two.nobody), ["Druidic Ritual", "Ernest the Chicken"]);
+  assert.deepEqual(two.map(titles), [["Blood Pact"], ["Dragon Slayer"]]);
+  assert.deepEqual(two[1][0].startedBy, [1]);
   // Two of three done still shows as missing for the third.
   const three = questGaps([a, b, quests(["Dragon Slayer"])]);
-  assert.deepEqual(three.missing.map(titles), [
+  assert.deepEqual(three.map(titles), [
     ["Blood Pact"],
     ["Dragon Slayer"],
     ["Blood Pact", "Cook's Assistant"],
   ]);
-  assert.deepEqual(three.missing[2][1].doneBy, [0, 1]);
+  assert.deepEqual(three[2][1].doneBy, [0, 1]);
   // Players without quest data are left out of everyone's comparison.
-  assert.deepEqual(questGaps([a, {}, b]).missing.map(titles), [["Blood Pact"], undefined, ["Dragon Slayer"]]);
+  assert.deepEqual(questGaps([a, {}, b]).map(titles), [["Blood Pact"], undefined, ["Dragon Slayer"]]);
   assert.equal(questGaps([a, {}]), undefined);
 });

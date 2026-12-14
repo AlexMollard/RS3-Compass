@@ -209,13 +209,13 @@ export interface QuestGap {
 }
 
 /**
- * Per player, the quests at least one other player completed and they did not; plus the
- * quests nobody completed. Players without public quest data get undefined and count for
- * nobody; fewer than two with data gives undefined. Lists are in title order.
+ * Per player, the quests at least one other player completed and they did not. Players
+ * without public quest data get undefined and count for nobody; fewer than two with data
+ * gives undefined. Lists are in title order.
  */
 export function questGaps(
   profiles: readonly (Profile | undefined)[],
-): { missing: (QuestGap[] | undefined)[]; nobody: QuestGap[] } | undefined {
+): (QuestGap[] | undefined)[] | undefined {
   const logs = profiles.map((p) => p?.questProgress?.records);
   if (logs.filter(Boolean).length < 2) return undefined;
   const byKey = new Map<string, QuestGap>();
@@ -239,13 +239,10 @@ export function questGaps(
     }
   });
   const all = [...byKey.values()].sort((x, y) => x.title.localeCompare(y.title, "en"));
-  return {
-    missing: logs.map(
-      (records, i) =>
-        records && all.filter((g) => g.doneBy.length && !g.doneBy.includes(i)),
-    ),
-    nobody: all.filter((g) => !g.doneBy.length),
-  };
+  return logs.map(
+    (records, i) =>
+      records && all.filter((g) => g.doneBy.length && !g.doneBy.includes(i)),
+  );
 }
 
 export interface SkillStanding {
