@@ -112,19 +112,15 @@
   const preferRank = $derived(
     new Map(lists ? lists.prefer.map((e, i) => [e.task, i + 1]) : []),
   );
-  const shownGroups = $derived(
+  // Fastest first; tasks the Wiki gives no rate for follow in verdict order.
+  const shownTasks = $derived(
     groups
       .filter((g) => filter === "all" || g.group === filter)
-      .map((g) => ({
-        ...g,
-        tasks:
-          g.group === "prefer"
-            ? [...g.tasks].sort(
-                (a, b) => (preferRank.get(a.name) ?? 99) - (preferRank.get(b.name) ?? 99),
-              )
-            : g.tasks,
-      })),
+      .flatMap((g) => g.tasks.map((task) => ({ task, group: g.group })))
+      .sort((a, b) => (xpOf(b.task) ?? -1) - (xpOf(a.task) ?? -1)),
   );
+  const xpOf = (task: SlayerTask) => SLAYER_VERDICTS[task.name]?.xpHour;
+  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
   const reasonFor = (task: SlayerTask) =>
     listReason.get(task.name) ?? SLAYER_VERDICTS[task.name]?.reason ?? "";
 
@@ -248,6 +244,7 @@
             </div>
           </header>
           <dl class="facts">
+            {#if verdict?.xpHour}<div><dt>XP/hr</dt><dd>{compact.format(verdict.xpHour)}</dd></div>{/if}
             <div><dt>Amount</dt><dd>{task.amount[0]}–{task.amount[1]}</dd></div>
             <div><dt>Slayer</dt><dd>{task.slayer}</dd></div>
             {#if verdict}<div><dt>Style</dt><dd>{STYLE_LABEL[verdict.fastest.style]}{verdict.fastest.aoe ? " · area" : ""}</dd></div>
@@ -326,7 +323,7 @@
     <section class="flat-section" aria-labelledby="{id}-all">
       <header>
         <h2 id="{id}-all">Every task {viewed.name} gives</h2>
-        <span class="meta">{allTasks.length} tasks{lists ? " · prefer in rank order" : ""}</span>
+        <span class="meta">{allTasks.length} tasks · fastest first</span>
       </header>
       {#if groups.length > 1}<ChoiceStrip
           label="Verdict"
@@ -347,14 +344,15 @@
           <tr>
             <th scope="col">Task</th>
             <th scope="col">Verdict</th>
+            <th scope="col" class="num">XP/hr</th>
             <th scope="col" class="num">Slayer</th>
             <th scope="col">Why</th>
           </tr>
         </thead>
         <tbody>
-          {#each shownGroups as group (group.group)}
-            {#each group.tasks as task (task.id)}
+          {#each shownTasks as { task, group } (task.id)}
               {@const mine = task.id === saved}
+              {@const xp = xpOf(task)}
               <tr class:mine>
                 <th scope="row">
                   <button
@@ -370,14 +368,14 @@
                   >
                 </th>
                 <td>
-                  {@render verdictBadge(group.group)}{#if preferRank.get(task.name)}<span
+                  {@render verdictBadge(group)}{#if preferRank.get(task.name)}<span
                       class="meta rank">#{preferRank.get(task.name)}</span
                     >{/if}
                 </td>
+                <td class="num">{xp ? compact.format(xp) : "–"}</td>
                 <td class="num">{task.slayer}</td>
                 <td class="why"><GameText text={reasonFor(task)} /></td>
               </tr>
-            {/each}
           {/each}
         </tbody>
       </table>
@@ -666,7 +664,7 @@
     .path button {
       flex: 0 0 96px;
     }
-    .tasks th:nth-child(4),
+    .tasks th:nth-child(5),
     .tasks td.why {
       display: none;
     }

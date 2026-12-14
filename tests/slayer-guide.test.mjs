@@ -58,6 +58,13 @@ test("every verdict cites its own imported assignment page first", () => {
     assert.equal(SLAYER_VERDICTS[t.name].sources[0], "https://runescape.wiki/w/" + t.wiki.replaceAll(" ", "_"), t.name);
 });
 
+test("XP an hour covers the Wiki's rated tasks with plausible figures", () => {
+  const rated = Object.entries(SLAYER_VERDICTS).filter(([, v]) => v.xpHour !== undefined);
+  assert.equal(rated.length, 55);
+  for (const [name, v] of rated) assert.ok(v.xpHour >= 10_000 && v.xpHour <= 2_000_000, `${name} xpHour`);
+  assert.equal(SLAYER_VERDICTS["Ripper demons"].xpHour, 700_000);
+});
+
 test("every verdict is dated, sourced and reasoned", () => {
   for (const [name, v] of Object.entries(SLAYER_VERDICTS)) {
     assert.ok(["prefer", "do", "skip", "block"].includes(v.verdict), `${name} verdict`);

@@ -11,6 +11,8 @@ import type { SkillName } from "./skillNames.ts";
 export type TaskVerdict = {
   /** "prefer": worth a prefer slot or an extension; "block": spend a block on it; "skip": cancel it if you have points. */
   verdict: "prefer" | "do" | "skip" | "block";
+  /** Slayer XP an hour for the advised method, from the Wiki's Assignment summary; absent where it gives none. */
+  xpHour?: number;
   reason: string;
   /** Skills the task's drops feed, beyond Slayer and the combat XP itself. */
   feeds: SkillName[];
@@ -1963,7 +1965,7 @@ const DRAFTS: Record<string, Draft> = {
   },
   "Black demons": {
     verdict: "block",
-    reason: "About 180k XP/hr with poor drops; the Wiki says always block it.",
+    reason: "About 250k XP/hr with poor drops; the Wiki says always block it.",
     feeds: [],
     fastest: {
       where: "Taverley Dungeon",
@@ -2069,6 +2071,66 @@ const DRAFTS: Record<string, Draft> = {
 };
 
 // The one covered task whose assignment page isn't "<name> (Slayer assignment)" (the imported `wiki` field).
+// Slayer XP/hr from the Assignment summary on https://runescape.wiki/w/Slayer_training (checked 2026-12-15). Where
+// the Wiki gives several methods, the figure is the one each verdict advises.
+const XP_HOUR: Record<string, number> = {
+  "Gemstone dragons": 1_400_000,
+  "Ripper demons": 700_000,
+  "Soul devourers": 680_000,
+  "Shadow creatures": 680_000,
+  "Nightmare creatures": 650_000,
+  "Creatures of the Lost Grove": 610_000,
+  "Acheron mammoths": 600_000,
+  "Corrupted creatures": 580_000,
+  Elves: 560_000,
+  "Living wyverns": 530_000,
+  "Crystal shapeshifters": 500_000,
+  "Greater demons": 400_000,
+  Airut: 470_000,
+  "Nodon dragonkin": 450_000,
+  "Kal'gerion demons": 440_000,
+  "Abyssal demons": 400_000,
+  "Camel warriors": 390_000,
+  "Stalker creatures": 370_000,
+  Edimmu: 360_000,
+  "Ganodermic creatures": 360_000,
+  "Chaos giants": 350_000,
+  "Dark beasts": 340_000,
+  "Cres's creations": 320_000,
+  "Ice strykewyrms": 310_000,
+  Dinosaurs: 360_000,
+  Dragons: 1_400_000,
+  "Vile blooms": 320_000,
+  "Creatures of Daemonheim": 440_000,
+  Demons: 700_000,
+  Vyrewatch: 280_000,
+  "Celestial dragons": 270_000,
+  Muspah: 270_000,
+  "Rune dragons": 200_000,
+  "Black dragons": 180_000,
+  Gargoyles: 180_000,
+  Waterfiends: 160_000,
+  "Steel dragons": 160_000,
+  "Iron dragons": 140_000,
+  "Mithril dragons": 140_000,
+  Kalphite: 130_000,
+  "Ascension members": 100_000,
+  "Adamant dragons": 100_000,
+  Dagannoth: 70_000,
+  Aviansies: 50_000,
+  Nechryael: 240_000,
+  Grotworms: 200_000,
+  "Lava strykewyrms": 200_000,
+  "Black demons": 250_000,
+  "Mutated jadinkos": 130_000,
+  TzHaar: 90_000,
+  "Desert strykewyrms": 80_000,
+  Glacors: 300_000,
+  "Tormented demons": 130_000,
+  Nihil: 100_000,
+  Aquanites: 50_000,
+};
+
 const ASSIGNMENT_PAGES: Record<string, string> = { "Creatures of Daemonheim": "Creatures of Daemonheim" };
 
 export const SLAYER_VERDICTS: Readonly<Record<string, TaskVerdict>> = Object.fromEntries(
@@ -2076,6 +2138,7 @@ export const SLAYER_VERDICTS: Readonly<Record<string, TaskVerdict>> = Object.fro
     name,
     {
       ...draft,
+      ...(XP_HOUR[name] ? { xpHour: XP_HOUR[name] } : {}),
       checked: CHECKED,
       // Every verdict also cites its own assignment page, which lists the monsters that count.
       sources: [page(ASSIGNMENT_PAGES[name] ?? `${name} (Slayer assignment)`), ...(draft.sources ?? [])],
