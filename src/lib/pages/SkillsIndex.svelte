@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { goto } from "$app/navigation";
   import {
     SKILLS,
     availableStages,
@@ -61,7 +62,10 @@
             " XP"
           : `${cap - level} to cap`;
     const locked = skillNeedsMembership(skill, profile);
-    const stage = locked ? undefined : trainingStage(skill, profile);
+    // The overview follows the level, not a lower stretch picked earlier on the skill page.
+    const stage = locked
+      ? undefined
+      : trainingStage(skill, { ...profile, trainingRanges: undefined });
     const method = stage ? trainingMethod(skill, profile, stage) : undefined;
     return { skill, level, cap, capped, progress, left, locked, stage, method };
   }
@@ -127,6 +131,7 @@
             <tr
               class:on={r === selected}
               onclick={() => (picked = r.skill.name)}
+              ondblclick={() => void goto(skillPath(r.skill.name))}
             >
               <th scope="row">
                 <a
@@ -225,6 +230,10 @@
   }
   .skills tbody tr:not(.group) {
     cursor: pointer;
+  }
+  /* Row headers otherwise take the column headers' bottom-only padding. */
+  .skills tbody tr:not(.group) th {
+    padding: 4px 16px 4px 0;
   }
   .skills tbody tr:not(.group):hover td,
   .skills tbody tr:not(.group):hover th {

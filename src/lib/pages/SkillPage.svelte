@@ -61,6 +61,12 @@
     needsMembership ? undefined : trainingStage(skill, profile),
   );
   let method = $derived(trainingMethod(skill, profile, stage));
+  // The stretch the recorded level falls in, when the saved plan sits elsewhere.
+  let levelStage = $derived(
+    needsMembership || current == null
+      ? undefined
+      : trainingStage(skill, { ...profile, trainingRanges: undefined }),
+  );
   let supplies = $derived(
     stage && method ? trainingSupplies(stage, method) : [],
   );
@@ -182,6 +188,12 @@
           >{current == null ? "level not recorded" : `you're at ${current}`} · cap
           {cap}</span
         >
+        {#if levelStage && levelStage.from !== stage.from}<button
+            type="button"
+            class="to-level"
+            onclick={() => selectTraining(levelStage!.from)}
+            >Back to your level: {levelStage.title}</button
+          >{/if}
       </header>
       <TrainingPath
         {stages}
@@ -364,6 +376,18 @@
     display: flex;
     align-items: baseline;
     gap: 12px;
+  }
+  .to-level {
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--acct);
+    cursor: pointer;
+  }
+  .to-level:hover {
+    text-decoration: underline;
   }
   .path-section h2 {
     margin: 0;
