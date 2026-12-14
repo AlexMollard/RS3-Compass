@@ -6,7 +6,6 @@ import {
   isHighlight,
   levelUp,
   mergeActivity,
-  weeklyTotals,
 } from "../src/lib/activityFeed.ts";
 
 const event = (text, date) => ({
@@ -183,22 +182,24 @@ test("filter chips group the detailed categories", () => {
   );
 });
 
-test("weekly totals count only the last 7 days of returned events", () => {
-  const now = new Date("2026-11-17T20:00:00").getTime();
-  const totals = weeklyTotals(
-    [
-      source("Alice", [
-        level("Mining", 81, at("2026-11-17T18:00:00")),
-        level("Smithing", 79, at("2026-11-17T17:00:00")),
-        event("Quest complete: Plague's End", at("2026-11-12T12:00:00")),
-        event("Quest complete: Old", at("2026-11-01T12:00:00")),
-        drop("Saradomin hilt", at("2026-11-16T12:00:00")),
-      ]),
-      source("Carol", undefined, "private-or-unavailable"),
-    ],
-    now,
-  );
-  assert.deepEqual(totals, [
-    { playerId: "Alice", name: "Alice", levels: 2, quests: 1, drops: 1 },
+test("folds a player's XP milestones and boss kills in a day into one row each", () => {
+  const ev = (type, text, date) => ({ type, text, details: text, date });
+  const rows = mergeActivity([
+    source("Alice", [
+      ev("rs_plog_xp_milestone", "196000000XP in Thieving", "2026-12-12T15:00:00"),
+      ev("rs_plog_npc_kill_count", "I killed 3 Vindictas.", "2026-12-12T14:00:00"),
+      ev("rs_plog_xp_milestone", "194000000XP in Thieving", "2026-12-12T13:00:00"),
+      ev("rs_plog_npc_kill_count", "I killed 6 Vindictas.", "2026-12-12T12:00:00"),
+      ev("rs_plog_npc_kill_count", "I killed 5 Arch-Glacors.", "2026-12-12T11:00:00"),
+      ev("rs_plog_xp_milestone", "36000000XP in Crafting", "2026-12-11T13:00:00"),
+    ]),
   ]);
+  const [today, yesterday] = groupActivity(rows, new Date("2026-12-12T20:00:00").getTime());
+  assert.deepEqual(today.items.map((i) => i.kind), ["xp", "kills"]);
+  assert.equal(today.count, 5);
+  assert.deepEqual(today.items[0].runs, [{ skill: "Thieving", from: 194000000, to: 196000000, count: 2 }]);
+  assert.deepEqual(today.items[1].kills.map((k) => [k.boss?.id, k.count]), [["vindicta-and-gorvek", 9], ["arch-glacor", 5]]);
+  assert.equal(today.items[1].total, 14);
+  // A single milestone still folds, so it renders in plain words.
+  assert.deepEqual(yesterday.items.map((i) => i.kind), ["xp"]);
 });

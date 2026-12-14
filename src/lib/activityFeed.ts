@@ -1,3 +1,4 @@
+import { parseKill, parseMilestone, type Kill } from "./activityDigest.ts";
 import { activityCategory } from "./activityPresentation.ts";
 import type { PlayerEvent, PlayerImportStatus } from "./playerTypes";
 
@@ -97,6 +98,14 @@ export interface SkillRun {
   count: number;
 }
 
+/** One skill's XP milestones within a day: lowest and highest reached. */
+export interface XpRun {
+  skill: string;
+  from: number;
+  to: number;
+  count: number;
+}
+
 export type FeedItem =
   | { kind: "event"; key: string; row: ActivityRow }
   | {
@@ -107,6 +116,23 @@ export type FeedItem =
       rows: ActivityRow[];
       skills: SkillRun[];
       highlight: boolean;
+    }
+  | {
+      kind: "xp";
+      key: string;
+      playerId: string;
+      playerName: string;
+      rows: ActivityRow[];
+      runs: XpRun[];
+    }
+  | {
+      kind: "kills";
+      key: string;
+      playerId: string;
+      playerName: string;
+      rows: ActivityRow[];
+      kills: Kill[];
+      total: number;
     };
 
 export interface FeedDay {
@@ -155,15 +181,42 @@ function skillRuns(rows: readonly ActivityRow[]): SkillRun[] {
   return [...runs.values()];
 }
 
+function xpRuns(rows: readonly ActivityRow[]): XpRun[] {
+  const runs = new Map<string, XpRun>();
+  for (const row of rows) {
+    const { skill, xp } = parseMilestone(row.event)!;
+    const run = runs.get(skill) ?? { skill, from: xp, to: xp, count: 0 };
+    run.count++;
+    run.from = Math.min(run.from, xp);
+    run.to = Math.max(run.to, xp);
+    runs.set(skill, run);
+  }
+  return [...runs.values()];
+}
+
+function killTallies(rows: readonly ActivityRow[]): Kill[] {
+  const kills = new Map<string, Kill>();
+  for (const row of rows) {
+    const kill = parseKill(row.event)!;
+    const tally = kills.get(kill.name);
+    if (tally) tally.count += kill.count;
+    else kills.set(kill.name, { ...kill });
+  }
+  return [...kills.values()].sort((a, b) => b.count - a.count);
+}
+
 /**
- * Groups newest-first rows by local day. All of one player's level-ups in a
- * day fold into a single batch at the position of their newest level-up.
+ * Groups newest-first rows by local day. Within a day, all of one player's
+ * level-ups fold into a batch at the position of their newest level-up, and
+ * all their XP milestones and boss kills fold the same way (always, so even a
+ * single one reads in plain words).
  */
 export function groupActivity(
   rows: readonly ActivityRow[],
   now: number,
 ): FeedDay[] {
   const days: FeedDay[] = [];
+  let folded = new Map<string, Extract<FeedItem, { kind: "xp" | "kills" }>>();
   // Index of each player's first level-up item in the current day.
   let firstLevel = new Map<string, number>();
   for (const row of rows) {
@@ -180,8 +233,28 @@ export function groupActivity(
       };
       days.push(day);
       firstLevel = new Map();
+      folded = new Map();
     }
     day.count++;
+    const foldKind = parseMilestone(row.event)
+      ? ("xp" as const)
+      : parseKill(row.event)
+        ? ("kills" as const)
+        : undefined;
+    if (foldKind) {
+      const foldKey = `${foldKind}\n${row.playerId}`;
+      const existing = folded.get(foldKey);
+      if (existing) existing.rows.push(row);
+      else {
+        const item =
+          foldKind === "xp"
+            ? { kind: "xp" as const, key: row.key, playerId: row.playerId, playerName: row.playerName, rows: [row], runs: [] }
+            : { kind: "kills" as const, key: row.key, playerId: row.playerId, playerName: row.playerName, rows: [row], kills: [], total: 0 };
+        folded.set(foldKey, item);
+        day.items.push(item);
+      }
+      continue;
+    }
     const index = firstLevel.get(row.playerId);
     if (!levelUp(row.event) || index == null) {
       if (levelUp(row.event)) firstLevel.set(row.playerId, day.items.length);
@@ -197,7 +270,8 @@ export function groupActivity(
             key: first.key,
             playerId: row.playerId,
             playerName: row.playerName,
-            rows: [first.row],
+            // firstLevel only ever points at a level-up event or its batch.
+            rows: [(first as Extract<FeedItem, { kind: "event" }>).row],
             skills: [],
             highlight: false,
           };
@@ -209,41 +283,10 @@ export function groupActivity(
       if (item.kind === "levels") {
         item.skills = skillRuns(item.rows);
         item.highlight = item.rows.some((r) => isHighlight(r.event));
+      } else if (item.kind === "xp") item.runs = xpRuns(item.rows);
+      else if (item.kind === "kills") {
+        item.kills = killTallies(item.rows);
+        item.total = item.kills.reduce((sum, k) => sum + k.count, 0);
       }
   return days;
-}
-
-export interface WeekTotals {
-  playerId: string;
-  name: string;
-  levels: number;
-  quests: number;
-  drops: number;
-}
-
-/** Per-player counts over the last 7 days, from the returned events only. */
-export function weeklyTotals(
-  sources: readonly ActivitySource[],
-  now: number,
-): WeekTotals[] {
-  const since = now - 7 * 24 * 60 * 60 * 1000;
-  return sources
-    .filter((source) => source.events)
-    .map((source) => {
-      const recent = mergeActivity([source]).filter(
-        (row) => Date.parse(row.event.date) >= since,
-      );
-      const count = (test: (row: ActivityRow) => boolean) =>
-        recent.filter(test).length;
-      return {
-        playerId: source.playerId,
-        name: source.name,
-        levels: count((row) => !!levelUp(row.event)),
-        quests: count((row) => row.category === "Quest completed"),
-        drops: count(
-          (row) =>
-            row.category === "Item drop" || row.category === "Item found",
-        ),
-      };
-    });
 }

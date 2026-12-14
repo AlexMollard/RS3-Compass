@@ -18,11 +18,11 @@
     type ActivityRow,
     type ActivitySource,
   } from "../activityFeed";
-  import { Activity, Star } from "@lucide/svelte";
+  import { shortXp, type Kill } from "../activityDigest";
+  import { Activity, Star, Swords } from "@lucide/svelte";
   import { wikiImage } from "../../wiki";
   import { relativeTime } from "../relativeTime";
   import GameText from "./GameText.svelte";
-  import GameWindow from "./GameWindow.svelte";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import Button from "./Button.svelte";
   import SourceBanner from "./SourceBanner.svelte";
@@ -88,6 +88,13 @@
     filtered.slice(0, showAll ? undefined : Math.max(1, initialLimit)),
   );
   let days = $derived(groupActivity(visible, now));
+  // One player in the log: their name on every row is noise.
+  let showNames = $derived(new Set(rows.map((row) => row.playerId)).size > 1);
+  /** "I found an X" → "Found an X", or "found an X" after a player's name. */
+  const plainText = (text: string) =>
+    text.replace(/^I (\w)/, (_, c: string) =>
+      showNames ? c.toLocaleLowerCase("en") : c.toLocaleUpperCase("en"),
+    );
   const date = (value: string | number) => {
     const parsed = new Date(value);
     return Number.isNaN(parsed.getTime())
@@ -160,9 +167,13 @@
     </div>
   {/each}{/if}
   {#if framed}
-    <GameWindow title="Adventurer's Log" trailing={filtered.length + (filtered.length === 1 ? " event" : " events")}>
-      <div class="feed-body">{@render body()}</div>
-    </GameWindow>
+    <section class="flat-section" aria-labelledby={instance + "-log"}>
+      <header>
+        <h2 id={instance + "-log"}>Log</h2>
+        <span class="meta">{plural(filtered.length, "event")}</span>
+      </header>
+      {@render body()}
+    </section>
   {:else}
     {@render body()}
   {/if}
@@ -215,8 +226,8 @@
               >
               <div class="ev-main">
                 <p class="title">
-                  <strong>{item.playerName}</strong>
-                  gained {item.rows.length} levels
+                  {#if showNames}<strong>{item.playerName}</strong> gained{:else}Gained{/if}
+                  {item.rows.length} levels
                   {#if item.highlight}{@render highlight()}{/if}
                 </p>
                 <ul class="levels">
@@ -229,6 +240,54 @@
                   {/each}
                 </ul>
                 {@render meta(newest, newest.category)}
+              </div>
+            </li>
+          {:else if item.kind === "xp"}
+            {@const newest = item.rows[0]}
+            {@const icon =
+              item.runs.length === 1
+                ? activitySkillReferences(newest.event)?.[0]?.image
+                : undefined}
+            <li>
+              <span class="art" aria-hidden="true"
+                >{#if icon}<img src={wikiImage(icon)} alt="" loading="lazy" decoding="async" />{:else}<Activity size={20} />{/if}</span
+              >
+              <div class="ev-main">
+                {#each item.runs as run (run.skill)}
+                  <p class="title">
+                    {#if showNames}<strong>{item.playerName}</strong>{/if}
+                    {run.skill}
+                    {run.count > 1
+                      ? `${shortXp(run.from)} → ${shortXp(run.to)} XP`
+                      : `reached ${shortXp(run.to)} XP`}
+                  </p>
+                {/each}
+                {@render meta(
+                  newest,
+                  item.rows.length > 1 ? plural(item.rows.length, "milestone") : "XP milestone",
+                )}
+              </div>
+            </li>
+          {:else if item.kind === "kills"}
+            {@const newest = item.rows[0]}
+            {@const single = item.kills.length === 1 ? item.kills[0] : undefined}
+            <li>
+              <span class="art" aria-hidden="true"
+                >{#if single?.boss?.image}<img src={wikiImage(single.boss.image)} alt="" loading="lazy" decoding="async" />{:else}<Swords size={20} />{/if}</span
+              >
+              <div class="ev-main">
+                <p class="title">
+                  {#if showNames}<strong>{item.playerName}</strong>{/if}
+                  {#if single}Killed {@render bossName(single)}
+                    {single.count === 1 ? "once" : `${single.count} times`}{:else}{item.total}
+                    kills across {item.kills.length} bosses{/if}
+                </p>
+                {#if !single}<ul class="levels">
+                    {#each item.kills as kill (kill.name)}
+                      <li>{@render bossName(kill)} ×{kill.count}</li>
+                    {/each}
+                  </ul>{/if}
+                {@render meta(newest, single ? "Boss kills" : "Bossing session")}
               </div>
             </li>
           {:else}
@@ -252,28 +311,25 @@
               >
               <div class="ev-main">
                 <p class="title">
-                  <strong>{row.playerName}</strong>
+                  {#if showNames}<strong>{row.playerName}</strong>{/if}
                   <GameText
-                    text={row.event.text}
+                    text={plainText(row.event.text)}
                     {references}
                     catalogue={false}
                     images={!art}
                   />
                   {#if isHighlight(row.event)}{@render highlight()}{/if}
                 </p>
-                {@render meta(row)}
                 {#if row.event.details && row.event.details !== row.event.text && !/^quest complete!?$/i.test(row.event.details.trim()) && !levelUp(row.event)?.level}
-                  <details>
-                    <summary>Details</summary>
-                    <p>
-                      <GameText
-                        text={row.event.details}
-                        {references}
-                        catalogue={false}
-                      />
-                    </p>
-                  </details>
+                  <p class="detail">
+                    <GameText
+                      text={row.event.details}
+                      {references}
+                      catalogue={false}
+                    />
+                  </p>
                 {/if}
+                {@render meta(row)}
               </div>
             </li>
           {/if}
@@ -313,6 +369,8 @@
       </p>
     </details>{/if}
 {/snippet}
+
+{#snippet bossName(kill: Kill)}{#if kill.boss}<a href={`/bossing/${kill.boss.id}`}>{kill.name}</a>{:else}{kill.name}{/if}{/snippet}
 
 {#snippet highlight()}<span class="highlight"
     ><Star size={12} aria-hidden="true" />Highlight</span
@@ -376,11 +434,15 @@
     font-size: var(--font-caption);
     font-weight: 600;
   }
+  .feed p.detail {
+    margin: 2px 0;
+    color: var(--muted);
+  }
   .levels {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px 16px;
     margin: 6px 0;
     padding: 0;
   }
@@ -397,9 +459,6 @@
     font-size: var(--font-caption);
     color: var(--acct);
     vertical-align: 1px;
-  }
-  .feed-body {
-    padding: 4px 18px 16px;
   }
   .events > li {
     display: flex;

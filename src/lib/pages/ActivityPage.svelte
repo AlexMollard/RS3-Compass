@@ -3,12 +3,10 @@
   import { page } from "$app/state";
   import { getCompass, getPlayerActions } from "../compassContext";
   import { playerKey } from "../playerName";
-  import {
-    mergeActivity,
-    weeklyTotals,
-    type ActivitySource,
-  } from "../activityFeed";
+  import { mergeActivity, type ActivitySource } from "../activityFeed";
   import ActivityFeed from "../components/ActivityFeed.svelte";
+  import ActivityDigest from "../components/ActivityDigest.svelte";
+  import ActivityLanes from "../components/ActivityLanes.svelte";
   import PageHeading from "../components/PageHeading.svelte";
   import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import Button from "../components/Button.svelte";
@@ -71,7 +69,18 @@
     void sources;
     return Date.now();
   });
-  let totals = $derived(weeklyTotals(sources, now));
+  let rows = $derived(
+    mergeActivity(
+      selectedPlayer === "all"
+        ? sources
+        : sources.filter((s) => s.playerId === selectedPlayer),
+    ),
+  );
+  let lanePlayers = $derived(
+    sources
+      .filter((s) => rows.some((r) => r.playerId === s.playerId))
+      .map((s) => ({ id: s.playerId, name: s.name })),
+  );
   let eventCounts = $derived(
     new Map(sources.map((s) => [s.playerId, mergeActivity([s]).length])),
   );
@@ -181,12 +190,14 @@
 <div class="page-enter activity-page">
   <PageHeading
     title="Activity"
-    subtitle={plural(profiles.length, "player")}
+    subtitle={profiles.length === 1 && profiles[0].eventLog
+      ? `${profiles[0].name} · updated ${relativeTime(profiles[0].eventLog.fetchedAt, now)}`
+      : plural(profiles.length, "player")}
   >
     {#snippet trailing()}<Button
         onclick={() => refresh(false)}
         disabled={!sourceIds.length || !!refreshing || !!queued}
-        >Refresh activity</Button
+        >{refreshing || queued ? "Refreshing…" : "Refresh activity"}</Button
       >{/snippet}
   </PageHeading>
   {#if groups.length}<ChoiceStrip
@@ -210,9 +221,6 @@
   {#if !profiles.length}<p>No saved public players in this scope.</p>
     <Button onclick={() => actions.lookup()}>Add a player</Button>
   {:else}
-    {#if refreshing || queued}<p class="source" role="status">
-        {refreshing} refreshing · {queued} queued. Existing events stay visible.
-      </p>{/if}
     <div class="players">
       {#if playerChoices.length > 1}<ChoiceStrip
           label="Player"
@@ -238,7 +246,9 @@
           {attention.length === 1 ? "needs" : "need"} attention</a
         >{/if}
     </div>
-    <div class="two">
+    {#if rows.length}<ActivityDigest {rows} {now} />{/if}
+    {#if lanePlayers.length > 1}<ActivityLanes {rows} players={lanePlayers} {now} />{/if}
+    <div class="two" class:solo={!attention.length}>
       <ActivityFeed
         {sources}
         active={true}
@@ -248,29 +258,6 @@
         playerId={selectedPlayer}
       />
       <div class="side">
-        {#if totals.length}<GameWindow title="Last 7 days">
-            <table class="data-table week">
-              <thead>
-                <tr>
-                  <th scope="col">Player</th>
-                  <th scope="col" class="num">Levels</th>
-                  <th scope="col" class="num">Quests</th>
-                  <th scope="col" class="num">Drops</th>
-                </tr>
-              </thead>
-              <tbody>
-                {#each totals as row (row.playerId)}
-                  <tr>
-                    <th scope="row">{row.name}</th>
-                    <td class="num">{row.levels}</td>
-                    <td class="num">{row.quests}</td>
-                    <td class="num">{row.drops}</td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-            <p class="cap note">Counts only cover events Jagex returned.</p>
-          </GameWindow>{/if}
         {#if attention.length}<div id="needs-attention"><GameWindow title="Needs attention">
             <ul class="people">
               {#each attention as profile (profile.id)}
@@ -344,6 +331,9 @@
     align-items: start;
     margin-top: 20px;
   }
+  .two.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .people {
     list-style: none;
     margin: 0;
@@ -382,10 +372,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 12px;
-  }
-  .week {
-    width: calc(100% - 32px);
-    margin: 8px 16px 0;
   }
   details.note summary {
     cursor: pointer;
