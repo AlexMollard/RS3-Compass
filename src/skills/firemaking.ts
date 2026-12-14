@@ -51,7 +51,7 @@ const elder = burn("elder-bonfire", "Elder logs", 90, "468", { members: true });
 const eternal = burn("eternal-bonfire", "Eternal magic logs", 100, "575", { members: true });
 
 const vyrelords = method({
-  id: "vyrelords",
+  id: "firemaking-vyrelords",
   title: "Kill vyrelords",
   wiki: "Vyrewatch/Strategies",
   image: "Vyrelord.png",
