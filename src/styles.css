@@ -132,7 +132,7 @@
 }
 @media (forced-colors: none) {
   * {
-    scrollbar-color: var(--gold) var(--rail);
+    scrollbar-color: var(--edge) transparent;
   }
   @supports selector(::-webkit-scrollbar) {
     * {
@@ -147,12 +147,12 @@
       background: var(--rail);
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--gold);
+      background: var(--line-strong);
       border: 3px solid var(--rail);
       border-radius: 3px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--gold-bright);
+      background: var(--edge);
     }
   }
 }
