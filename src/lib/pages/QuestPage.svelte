@@ -54,6 +54,7 @@
   import GameText from "../components/GameText.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import ItemList from "../components/ItemList.svelte";
+  import PageHeading from "../components/PageHeading.svelte";
   import QuestCombat from "../components/QuestCombat.svelte";
   import QuestBar from "../components/QuestBar.svelte";
   import QuestLevels from "../components/QuestLevels.svelte";
@@ -203,6 +204,18 @@
   <!-- Desktop shows this bar in the app top bar; phones keep it in the page. -->
   <div class="quest-bar-phone"><QuestBar {profile} {selectedId} /></div>
 
+  <PageHeading
+    id="quest-title"
+    title={quest.name}
+    subtitle="{quest.members ? 'Members' : 'F2P'} · {kindLabel[quest.kind ?? 'quest']}{quest.availability
+      ? quest.availability === 'seasonal'
+        ? ' · Seasonal'
+        : quest.availability === 'removed'
+          ? ' · Removed'
+          : ' · Tutorial'
+      : ''}"
+  />
+
   <section class="quest-hero" aria-labelledby="quest-title">
     <a
       class="quest-hero-art"
@@ -235,16 +248,6 @@
         >{/if}</a
     >
     <div class="quest-hero-copy">
-      <span class="eyebrow"
-        >{quest.members ? "Members" : "Free-to-play"} · {kindLabel[quest.kind ?? "quest"]}{quest.availability
-          ? quest.availability === "seasonal"
-            ? " · Seasonal"
-            : quest.availability === "removed"
-              ? " · Removed"
-              : " · Tutorial"
-          : ""}</span
-      >
-      <h1 id="quest-title">{quest.name}</h1>
       <div class="quest-meta">
         <span class="difficulty difficulty-{quest.difficulty.toLowerCase()}"
           >{quest.difficulty}</span
@@ -349,9 +352,9 @@
   >
     {#if tab === "prepare"}
       <div class="prepare-grid">
-        <section class="tool-window pack-card" aria-labelledby="pack-title">
-          <header class="window-title">
-            <h2 id="pack-title">Gather these items</h2>
+        <section class="flat-section pack-card" aria-labelledby="pack-title">
+          <header>
+            <h2 id="pack-title">Items</h2>
             {#if quest.supplies.length}<span
                 class:pack-short={packedItems.length < quest.supplies.length}
                 >{packedItems.length} of {quest.supplies.length} packed</span
@@ -411,8 +414,8 @@
           {/if}
         </section>
 
-        <section class="tool-window before-card" aria-labelledby="before-title">
-          <header class="window-title"><h2 id="before-title">Before you go</h2></header>
+        <section class="flat-section before-card" aria-labelledby="before-title">
+          <header><h2 id="before-title">Before you go</h2></header>
           <ul class="checks">
             <li>
               {#if !readiness.levels.total}{@render check("met")}<span>Skill levels</span><strong
@@ -478,8 +481,8 @@
           <div class="before-status"><QuestPlayerStatus {profile} {quest} /></div>
         </section>
 
-        <section class="tool-window wiki-card" aria-labelledby="wiki-title">
-          <header class="window-title"><h2 id="wiki-title">On the RuneScape Wiki</h2></header>
+        <section class="flat-section wiki-card" aria-labelledby="wiki-title">
+          <header><h2 id="wiki-title">On the RuneScape Wiki</h2></header>
           {#if quickGuide}<a
               class="wiki-link"
               href={wikiHref(quest.wiki + "/Quick_guide")}
@@ -503,7 +506,7 @@
       {#if quest.requirements.length || readiness.danger}
         <div class="detail-grid">
           {#if quest.requirements.length}<div id="quest-levels">
-              <GameWindow title="Level checks">
+              <GameWindow title="Requirements">
                 <QuestLevels {profile} {quest} onSkill={(name) => void goto(skillPath(name))} />
               </GameWindow>
             </div>{/if}
@@ -527,16 +530,16 @@
         </li>
       {/snippet}
       <div class="reward-cards">
-        {#if groups.questPoints.length}<section class="tool-window" aria-labelledby="r-qp">
-            <header class="window-title"><h2 id="r-qp">Quest points</h2></header>
+        {#if groups.questPoints.length}<section class="flat-section" aria-labelledby="r-qp">
+            <header><h2 id="r-qp">Quest points</h2></header>
             <div class="qp-body">
               <GameArt file="Quest.png" size={32} />
               {#each groups.questPoints as line}<p><GameText text={line} /></p>{/each}
             </div>
             <p class="cap card-note">Added to your quest point total when the quest is complete.</p>
           </section>{/if}
-        {#if groups.items.length}<section class="tool-window wide" aria-labelledby="r-items">
-            <header class="window-title">
+        {#if groups.items.length}<section class="flat-section wide" aria-labelledby="r-items">
+            <header>
               <h2 id="r-items">Items</h2>
               <span>{groups.items.length}</span>
             </header>
@@ -544,8 +547,8 @@
               {#each groups.items as line}{@render rewardTile(line, "items")}{/each}
             </ul>
           </section>{/if}
-        {#if groups.unlocks.length || music.length || unlockedBosses.length}<section class="tool-window" aria-labelledby="r-unlocks">
-            <header class="window-title">
+        {#if groups.unlocks.length || music.length || unlockedBosses.length}<section class="flat-section" aria-labelledby="r-unlocks">
+            <header>
               <h2 id="r-unlocks">Unlocks</h2>
               {#if groups.unlocks.length + unlockedBosses.length}<span>{groups.unlocks.length + unlockedBosses.length}</span>{/if}
             </header>
@@ -571,8 +574,8 @@
           </section>{/if}
       </div>
 
-      <section class="tool-window" aria-labelledby="r-xp">
-        <header class="window-title">
+      <section class="flat-section" aria-labelledby="r-xp">
+        <header>
           <h2 id="r-xp">Experience</h2>
           {#if experience.fixed.size || lampCount}<span
               >{[
@@ -622,7 +625,6 @@
         {/if}
       </section>
 
-      <p class="cap">Rewards checked against the RuneScape Wiki, November 2026.</p>
     {/if}
   </div>
 
@@ -674,8 +676,7 @@
     display: none;
   }
 
-  /* Hero: a full-width band under the top bar. */
-  /* Art and title on top, reward chips beneath both, start card beside them. */
+  /* Hero: flat. Art and copy on top, reward chips beneath both, start card beside them. */
   .quest-hero {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr) minmax(280px, 380px);
@@ -684,27 +685,17 @@
       "chips chips start";
     align-items: start;
     gap: 16px 24px;
-    position: relative;
-    isolation: isolate;
-    margin: -28px -32px 0;
-    padding: 28px 32px;
   }
-  /* Like the action bar, the band runs to the workspace edges past the capped column. */
-  .quest-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0 -100vmax;
-    z-index: -1;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
+  .quest-page :global(.utility-heading) {
+    margin-bottom: 0;
   }
   .quest-hero-art {
     grid-area: art;
     position: relative;
     height: 200px;
     overflow: hidden;
-    background: var(--bg);
-    border-radius: 2px;
+    background: var(--card);
+    border-radius: 4px;
   }
   .quest-hero-art > img {
     position: absolute;
@@ -724,16 +715,13 @@
     align-items: end;
     gap: 6px 18px;
     padding: 18px;
-    background: var(--tint);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
+    background: var(--card);
   }
   .art-placeholder .art-icon {
     align-self: center;
-    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--deep) 67%, transparent));
   }
   .art-placeholder .art-npc {
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--deep) 80%, transparent));
   }
   .art-placeholder small {
     grid-column: 1 / -1;
@@ -748,11 +736,6 @@
     flex-direction: column;
     gap: 10px;
   }
-  .quest-hero-copy h1 {
-    margin: 0;
-    font: 600 30px/36px var(--font-title);
-    color: var(--heading);
-  }
   .quest-meta {
     display: flex;
     flex-wrap: wrap;
@@ -764,14 +747,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-weight: 600;
-  }
-  .difficulty::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
+    font-weight: 500;
   }
   .difficulty-novice {
     color: var(--good);
@@ -792,7 +768,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: var(--green);
+    color: var(--good);
   }
   .quest-why {
     margin: 0;
@@ -806,12 +782,11 @@
     align-self: flex-start;
     gap: 8px;
     min-height: 32px;
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
     text-decoration: none;
   }
   .map-path-link:hover {
-    color: var(--heading);
+    color: var(--text);
     text-decoration: underline;
   }
   .reward-chips {
@@ -838,24 +813,23 @@
     min-width: 0;
     max-width: 100%;
     padding: 8px 14px 8px 8px;
-    background: var(--panel);
-    border: 1px solid var(--line-strong);
-    border-radius: 2px;
-    box-shadow: inset 0 0 0 2px var(--bg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
   }
   .reward-chips:hover .reward-chip {
-    border-color: var(--gold);
+    background: var(--raised);
   }
   .reward-chip-text {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    color: var(--heading);
-    font-weight: 600;
+    color: var(--text);
+    font-weight: 500;
     line-height: 18px;
   }
   .reward-chip-text small {
-    font-size: 10px;
+    font-size: var(--font-caption);
     line-height: 14px;
     font-weight: 400;
     color: var(--muted);
@@ -874,7 +848,7 @@
   .reward-more {
     flex: none;
     font-weight: 400;
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   /* Start card: a short map over the NPC, sized to the hero copy, never taller. */
   .quest-start-card {
@@ -882,9 +856,9 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 2px;
+    border-radius: 4px;
     overflow: hidden;
   }
   .quest-start-card :global(.world-map) {
@@ -926,20 +900,20 @@
     color: var(--muted);
   }
   .start-text small {
-    font-size: 10px;
+    font-size: var(--font-caption);
   }
   .start-text strong {
     font-size: var(--font-ui);
-    color: var(--heading);
+    color: var(--text);
   }
   .start-text a {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: var(--gold);
+    text-decoration-color: var(--line-strong);
     text-underline-offset: 3px;
   }
   .start-access {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
 
   /* Tabs */
@@ -947,7 +921,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 4px;
+    gap: 24px;
     border-bottom: 1px solid var(--line);
     scroll-margin-top: calc(var(--topbar-height, 72px) + 12px);
   }
@@ -956,27 +930,27 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 40px;
+    padding: 0;
     background: none;
     border: 0;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
+    font: 400 var(--font-ui) / 1 var(--font-sans);
     text-decoration: none;
     cursor: pointer;
   }
   .quest-tabs > button span {
-    font-weight: 400;
-    color: var(--muted);
+    font: 400 var(--font-caption) var(--font-mono);
+    color: var(--faint);
   }
   .quest-tabs > button[aria-selected="true"] {
-    color: var(--gold-bright);
-    border-bottom-color: var(--gold);
+    color: var(--text);
+    border-bottom-color: var(--acc);
   }
   .quest-tabs > button:hover,
   .tab-wiki:hover {
-    color: var(--gold-bright);
+    color: var(--text);
   }
   .tab-wiki {
     margin-left: auto;
@@ -1020,7 +994,6 @@
     flex-wrap: wrap;
     align-items: stretch;
     gap: 22px;
-    padding: 16px;
   }
   .pack-list {
     flex: 1 1 220px;
@@ -1048,8 +1021,8 @@
     color: var(--muted);
   }
   .pack-stats strong {
-    font-size: 20px;
-    color: var(--heading);
+    font: 500 20px var(--font-mono);
+    color: var(--text);
   }
   /* No items: a faded empty inventory beside the message, centred in the card. */
   .pack-empty {
@@ -1058,7 +1031,7 @@
     align-items: center;
     justify-content: center;
     gap: 28px;
-    padding: 24px;
+    padding: 12px 0;
   }
   .inv-empty {
     opacity: 0.55;
@@ -1070,8 +1043,8 @@
     max-width: 280px;
   }
   .pack-empty-text strong {
-    font: 600 18px/1.2 var(--font-sans);
-    color: var(--heading);
+    font: 500 15px/1.2 var(--font-sans);
+    color: var(--text);
   }
   .inv {
     flex: 0 0 clamp(176px, 30cqi, 248px);
@@ -1080,10 +1053,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
     padding: 8px;
-    background: var(--line-strong);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    box-shadow: inset 0 0 0 2px var(--bg);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
   }
   .slot {
     position: relative;
@@ -1093,17 +1065,16 @@
     justify-content: center;
     min-width: 0;
     overflow: hidden;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
+    background: var(--raised);
+    border: 1px solid var(--line);
     border-radius: 2px;
-    box-shadow: none;
     font-size: 9px;
     line-height: 1.1;
     color: var(--acc);
     text-align: center;
   }
   .slot.full {
-    background: var(--raised);
+    background: var(--deep);
     color: var(--acct);
   }
   .slot img {
@@ -1123,7 +1094,6 @@
       700 11px/1 "IBM Plex Sans",
       sans-serif;
     color: var(--faint);
-    text-shadow: 1px 1px 0 var(--deep);
     pointer-events: none;
   }
   .slot-label {
@@ -1144,8 +1114,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 44px;
-    padding: 4px 14px;
+    min-height: 40px;
+    padding: 4px 0;
     border-bottom: 1px solid var(--line);
   }
   .checks > li > :is(span, a) {
@@ -1153,17 +1123,18 @@
   }
   .checks strong {
     text-align: right;
-    font-weight: 600;
+    font: 400 var(--font-caption) var(--font-mono);
+    color: var(--muted);
   }
   .checks .ok {
-    color: var(--green);
+    color: var(--good);
   }
   .checks .warn {
     color: var(--warn);
   }
   .checks :global(.check-met) {
     flex: none;
-    color: var(--green);
+    color: var(--good);
   }
   .checks :global(.check-warn) {
     flex: none;
@@ -1171,7 +1142,7 @@
   }
   .checks :global(.check-info) {
     flex: none;
-    color: var(--blue);
+    color: var(--info);
   }
   .check-quests {
     flex-direction: column;
@@ -1180,17 +1151,17 @@
   }
   .before-notes {
     margin: 0;
-    padding: 12px 14px 0 32px;
+    padding: 0 0 0 18px;
   }
   .before-status {
-    padding: 4px 14px 8px;
+    padding: 0;
   }
   .wiki-link {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 52px;
-    padding: 10px 14px;
+    min-height: 48px;
+    padding: 8px 0;
     color: var(--text);
     text-decoration: none;
   }
@@ -1207,10 +1178,10 @@
     color: var(--muted);
   }
   .wiki-link :global(svg:first-child) {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .wiki-link:hover strong {
-    color: var(--gold-bright);
+    color: var(--acct);
     text-decoration: underline;
   }
   /* Same columns as the Prepare grid above, so the card edges line up. */
@@ -1244,7 +1215,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px;
     font: 500 20px var(--font-mono);
     color: var(--text);
   }
@@ -1252,25 +1222,23 @@
     margin: 0;
   }
   .card-note {
-    padding: 0 16px 14px;
+    padding: 0;
   }
   .reward-tiles {
     list-style: none;
     margin: 0;
-    padding: 14px 16px;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 0 24px;
   }
   .reward-tiles li {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 0;
-    padding: 8px 10px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 2px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
   }
   .xp-tiles li > span {
     display: flex;
@@ -1282,12 +1250,8 @@
   }
   .xp-heading {
     margin: 0;
-    padding: 14px 16px 0;
-    font: 600 10px/14px "IBM Plex Sans", sans-serif;
+    font: 400 var(--font-caption) var(--font-sans);
     color: var(--muted);
-  }
-  .xp-heading + .reward-tiles {
-    padding-top: 8px;
   }
   .lamp-tiles li {
     align-items: flex-start;
@@ -1304,9 +1268,9 @@
     place-items: center;
     width: 18px;
     height: 18px;
-    background: var(--panel-raised);
+    background: var(--raised);
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 2px;
   }
   .lamp-options {
     margin-top: 2px;
@@ -1321,7 +1285,7 @@
     place-items: center;
     width: 24px;
     height: 24px;
-    color: var(--gold);
+    color: var(--acct);
   }
   .music-row {
     display: flex;
@@ -1329,22 +1293,18 @@
     align-items: baseline;
     gap: 4px 10px;
     margin: 0;
-    padding: 14px 16px;
-  }
-  .line-tiles + .music-row {
-    padding-top: 0;
   }
   .music-label {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font: 600 10px/14px "IBM Plex Sans", sans-serif;
+    font: 400 var(--font-caption) var(--font-sans);
     color: var(--muted);
   }
   .reward-list {
     list-style: none;
     margin: 0;
-    padding: 10px 16px 14px;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -1441,25 +1401,13 @@
     .quest-hero {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "art" "copy" "chips" "start";
-      margin: 0;
-      padding: 0 0 16px;
       gap: 14px;
-      background: none;
-      border: 0;
     }
     .quest-hero-art {
       height: 150px;
     }
-    .quest-hero-copy h1 {
-      font-size: 28px;
-      line-height: 32px;
-    }
     .reward-chip-line {
       max-width: 220px;
-    }
-    .quest-tabs > button,
-    .tab-wiki {
-      padding: 0 12px;
     }
     .pack-body {
       flex-direction: column;
@@ -1481,8 +1429,7 @@
     .pack-empty .inv {
       width: 140px;
     }
-    .quest-actionbar::before,
-    .quest-hero::before {
+    .quest-actionbar::before {
       display: none;
     }
     .quest-actionbar {

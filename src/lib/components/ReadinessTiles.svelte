@@ -66,9 +66,9 @@
   }
   .readiness-tile {
     padding: 10px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     border-radius: 3px;
-    background: var(--well);
+    background: var(--card);
     min-width: 0;
   }
   .cap {
@@ -81,7 +81,7 @@
     overflow-wrap: anywhere;
   }
   .tone-ok {
-    color: var(--green);
+    color: var(--good);
   }
   .tone-warn {
     color: var(--warn);

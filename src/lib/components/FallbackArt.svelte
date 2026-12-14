@@ -41,9 +41,9 @@
     display: grid;
     flex: none;
     place-items: center;
-    background: var(--panel-raised);
-    border: 1px solid var(--frame-line);
-    border-radius: 3px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 2px;
     color: var(--muted);
   }
 </style>

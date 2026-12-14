@@ -14,9 +14,10 @@
   } from "../questMap";
   import { questStartStatus } from "../questReadiness";
   import Button from "../components/Button.svelte";
-  import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import GameArt from "../components/GameArt.svelte";
   import GameWindow from "../components/GameWindow.svelte";
+  import PageHeading from "../components/PageHeading.svelte";
+  import Tabs from "../components/Tabs.svelte";
   import QuestFinder from "../components/QuestFinder.svelte";
   import QuestMap from "../components/QuestMap.svelte";
   import QuestPathView from "../components/QuestPathView.svelte";
@@ -104,33 +105,33 @@
 </script>
 
 <div class="quests-home page-enter">
-  <header class="quests-head">
-    <div>
-      <h1>Quests</h1>
-      <p>
-        <strong>{counts.done} of {route.length}</strong> complete ·
-        <strong class="ready-count">{counts.ready}</strong> you can start now ·
-        {counts.levels} need higher levels ·
-        {counts.locked} need earlier quests first
-      </p>
-    </div>
-    <ChoiceStrip
-      variant="joined"
-      label="View"
-      name="quests-view"
-      value={view}
-      choices={[
-        { value: "map", label: "Map" },
-        { value: "path", label: "Path", description: goal ? undefined : "Pick a goal to see its path" },
-      ]}
-      onChange={(v) => (goal ? setUrl({ view: v === "path" ? "path" : undefined }) : finder?.open())}
-    />
-  </header>
+  <PageHeading
+    title="Quests"
+    subtitle="{counts.done} / {route.length} done · {counts.ready} can start · {counts.levels} need levels · {counts.locked} need quests"
+  >
+    {#snippet trailing()}
+      {#if !goal}<Button variant="primary" onclick={() => finder?.open()}
+          ><Crosshair size={16} />Pick a goal</Button
+        >{/if}
+    {/snippet}
+    {#snippet tabs()}
+      <Tabs
+        variant="page"
+        label="Quest views"
+        value={view}
+        items={[
+          { value: "map", label: "Map" },
+          { value: "path", label: "Path" },
+        ]}
+        onChange={(v) => (goal ? setUrl({ view: v === "path" ? "path" : undefined }) : finder?.open())}
+      />
+    {/snippet}
+  </PageHeading>
 
   <div class="goal-row">
-    <span class="eyebrow">Goal</span>
-    {#if goal}<button type="button" class="goal-button" aria-haspopup="dialog" onclick={() => finder?.open()}
-        ><GameArt file={goal.icon} size={30} /><span class="goal-text"
+    {#if goal}<span class="meta">Goal</span
+      ><button type="button" class="goal-button" aria-haspopup="dialog" onclick={() => finder?.open()}
+        ><GameArt file={goal.icon} size={24} /><span class="goal-text"
           ><strong>{goal.name}</strong><small
             >{earlierCount
               ? `${earlierCount} earlier quests · ${earlierDone} done`
@@ -139,17 +140,15 @@
         ><span class="goal-change">Change<ChevronDown size={14} aria-hidden="true" /></span></button
       ><button type="button" class="goal-clear" aria-label="Clear goal" title="Clear goal" onclick={() => chooseGoal(undefined)}
         ><X size={16} /></button
-      >{:else}<Button variant="primary" onclick={() => finder?.open()}
-        ><Crosshair size={16} />Pick a goal</Button
       >{/if}
-    {#if suggestions.length}<span class="or-try">Or try</span>
+    {#if suggestions.length}<span class="or-try">{goal ? "Or try" : "Goals to try"}</span>
       {#each suggestions as q (q.id)}<button type="button" class="suggestion" onclick={() => chooseGoal(q.id)}
           >{q.name}</button
         >{/each}{/if}
     <span class="legend" aria-hidden="true"
-      ><span><i class="key done"></i>Completed</span><span><i class="key ready"></i>Can start</span><span
+      ><span><i class="key done"></i>Done</span><span><i class="key ready"></i>Can start</span><span
         ><i class="key levels"></i>Needs levels</span
-      ><span><i class="key locked"></i>Needs earlier quests</span></span
+      ><span><i class="key locked"></i>Needs quests</span></span
     >
   </div>
 
@@ -173,10 +172,14 @@
             {goal.name} needs no earlier quests. You can <a href={questPath(goal.id)}>start it now</a>.
           </p>{/if}
       </GameWindow>{:else}<GameWindow title="Quest map" trailing="{route.length} quests" className="map-window">
-        <p class="map-intro">
-          Columns count the earlier quests that stand before each quest, and lines join a quest to the
-          quests it needs. The coloured edge is difficulty. Zoom out and the names fold into dots.
-        </p>
+        <details class="map-intro">
+          <summary>How to read it</summary>
+          <p>
+            Columns count the earlier quests that stand before each quest, and lines join a quest to
+            the quests it needs. The coloured edge is difficulty. Zoom out and the names fold into
+            dots.
+          </p>
+        </details>
         <QuestMap
           quests={route}
           {layout}
@@ -241,9 +244,9 @@
               </li>{/each}
           </ul>
           {#if ready.length > 6}<p class="more">
-              and {ready.length - 6} more, shown with a gold dot on the map
+              and {ready.length - 6} more, marked on the map
             </p>{/if}{:else}<p class="empty">
-            Nothing to start: every quest on your route is done or waiting on earlier quests or levels.
+            The rest of your route is done or waiting on levels and earlier quests.
           </p>{/if}
       </GameWindow>
     </aside>
@@ -257,27 +260,8 @@
     gap: 18px;
     container-type: inline-size;
   }
-  .quests-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 24px;
-  }
-  .quests-head h1 {
-    margin: 0;
-    font: 600 30px/36px var(--font-title);
-    color: var(--heading);
-  }
-  .quests-head p {
-    margin: 4px 0 0;
-    color: var(--muted);
-  }
-  .quests-head strong {
-    color: var(--text);
-  }
-  .quests-head .ready-count {
-    color: var(--gold-bright);
+  .quests-home :global(.utility-heading) {
+    margin-bottom: 0;
   }
   .goal-row {
     display: flex;
@@ -285,22 +269,16 @@
     align-items: center;
     gap: 10px 12px;
   }
-  .eyebrow {
-    font-size: 12px;
-    line-height: 17px;
-    font-weight: 600;
-    color: var(--muted);
-  }
   .goal-button {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 48px;
-    padding: 0 14px 0 8px;
+    min-height: 40px;
+    padding: 0 12px 0 8px;
     background: var(--raised);
-    border: 1px solid var(--gold-bright);
-    border-radius: 4px;
-    color: var(--acct);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--text);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -322,8 +300,7 @@
     align-items: center;
     gap: 2px;
     margin-left: 8px;
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
   }
   .goal-clear {
     display: inline-flex;
@@ -332,8 +309,8 @@
     width: 36px;
     height: 36px;
     background: none;
-    border: 1px solid var(--frame-line);
-    border-radius: 4px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
     color: var(--muted);
     cursor: pointer;
   }
@@ -342,19 +319,18 @@
     color: var(--muted);
   }
   .suggestion {
-    min-height: 34px;
+    min-height: 32px;
     padding: 0 12px;
-    background: var(--panel);
-    border: 1px solid var(--edge);
-    border-radius: 4px;
+    background: var(--raised);
+    border: 0;
+    border-radius: 3px;
     color: var(--text);
     font: inherit;
     cursor: pointer;
   }
   .suggestion:hover,
   .goal-clear:hover {
-    border-color: var(--gold);
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .legend {
     display: flex;
@@ -370,22 +346,21 @@
     gap: 6px;
   }
   .key {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
   }
   .key.done {
-    background: var(--green);
+    background: var(--good);
   }
   .key.ready {
     background: var(--acc);
   }
   .key.levels {
-    background: var(--acc);
+    background: var(--warn);
   }
   .key.locked {
-    background: var(--line-strong);
-    box-shadow: inset 0 0 0 1px var(--edge);
+    background: var(--faint);
   }
   .quests-body {
     display: grid;
@@ -399,12 +374,18 @@
     overflow: hidden;
   }
   .map-intro {
-    margin: 0;
-    padding: 10px 14px;
+    padding: 8px 14px;
     font-size: 12px;
     line-height: 17px;
     color: var(--muted);
     border-bottom: 1px solid var(--line);
+  }
+  .map-intro summary {
+    cursor: pointer;
+    color: var(--acct);
+  }
+  .map-intro p {
+    margin: 6px 0 0;
   }
   .quests-side {
     display: flex;
@@ -433,20 +414,20 @@
     color: var(--muted);
   }
   .state.done {
-    color: var(--green);
+    color: var(--good);
   }
   .state.ready {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .state.levels {
-    color: var(--acc);
+    color: var(--warn);
   }
   .diff {
     display: inline-block;
     width: 7px;
     height: 7px;
     margin-right: 6px;
-    border-radius: 50%;
+    border-radius: 2px;
   }
   .progress {
     display: flex;
@@ -461,15 +442,14 @@
   }
   .bar {
     height: 6px;
-    background: var(--well);
-    border: 1px solid var(--line);
-    border-radius: 3px;
+    background: var(--raised);
+    border-radius: 2px;
     overflow: hidden;
   }
   .bar span {
     display: block;
     height: 100%;
-    background: var(--green);
+    background: var(--acc);
   }
   .side-actions {
     display: flex;
@@ -496,7 +476,7 @@
     text-decoration: none;
   }
   .ready-list a:hover {
-    background: var(--panel-raised);
+    background: var(--raised);
   }
   .ready-list span {
     display: flex;

@@ -12,13 +12,13 @@
   <section class="quest-player-status" aria-label="Jagex quest status">
     {#if source}
       <div class="source-status-row">
-        <span class="badge" class:badge-gold={source.status === "STARTED"}>
+        <strong class="jagex-status">
           Jagex: {source.status === "COMPLETED"
             ? "Completed"
             : source.status === "STARTED"
               ? "Started"
               : "Not started"}
-        </span>
+        </strong>
         {#if source.status !== "COMPLETED"}
           <span
             >{source.eligible
@@ -57,7 +57,10 @@
     flex-wrap: wrap;
     gap: 8px 12px;
   }
-  .source-status-row > span:not(.badge),
+  .jagex-status {
+    font-weight: 500;
+  }
+  .source-status-row > span,
   .quest-player-status p {
     font-size: var(--font-caption);
     color: var(--muted);

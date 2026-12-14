@@ -63,16 +63,14 @@
     align-items: center;
     gap: 8px;
     min-height: var(--control-size);
-    padding: 0 14px;
-    border: 1px solid var(--gold);
-    border-radius: 4px;
-    color: var(--gold-bright);
-    font-weight: 600;
+    padding: 0 12px;
+    border-radius: 3px;
+    color: var(--acct);
     text-decoration: none;
   }
   .map-link:hover {
-    background: var(--panel);
-    color: var(--heading);
+    background: var(--raised);
+    color: var(--text);
   }
   .quest-step {
     display: flex;
@@ -80,7 +78,7 @@
     min-width: 0;
     margin-left: auto;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 3px;
     overflow: hidden;
   }
   .step-link {
@@ -95,7 +93,7 @@
     text-decoration: none;
   }
   .step-link:hover {
-    background: var(--panel);
+    background: var(--raised);
   }
   .step-link :global(svg) {
     flex: none;
@@ -118,8 +116,8 @@
     align-items: flex-end;
   }
   .step-text small {
-    font-size: 9px;
-    line-height: 11px;
+    font-size: var(--font-caption);
+    line-height: 14px;
     color: var(--muted);
   }
   .step-text span {
@@ -128,7 +126,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     line-height: 16px;
-    font-weight: 600;
+    font-weight: 500;
   }
   @media (max-width: 760px) {
     .quest-step {

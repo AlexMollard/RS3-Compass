@@ -111,9 +111,8 @@
   .path-heads span {
     position: absolute;
     top: 10px;
-    font-size: 11px;
+    font-size: var(--font-caption);
     line-height: 16px;
-    font-weight: 600;
     color: var(--muted);
   }
   .path-board {
@@ -125,12 +124,12 @@
   }
   .path-board path {
     fill: none;
-    stroke: var(--gold);
+    stroke: var(--acc);
     stroke-opacity: 0.75;
     stroke-width: 1.6;
   }
   .path-board path.done {
-    stroke: var(--green);
+    stroke: var(--good);
     stroke-opacity: 0.6;
   }
   .path-cards {
@@ -149,33 +148,33 @@
     height: 52px;
     box-sizing: border-box;
     padding: 0 10px;
-    background: var(--panel-raised);
-    border: 1px solid var(--frame-line);
-    border-left: 3px solid var(--difficulty);
+    background: var(--raised);
+    border: 1px solid var(--line);
     border-radius: 3px;
-    color: var(--heading);
+    color: var(--text);
     text-decoration: none;
   }
+  .path-card::before {
+    content: "";
+    flex: none;
+    width: 2px;
+    height: 24px;
+    margin-left: -4px;
+    background: var(--difficulty);
+  }
   .path-card:hover {
-    border-color: var(--gold-bright);
-    border-left-color: var(--difficulty);
+    border-color: var(--line-strong);
   }
-  .path-card.done {
-    background: var(--card);
-  }
-  .path-card.ready {
-    border-color: var(--gold);
-    border-left-color: var(--difficulty);
-  }
+  .path-card.done,
   .path-card.locked {
     background: var(--card);
+  }
+  .path-card.locked {
     color: var(--muted);
   }
+  .path-card.ready,
   .path-card.goal {
-    background: var(--raised);
-    border-color: var(--gold-bright);
-    border-left-color: var(--difficulty);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acct) 20%, transparent);
+    border-color: var(--acc);
   }
   .text {
     display: flex;
@@ -199,16 +198,16 @@
     color: var(--muted);
   }
   .path-card.ready small {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .path-card.levels small {
-    color: var(--acc);
+    color: var(--warn);
   }
   .path-card :global(.state) {
     flex: none;
     color: var(--muted);
   }
   .path-card.done :global(.state) {
-    color: var(--green);
+    color: var(--good);
   }
 </style>

@@ -16,16 +16,15 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: 8px;
+  gap: 0 24px;
 }
 .quest-enemy-reference {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 58px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .quest-enemy-reference > span {
@@ -35,7 +34,7 @@
 .quest-enemy-reference strong {
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--gold);
+  text-decoration-color: var(--line-strong);
 }
 .quest-enemy-reference small {
   display: block;

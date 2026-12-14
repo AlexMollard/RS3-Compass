@@ -226,15 +226,15 @@
     min-width: 0;
     min-height: var(--control-size);
     padding: 0 12px;
-    background: var(--bg);
-    border: 1px solid var(--edge);
-    border-radius: 4px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
     color: var(--text);
-    font: 600 var(--font-ui) / 1.3 "IBM Plex Sans", sans-serif;
+    font: 400 var(--font-ui) / 1.3 var(--font-sans);
     cursor: pointer;
   }
   .finder-trigger:hover {
-    border-color: var(--gold);
+    border-color: var(--line-strong);
   }
   .finder-trigger-label {
     flex: 1;
@@ -254,9 +254,9 @@
     max-height: calc(100dvh - 92px);
     margin: 72px auto auto;
     padding: 0;
-    background: var(--panel-raised);
-    border: 1px solid var(--edge);
-    border-radius: 2px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
     color: var(--text);
   }
   :global(.quest-finder[open]) {
@@ -273,7 +273,7 @@
     color: var(--muted);
   }
   .finder-bar:focus-within {
-    border-bottom-color: var(--gold);
+    border-bottom-color: var(--acc);
   }
   .finder-bar input {
     flex: 1;
@@ -285,9 +285,9 @@
     font: 16px/22px "IBM Plex Sans", sans-serif;
   }
   kbd {
-    font: 600 11px "IBM Plex Sans", sans-serif;
+    font: 400 var(--font-caption) var(--font-mono);
     color: var(--muted);
-    border: 1px solid var(--edge);
+    border: 1px solid var(--line);
     border-radius: 3px;
     padding: 2px 6px;
   }
@@ -314,8 +314,7 @@
   }
   .finder-group {
     padding: 12px 16px 4px;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: var(--font-caption);
     color: var(--muted);
   }
   .finder-row {
@@ -333,8 +332,7 @@
     cursor: pointer;
   }
   .finder-row.active {
-    background: var(--line-strong);
-    box-shadow: none;
+    background: var(--raised);
   }
   .finder-icon {
     position: relative;
@@ -350,7 +348,7 @@
     width: 16px;
     height: 16px;
     background: var(--bg);
-    border-radius: 50%;
+    border-radius: 2px;
   }
   .finder-text {
     flex: 1;
@@ -364,7 +362,7 @@
   }
   .finder-text mark {
     background: none;
-    color: var(--gold-bright);
+    color: var(--acct);
     text-decoration: underline;
   }
   .finder-dot {
@@ -372,7 +370,7 @@
     width: 7px;
     height: 7px;
     margin-right: 5px;
-    border-radius: 50%;
+    border-radius: 2px;
     background: var(--muted);
   }
   .difficulty-novice {
@@ -392,7 +390,7 @@
   }
   .finder-row :global(.finder-done) {
     flex: none;
-    color: var(--green);
+    color: var(--good);
   }
   .finder-empty {
     padding: 12px 16px;
@@ -403,14 +401,13 @@
     gap: 10px;
     margin: 0 16px 8px;
     padding: 10px 12px;
-    background: var(--panel);
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
+    background: var(--raised);
+    border-radius: 3px;
     color: var(--muted);
   }
   .finder-note :global(svg) {
     flex: none;
-    color: var(--blue);
+    color: var(--info);
   }
   .finder-foot {
     display: flex;

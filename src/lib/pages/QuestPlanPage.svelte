@@ -36,12 +36,7 @@
     type Blockers,
     type MemberQuestState,
   } from "../questPlanStatus";
-  import { relativeTime } from "../relativeTime";
-  import {
-    isSnapshotStale,
-    isSyncBusy,
-    snapshotFetchedAt,
-  } from "../sourceStatus";
+  import { isSnapshotStale, isSyncBusy } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
   import { wikiHref } from "../../wiki";
   import Button from "../components/Button.svelte";
@@ -366,32 +361,16 @@
 <div class="quest-plan-page page-enter">
   <PageHeading
     title="Group quests"
-    subtitle="What waits for the whole group, and the solo quests worth doing early."
+    subtitle="{GROUP_PLANS.length} group · {SOLO_PLANS.length} solo"
   />
 
   {#if candidates.length || groups.length}
-    <section class="rule-banner tool-window" aria-label="The rule we agreed">
-      <div class="banner-art">
-        <GameArt
-          file="Plague's_End.png"
-          thumbnail
-          size={360}
-          alt="Plague's End quest artwork"
-        />
-      </div>
-      <div class="banner-body">
-        <span class="helm"
-          ><GameArt file="Group_Ironman_helm.png" size={52} /></span
-        >
-        <div class="banner-title">
-          <span class="eyebrow">The rule we agreed</span>
-          <h2>Solo questing is allowed, except for these</h2>
-        </div>
-      </div>
+    <section class="rule-banner" aria-labelledby="rule-title">
+      <h2 id="rule-title">Solo questing is allowed, except for these</h2>
       <ul class="rules">
         {#each RULES as rule (rule.title)}
-          <li class="rule game-surface">
-            <GameArt file={rule.icon} size={32} />
+          <li class="rule">
+            <GameArt file={rule.icon} size={24} />
             <span
               ><strong>{rule.title}</strong><span class="caption"
                 >{rule.count} quests</span
@@ -457,10 +436,7 @@
     <div class="member-cards">
       {#each players as player, i (player.name)}
         {@const state = player.profile ? $sync[player.profile.id] : undefined}
-        <article
-          class="member-card game-surface"
-          style:--player={playerColour(i)}
-        >
+        <article class="member-card" style:--player={playerColour(i)}>
           <div class="member-heading">
             <PlayerPortrait name={player.name} size={52} />
             <div>
@@ -481,11 +457,7 @@
                   tone="warn"
                   label="Showing last saved data"
                 />
-              {:else}<StatusChip
-                  tone="ok"
-                  label={"Checked " +
-                    relativeTime(snapshotFetchedAt(player.profile) ?? 0)}
-                />{/if}
+              {/if}
             </div>
           </div>
           {#if player.profile?.questProgress}
@@ -545,10 +517,6 @@
           >Load missing players</Button
         >
       {/if}
-      <span class="caption"
-        >From each player's public Jagex quest log, which updates on logout,
-        world hop and periodically in-game.</span
-      >
     </div>
 
     <div class="plan-tabs" role="tablist" aria-label="Quest lists">
@@ -658,7 +626,12 @@
                   <div class="row-line">
                     {@render questTitle(plan, quest, plan.why)}
                     <div class="verdict">
-                      <StatusChip tone={verdict.tone} label={verdict.label} />
+                      {#if verdict.tone === "bad" || verdict.tone === "warn"}<StatusChip
+                          tone={verdict.tone}
+                          label={verdict.label}
+                        />{:else}<span class="verdict-text tone-{verdict.tone}"
+                          >{verdict.label}</span
+                        >{/if}
                     </div>
                     {#snippet strip()}
                       {#each players as player, i (player.name)}
@@ -862,9 +835,9 @@
     display: grid;
     gap: 20px;
     min-width: 0;
-    --state-done: var(--green);
-    --state-ready: var(--blue);
-    --state-started: var(--gold-bright);
+    --state-done: var(--good);
+    --state-ready: var(--info);
+    --state-started: var(--acct);
     --state-blocked: var(--warn);
     --state-unknown: var(--muted);
   }
@@ -879,60 +852,19 @@
 
   /* Rule banner, framed like the Group Ironman banner. */
   .rule-banner {
-    padding-bottom: 18px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
   }
-  .banner-art {
-    position: relative;
-    height: 140px;
-    overflow: hidden;
-  }
-  .banner-art :global(img) {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-  }
-  .banner-art::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--card) 1%, transparent);
-  }
-  .banner-body {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    gap: 14px;
-    align-items: flex-end;
-    padding: 0 20px;
-    margin-top: -34px;
-  }
-  .helm {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 68px;
-    height: 68px;
-    border: 1px solid var(--frame-line);
-    border-radius: 4px;
-    background: var(--panel-raised);
-  }
-  .eyebrow {
-    color: var(--gold-bright);
-    font-size: var(--font-caption);
+  .rule-banner h2 {
+    margin: 0;
+    font-size: 15px;
     font-weight: 600;
-  }
-  .banner-title h2 {
-    margin: 2px 0 0;
-    font-size: 1.3rem;
-    color: var(--heading);
   }
   .rules {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 10px;
-    margin: 16px 20px 0;
+    gap: 0 24px;
+    margin: 8px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -940,15 +872,28 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
   }
   .rule > span {
     display: grid;
   }
   .banner-copy {
-    margin: 12px 20px 0;
+    margin: 12px 0 0;
     color: var(--muted);
     font-size: var(--font-ui);
+  }
+  .verdict-text {
+    font-size: var(--font-caption);
+  }
+  .verdict-text.tone-ok {
+    color: var(--good);
+  }
+  .verdict-text.tone-info {
+    color: var(--info);
+  }
+  .verdict-text.tone-neutral {
+    color: var(--muted);
   }
 
   /* Player picker. */
@@ -979,21 +924,19 @@
     color: var(--muted);
     font: inherit;
     font-size: var(--font-ui);
-    background: var(--well);
-    border: 1px solid var(--line-strong);
-    border-left: 4px solid var(--line-strong);
-    border-radius: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
     cursor: pointer;
   }
   .roster-chip:hover {
     color: var(--text);
-    border-color: var(--faint);
+    border-color: var(--line-strong);
   }
   .roster-chip.picked {
     color: var(--text);
-    background: var(--panel-raised);
-    border-color: var(--edge);
-    border-left-color: var(--player);
+    background: var(--raised);
+    border-color: var(--player);
   }
 
   /* Member cards. */
@@ -1007,7 +950,9 @@
     align-content: start;
     gap: 12px;
     padding: 14px;
-    border-top: 3px solid var(--player);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
   }
   .member-heading {
     display: flex;
@@ -1016,8 +961,9 @@
   }
   .member-heading h3 {
     margin: 0 0 4px;
-    font-size: 1.05rem;
-    color: var(--heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
   }
   .member-stats {
     display: grid;
@@ -1039,7 +985,7 @@
   }
   .member-stats dd {
     margin: 0;
-    font-size: var(--font-ui);
+    font: 400 var(--font-ui) var(--font-mono);
   }
   .member-stats .bar {
     grid-column: 1 / -1;
@@ -1049,9 +995,8 @@
     display: flex;
     height: 6px;
     overflow: hidden;
-    border-radius: 3px;
-    background: var(--well);
-    box-shadow: none;
+    border-radius: 2px;
+    background: var(--raised);
   }
   .bar-done {
     background: var(--state-done);
@@ -1074,9 +1019,7 @@
     gap: 10px;
     padding: 14px 16px;
     border: 1px solid var(--bad);
-    border-left-width: 4px;
     border-radius: 4px;
-    background: color-mix(in srgb, var(--bad) 13%, transparent);
   }
   .split-alert h3 {
     display: flex;
@@ -1084,7 +1027,8 @@
     gap: 8px;
     margin: 0;
     color: var(--bad);
-    font-size: 1rem;
+    font-size: 15px;
+    font-weight: 600;
   }
   .split-alert ul {
     display: grid;
@@ -1104,8 +1048,8 @@
     align-items: center;
     gap: 8px;
     min-width: 220px;
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
+    font-weight: 500;
     text-decoration: none;
   }
   .split-quest:hover {
@@ -1123,7 +1067,7 @@
     align-items: center;
     gap: 4px;
     color: var(--state-done);
-    font-weight: 600;
+    font-weight: 500;
   }
   .who-rest {
     color: var(--text);
@@ -1141,53 +1085,41 @@
   .plan-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 24px;
     margin-top: 8px;
     border-bottom: 1px solid var(--line);
   }
   .plan-tabs > button {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 0 18px;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0;
     background: none;
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 500 14px/1 var(--font-sans);
+    font: 400 14px/1 var(--font-sans);
     cursor: pointer;
   }
   .plan-tabs > button:hover {
-    color: var(--gold-bright);
+    color: var(--text);
   }
   .plan-tabs > button[aria-selected="true"] {
-    color: var(--heading);
-    border-bottom-color: var(--gold);
-    background: color-mix(in srgb, var(--acc) 8%, transparent);
+    color: var(--text);
+    border-bottom-color: var(--acc);
   }
   .plan-tabs > button:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--acc);
     outline-offset: -2px;
   }
   .tab-count {
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: var(--well);
-    color: var(--muted);
-    font:
-      600 var(--font-caption) / 1.4 "IBM Plex Sans",
-      sans-serif;
+    color: var(--faint);
+    font: 400 var(--font-caption) var(--font-mono);
   }
   .tab-split {
-    padding: 2px 8px;
-    border: 1px solid var(--bad);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--bad) 12%, transparent);
     color: var(--bad);
-    font:
-      700 var(--font-caption) / 1.4 "IBM Plex Sans",
-      sans-serif;
+    font: 400 var(--font-caption) var(--font-sans);
   }
   .plan-panel {
     display: grid;
@@ -1216,7 +1148,7 @@
     display: inline-block;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: 2px;
     margin-left: 6px;
   }
   .dot:first-child {
@@ -1236,19 +1168,16 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--frame-line);
-    border-radius: 4px;
-    background: var(--panel-raised);
-    box-shadow: none;
+    width: 32px;
+    height: 32px;
   }
   .quest-text {
     display: grid;
     gap: 1px;
   }
   .quest-text strong {
-    color: var(--gold-bright);
+    color: var(--text);
+    font-weight: 500;
   }
   .quest-id:hover strong {
     text-decoration: underline;
@@ -1265,11 +1194,11 @@
     display: inline-block;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: 2px;
   }
   .unlock {
     display: block;
-    margin: 4px 0 0 50px;
+    margin: 4px 0 0 42px;
     color: var(--text);
     font-size: var(--font-caption);
   }
@@ -1282,7 +1211,6 @@
   }
   .group-rows li {
     border-bottom: 1px solid var(--line);
-    border-left: 3px solid transparent;
   }
   /* One fixed-height line per quest; blockers unfold below on demand. */
   .row-line {
@@ -1291,7 +1219,7 @@
     align-items: center;
     gap: 8px 16px;
     min-height: 64px;
-    padding: 8px 0 8px 10px;
+    padding: 8px 0;
   }
   .row-line .quest-id {
     min-width: 0;
@@ -1319,18 +1247,17 @@
     font: inherit;
     background: none;
     border: 1px solid transparent;
-    border-radius: 4px;
+    border-radius: 3px;
   }
   button.strip {
     cursor: pointer;
   }
   button.strip:hover,
   li.open button.strip {
-    background: var(--well);
-    border-color: var(--frame-line);
+    background: var(--raised);
   }
   button.strip:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
   .mini {
@@ -1370,21 +1297,6 @@
   .group-rows li:last-child {
     border-bottom: 0;
   }
-  .group-rows li.verdict-ready {
-    border-left-color: var(--state-ready);
-  }
-  .group-rows li.verdict-done {
-    border-left-color: var(--state-done);
-  }
-  /* Someone went ahead on a group quest: the loudest row on the page. */
-  .group-rows li.verdict-split {
-    border-left: 4px solid var(--bad);
-    background: color-mix(in srgb, var(--bad) 15%, transparent);
-  }
-  .group-rows li.verdict-split .verdict :global(.status-chip) {
-    font-weight: 600;
-    box-shadow: 0 0 0 1px var(--bad);
-  }
   /* A long player name wraps inside the fixed verdict column instead of spilling into the portraits. */
   .row-line .verdict {
     min-width: 0;
@@ -1398,12 +1310,10 @@
   .panel {
     display: grid;
     gap: 10px;
-    margin: 0 0 12px 10px;
+    margin: 0 0 12px;
     padding: 12px 14px;
-    background: var(--well);
-    border: 1px solid var(--frame-line);
+    background: var(--raised);
     border-radius: 4px;
-    box-shadow: none;
   }
   .panel-note {
     display: flex;
@@ -1438,7 +1348,7 @@
     padding: 8px 0;
   }
   .grid-row + .grid-row {
-    border-top: 1px solid color-mix(in srgb, var(--text) 4%, transparent);
+    border-top: 1px solid var(--line);
   }
   .who {
     display: flex;
@@ -1451,7 +1361,7 @@
   .face {
     display: inline-flex;
     border-radius: 4px;
-    box-shadow: 0 0 0 2px var(--player);
+    outline: 2px solid var(--player);
   }
   .face + .face {
     margin-left: 6px;
@@ -1463,18 +1373,17 @@
     flex: none;
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 600;
+    font-weight: 500;
   }
   .state-text {
     font-size: var(--font-caption);
-    font-weight: 600;
   }
   .avatar {
     position: relative;
     display: inline-flex;
     flex: none;
     border-radius: 4px;
-    box-shadow: 0 0 0 2px var(--player);
+    outline: 2px solid var(--player);
   }
   .state-badge {
     display: inline-flex;
@@ -1482,14 +1391,14 @@
     justify-content: center;
     width: 18px;
     height: 18px;
-    border-radius: 50%;
+    border-radius: 3px;
     color: var(--bg);
   }
   .avatar .state-badge {
     position: absolute;
     right: -6px;
     bottom: -6px;
-    box-shadow: 0 0 0 2px var(--panel);
+    outline: 2px solid var(--card);
   }
   .state-badge.state-done {
     background: var(--state-done);
@@ -1520,8 +1429,7 @@
     gap: 4px;
     min-height: 26px;
     padding: 2px 8px 2px 4px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
+    border-radius: 3px;
     background: var(--raised);
     color: var(--text);
     font-size: var(--font-caption);
@@ -1529,23 +1437,20 @@
   }
   .req .num {
     display: inline-flex;
+    font-family: var(--font-mono);
   }
   .req .have {
     color: var(--warn);
-    font-weight: 600;
   }
   .req .need {
     color: var(--muted);
   }
   .req-quest {
-    color: var(--gold-bright);
+    color: var(--acct);
     text-decoration: none;
-    border-color: var(--edge);
-    background: var(--panel-raised);
     white-space: normal;
   }
   .req-quest:hover {
-    border-color: var(--gold);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -1564,12 +1469,11 @@
     text-align: left;
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 600;
+    font-weight: 400;
     border-bottom: 1px solid var(--line);
   }
   .player-col {
     color: var(--text);
-    border-bottom: 3px solid var(--player);
   }
   .col-head {
     display: flex;
@@ -1601,7 +1505,6 @@
     align-items: center;
     gap: 8px;
     font-size: var(--font-caption);
-    font-weight: 600;
   }
   .cell.state-done {
     color: var(--state-done);
@@ -1620,10 +1523,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 6px;
-    margin: 6px 0 0 50px;
+    margin: 6px 0 0 42px;
     color: var(--muted);
     font-size: var(--font-caption);
-    font-style: italic;
   }
   .empty-state {
     margin: 0;

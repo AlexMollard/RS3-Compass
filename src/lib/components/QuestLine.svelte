@@ -18,10 +18,10 @@
   let count = $derived(quests.filter((q) => completed.includes(q.id)).length);
 </script>
 
-<section class="tool-window quest-line" aria-labelledby="quest-line-title">
-  <header class="window-title">
+<section class="flat-section quest-line" aria-labelledby="quest-line-title">
+  <header>
     <h2 id="quest-line-title">Quest line · {name}</h2>
-    <span>{count} of {quests.length} complete</span>
+    <span class="meta">{count} / {quests.length} done</span>
   </header>
   <ol aria-label={`${name} quest line, in order`}>
     {#each quests as q (q.id)}
@@ -39,14 +39,13 @@
       </li>
     {/each}
   </ol>
-  <p class="line-note">Series order from the RuneScape Wiki.</p>
 </section>
 
 <style>
   ol {
     list-style: none;
     margin: 0;
-    padding: 26px 16px 8px;
+    padding: 10px 0 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
     row-gap: 28px;
@@ -57,10 +56,10 @@
     border-top: 2px solid var(--line-strong);
   }
   li.done {
-    border-top-color: var(--green);
+    border-top-color: var(--good);
   }
   li.here {
-    border-top-color: var(--gold);
+    border-top-color: var(--acc);
   }
   .line-node {
     position: absolute;
@@ -72,18 +71,17 @@
     height: 14px;
     box-sizing: border-box;
     border: 2px solid var(--edge);
-    border-radius: 50%;
+    border-radius: 3px;
     background: var(--bg);
     color: var(--bg);
   }
   .done .line-node {
-    background: var(--green);
-    border-color: var(--green);
+    background: var(--good);
+    border-color: var(--good);
   }
   .here .line-node {
-    background: var(--gold-bright);
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent);
+    background: var(--acc);
+    border-color: var(--acc);
   }
   a {
     display: flex;
@@ -100,22 +98,16 @@
     text-wrap: pretty;
   }
   a:hover strong {
-    color: var(--gold-bright);
+    color: var(--acct);
     text-decoration: underline;
   }
   .done strong {
     color: var(--muted);
   }
   .here strong {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   small {
-    font-size: var(--font-caption);
-    color: var(--muted);
-  }
-  .line-note {
-    margin: 0;
-    padding: 8px 16px 14px;
     font-size: var(--font-caption);
     color: var(--muted);
   }

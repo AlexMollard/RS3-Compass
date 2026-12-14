@@ -2,9 +2,9 @@
   grid-column: 1 / -1;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--acc-deep);
-  border-radius: 3px;
-  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
 }
 .world-map-stage {
   position: relative;

@@ -37,6 +37,6 @@
       </div>{/each}
   </div>{:else}<ul class="plain-list">
     {#each items as item (item)}<li>
-        <span class="tiny-diamond"></span><GameText text={item} references={references?.get(item)} />
+        <GameText text={item} references={references?.get(item)} />
       </li>{/each}
   </ul>{/if}
