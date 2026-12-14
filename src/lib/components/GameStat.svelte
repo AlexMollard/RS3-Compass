@@ -6,7 +6,7 @@
   }: { label: string; value: string | number; detail?: string } = $props();
 </script>
 
-<dl class="game-stat game-surface">
+<dl class="game-stat">
   <dt>{label}</dt>
   <dd>
     {value}{#if detail}<span class="detail">{detail}</span>{/if}
@@ -16,7 +16,6 @@
 <style>
   .game-stat {
     margin: 0;
-    padding: 12px 16px;
     min-width: 0;
   }
   dt {

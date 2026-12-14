@@ -2760,3 +2760,168 @@ textarea::placeholder {
 .range-selector .navigation-detail {
   padding: 0 10px 10px;
 }
+
+/* Shared building blocks for the option A layout. Pages compose these rather than restyle. */
+.meta {
+  font: 400 var(--font-caption) / 1.5 var(--font-mono);
+  color: var(--faint);
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-align: right;
+}
+.utility-heading-tabs {
+  flex-basis: 100%;
+  margin-bottom: -17px;
+}
+.utility-heading.has-tabs {
+  padding-bottom: 16px;
+}
+.page-tabs {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.page-tabs > button {
+  min-height: 36px;
+  padding: 0 0 8px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.page-tabs > button:hover {
+  color: var(--text);
+}
+.page-tabs > button.selected {
+  border-bottom-color: var(--acc);
+  color: var(--text);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-ui);
+}
+.data-table th {
+  padding: 0 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--faint);
+  font-size: var(--font-caption);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.data-table td {
+  height: 36px;
+  padding: 4px 12px 4px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table th.num,
+.data-table td.num {
+  padding-right: 16px;
+  text-align: right;
+}
+.data-table td.num {
+  color: var(--text);
+}
+.data-table .cell-art {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.data-table a {
+  color: var(--text);
+}
+.data-table a:hover {
+  color: var(--acct);
+}
+.level-bar {
+  display: block;
+  min-width: 48px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--raised);
+  overflow: hidden;
+}
+.level-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--faint);
+  opacity: 0.6;
+}
+.level-bar.maxed > i {
+  background: var(--acc);
+  opacity: 1;
+}
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+.stat-row > .game-stat {
+  padding: 0;
+}
+.next-up {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+}
+.next-up-picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 3px;
+  background: var(--raised);
+}
+.next-up-text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.next-up-text h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+.next-up-text p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.next-up-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A flat section: hairline on top, plain heading, no box. */
+.flat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.flat-section > h2,
+.flat-section > header > h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.flat-section > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}

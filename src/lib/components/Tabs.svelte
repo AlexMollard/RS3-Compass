@@ -10,12 +10,12 @@
     value: string;
     onChange: (value: string) => void;
     label: string;
-    variant?: "window" | "detail";
+    variant?: "window" | "detail" | "page";
   } = $props();
 </script>
 
 <div
-  class={variant === "detail" ? "detail-tabs" : "window-tabs"}
+  class={variant === "detail" ? "detail-tabs" : variant === "page" ? "page-tabs" : "window-tabs"}
   role="group"
   aria-label={label}
 >

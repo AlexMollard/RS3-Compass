@@ -4,13 +4,24 @@
     title,
     subtitle,
     trailing,
-  }: { title: string; subtitle?: string; trailing?: Snippet } = $props();
+    tabs,
+    id,
+  }: {
+    title: string;
+    /** Short mono meta line above the title: counts, mode, status. Not a sentence. */
+    subtitle?: string;
+    trailing?: Snippet;
+    /** Underline tabs under the title, e.g. <Tabs variant="page">. */
+    tabs?: Snippet;
+    id?: string;
+  } = $props();
 </script>
 
-<div class="utility-heading">
-  <div>
-    <h1>{title}</h1>
-    {#if subtitle != null}<p class="page-subtitle">{subtitle}</p>{/if}
+<header class="utility-heading" class:has-tabs={!!tabs}>
+  <div class="utility-heading-text">
+    {#if subtitle}<p class="meta">{subtitle}</p>{/if}
+    <h1 {id}>{title}</h1>
   </div>
   {@render trailing?.()}
-</div>
+  {#if tabs}<div class="utility-heading-tabs">{@render tabs()}</div>{/if}
+</header>
