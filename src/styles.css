@@ -536,7 +536,8 @@ textarea {
   }
 }
 @media (max-width: 1360px) {
-  .topbar-themes {
+  /* Beats the picker's own scoped display rule; the player menu keeps a picker. */
+  .topbar .topbar-row .topbar-themes {
     display: none;
   }
 }
@@ -1405,15 +1406,14 @@ textarea {
   width: min(560px, calc(100vw - 32px));
   max-height: 85vh;
   padding: 24px;
-  background: var(--raised);
-  border: 1px solid var(--edge);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
   color: var(--text);
   border-radius: 4px;
   box-shadow: none;
 }
 .app-dialog::backdrop {
   background: color-mix(in srgb, var(--deep) 79%, transparent);
-  backdrop-filter: blur(5px);
 }
 .dialog-heading {
   display: flex;
@@ -1423,9 +1423,9 @@ textarea {
   margin-bottom: 23px;
 }
 .dialog-heading h2 {
-  font-weight: 400;
-  font-size: 25px;
-  color: var(--acct);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--text);
   line-height: 1.4;
 }
 .icon-button {
@@ -1434,12 +1434,12 @@ textarea {
   width: 30px;
   height: 30px;
   color: var(--muted);
-  border-radius: 4px;
+  border-radius: 3px;
   flex-shrink: 0;
 }
 .icon-button:hover {
-  background: color-mix(in srgb, var(--text) 4%, transparent);
-  color: var(--acct);
+  background: var(--raised);
+  color: var(--text);
 }
 .app-dialog.search-dialog {
   width: min(640px, calc(100vw - 32px));
@@ -1611,12 +1611,11 @@ textarea {
   align-items: center;
   gap: 10px;
   padding: 13px 18px;
-  border: 1px solid var(--acc);
+  border: 1px solid var(--line-strong);
   background: var(--raised);
-  box-shadow: none;
   border-radius: 3px;
   font-size: var(--font-ui);
-  color: var(--acct);
+  color: var(--text);
 }
 .skip-link {
   position: fixed;
