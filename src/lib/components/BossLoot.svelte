@@ -233,8 +233,8 @@
     outline-offset: 2px;
   }
   .log-tile.got {
-    border-color: #4c6b5c;
-    background: #182a24;
+    border-color: var(--edge);
+    background: var(--card);
   }
   .log-tile input {
     position: absolute;
@@ -291,14 +291,12 @@
   .loot-stats dt {
     font-size: 12px;
     line-height: 17px;
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .loot-stats dd {
     margin: 2px 0 0;
-    font: 600 20px/26px Cinzel, Georgia, serif;
+    font: 500 20px/26px var(--font-mono);
     color: var(--heading);
   }
   .loot-stats dd.gold {
@@ -308,7 +306,7 @@
     flex: 1 1 220px;
   }
   .loot-stats .top dd {
-    font: 600 13px/20px "DM Sans", sans-serif;
+    font: 600 13px/20px "IBM Plex Sans", sans-serif;
     color: var(--text);
   }
   .loot-stats small {
@@ -324,9 +322,7 @@
     padding: 8px 14px;
     border-bottom: 1px solid var(--line);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 600;
     text-align: left;
     color: var(--muted);
   }

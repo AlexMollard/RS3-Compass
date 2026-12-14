@@ -166,17 +166,14 @@
   }
   h1 {
     margin: 0;
-    font:
-      600 28px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 30px/36px var(--font-title);
     letter-spacing: 0.3px;
-    color: #ddd2b8;
+    color: var(--acct);
   }
   .levels-intro {
     margin: 4px 0 0;
     max-width: 680px;
-    color: #c9d4da;
+    color: var(--text);
   }
   .levels-info {
     display: flex;
@@ -203,12 +200,12 @@
     min-height: 56px;
     padding: 6px 10px;
     background: var(--well);
-    border: 1px solid #2f3e48;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   .level-row.changed {
     border-color: var(--gold);
-    background: #1d211b;
+    background: var(--card);
   }
   .level-row.invalid {
     border-color: var(--bad);
@@ -225,7 +222,7 @@
     height: var(--control-size);
     border: 1px solid var(--edge);
     border-radius: 4px;
-    background: #0b1318;
+    background: var(--deep);
     color: var(--text);
     text-align: center;
     font-size: 16px;
@@ -243,8 +240,8 @@
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    background: #0d151bf2;
-    border-top: 1px solid #c5a46b80;
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
   }
   .levels-summary {
     flex-grow: 1;

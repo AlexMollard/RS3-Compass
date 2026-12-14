@@ -695,7 +695,7 @@
     position: absolute;
     inset: 0 -100vmax;
     z-index: -1;
-    background: linear-gradient(var(--panel), var(--bg));
+    background: var(--panel);
     border-bottom: 1px solid var(--line);
   }
   .quest-hero-art {
@@ -703,7 +703,7 @@
     position: relative;
     height: 200px;
     overflow: hidden;
-    background: #0d161c;
+    background: var(--bg);
     border-radius: 2px;
   }
   .quest-hero-art > img {
@@ -724,25 +724,22 @@
     align-items: end;
     gap: 6px 18px;
     padding: 18px;
-    background:
-      radial-gradient(circle at 30% 35%, color-mix(in srgb, var(--tint) 30%, transparent), transparent 65%),
-      linear-gradient(160deg, color-mix(in srgb, var(--tint) 14%, #13202a), #0b1217);
+    background: var(--tint);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
   }
   .art-placeholder .art-icon {
     align-self: center;
-    filter: drop-shadow(0 2px 6px #000a);
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--deep) 67%, transparent));
   }
   .art-placeholder .art-npc {
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px #000c);
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--deep) 80%, transparent));
   }
   .art-placeholder small {
     grid-column: 1 / -1;
     justify-self: center;
     color: var(--muted);
     font-size: 12px;
-    letter-spacing: 0.5px;
   }
   .quest-hero-copy {
     grid-area: copy;
@@ -753,10 +750,7 @@
   }
   .quest-hero-copy h1 {
     margin: 0;
-    font:
-      600 32px/36px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 30px/36px var(--font-title);
     color: var(--heading);
   }
   .quest-meta {
@@ -780,19 +774,19 @@
     background: currentColor;
   }
   .difficulty-novice {
-    color: #8fc79a;
+    color: var(--good);
   }
   .difficulty-intermediate {
-    color: #86b4d6;
+    color: var(--muted);
   }
   .difficulty-experienced {
-    color: #d9c27a;
+    color: var(--acc);
   }
   .difficulty-master {
-    color: #e09a5f;
+    color: var(--warn);
   }
   .difficulty-grandmaster {
-    color: #e07a74;
+    color: var(--bad);
   }
   .meta-done {
     display: inline-flex;
@@ -845,9 +839,9 @@
     max-width: 100%;
     padding: 8px 14px 8px 8px;
     background: var(--panel);
-    border: 1px solid #34444f;
+    border: 1px solid var(--line-strong);
     border-radius: 2px;
-    box-shadow: inset 0 0 0 2px #0c1c27;
+    box-shadow: inset 0 0 0 2px var(--bg);
   }
   .reward-chips:hover .reward-chip {
     border-color: var(--gold);
@@ -863,8 +857,6 @@
   .reward-chip-text small {
     font-size: 10px;
     line-height: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
     font-weight: 400;
     color: var(--muted);
   }
@@ -935,8 +927,6 @@
   }
   .start-text small {
     font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
   }
   .start-text strong {
     font-size: var(--font-ui);
@@ -972,7 +962,7 @@
     border: 0;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 600 var(--font-ui) / 1 "DM Sans", sans-serif;
+    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
     text-decoration: none;
     cursor: pointer;
   }
@@ -1080,10 +1070,7 @@
     max-width: 280px;
   }
   .pack-empty-text strong {
-    font:
-      600 18px/1.2 "Cinzel",
-      Georgia,
-      serif;
+    font: 600 18px/1.2 var(--font-sans);
     color: var(--heading);
   }
   .inv {
@@ -1093,10 +1080,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
     padding: 8px;
-    background: #3b3226;
-    border: 1px solid #5a4b37;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    box-shadow: inset 0 0 0 2px #1d1810;
+    box-shadow: inset 0 0 0 2px var(--bg);
   }
   .slot {
     position: relative;
@@ -1106,18 +1093,18 @@
     justify-content: center;
     min-width: 0;
     overflow: hidden;
-    background: #2a231a;
-    border: 1px solid #4a3e2e;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
     border-radius: 2px;
-    box-shadow: inset 0 2px 3px #00000070;
+    box-shadow: none;
     font-size: 9px;
     line-height: 1.1;
-    color: #b9a888;
+    color: var(--acc);
     text-align: center;
   }
   .slot.full {
-    background: #2f281e;
-    color: #e8dcc2;
+    background: var(--raised);
+    color: var(--acct);
   }
   .slot img {
     width: 70%;
@@ -1133,10 +1120,10 @@
     top: 1px;
     left: 3px;
     font:
-      700 11px/1 "DM Sans",
+      700 11px/1 "IBM Plex Sans",
       sans-serif;
-    color: #ffff00;
-    text-shadow: 1px 1px 0 #000;
+    color: var(--faint);
+    text-shadow: 1px 1px 0 var(--deep);
     pointer-events: none;
   }
   .slot-label {
@@ -1258,11 +1245,8 @@
     align-items: center;
     gap: 12px;
     padding: 16px;
-    font:
-      600 20px/1.2 "Cinzel",
-      Georgia,
-      serif;
-    color: var(--gold-bright);
+    font: 500 20px var(--font-mono);
+    color: var(--text);
   }
   .qp-body p {
     margin: 0;
@@ -1299,9 +1283,7 @@
   .xp-heading {
     margin: 0;
     padding: 14px 16px 0;
-    font: 600 10px/14px "DM Sans", sans-serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font: 600 10px/14px "IBM Plex Sans", sans-serif;
     color: var(--muted);
   }
   .xp-heading + .reward-tiles {
@@ -1356,9 +1338,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font: 600 10px/14px "DM Sans", sans-serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font: 600 10px/14px "IBM Plex Sans", sans-serif;
     color: var(--muted);
   }
   .reward-list {
@@ -1390,8 +1370,8 @@
     position: absolute;
     inset: 0 -100vmax;
     z-index: -1;
-    background: #0d151bf2;
-    border-top: 1px solid #34444f;
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    border-top: 1px solid var(--line-strong);
   }
   .actionbar-status {
     flex: 1 1 220px;

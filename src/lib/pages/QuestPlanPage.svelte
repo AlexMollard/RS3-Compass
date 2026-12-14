@@ -897,7 +897,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#17242e00 20%, var(--panel));
+    background: color-mix(in srgb, var(--card) 1%, transparent);
   }
   .banner-body {
     position: relative;
@@ -916,18 +916,15 @@
     height: 68px;
     border: 1px solid var(--frame-line);
     border-radius: 4px;
-    background: radial-gradient(ellipse at top, var(--panel-raised), var(--bg));
+    background: var(--panel-raised);
   }
   .eyebrow {
     color: var(--gold-bright);
     font-size: var(--font-caption);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
   .banner-title h2 {
     margin: 2px 0 0;
-    font-family: "Cinzel", serif;
     font-size: 1.3rem;
     color: var(--heading);
   }
@@ -983,19 +980,19 @@
     font: inherit;
     font-size: var(--font-ui);
     background: var(--well);
-    border: 1px solid #33434d;
-    border-left: 4px solid #33434d;
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--line-strong);
     border-radius: 4px;
     cursor: pointer;
   }
   .roster-chip:hover {
     color: var(--text);
-    border-color: #8fa3b1;
+    border-color: var(--faint);
   }
   .roster-chip.picked {
     color: var(--text);
     background: var(--panel-raised);
-    border-color: #4b5e6a;
+    border-color: var(--edge);
     border-left-color: var(--player);
   }
 
@@ -1019,7 +1016,6 @@
   }
   .member-heading h3 {
     margin: 0 0 4px;
-    font-family: "Cinzel", serif;
     font-size: 1.05rem;
     color: var(--heading);
   }
@@ -1055,7 +1051,7 @@
     overflow: hidden;
     border-radius: 3px;
     background: var(--well);
-    box-shadow: inset 0 1px 2px #00000060;
+    box-shadow: none;
   }
   .bar-done {
     background: var(--state-done);
@@ -1080,7 +1076,7 @@
     border: 1px solid var(--bad);
     border-left-width: 4px;
     border-radius: 4px;
-    background: linear-gradient(90deg, #f0948a22, #f0948a0a);
+    background: color-mix(in srgb, var(--bad) 13%, transparent);
   }
   .split-alert h3 {
     display: flex;
@@ -1159,9 +1155,7 @@
     border: 0;
     border-bottom: 3px solid transparent;
     color: var(--muted);
-    font:
-      600 1.05rem / 1 "Cinzel",
-      serif;
+    font: 500 14px/1 var(--font-sans);
     cursor: pointer;
   }
   .plan-tabs > button:hover {
@@ -1170,7 +1164,7 @@
   .plan-tabs > button[aria-selected="true"] {
     color: var(--heading);
     border-bottom-color: var(--gold);
-    background: linear-gradient(transparent, #c5a46b14);
+    background: color-mix(in srgb, var(--acc) 8%, transparent);
   }
   .plan-tabs > button:focus-visible {
     outline: 2px solid var(--gold);
@@ -1178,21 +1172,21 @@
   }
   .tab-count {
     padding: 2px 8px;
-    border-radius: 10px;
+    border-radius: 4px;
     background: var(--well);
     color: var(--muted);
     font:
-      600 var(--font-caption) / 1.4 "DM Sans",
+      600 var(--font-caption) / 1.4 "IBM Plex Sans",
       sans-serif;
   }
   .tab-split {
     padding: 2px 8px;
     border: 1px solid var(--bad);
-    border-radius: 10px;
-    background: #f0948a1f;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bad) 12%, transparent);
     color: var(--bad);
     font:
-      700 var(--font-caption) / 1.4 "DM Sans",
+      700 var(--font-caption) / 1.4 "IBM Plex Sans",
       sans-serif;
   }
   .plan-panel {
@@ -1246,12 +1240,8 @@
     height: 40px;
     border: 1px solid var(--frame-line);
     border-radius: 4px;
-    background: radial-gradient(
-      ellipse at top,
-      var(--panel-raised),
-      var(--well)
-    );
-    box-shadow: inset 0 1px 0 #ffffff10;
+    background: var(--panel-raised);
+    box-shadow: none;
   }
   .quest-text {
     display: grid;
@@ -1389,10 +1379,10 @@
   /* Someone went ahead on a group quest: the loudest row on the page. */
   .group-rows li.verdict-split {
     border-left: 4px solid var(--bad);
-    background: linear-gradient(90deg, #f0948a26, #f0948a08 70%);
+    background: color-mix(in srgb, var(--bad) 15%, transparent);
   }
   .group-rows li.verdict-split .verdict :global(.status-chip) {
-    font-weight: 700;
+    font-weight: 600;
     box-shadow: 0 0 0 1px var(--bad);
   }
   /* A long player name wraps inside the fixed verdict column instead of spilling into the portraits. */
@@ -1413,7 +1403,7 @@
     background: var(--well);
     border: 1px solid var(--frame-line);
     border-radius: 4px;
-    box-shadow: inset 0 1px 3px #00000050;
+    box-shadow: none;
   }
   .panel-note {
     display: flex;
@@ -1442,15 +1432,13 @@
     padding-bottom: 6px;
     color: var(--muted);
     font-size: var(--font-caption);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     border-bottom: 1px solid var(--line);
   }
   .grid-row {
     padding: 8px 0;
   }
   .grid-row + .grid-row {
-    border-top: 1px solid #ffffff0a;
+    border-top: 1px solid color-mix(in srgb, var(--text) 4%, transparent);
   }
   .who {
     display: flex;
@@ -1516,7 +1504,7 @@
     background: var(--state-blocked);
   }
   .state-badge.state-unknown {
-    background: #52636e;
+    background: var(--edge);
   }
 
   /* Requirement chips: a skill or quest icon with what's missing. */
@@ -1532,9 +1520,9 @@
     gap: 4px;
     min-height: 26px;
     padding: 2px 8px 2px 4px;
-    border: 1px solid #5a4a36;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
-    background: linear-gradient(#2a2620, #1d1b18);
+    background: var(--raised);
     color: var(--text);
     font-size: var(--font-caption);
     white-space: nowrap;
@@ -1544,7 +1532,7 @@
   }
   .req .have {
     color: var(--warn);
-    font-weight: 700;
+    font-weight: 600;
   }
   .req .need {
     color: var(--muted);
@@ -1552,8 +1540,8 @@
   .req-quest {
     color: var(--gold-bright);
     text-decoration: none;
-    border-color: #4b5e6a;
-    background: linear-gradient(var(--panel-raised), var(--well));
+    border-color: var(--edge);
+    background: var(--panel-raised);
     white-space: normal;
   }
   .req-quest:hover {

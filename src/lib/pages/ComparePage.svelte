@@ -616,7 +616,7 @@
     border: 0;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 600 var(--font-ui) / 1 "DM Sans", sans-serif;
+    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
     cursor: pointer;
   }
   .compare-tabs > button:hover,
@@ -652,10 +652,6 @@
     font-size: var(--font-caption);
     font-weight: 600;
   }
-  .roster-label {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
   .roster-hint {
     font-weight: 400;
   }
@@ -669,19 +665,19 @@
     font: inherit;
     font-size: var(--font-ui);
     background: var(--well);
-    border: 1px solid #33434d;
-    border-left: 4px solid #33434d;
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--line-strong);
     border-radius: 4px;
     cursor: pointer;
   }
   .roster-chip:hover {
     color: var(--text);
-    border-color: #8fa3b1;
+    border-color: var(--faint);
   }
   .roster-chip.picked {
     color: var(--text);
     background: var(--panel-raised);
-    border-color: #4b5e6a;
+    border-color: var(--edge);
     border-left-color: var(--player);
   }
   .roster-chip[aria-disabled="true"] {
@@ -695,7 +691,7 @@
     border-radius: 50%;
     color: var(--text);
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     border: 2px solid var(--player);
   }
   .lookup-form {
@@ -766,7 +762,6 @@
   }
   .trophies h3 {
     margin: 0;
-    font-family: "Cinzel", serif;
     font-size: 1.05rem;
     color: var(--heading);
   }
@@ -782,8 +777,6 @@
     color: var(--muted);
     font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
   .trophy-block h4 b {
     color: var(--text);
@@ -840,7 +833,7 @@
     color: var(--muted);
   }
   .badges li.on {
-    border-color: #6b5a36;
+    border-color: var(--acc-deep);
     color: var(--gold-bright);
   }
   .badges li > span:last-child {
@@ -858,7 +851,7 @@
     background: var(--panel-raised);
   }
   .badges li.on .badge-icon {
-    background: #3a3220;
+    background: var(--raised);
   }
   .clue-bar {
     display: flex;
@@ -872,19 +865,19 @@
     flex-basis: 0;
   }
   .tier-easy {
-    background: #8eb7a3;
+    background: var(--good);
   }
   .tier-medium {
-    background: #9cbacc;
+    background: var(--muted);
   }
   .tier-hard {
-    background: #e8a462;
+    background: var(--warn);
   }
   .tier-elite {
-    background: #f0948a;
+    background: var(--bad);
   }
   .tier-master {
-    background: #c79be0;
+    background: var(--muted);
   }
   .clue-key {
     display: flex;
@@ -930,7 +923,6 @@
   }
   .catch-up h3 {
     margin: 0;
-    font-family: "Cinzel", serif;
     font-size: 1.05rem;
     color: var(--heading);
   }
@@ -972,8 +964,7 @@
     border-bottom: 1px solid var(--line);
     color: var(--state);
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
   }
   .status-group h4 > span:first-child {
     display: inline-flex;
@@ -1009,7 +1000,7 @@
     font-size: var(--font-caption);
   }
   .have {
-    font-weight: 700;
+    font-weight: 600;
   }
   .done-by {
     display: flex;
@@ -1021,7 +1012,7 @@
     color: var(--bg);
     background: var(--player);
     font-size: 0.625rem;
-    font-weight: 700;
+    font-weight: 600;
   }
   .qp {
     flex: none;

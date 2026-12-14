@@ -170,9 +170,9 @@
       padding: 0 10px;
       border: 1px solid var(--edge);
       border-radius: 4px;
-      background: #0d161c;
+      background: var(--bg);
       color: var(--text);
-      font: 600 15px "DM Sans", sans-serif;
+      font: 600 15px "IBM Plex Sans", sans-serif;
       text-align: left;
       cursor: pointer;
     }
@@ -215,14 +215,11 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: 12px;
-      background:
-        linear-gradient(125deg, #ffffff06, transparent 60%),
-        repeating-linear-gradient(0deg, #00000010 0 1px, transparent 1px 3px),
-        var(--panel);
-      border: 1px solid #c5a46b80;
+      background: var(--panel);
+      border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
       border-top: 0;
       border-radius: 0 0 4px 4px;
-      box-shadow: 0 12px 28px #000000a0;
+      box-shadow: none;
     }
     .picker-backdrop {
       position: fixed;
@@ -232,7 +229,7 @@
       width: 100%;
       padding: 0;
       border: 0;
-      background: #070c10b8;
+      background: color-mix(in srgb, var(--deep) 72%, transparent);
       cursor: default;
     }
   }

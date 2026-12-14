@@ -119,7 +119,7 @@
     position: relative;
   }
   .quest-state.is-members {
-    border-color: #7a6233;
+    border-color: var(--acc-deep);
   }
   .members-badge {
     position: absolute;
@@ -129,9 +129,9 @@
     place-items: center;
     width: 16px;
     height: 16px;
-    background: #12191e;
+    background: var(--bg);
     border-radius: 50%;
-    box-shadow: 0 0 0 1px #12191e;
+    box-shadow: 0 0 0 1px var(--bg);
   }
   .quest-nav-text {
     display: flex;
@@ -167,22 +167,22 @@
     background: currentColor;
   }
   .difficulty-novice {
-    color: #8fc79a;
+    color: var(--good);
   }
   .difficulty-intermediate {
-    color: #86b4d6;
+    color: var(--muted);
   }
   .difficulty-experienced {
-    color: #d9c27a;
+    color: var(--acc);
   }
   .difficulty-master {
-    color: #e09a5f;
+    color: var(--warn);
   }
   .difficulty-grandmaster {
-    color: #e07a74;
+    color: var(--bad);
   }
   .difficulty-other {
-    color: #b59fd6;
+    color: var(--muted);
   }
   .journal-row.done strong {
     color: var(--muted);

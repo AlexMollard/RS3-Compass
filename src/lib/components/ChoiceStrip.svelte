@@ -76,9 +76,7 @@
     margin: 0 12px 0 0;
     line-height: 44px;
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .choice-strip {
@@ -133,7 +131,7 @@
     gap: 0;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     background: var(--well);
   }
@@ -145,7 +143,7 @@
     justify-content: center;
     padding: 0 8px;
     border: 0;
-    border-right: 1px solid #33434d;
+    border-right: 1px solid var(--line-strong);
     border-radius: 0;
     font-size: var(--font-caption);
     font-weight: 600;
@@ -156,12 +154,12 @@
     border-right: 0;
   }
   .joined .choice-option:hover {
-    background: #17242e;
+    background: var(--card);
   }
   .joined .choice-option.selected {
-    color: #f0e2c2;
+    color: var(--acct);
     background: var(--panel-raised);
-    box-shadow: inset 0 -2px 0 var(--gold);
+    box-shadow: none;
   }
   .joined .choice-option:has(input:focus-visible) {
     outline-color: var(--gold-bright);

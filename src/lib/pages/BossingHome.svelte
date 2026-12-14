@@ -399,7 +399,7 @@
   }
   .chip[aria-pressed="true"] {
     border-color: var(--gold-bright);
-    background: #22323d;
+    background: var(--raised);
     color: var(--gold-bright);
   }
   .order {
@@ -412,7 +412,7 @@
     grid-template-columns: 160px minmax(0, 1fr) 260px;
     gap: 20px;
     padding: 16px;
-    background: linear-gradient(90deg, #1f3140, var(--panel));
+    background: var(--raised);
   }
   .next-art {
     display: grid;
@@ -433,9 +433,7 @@
   .rail-eyebrow {
     font-size: 12px;
     line-height: 17px;
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .next-main .eyebrow {
@@ -443,7 +441,7 @@
   }
   .next-main h2 {
     margin: 0;
-    font: 600 24px/30px Cinzel, Georgia, serif;
+    font: 600 18px var(--font-sans);
   }
   .next-main h2 a {
     color: var(--heading);
@@ -536,13 +534,13 @@
     align-items: baseline;
     gap: 4px 12px;
     padding: 14px 14px 8px;
-    background: #1a2832;
+    background: var(--raised);
     border-bottom: 1px solid var(--line);
   }
   .stage-head h3 {
     margin: 0;
-    font: 600 15px/20px Cinzel, Georgia, serif;
-    color: #ddd2b8;
+    font: 600 15px/20px var(--font-sans);
+    color: var(--acct);
   }
   .stage-head span {
     font-size: 12px;
@@ -644,17 +642,17 @@
     align-items: baseline;
     gap: 10px;
     margin: 0 0 8px;
-    font: 600 15px/20px Cinzel, Georgia, serif;
+    font: 600 15px/20px var(--font-sans);
   }
   .log-group h3 a {
-    color: #ddd2b8;
+    color: var(--acct);
     text-decoration: none;
   }
   .log-group h3 a:hover {
     color: var(--gold-bright);
   }
   .log-group h3 small {
-    font: 12px/16px "DM Sans", system-ui, sans-serif;
+    font: 12px/16px "IBM Plex Sans", system-ui, sans-serif;
     color: var(--muted);
   }
   .log-grid {
@@ -679,8 +677,8 @@
     cursor: pointer;
   }
   .log-tile.got {
-    border-color: #4c6b5c;
-    background: #182a24;
+    border-color: var(--edge);
+    background: var(--card);
   }
   .log-tile span {
     display: flex;

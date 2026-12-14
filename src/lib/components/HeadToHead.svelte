@@ -442,7 +442,7 @@
     overflow-wrap: break-word;
     color: var(--heading);
     font-size: var(--font-caption);
-    font-weight: 700;
+    font-weight: 600;
     border-left: 3px solid var(--player);
   }
   /* One dark band of players, divided by rules rather than boxed. */
@@ -467,9 +467,7 @@
   .kicker {
     color: var(--gold-bright);
     font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-weight: 600;
     cursor: help;
   }
   .headline {
@@ -486,7 +484,7 @@
     margin: 0;
     color: var(--text);
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .headline .best dd {
@@ -551,7 +549,6 @@
   .name {
     max-width: 100%;
     overflow-wrap: break-word;
-    font-family: "Cinzel", serif;
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--heading);
@@ -603,8 +600,6 @@
     color: var(--heading);
     font-size: var(--font-caption);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
   .row.head + .group .group-head {
     padding-top: 6px;
@@ -743,7 +738,7 @@
   .legend button:hover:not(:disabled),
   .legend button.on {
     background: var(--panel-raised);
-    border-color: #34444f;
+    border-color: var(--line-strong);
   }
   .legend button.dim {
     opacity: 0.55;

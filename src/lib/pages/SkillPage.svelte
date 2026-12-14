@@ -477,9 +477,7 @@
   }
   .eye {
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
 
@@ -564,13 +562,13 @@
       min-height: 44px;
       padding: 0 6px;
       grid-template-columns: auto minmax(0, 1fr);
-      background: #0b1318;
-      border-color: #2f3e48;
+      background: var(--deep);
+      border-color: var(--line-strong);
     }
     .skill-picker :global(.compact .skill-tile.selected) {
       border-color: var(--gold-bright);
       background: var(--panel-raised);
-      box-shadow: 0 0 0 1px #c5a46b80;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
     }
     .skill-picker :global(.compact .skill-tile:hover) {
       border-color: var(--gold);
@@ -579,7 +577,7 @@
       display: none;
     }
     .skill-picker :global(.compact .skill-level) {
-      font: 600 13px "DM Sans", sans-serif;
+      font: 600 13px "IBM Plex Sans", sans-serif;
       color: var(--text);
     }
     .skill-picker :global(.compact .skill-level.unrecorded) {
@@ -604,7 +602,7 @@
     }
     .skill-picker :global(.compact .skill-tile.selected) {
       background: var(--panel-raised);
-      box-shadow: inset 0 -2px 0 var(--gold);
+      box-shadow: none;
     }
   }
 
@@ -623,8 +621,8 @@
     justify-content: center;
     width: 72px;
     height: 72px;
-    background: #0d161c;
-    border: 1px solid #3a4a55;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   .skill-hero-icon :global(.game-art) {
@@ -638,16 +636,13 @@
   }
   .skill-hero-copy h1 {
     margin: 0;
-    font:
-      600 32px/38px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 30px/36px var(--font-title);
     letter-spacing: 0.3px;
     color: var(--heading);
   }
   .skill-hero-copy p {
     margin: 2px 0 0;
-    color: #c9d4da;
+    color: var(--text);
   }
   .skill-progress {
     flex: 0 1 240px;
@@ -655,15 +650,12 @@
     display: flex;
     flex-direction: column;
     padding: 12px 14px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
   }
   .skill-progress-levels {
-    font:
-      600 28px/1.3 "Cinzel",
-      Georgia,
-      serif;
+    font: 500 28px/1.3 var(--font-mono);
     letter-spacing: 0.3px;
     color: var(--heading);
   }
@@ -673,15 +665,15 @@
   .skill-progress-bar {
     height: 6px;
     margin: 6px 0;
-    background: #0b1318;
-    border: 1px solid #33434d;
+    background: var(--deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     overflow: hidden;
   }
   .skill-progress-bar > span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #b89b65, #e5c892);
+    background: var(--acc);
   }
   .level-update {
     margin-top: 6px;
@@ -707,7 +699,7 @@
   }
   .skill-range {
     padding: 14px 22px 18px;
-    border-top: 1px solid #2f3e48;
+    border-top: 1px solid var(--line-strong);
   }
   .skill-range :global(.choice-fieldset) {
     margin: 0;

@@ -252,14 +252,14 @@
     position: absolute;
     inset: 0 -100vmax;
     z-index: -1;
-    background: linear-gradient(var(--panel), var(--bg));
+    background: var(--panel);
     border-bottom: 1px solid var(--line);
   }
   .boss-hero-art {
     display: grid;
     place-items: center;
     height: 220px;
-    background: #0d161c;
+    background: var(--bg);
     border-radius: 2px;
   }
   .boss-hero-art :global(.hero-art) {
@@ -286,7 +286,7 @@
   }
   h1 {
     margin: 0;
-    font: 600 32px/36px "Cinzel", Georgia, serif;
+    font: 600 30px/36px var(--font-title);
     color: var(--heading);
   }
   .tags {
@@ -310,7 +310,7 @@
   }
   .why-title {
     margin: 4px 0 0;
-    font: 600 15px/20px "Cinzel", Georgia, serif;
+    font: 600 15px/20px var(--font-sans);
     color: var(--heading);
   }
   .why {
@@ -338,9 +338,7 @@
   .eyebrow {
     font-size: 12px;
     line-height: 17px;
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .ready-status a {
@@ -413,7 +411,7 @@
     padding: 0 18px;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 600 var(--font-ui) / 1 "DM Sans", sans-serif;
+    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
     text-decoration: none;
   }
   .boss-tabs > a span {

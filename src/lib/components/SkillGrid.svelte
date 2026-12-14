@@ -110,9 +110,7 @@
   }
   .skill-level {
     color: var(--gold);
-    font:
-      18px Georgia,
-      serif;
+    font: 500 18px var(--font-mono);
     text-align: right;
   }
   .skill-level.unrecorded {

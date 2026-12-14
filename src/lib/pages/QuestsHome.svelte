@@ -266,7 +266,7 @@
   }
   .quests-head h1 {
     margin: 0;
-    font: 600 32px/38px Cinzel, Georgia, serif;
+    font: 600 30px/36px var(--font-title);
     color: var(--heading);
   }
   .quests-head p {
@@ -288,9 +288,7 @@
   .eyebrow {
     font-size: 12px;
     line-height: 17px;
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .goal-button {
@@ -299,10 +297,10 @@
     gap: 10px;
     min-height: 48px;
     padding: 0 14px 0 8px;
-    background: #22323d;
+    background: var(--raised);
     border: 1px solid var(--gold-bright);
     border-radius: 4px;
-    color: #f2dfba;
+    color: var(--acct);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -380,13 +378,13 @@
     background: var(--green);
   }
   .key.ready {
-    background: #d6b576;
+    background: var(--acc);
   }
   .key.levels {
-    background: #8a7650;
+    background: var(--acc);
   }
   .key.locked {
-    background: #3a4c58;
+    background: var(--line-strong);
     box-shadow: inset 0 0 0 1px var(--edge);
   }
   .quests-body {
@@ -441,7 +439,7 @@
     color: var(--gold-bright);
   }
   .state.levels {
-    color: #c9ad78;
+    color: var(--acc);
   }
   .diff {
     display: inline-block;

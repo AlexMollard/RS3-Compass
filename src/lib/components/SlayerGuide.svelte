@@ -534,18 +534,13 @@
     background: var(--panel-raised);
   }
   .name {
-    font:
-      600 20px/28px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 18px var(--font-sans);
     color: var(--heading);
   }
   .label,
   h4 {
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   h3,
@@ -598,7 +593,7 @@
     gap: 8px;
     padding: 14px;
     min-width: 0;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
   }
@@ -614,7 +609,7 @@
   }
   .card :global(.monster) {
     padding: 4px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     background: var(--panel);
   }
@@ -625,7 +620,7 @@
     padding: 2px 10px;
     border: 1px solid currentColor;
     border-radius: 4px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .list-heading.v-prefer,
   .list-heading.v-block,
@@ -649,7 +644,7 @@
   .tag {
     min-height: 28px;
     padding: 2px 9px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     background: var(--panel);
     font-size: var(--font-caption);
@@ -705,7 +700,7 @@
     width: 1.6em;
     padding-top: 10px;
     color: var(--gold-bright);
-    font-weight: 700;
+    font-weight: 600;
     text-align: right;
   }
   .entries li {
@@ -733,7 +728,7 @@
     min-width: 0;
   }
   .art-entries :global(.entry-art) {
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     background: var(--panel);
   }

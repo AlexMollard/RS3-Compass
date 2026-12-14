@@ -54,7 +54,7 @@
   li {
     position: relative;
     padding: 16px 10px 0 0;
-    border-top: 2px solid #34444f;
+    border-top: 2px solid var(--line-strong);
   }
   li.done {
     border-top-color: var(--green);
@@ -71,7 +71,7 @@
     width: 14px;
     height: 14px;
     box-sizing: border-box;
-    border: 2px solid #5f7584;
+    border: 2px solid var(--edge);
     border-radius: 50%;
     background: var(--bg);
     color: var(--bg);
@@ -83,7 +83,7 @@
   .here .line-node {
     background: var(--gold-bright);
     border-color: var(--gold-bright);
-    box-shadow: 0 0 0 3px #c5a46b40;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent);
   }
   a {
     display: flex;

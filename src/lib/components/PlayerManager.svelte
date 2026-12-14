@@ -370,7 +370,7 @@
   }
   .seg button[aria-pressed="true"] {
     background: var(--gold);
-    color: #1b241e;
+    color: var(--card);
   }
   .how-refresh {
     margin-left: auto;
@@ -404,9 +404,7 @@
   }
   .player-card.selected {
     border-color: var(--gold);
-    box-shadow:
-      0 0 0 1px #c5a46b80,
-      inset 0 1px 0 #ffffff0d;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
   }
   .player-heading {
     display: flex;
@@ -419,8 +417,8 @@
   }
   h2 {
     margin: 0;
-    font: 600 20px "Cinzel", Georgia, serif;
-    color: #f0e6cf;
+    font: 600 18px var(--font-sans);
+    color: var(--acct);
     overflow-wrap: anywhere;
   }
   .player-heading p {
@@ -437,7 +435,7 @@
     display: flex;
     flex-direction: column;
     padding: 8px 10px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
     min-width: 0;
@@ -447,8 +445,8 @@
     font-size: var(--font-caption);
   }
   .stat b {
-    font: 600 18px "Cinzel", Georgia, serif;
-    color: #f0e6cf;
+    font: 500 18px var(--font-mono);
+    color: var(--acct);
     white-space: nowrap;
   }
   .chips {
@@ -513,11 +511,11 @@
     padding: 18px;
     border: 1px dashed var(--edge);
     border-radius: 3px;
-    background: #131f28;
+    background: var(--card);
   }
   .add-card h2 {
     font-size: 18px;
-    color: #e9e6dc;
+    color: var(--acct);
   }
   .add-card p {
     margin: 0;
@@ -540,7 +538,7 @@
     height: 40px;
     box-sizing: border-box;
     border: 1px solid var(--edge);
-    background: #0d161c;
+    background: var(--bg);
     color: var(--text);
     border-radius: 4px;
     padding: 0 12px;

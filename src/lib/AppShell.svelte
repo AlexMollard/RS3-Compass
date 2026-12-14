@@ -1,20 +1,18 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import type { Snippet } from "svelte";
-  import { page } from "$app/state";
+  import { navigating, page } from "$app/state";
   import { goto } from "$app/navigation";
   import {
     ArrowDownToLine,
     ArrowUpRight,
-    Check,
+    ChevronDown,
     ChevronsUpDown,
-    CircleHelp,
     Compass,
     ExternalLink,
     Info,
     RefreshCw,
     Search,
-    TriangleAlert,
     X,
   } from "@lucide/svelte";
   import {
@@ -22,7 +20,6 @@
     SAMPLE_PROFILES,
     accountBadge,
     SKILLS,
-    progressionQuests,
     type Profile,
   } from "../data";
   import { wikiHref } from "../wiki";
@@ -49,6 +46,7 @@
   import { profileSourceNotice } from "./sourceStatus";
   import { startVisibleRefresh } from "./visibleRefresh";
   import IconButton from "./components/IconButton.svelte";
+  import ThemePicker from "./components/ThemePicker.svelte";
   import "./shell.css";
 
   let { children }: { children: Snippet } = $props();
@@ -91,14 +89,6 @@
   let samples = $derived(
     $saved.profiles.filter((p) => SAMPLE_PROFILES.some((s) => s.id === p.id)),
   );
-  let questCount = $derived.by(() => {
-    if (!profile) return "";
-    const quests = progressionQuests(profile);
-    const done = quests.filter((q) =>
-      profile!.completedQuests.includes(q.id),
-    ).length;
-    return `${done} / ${quests.length}`;
-  });
   let search = $state(""),
     lookupName = $state(""),
     lookupError = $state(""),
@@ -119,6 +109,11 @@
   let request: AbortController | undefined;
   let rememberedStarted = false;
   let main: HTMLElement, topbar: HTMLElement;
+  const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+  function closePlayerMenu() {
+    document.getElementById("player-menu")?.hidePopover();
+    compact.set(false);
+  }
   setPlayerActions({ lookup: (name) => openLookup(name ?? "") });
   let selectedView = $derived(
     !page.error && ["home", "quests", "skills"].includes(route),
@@ -310,149 +305,98 @@
       main.focus();
     }}>Skip to content</a
   >
-  <aside class="sidebar">
-    <a class="brand" href="/" aria-label="RS3 Compass home"
-      ><span class="brand-mark"><Compass size={26} strokeWidth={1.5} /></span
-      ><span><strong>RS3 COMPASS</strong><small>QUEST PLANNER</small></span
-      ></a
-    >
-    {#if showFirstVisit}{:else if profile}
-      <div class="rail-player tool-window">
-        <div class="rail-player-row">
-          {@render portrait(profile, 44)}<span class="rail-player-text"
-            ><strong>{profile.name}</strong><small
-              >{profile.kind} · {profile.source === "hiscores"
-                ? "Public data"
-                : "Sample"}</small
-            ></span
-          ><a
-            class="rail-switch"
-            href="/players"
-            aria-label="Switch player"
-            title="Switch player"><ChevronsUpDown size={18} /></a
-          >
-        </div>
-        <div
-          class="access-segments"
-          role="group"
-          aria-label="Planning view"
-        >
-          <button
-            aria-pressed={profile.mode === "f2p"}
-            onclick={() =>
-              controller.updateProfile((p) => ({ ...p, mode: "f2p" }))}
-            >F2P</button
-          ><button
-            aria-pressed={profile.mode === "members"}
-            onclick={() =>
-              controller.updateProfile((p) => ({ ...p, mode: "members" }))}
-            >Members</button
-          >
-        </div>
-        <a
-          class="btn btn-secondary update-levels"
-          href="/levels"
-          aria-current={route === "levels" ? "page" : undefined}
-          onclick={() => compact.set(false)}
-          ><RefreshCw size={15} />Update levels</a
-        >
-      </div>
-    {:else if $ready}
-      <Button className="rail-lookup" onclick={() => openLookup("")}
-        >Look up a player</Button
-      >
-    {/if}
-    <nav class="rail-nav" aria-label="Main navigation">
-      {#each NAV_GROUPS as group}
-        <span class="rail-eyebrow">{group.label}</span>
-        {#each group.items as item}
-          <a
-            class="nav-item"
-            href={item.href}
-            aria-current={!page.error && !showFirstVisit && route === item.id
-              ? "page"
-              : undefined}
-            onclick={() => compact.set(false)}
-            ><GameArt file={item.image} size={22} /><span>{item.label}</span
-            >{#if item.id === "quests" && questCount && !showFirstVisit}<span class="nav-count"
-                >{questCount}</span
-              >{:else if item.id === "players" && $ready}<span
-                class="nav-count">{$saved.profiles.length}</span
-              >{/if}</a
-          >
-        {/each}
-      {/each}
-    </nav>
-    <div class="sidebar-bottom">
-      <span class="save-status" class:warning={$storageError}
-        >{#if $storageError}<TriangleAlert size={16} />{:else}<Check
-            size={16}
-          />{/if}{$storageError
-          ? "Not saved · export your preview"
-          : $ready
-            ? "Saved on this device"
-            : "Loading local progress"}</span
-      >
-      <button class="rail-link" onclick={controller.exportProgress}
-        >Export progress</button
-      >
-      <button class="rail-link" onclick={() => aboutDialog.showModal()}
-        ><CircleHelp size={14} /> About Compass</button
-      >
-    </div>
-  </aside>
   <div class="workspace">
     <header class="topbar" bind:this={topbar}>
-      <a class="topbar-mark" href="/" aria-label="RS3 Compass home"
-        ><span class="brand-mark"><Compass size={20} strokeWidth={1.5} /></span
-        ></a
-      >
-      <span class="topbar-title"
-        >{page.error
-          ? page.status === 404
-            ? "Page not found"
-            : "Something went wrong"
-          : showFirstVisit
-            ? "Welcome"
-            : TITLES[route]}</span
-      >
+      <div class="topbar-row">
+        <a class="brand" href="/" aria-label="RS3 Compass home"
+          ><span class="brand-mark"><Compass size={18} strokeWidth={1.75} /></span
+          ><span class="brand-name">RS3 Compass</span></a
+        >
+        <span class="topbar-title"
+          >{page.error
+            ? page.status === 404
+              ? "Page not found"
+              : "Something went wrong"
+            : showFirstVisit
+              ? "Welcome"
+              : TITLES[route]}</span
+        >
+        <nav class="topbar-nav" aria-label="Main navigation">
+          {#each NAV_ITEMS as item (item.id)}<a
+              href={item.href}
+              aria-current={!page.error && !showFirstVisit && route === item.id
+                ? "page"
+                : undefined}
+              onclick={() => compact.set(false)}>{item.label}</a
+            >{/each}
+        </nav>
+        <button
+          class="search-trigger"
+          aria-label="Search quests and skills"
+          title="Search quests and skills"
+          onclick={openSearch}
+          ><Search size={15} /><span>Search</span><kbd>{shortcut}</kbd></button
+        >
+        <ThemePicker className="topbar-themes" />
+        {#if profile && !showFirstVisit}
+          <button
+            class="player-button"
+            popovertarget="player-menu"
+            aria-label={`${profile.name}, ${profile.mode === "f2p" ? "F2P" : "Members"}. Player menu`}
+            >{@render portrait(profile, 24)}<span class="player-name"
+              >{profile.name}</span
+            ><span class="player-mode"
+              >· {profile.mode === "f2p" ? "F2P" : "Members"}</span
+            ><ChevronDown size={14} /></button
+          >
+          <div class="player-menu" id="player-menu" popover>
+            <div class="player-menu-head">
+              {@render portrait(profile, 36)}<span
+                ><strong>{profile.name}</strong><small
+                  >{profile.kind}{profile.source === "hiscores" ? "" : " · sample"}</small
+                ></span
+              >
+            </div>
+            <div class="access-segments" role="group" aria-label="Planning view">
+              <button
+                aria-pressed={profile.mode === "f2p"}
+                onclick={() =>
+                  controller.updateProfile((p) => ({ ...p, mode: "f2p" }))}
+                >F2P</button
+              ><button
+                aria-pressed={profile.mode === "members"}
+                onclick={() =>
+                  controller.updateProfile((p) => ({ ...p, mode: "members" }))}
+                >Members</button
+              >
+            </div>
+            <a class="menu-item" href="/levels" onclick={closePlayerMenu}
+              ><RefreshCw size={15} />Update levels</a
+            ><a class="menu-item" href="/players" onclick={closePlayerMenu}
+              ><ChevronsUpDown size={15} />Switch player</a
+            ><button
+              class="menu-item"
+              onclick={() => {
+                closePlayerMenu();
+                controller.exportProgress();
+              }}><ArrowDownToLine size={15} />Export progress</button
+            >
+            <div class="menu-themes">
+              <span>Theme</span><ThemePicker />
+            </div>
+          </div>
+        {:else if $ready && !showFirstVisit}
+          <Button className="topbar-lookup" onclick={() => openLookup("")}
+            >Look up a player</Button
+          >
+        {/if}
+      </div>
       {#if questBar && profile}<div class="topbar-quest">
           <QuestBar {profile} selectedId={page.params.id ?? ""} />
         </div>{:else if bossBar && profile}<div class="topbar-quest">
           <BossBar {profile} selectedId={page.params.id ?? ""} />
         </div>{/if}
-      <button
-        class="search-trigger"
-        class:has-quest-bar={questBar || bossBar}
-        aria-label="Search quests and skills"
-        title="Search quests and skills"
-        onclick={openSearch}
-        ><Search size={17} /><span>Search quests and skills</span><kbd
-          >{shortcut}</kbd
-        ></button
-      >
-      {#if profile && !showFirstVisit}
-        <div class="player-chip">
-          <a
-            class="player-chip-link"
-            href="/players"
-            aria-label={`${profile.name}. Switch player`}
-            >{@render portrait(profile, 28)}<span class="player-chip-name"
-              >{profile.name}</span
-            ></a
-          ><button
-            class="player-chip-mode"
-            role="switch"
-            aria-checked={profile.mode === "members"}
-            aria-label="Members planning view"
-            onclick={() =>
-              controller.updateProfile((p) => ({
-                ...p,
-                mode: p.mode === "f2p" ? "members" : "f2p",
-              }))}>{profile.mode === "f2p" ? "F2P" : "Members"}</button
-          >
-        </div>
-      {/if}
+      <div class="route-progress" class:active={!!navigating.to}></div>
     </header>
     <main id="main-content" class="main-content" bind:this={main} tabindex="-1">
       {#if $storageError}<div class="notice storage-alert" role="alert">
@@ -485,9 +429,8 @@
         {@render children()}
       {/if}
       <footer class="workspace-footer">
-        <span><span class="status-dot"></span> Local progress</span><span
-          >Unofficial RuneScape fan project · Artwork © Jagex</span
-        ><button onclick={() => aboutDialog.showModal()}
+        <span>Unofficial RuneScape fan project · Artwork © Jagex</span><button
+          onclick={() => aboutDialog.showModal()}
           >About <ArrowUpRight size={12} /></button
         >
       </footer>

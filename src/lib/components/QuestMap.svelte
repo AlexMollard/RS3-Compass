@@ -397,7 +397,7 @@
     height: clamp(420px, 64vh, 760px);
     overflow: hidden;
     background:
-      radial-gradient(circle at 1px 1px, #ffffff0a 1px, transparent 0) 0 0 / 24px 24px,
+      color-mix(in srgb, var(--text) 4%, transparent) 0 0 / 24px 24px,
       var(--bg);
     cursor: grab;
     touch-action: none;
@@ -423,9 +423,7 @@
     text-align: center;
     font-size: 11px;
     line-height: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .map-lines {
@@ -475,14 +473,14 @@
     border-left-color: var(--difficulty);
   }
   .map-quest.done {
-    background: #162a26;
-    color: #b9cbc2;
+    background: var(--card);
+    color: var(--muted);
   }
   .map-quest.locked {
-    background: #141f27;
-    border-color: #2f3f4a;
+    background: var(--card);
+    border-color: var(--line-strong);
     border-left-color: var(--difficulty);
-    color: #8496a2;
+    color: var(--faint);
     font-weight: 400;
   }
   .map-quest.on-path {
@@ -490,10 +488,10 @@
     border-left-color: var(--difficulty);
   }
   .map-quest.goal {
-    background: #3a3221;
+    background: var(--raised);
     border-color: var(--gold-bright);
     border-left-color: var(--difficulty);
-    box-shadow: 0 0 0 3px #e5c89233;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acct) 20%, transparent);
   }
   .map-quest.selected {
     outline: 2px solid var(--gold-bright);
@@ -514,10 +512,10 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #d6b576;
+    background: var(--acc);
   }
   .ready-dot.levels {
-    background: #8a7650;
+    background: var(--acc);
   }
   .name {
     overflow: hidden;
@@ -531,23 +529,23 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #3a4c58;
+    background: var(--line-strong);
   }
   .map-quest.dot.done {
     background: var(--green);
   }
   .map-quest.dot.ready {
-    background: #d6b576;
+    background: var(--acc);
   }
   .map-quest.dot.levels {
-    background: #8a7650;
+    background: var(--acc);
   }
   .map-quest.dot.on-path {
-    box-shadow: 0 0 0 calc(var(--dot) / 5) var(--gold-bright);
+    box-shadow: none;
   }
   .map-quest.dot.goal {
     background: var(--gold-bright);
-    box-shadow: 0 0 0 calc(var(--dot) / 3) #e5c89255;
+    box-shadow: none;
   }
   .map-hint {
     position: absolute;
@@ -555,7 +553,7 @@
     right: 12px;
     margin: 0;
     padding: 4px 8px;
-    background: #0d151bcc;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
     border-radius: 3px;
     font-size: 11px;
     line-height: 16px;
@@ -571,10 +569,10 @@
     align-items: center;
     gap: 2px;
     padding: 4px;
-    background: #0d151bf2;
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
     border: 1px solid var(--frame-line);
-    border-radius: 6px;
-    box-shadow: 0 8px 20px #00000080;
+    border-radius: 3px;
+    box-shadow: none;
   }
   .map-toolbar button {
     display: inline-flex;
@@ -596,7 +594,7 @@
     cursor: pointer;
   }
   .map-toolbar button:hover {
-    background: #22323d;
+    background: var(--raised);
   }
   .map-toolbar .zoom-level {
     width: 52px;
@@ -619,30 +617,30 @@
     right: 12px;
     bottom: 14px;
     padding: 6px;
-    background: #0d151bee;
+    background: color-mix(in srgb, var(--bg) 93%, transparent);
     border: 1px solid var(--frame-line);
     border-radius: 3px;
-    box-shadow: 0 6px 16px #00000066;
+    box-shadow: none;
     cursor: pointer;
     overflow: hidden;
   }
   .mini {
-    fill: #3a4c58;
+    fill: var(--line-strong);
   }
   .mini.done {
     fill: var(--green);
   }
   .mini.ready {
-    fill: #d6b576;
+    fill: var(--acc);
   }
   .mini.levels {
-    fill: #8a7650;
+    fill: var(--acc);
   }
   .mini.on-path {
     fill: var(--gold-bright);
   }
   .mini-view {
-    fill: #e5c89214;
+    fill: color-mix(in srgb, var(--acct) 8%, transparent);
     stroke: var(--gold-bright);
     stroke-width: 2;
     vector-effect: non-scaling-stroke;

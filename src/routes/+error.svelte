@@ -63,24 +63,19 @@
   }
   .not-found-eyebrow {
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   h1 {
     margin: 0;
-    font:
-      600 28px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 30px/36px var(--font-title);
     letter-spacing: 0.3px;
     color: var(--heading);
   }
   p {
     margin: 0;
     max-width: 460px;
-    color: #c9d4da;
+    color: var(--text);
   }
   .not-found-actions {
     display: flex;

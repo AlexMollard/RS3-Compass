@@ -230,7 +230,7 @@
     border: 1px solid var(--edge);
     border-radius: 4px;
     color: var(--text);
-    font: 600 var(--font-ui) / 1.3 "DM Sans", sans-serif;
+    font: 600 var(--font-ui) / 1.3 "IBM Plex Sans", sans-serif;
     cursor: pointer;
   }
   .finder-trigger:hover {
@@ -269,7 +269,7 @@
     gap: 10px;
     min-height: 56px;
     padding: 0 8px 0 16px;
-    border-bottom: 1px solid #34444f;
+    border-bottom: 1px solid var(--line-strong);
     color: var(--muted);
   }
   .finder-bar:focus-within {
@@ -282,12 +282,12 @@
     border: 0;
     outline: none;
     color: var(--text);
-    font: 16px/22px "DM Sans", sans-serif;
+    font: 16px/22px "IBM Plex Sans", sans-serif;
   }
   kbd {
-    font: 600 11px "DM Sans", sans-serif;
+    font: 600 11px "IBM Plex Sans", sans-serif;
     color: var(--muted);
-    border: 1px solid #425260;
+    border: 1px solid var(--edge);
     border-radius: 3px;
     padding: 2px 6px;
   }
@@ -296,7 +296,7 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 16px;
-    border-bottom: 1px solid #34444f;
+    border-bottom: 1px solid var(--line-strong);
   }
   .finder-filters :global(legend) {
     position: absolute;
@@ -315,9 +315,7 @@
   .finder-group {
     padding: 12px 16px 4px;
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .finder-row {
@@ -335,8 +333,8 @@
     cursor: pointer;
   }
   .finder-row.active {
-    background: #273e50;
-    box-shadow: inset 2px 0 var(--gold);
+    background: var(--line-strong);
+    box-shadow: none;
   }
   .finder-icon {
     position: relative;
@@ -351,7 +349,7 @@
     place-items: center;
     width: 16px;
     height: 16px;
-    background: #12191e;
+    background: var(--bg);
     border-radius: 50%;
   }
   .finder-text {
@@ -375,22 +373,22 @@
     height: 7px;
     margin-right: 5px;
     border-radius: 50%;
-    background: #b59fd6;
+    background: var(--muted);
   }
   .difficulty-novice {
-    background: #8fc79a;
+    background: var(--good);
   }
   .difficulty-intermediate {
-    background: #86b4d6;
+    background: var(--muted);
   }
   .difficulty-experienced {
-    background: #d9c27a;
+    background: var(--acc);
   }
   .difficulty-master {
-    background: #e09a5f;
+    background: var(--warn);
   }
   .difficulty-grandmaster {
-    background: #e07a74;
+    background: var(--bad);
   }
   .finder-row :global(.finder-done) {
     flex: none;
@@ -406,7 +404,7 @@
     margin: 0 16px 8px;
     padding: 10px 12px;
     background: var(--panel);
-    border: 1px solid #34444f;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     color: var(--muted);
   }
@@ -418,7 +416,7 @@
     display: flex;
     gap: 14px;
     padding: 10px 16px;
-    border-top: 1px solid #34444f;
+    border-top: 1px solid var(--line-strong);
     font-size: var(--font-caption);
     color: var(--muted);
   }

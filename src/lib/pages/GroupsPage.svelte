@@ -586,7 +586,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#17242e00 30%, var(--panel));
+    background: color-mix(in srgb, var(--card) 1%, transparent);
     pointer-events: none;
   }
   .enclave-art:hover :global(img) {
@@ -598,8 +598,8 @@
     right: 14px;
     z-index: 1;
     padding: 4px 10px;
-    color: #fff;
-    background: #071018c8;
+    color: var(--text);
+    background: color-mix(in srgb, var(--deep) 78%, transparent);
     border-radius: 3px;
     font-size: var(--font-caption);
   }
@@ -631,13 +631,10 @@
   .eyebrow {
     color: var(--muted);
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
   }
   .banner-title h2 {
     margin: 0;
-    font-family: "Cinzel", serif;
     font-size: 2rem;
     line-height: 1.2;
     color: var(--heading);
@@ -688,7 +685,6 @@
     min-width: 0;
   }
   .member-name {
-    font-family: "Cinzel", serif;
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--heading);
@@ -707,7 +703,7 @@
     display: flex;
     flex-direction: column;
     padding: 8px 10px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
   }
@@ -717,7 +713,6 @@
   }
   .stat dd {
     margin: 0;
-    font-family: "Cinzel", serif;
     font-size: 1.125rem;
     color: var(--heading);
   }

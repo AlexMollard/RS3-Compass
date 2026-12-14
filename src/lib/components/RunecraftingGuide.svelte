@@ -566,9 +566,7 @@
   th {
     margin: 0;
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .body a {
@@ -691,7 +689,6 @@
     border-collapse: collapse;
   }
   th {
-    letter-spacing: 1px;
     text-align: left;
     padding: 6px 8px;
     border-bottom: 1px solid var(--line);

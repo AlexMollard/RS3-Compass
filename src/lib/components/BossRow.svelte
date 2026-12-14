@@ -69,11 +69,11 @@
   }
   /* Ready rows get a green edge; nothing is dimmed, so text keeps full contrast. */
   .boss-row.ready {
-    box-shadow: inset 3px 0 0 var(--green);
+    box-shadow: none;
   }
   .rank {
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
     text-align: right;
   }
   .boss-row :global(.boss-art) {

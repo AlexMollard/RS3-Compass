@@ -372,7 +372,7 @@
   }
   .art.batch {
     font-size: var(--font-caption);
-    font-weight: 700;
+    font-weight: 600;
   }
   .levels {
     list-style: none;

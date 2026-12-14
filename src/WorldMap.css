@@ -2,9 +2,9 @@
   grid-column: 1 / -1;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #665735;
-  border-radius: 6px;
-  background: #25291f;
+  border: 1px solid var(--acc-deep);
+  border-radius: 3px;
+  background: var(--raised);
 }
 .world-map-stage {
   position: relative;
@@ -27,24 +27,24 @@
   min-width: var(--control-size);
   min-height: var(--control-size);
   padding: 0 12px;
-  border: 1px solid #897751;
-  border-radius: 5px;
-  background: #383529;
-  color: #f3e6c7;
+  border: 1px solid var(--acc);
+  border-radius: 3px;
+  background: var(--line-strong);
+  color: var(--acct);
   font-size: var(--font-ui);
 }
 .world-map .world-map-canvas {
   width: 100%;
   height: 260px;
   z-index: 0;
-  background: #303c2b;
+  background: var(--line-strong);
 }
 .world-map .leaflet-control.leaflet-control-zoom a {
   display: block;
   width: var(--control-size);
   height: var(--control-size);
   line-height: var(--control-size);
-  color: #2a261d;
+  color: var(--card);
   text-decoration: none;
 }
 .world-map .leaflet-container img {
@@ -62,13 +62,13 @@
   text-align: center;
 }
 .world-map .leaflet-control.leaflet-control-attribution {
-  color: #29251c;
+  color: var(--card);
   font-size: var(--font-caption);
   line-height: 1.4;
   background: rgba(255, 255, 255, 0.88);
 }
 .world-map .leaflet-control.leaflet-control-attribution a {
-  color: #075a86;
+  color: var(--line-strong);
   text-decoration: underline;
 }
 @media (max-width: 760px) {

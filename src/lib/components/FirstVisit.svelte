@@ -164,39 +164,25 @@
     text-align: center;
   }
   .first-visit-brand {
-    font:
-      600 16px "Cinzel",
-      Georgia,
-      serif;
-    letter-spacing: 2px;
-    color: #e1c895;
+    font: 600 16px var(--font-sans);
+    color: var(--acct);
   }
   .first-visit-intro h1 {
     margin: 0;
-    font:
-      600 36px/42px "Cinzel",
-      Georgia,
-      serif;
+    font: 600 30px/36px var(--font-title);
     letter-spacing: 0.3px;
     color: var(--heading);
   }
   .first-visit-intro p {
     margin: 0;
     max-width: 560px;
-    color: #c9d4da;
+    color: var(--text);
   }
   .first-visit-trim {
     height: 2px;
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--gold) 20%,
-      var(--gold-bright) 50%,
-      var(--gold) 80%,
-      transparent
-    );
+    background: var(--gold);
   }
   .first-visit-cards {
     width: 100%;
@@ -233,7 +219,7 @@
     padding: 0 12px;
     border: 1px solid var(--edge);
     border-radius: 4px;
-    background: #0d161c;
+    background: var(--bg);
     color: var(--text);
     font: inherit;
   }
@@ -259,7 +245,7 @@
   }
   .first-visit-seg button[aria-pressed="true"] {
     background: var(--gold);
-    color: #1b241e;
+    color: var(--card);
   }
   .first-visit-go {
     min-height: 44px;
@@ -285,9 +271,9 @@
     width: 48px;
     height: 48px;
     flex: none;
-    border: 1px solid #3a4a55;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    background: #0d161c;
+    background: var(--bg);
   }
   .first-visit-sample-text {
     flex-grow: 1;

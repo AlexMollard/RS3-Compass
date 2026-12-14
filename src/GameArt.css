@@ -11,8 +11,8 @@
   position: absolute;
   right: -4px;
   bottom: -4px;
-  color: #cce9d2;
-  background: #284936;
+  color: var(--good);
+  background: var(--line-strong);
   border-radius: 50%;
 }
 
@@ -28,7 +28,7 @@
   max-width: 24%;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #0f1a21;
+  background: var(--bg);
 }
 .activity-header img.activity-artwork {
   width: 100%;

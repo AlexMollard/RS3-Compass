@@ -119,8 +119,6 @@
   .step-text small {
     font-size: 9px;
     line-height: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
     color: var(--muted);
   }
   .step-text span {

@@ -190,18 +190,18 @@
     gap: 14px;
     align-items: flex-start;
     padding: 14px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
     background: var(--well);
     cursor: pointer;
   }
   .method-card:hover {
-    border-color: #8fa3b1;
+    border-color: var(--faint);
   }
   .method-card.selected {
     border-color: var(--gold);
     background: var(--panel-raised);
-    box-shadow: inset 0 -2px 0 var(--gold);
+    box-shadow: none;
   }
   .method-card:has(input:focus-visible) {
     outline: 2px solid var(--gold-bright);
@@ -221,8 +221,8 @@
     width: 56px;
     height: 56px;
     object-fit: contain;
-    background: #0d161c;
-    border: 1px solid #3a4a55;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   .method-copy {
@@ -246,7 +246,7 @@
     color: var(--gold-bright);
   }
   .method-description {
-    color: #c9d4da;
+    color: var(--text);
     line-height: 1.6;
   }
   .method-description :global(a) {
@@ -259,9 +259,7 @@
   .route-label {
     margin: 0;
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .efficient-route {
@@ -297,7 +295,7 @@
     align-items: flex-start;
     margin: 0;
     padding: 12px 14px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
     line-height: 1.6;

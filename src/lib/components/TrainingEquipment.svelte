@@ -247,9 +247,7 @@
   .gear-table thead th {
     border-top: 0;
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .gear-table thead th:first-child {
@@ -258,7 +256,7 @@
   .group-row th {
     padding-top: 16px;
     font-size: var(--font-caption);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--gold);
   }
   .slot {
@@ -303,9 +301,7 @@
     gap: 4px 6px;
   }
   .gap-label {
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-weight: 600;
   }
   .gap {
     padding: 1px 6px;
@@ -314,16 +310,14 @@
     color: var(--warn);
   }
   .gap.unknown {
-    border-color: #425260;
+    border-color: var(--edge);
     color: var(--muted);
   }
   .our-pick {
     display: inline-block;
     margin-right: 6px;
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--gold);
   }
   td > .our-pick {
@@ -340,8 +334,6 @@
   .extras h3 {
     margin: 0 0 6px;
     font-size: var(--font-caption);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
     color: var(--muted);
   }
   .extras ul {
@@ -384,9 +376,7 @@
       content: attr(data-label);
       display: block;
       font-size: var(--font-caption);
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      font-weight: 600;
       color: var(--muted);
     }
   }

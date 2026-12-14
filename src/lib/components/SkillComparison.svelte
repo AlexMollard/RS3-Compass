@@ -376,7 +376,7 @@
     padding: 10px 12px;
     margin-bottom: 8px;
     background: var(--well);
-    border: 1px solid #2f3e48;
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
   }
   .field {
@@ -389,8 +389,6 @@
     color: var(--muted);
     font-size: var(--font-caption);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
   .field select {
     height: 36px;
@@ -413,7 +411,7 @@
     flex: none;
     color: var(--text);
     background: var(--panel-raised);
-    border: 1px solid #4b5e6a;
+    border: 1px solid var(--edge);
     border-left: 0;
     border-radius: 0 4px 4px 0;
     cursor: pointer;
@@ -440,8 +438,6 @@
     color: var(--muted);
     font-size: var(--font-caption);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
   .view button {
     display: flex;
@@ -451,7 +447,7 @@
     padding: 0 12px;
     color: var(--muted);
     background: var(--panel-raised);
-    border: 1px solid #4b5e6a;
+    border: 1px solid var(--edge);
     font: inherit;
     font-size: var(--font-ui);
     cursor: pointer;
@@ -468,7 +464,7 @@
   }
   .view button[aria-pressed="true"] {
     color: var(--gold-bright);
-    background: #2a2418;
+    background: var(--card);
     border-color: var(--gold);
   }
   .view button[aria-pressed="true"] + button {
@@ -511,7 +507,7 @@
     padding: 8px;
     min-width: 0;
     background: var(--well);
-    border: 1px solid #2f3e48;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
   }
   /* One line, so every card in a row starts its boxes at the same height. */
@@ -577,8 +573,8 @@
     min-width: 0;
     padding: 2px 2px 6px;
     color: var(--text);
-    background: #0b1318;
-    border: 1px solid #33434d;
+    background: var(--deep);
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     line-height: 1.1;
     text-align: center;
@@ -591,7 +587,6 @@
     font-size: 0.625rem;
     font-weight: 500;
     color: var(--muted);
-    letter-spacing: 0.5px;
   }
   .lv .xp {
     font-size: 0.6875rem;
@@ -604,7 +599,7 @@
     right: 0;
     bottom: 0;
     height: 3px;
-    background: #1d2a33;
+    background: var(--raised);
   }
   .xp-bar span {
     display: block;
@@ -615,15 +610,15 @@
     font-size: 0.6875rem;
     font-style: normal;
     font-weight: 600;
-    color: #e0a36b;
+    color: var(--warn);
   }
   button.lv:hover {
-    border-color: #8fa3b1;
+    border-color: var(--faint);
   }
   .lv.top {
-    color: #f0e2c2;
+    color: var(--acct);
     border-color: var(--gold);
-    background: #2a2418;
+    background: var(--card);
   }
   .lv.unk {
     color: var(--muted);
@@ -702,7 +697,7 @@
   button.cell:hover,
   button.cell:focus-visible {
     background: rgb(255 255 255 / 0.04);
-    border-color: #4b5e6a;
+    border-color: var(--edge);
   }
   .cell.top strong {
     color: var(--gold-bright);
@@ -715,7 +710,7 @@
     display: block;
     height: 4px;
     border-radius: 2px;
-    background: #0f1a21;
+    background: var(--bg);
   }
   .cell .xp-bar span {
     border-radius: 2px;
@@ -743,7 +738,7 @@
     font-size: 0.75rem;
     font-style: normal;
     font-weight: 600;
-    color: #e0a36b;
+    color: var(--warn);
     font-variant-numeric: tabular-nums;
   }
   .gap-cell {
@@ -780,7 +775,6 @@
     }
     .skill-table thead .player-col {
       width: auto;
-      letter-spacing: 0.5px;
     }
     .skill-table tbody th,
     .skill-table td {

@@ -31,7 +31,7 @@
   gap: 6px 10px;
   padding: 8px 10px;
   border: 1px solid var(--line);
-  background: #12212a;
+  background: var(--card);
 }
 .level-check-skill {
   display: flex;

@@ -66,7 +66,7 @@
   }
   .readiness-tile {
     padding: 10px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
     min-width: 0;
@@ -92,14 +92,14 @@
   /* Jump strip: tiles joined by 1px seams, as on the Quest board */
   .jump {
     gap: 1px;
-    background: #2f3e48;
+    background: var(--line-strong);
   }
   .jump .readiness-tile {
     min-height: 44px;
     padding: 12px 18px;
     border: 0;
     border-radius: 0;
-    background: #131f28;
+    background: var(--card);
     color: var(--text);
     text-decoration: none;
   }

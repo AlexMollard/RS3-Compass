@@ -731,9 +731,7 @@
   .label,
   h4 {
     font-size: var(--font-caption);
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   h4 {
@@ -794,7 +792,7 @@
     gap: 6px;
     padding: 10px 12px;
     min-width: 0;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
   }
@@ -847,7 +845,7 @@
     min-width: 48px;
     min-height: 44px;
     padding: 4px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
     color: var(--muted);
@@ -865,8 +863,8 @@
   .ladder .current a {
     border-color: var(--gold-bright);
     color: var(--gold-bright);
-    box-shadow: 0 0 0 1px #c5a46b80;
-    font-weight: 700;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 50%, transparent);
+    font-weight: 600;
   }
   .next-step,
   .side-note,
@@ -877,7 +875,7 @@
     gap: 8px;
     padding: 12px;
     min-width: 0;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
     background: var(--well);
   }
@@ -889,7 +887,7 @@
   }
   .boss + .boss {
     padding-top: 10px;
-    border-top: 1px solid #33434d;
+    border-top: 1px solid var(--line-strong);
   }
   .boss header {
     display: flex;
@@ -910,18 +908,18 @@
     position: relative;
     display: inline-flex;
     padding: 4px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    background: #0b1318;
+    background: var(--deep);
   }
   .icons small {
     position: absolute;
     right: 2px;
     bottom: 0;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--gold-bright);
-    text-shadow: 0 0 2px #000;
+    text-shadow: 0 0 2px var(--deep);
   }
   .targets {
     display: flex;
@@ -973,9 +971,9 @@
     gap: 4px;
     max-width: 100%;
     padding: 2px 8px 2px 4px;
-    border: 1px solid #33434d;
+    border: 1px solid var(--line-strong);
     border-radius: 3px;
-    background: #0b1318;
+    background: var(--deep);
     font-size: var(--font-caption);
     overflow-wrap: anywhere;
   }

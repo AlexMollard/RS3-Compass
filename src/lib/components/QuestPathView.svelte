@@ -113,9 +113,7 @@
     top: 10px;
     font-size: 11px;
     line-height: 16px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .path-board {
@@ -163,21 +161,21 @@
     border-left-color: var(--difficulty);
   }
   .path-card.done {
-    background: #162a26;
+    background: var(--card);
   }
   .path-card.ready {
     border-color: var(--gold);
     border-left-color: var(--difficulty);
   }
   .path-card.locked {
-    background: #141f27;
-    color: #b0bec7;
+    background: var(--card);
+    color: var(--muted);
   }
   .path-card.goal {
-    background: #3a3221;
+    background: var(--raised);
     border-color: var(--gold-bright);
     border-left-color: var(--difficulty);
-    box-shadow: 0 0 0 3px #e5c89233;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acct) 20%, transparent);
   }
   .text {
     display: flex;
@@ -204,7 +202,7 @@
     color: var(--gold-bright);
   }
   .path-card.levels small {
-    color: #c9ad78;
+    color: var(--acc);
   }
   .path-card :global(.state) {
     flex: none;

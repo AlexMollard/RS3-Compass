@@ -21,15 +21,15 @@
   flex: 1;
   height: 8px;
   overflow: hidden;
-  background: #0b1318;
-  border: 1px solid #33434d;
+  background: var(--deep);
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
 }
 .route-progress-track > span {
   display: block;
   min-width: 6px;
   height: 100%;
-  background: linear-gradient(90deg, #b89b65, var(--gold-bright));
+  background: var(--acc);
 }
 .route-progress-value {
   font-size: var(--font-caption);
@@ -38,14 +38,7 @@
 .home-trim {
   height: 2px;
   margin-bottom: 24px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--gold) 20%,
-    var(--gold-bright) 50%,
-    var(--gold) 80%,
-    transparent
-  );
+  background: var(--gold);
 }
 .progression-page .home-workspace {
   display: grid;
@@ -92,7 +85,7 @@
   flex: none;
   height: 220px;
   overflow: hidden;
-  background: #0d161c;
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 3px;
 }
@@ -128,16 +121,13 @@
 }
 .next-quest-title {
   margin: -6px 0 0;
-  font:
-    600 32px/36px "Cinzel",
-    Georgia,
-    serif;
+  font: 600 18px var(--font-sans);
   color: var(--heading);
   overflow-wrap: anywhere;
 }
 .next-quest-why {
   margin: 0;
-  color: #c9d4da;
+  color: var(--text);
 }
 .next-quest-start {
   display: flex;
@@ -197,7 +187,7 @@
   top: 32px;
   bottom: -2px;
   width: 2px;
-  background: #2f3e48;
+  background: var(--line-strong);
 }
 .route-step:last-child .route-node::after {
   display: none;
@@ -209,7 +199,7 @@
 .route-now .route-node::before {
   background: var(--gold);
   border-color: var(--gold-bright);
-  box-shadow: 0 0 0 4px #c5a46b30;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 19%, transparent);
 }
 .route-step > a {
   flex: 1;
@@ -238,7 +228,7 @@
   color: var(--muted);
 }
 .route-now .route-title {
-  color: #f0e2c2;
+  color: var(--acct);
   font-weight: 600;
 }
 .route-all {
@@ -303,7 +293,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid #24323b;
+  border-bottom: 1px solid var(--raised);
 }
 .unlock-list li:last-child {
   border-bottom: 0;
@@ -330,7 +320,7 @@
 }
 .home-activity-body p {
   margin: 0;
-  color: #c9d4da;
+  color: var(--text);
 }
 .home-activity-body .activity {
   width: 100%;

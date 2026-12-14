@@ -198,9 +198,7 @@
     display: block;
     font-size: 12px;
     line-height: 17px;
-    font-weight: 700;
-    letter-spacing: 1.55px;
-    text-transform: uppercase;
+    font-weight: 600;
     color: var(--muted);
   }
   .mechanics {
@@ -230,7 +228,7 @@
     border: 1px solid var(--gold);
     border-radius: 50%;
     color: var(--gold-bright);
-    font-weight: 700;
+    font-weight: 600;
   }
   .wiki-more {
     display: inline-block;

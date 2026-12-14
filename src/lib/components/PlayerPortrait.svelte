@@ -36,8 +36,8 @@
     align-items: center;
     justify-content: center;
     border: 1px solid var(--line);
-    background: radial-gradient(ellipse at top, var(--panel-raised), var(--bg));
-    box-shadow: inset 0 1px 0 #ffffff12;
+    background: var(--panel-raised);
+    box-shadow: none;
     border-radius: 4px;
     overflow: hidden;
   }
