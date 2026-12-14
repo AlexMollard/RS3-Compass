@@ -18,7 +18,6 @@
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import GameArt from "./GameArt.svelte";
   import GameText from "./GameText.svelte";
-  import GameWindow from "./GameWindow.svelte";
   let {
     skill,
     method,
@@ -102,7 +101,8 @@
 {/snippet}
 
 {#if gear.rows.length || extras.length || gear.note}
-  <GameWindow title="Gear" trailing={method.title} className="training-equipment">
+  <section class="flat-section training-equipment" aria-label="Gear">
+    <header><h2>Gear</h2><span class="meta">{method.title}</span></header>
     <div class="gear-body">
       {#if chooseStyle}
         <ChoiceStrip
@@ -194,7 +194,7 @@
         </div>
       {/if}
     </div>
-  </GameWindow>
+  </section>
 {/if}
 
 {#snippet extra(item: EquipmentRecommendation)}
@@ -219,7 +219,6 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 18px;
     min-width: 0;
   }
   .gear-body :global(.choice-fieldset) {

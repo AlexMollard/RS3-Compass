@@ -12,8 +12,6 @@
   import CheckedSources from "./CheckedSources.svelte";
   import GameArt from "./GameArt.svelte";
   import GameText from "./GameText.svelte";
-  import GameWindow from "./GameWindow.svelte";
-  import StatusChip from "./StatusChip.svelte";
   import TrainingEquipment from "./TrainingEquipment.svelte";
   let {
     skill,
@@ -37,128 +35,97 @@
 
 {#if selected}
   <div class="training-method-view">
-    <GameWindow title="Method" trailing={rangeLabel}>
-      <div class="method-body">
-        <h3 class="route-label" id={`focused-route-${skill.name}`}>
-          Train this skill
-        </h3>
-        <div
-          class="method-cards"
-          role="radiogroup"
-          aria-labelledby={`focused-route-${skill.name}`}
-        >
+    <section class="flat-section" aria-labelledby={`stage-${skill.name}`}>
+      <header>
+        <h2 id={`stage-${skill.name}`}>{stage.title}</h2>
+        <span class="meta">{rangeLabel}</span>
+      </header>
+      <p class="lead"><GameText text={selected.benefit} /></p>
+      <table class="data-table methods">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Where</th>
+            <th scope="col">Needs</th>
+          </tr>
+        </thead>
+        <tbody>
           {#each options as option (option.id)}
             {@const isSelected = option.id === selected.id}
             {@const site = option.sites[0]}
-            <label class="method-card" class:selected={isSelected}>
-              <input
-                type="radio"
-                name={`training-method-${skill.name}`}
-                value={option.id}
-                checked={isSelected}
-                aria-label={option.title}
-                onchange={() => {
-                  if (option.id !== selected.id) onSelect(option.id);
-                }}
-              />
-              <GameArt file={option.image} size={56} />
-              <span class="method-copy">
-                <span class="method-title"
-                  ><b>{option.title}</b>{#if site}{" · "}<a
-                      href={wikiHref(site.wiki)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={site.label + " on RuneScape Wiki (opens a new tab)"}
-                      >{site.label}</a
-                    >{/if}</span
-                >
-                {#if isSelected}<span class="method-description"
-                    ><GameText text={option.method} /></span
+            <tr class:selected={isSelected}>
+              <td>
+                <label class="method">
+                  <input
+                    type="radio"
+                    name={`training-method-${skill.name}`}
+                    value={option.id}
+                    checked={isSelected}
+                    onchange={() => {
+                      if (option.id !== selected.id) onSelect(option.id);
+                    }}
+                  />
+                  <span class="cell-art"><GameArt file={option.image} size={32} /></span>
+                  <span class="method-copy">
+                    <b>{option.title}</b>
+                    {#if profile.mode === "members" && option.members && !stage.members}<span
+                        class="meta">Members</span
+                      >{/if}
+                    {#if isSelected}<span class="method-description"
+                        ><GameText text={option.method} /></span
+                      >{/if}
+                  </span>
+                </label>
+              </td>
+              <td>
+                {#if site}<a
+                    href={wikiHref(site.wiki)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={site.label + " on RuneScape Wiki (opens a new tab)"}
+                    >{site.label}</a
                   >{/if}
-              </span>
-              {#if !isSelected && profile.mode === "members" && option.members && !stage.members}<StatusChip
-                  label="Members"
-                />{/if}
-            </label>
+              </td>
+              <td class="needs">
+                {#each option.requirements ?? [] as requirement}<span
+                    ><GameText text={requirement} /></span
+                  >{/each}
+              </td>
+            </tr>
           {/each}
-        </div>
-        <p class="method-benefit">
-          <GameArt file={selected.image} size={28} />
-          <span
-            ><strong>Why it helps:</strong>
-            <GameText text={selected.benefit} /></span
-          >
-        </p>
-        {#if selected.risks}<p class="method-risk">
-            <strong>Take care</strong>
-            <GameText text={selected.risks} />
-          </p>{/if}
-        {#if selected.requirements?.length}
-          <details class="method-requirements">
-            <summary
-              >Access requirements <span>{selected.requirements.length}</span
-              ></summary
-            >
-            <ul>
-              {#each selected.requirements as requirement}<li>
-                  <GameText text={requirement} />
-                </li>{/each}
-            </ul>
-          </details>
-        {/if}
-        {#if stage.method || skill.payoff}<details class="training-guidance">
-            <summary>Training setup and unlocks</summary>
-            {#if stage.method}<p><GameText text={stage.method} /></p>{/if}
-            <p><GameText text={skill.payoff} /></p>
-          </details>{/if}
-        <a
-          class="method-wiki"
-          href={wikiHref(selected.wiki)}
-          target="_blank"
-          rel="noopener noreferrer"
-          >{selected.title} on RuneScape Wiki<span class="sr-only">
-            (opens a new tab)</span
-          ></a
+          {#if route}
+            <tr>
+              <td>
+                <a class="method" href={skillPath("Slayer")}>
+                  {#if route.master.image}<span class="cell-art"
+                      ><GameArt file={route.master.image} size={32} /></span
+                    >{/if}
+                  <span class="method-copy">
+                    <b>Slayer tasks from {route.master.name}</b>
+                    <span class="method-description">{route.reason}</span>
+                  </span>
+                </a>
+              </td>
+              <td colspan="2" class="needs">Also trains {route.feeds.join(", ")}</td>
+            </tr>
+          {/if}
+        </tbody>
+      </table>
+      {#if selected.risks}<p class="risk">
+          <strong>Take care:</strong>
+          <GameText text={selected.risks} />
+        </p>{/if}
+      {#if stage.method}<p class="note"><GameText text={stage.method} /></p>{/if}
+      <p class="links meta">
+        <a href={wikiHref(selected.wiki)} target="_blank" rel="noopener noreferrer"
+          >{selected.title} on the Wiki ↗</a
         >
-        {#if selected.checked && selected.sources?.length}
-          <p class="method-checked">
-            <CheckedSources
-              checked={selected.checked}
-              sources={selected.sources}
-            />
-          </p>
-        {/if}
-        {#if route}
-          <section
-            class="efficient-route"
-            aria-labelledby={`efficient-route-${skill.name}`}
-          >
-            <h3 class="route-label" id={`efficient-route-${skill.name}`}>
-              Efficient: trains more at once
-            </h3>
-            <a class="method-card route-card" href={skillPath("Slayer")}>
-              {#if route.master.image}<GameArt
-                  file={route.master.image}
-                  size={56}
-                />{/if}
-              <span class="method-copy">
-                <span class="method-title"
-                  ><b>Slayer tasks from {route.master.name}</b></span
-                >
-                <span class="method-description">{route.reason}</span>
-                <span class="route-feeds"
-                  >Trains {route.feeds.join(", ")}</span
-                >
-                <span class="route-link">Open the Slayer guide →</span>
-              </span>
-            </a>
-            <p class="method-checked">
-              <CheckedSources checked={route.checked} sources={route.sources} />
-            </p>
-          </section>
-        {/if}
-      </div>
-    </GameWindow>
+        {#if selected.checked && selected.sources?.length}<CheckedSources
+            checked={selected.checked}
+            sources={selected.sources}
+          />{/if}
+      </p>
+    </section>
     <TrainingEquipment {skill} {profile} method={selected} />
   </div>
 {/if}
@@ -169,193 +136,73 @@
     flex-direction: column;
     gap: 20px;
   }
-  .method-body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 18px;
-  }
-  .method-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .method-card {
-    position: relative;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    cursor: pointer;
-  }
-  .method-card:hover {
-    border-color: var(--faint);
-  }
-  .method-card.selected {
-    border-color: var(--acc);
-  }
-  .method-card:has(input:focus-visible) {
-    outline: 2px solid var(--acc);
-    outline-offset: 2px;
-  }
-  .method-card input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  p {
     margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .method-card :global(.game-art) {
-    flex: none;
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-    background: var(--raised);
-    border-radius: 2px;
-  }
-  .method-copy {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .method-title b {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  /* Lift links above the radio overlay so they stay clickable. */
-  .method-title a {
-    position: relative;
-    z-index: 1;
-    color: var(--text);
-  }
-  .method-title a:hover {
-    color: var(--acct);
-  }
-  .method-description {
-    color: var(--text);
     line-height: 1.6;
   }
-  .method-description :global(a) {
-    position: relative;
-    z-index: 1;
-  }
-  .method-card > :global(.status-chip) {
-    flex: none;
-  }
-  .route-label {
-    margin: 0;
-    font-size: var(--font-caption);
-    font-weight: 600;
+  .lead {
     color: var(--muted);
+    max-width: 760px;
   }
-  .efficient-route {
+  .methods td {
+    vertical-align: top;
+  }
+  .methods tr.selected td {
+    background: var(--raised);
+  }
+  .method {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-  }
-  .route-card {
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
     color: var(--text);
     text-decoration: none;
   }
-  .route-card:focus-visible {
+  .method input {
+    margin: 10px 0 0;
+    accent-color: var(--acc);
+    flex: none;
+  }
+  .method:has(input:focus-visible) {
     outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
-  .route-feeds {
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .route-link {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .route-card:hover .route-link {
-    color: var(--acct);
-  }
-  .method-benefit {
+  .method-copy {
+    min-width: 0;
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 0;
-    line-height: 1.6;
+    flex-direction: column;
+    gap: 2px;
   }
-  .method-benefit :global(.game-art) {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-  }
-  .method-risk {
-    margin: 0;
-    line-height: 1.6;
-  }
-  .method-risk > strong {
-    color: var(--text);
-    margin-right: 0.35rem;
-  }
-  .method-requirements,
-  .training-guidance {
-    border-top: 1px solid var(--line);
-  }
-  summary {
-    min-height: 44px;
-    padding-block: 0.65rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  summary span {
-    color: var(--muted);
+  .method-copy b {
     font-weight: 500;
-    margin-left: 0.35rem;
   }
-  ul {
-    margin-block: 0.25rem 0.75rem;
-    padding-left: 1.25rem;
+  .method-description {
     color: var(--muted);
-    line-height: 1.6;
-  }
-  .training-guidance p {
-    color: var(--muted);
-    line-height: 1.6;
-  }
-  .method-checked {
-    margin: 0;
-    font-size: var(--font-caption);
     line-height: 1.5;
+  }
+  .needs {
     color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .needs span {
+    display: block;
+  }
+  .risk strong {
+    font-weight: 600;
+  }
+  .note {
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     overflow-wrap: anywhere;
   }
-  .method-wiki {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    color: var(--text);
-    text-underline-offset: 3px;
-  }
   @media (max-width: 760px) {
-    .method-body {
-      padding: 14px;
-    }
-    .method-card {
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .method-copy {
-      flex-basis: calc(100% - 60px);
-    }
-    .method-card :global(.game-art) {
-      width: 48px;
-      height: 48px;
+    .methods th:nth-child(3),
+    .methods td.needs {
+      display: none;
     }
   }
 </style>
