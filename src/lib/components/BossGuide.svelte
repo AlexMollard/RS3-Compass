@@ -1,17 +1,16 @@
 <script lang="ts">
-  import { Info, Package } from "@lucide/svelte";
+  import { Package } from "@lucide/svelte";
   import type { BossGuide } from "../../bossGuides";
   import { bossById } from "../../bosses";
   import type { BossRecord } from "../../bossTypes";
   import { toggleItem, type Profile } from "../../data";
   import { wikiHref } from "../../wiki";
-  import { checkedLabel, setupGear } from "../bossPage";
+  import { setupGear } from "../bossPage";
   import { getCompass } from "../compassContext";
   import { bossPath } from "../navigation";
   import { packKey } from "../packing";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import FallbackArt from "./FallbackArt.svelte";
-  import GameWindow from "./GameWindow.svelte";
   import ItemList from "./ItemList.svelte";
 
   let {
@@ -64,17 +63,17 @@
     </ul>{/if}
 {/snippet}
 
-{#if !guide}<GameWindow title="Guide">
+{#if !guide}<section class="flat-section" aria-labelledby="guide-title">
+    <header><h2 id="guide-title">Guide</h2></header>
     <p class="coming">
       Guide coming — <a href={strategyHref} target="_blank" rel="noopener noreferrer">Wiki strategy ↗</a>
     </p>
-  </GameWindow>{:else}
+  </section>{:else}
   <div class="guide-grid">
     <div class="guide-col">
-      <section class="tool-window" aria-labelledby="mechanics-title">
-        <header class="window-title">
+      <section class="flat-section" aria-labelledby="mechanics-title">
+        <header>
           <h2 id="mechanics-title">Key mechanics</h2>
-          <span>Written for Compass · checked {checkedLabel(guide.checked)}</span>
         </header>
         <ol class="mechanics">
           {#each guide.mechanics as step, i (step.title)}<li>
@@ -88,8 +87,8 @@
         >
       </section>
 
-      {#if setup}<section class="tool-window" aria-labelledby="setup-title">
-          <header class="window-title">
+      {#if setup}<section class="flat-section" aria-labelledby="setup-title">
+          <header>
             <h2 id="setup-title">Recommended setup</h2>
             {#if guide.setup.length > 1}<div class="styles">
                 <ChoiceStrip
@@ -114,30 +113,22 @@
               {@render gear(setup.comfortable)}
             </div>
           </div>
-          <p class="note">
-            Gear icons are examples from the Skills page's equipment tables, at the tier each line states.
-          </p>
         </section>{/if}
     </div>
 
     <div class="guide-col">
-      <section class="tool-window" aria-labelledby="bring-title">
-        <header class="window-title">
+      <section class="flat-section" aria-labelledby="bring-title">
+        <header>
           <h2 id="bring-title">Bring with you</h2>
-          <span>{packed.length} of {guide.bring.length} packed</span>
+          <span class="meta">{packed.length} of {guide.bring.length} packed</span>
         </header>
-        <div class="bring">
-          <ItemList items={guide.bring} checked={packed} onToggle={togglePacked} />
-        </div>
-        <div class="get-there">
-          <Info size={18} aria-hidden="true" /><span><strong>Get there</strong>{guide.getThere}</span>
-        </div>
+        <ItemList items={guide.bring} checked={packed} onToggle={togglePacked} />
+        <p class="get-there"><span class="meta">Get there</span>{guide.getThere}</p>
       </section>
 
-      {#if iron && guide.ironman}<section class="tool-window iron" aria-labelledby="iron-title">
-          <header class="window-title">
+      {#if iron && guide.ironman}<section class="flat-section" aria-labelledby="iron-title">
+          <header>
             <h2 id="iron-title">Ironman</h2>
-            <span>your profile is an Ironman</span>
           </header>
           <div class="iron-body">
             <div>
@@ -158,8 +149,8 @@
           </div>
         </section>{/if}
 
-      <section class="tool-window" aria-labelledby="leads-title">
-        <header class="window-title"><h2 id="leads-title">Leads to</h2></header>
+      <section class="flat-section" aria-labelledby="leads-title">
+        <header><h2 id="leads-title">Leads to</h2></header>
         <p class="leads">
           {#if next}<a href={bossPath(next.id)}>{next.name} ›</a><span
               >Next on the ladder: {next.tier} tier, level {next.level}{next.members ? "" : ", F2P"}.</span
@@ -185,28 +176,25 @@
   }
   .coming {
     margin: 0;
-    padding: 16px;
   }
   .coming a,
   .wiki-more,
   .leads a,
   .iron-next a {
-    color: var(--gold-bright);
-    font-weight: 600;
+    color: var(--acct);
   }
   .eyebrow {
     display: block;
     font-size: 12px;
     line-height: 17px;
-    font-weight: 600;
-    color: var(--muted);
+    color: var(--faint);
   }
   .mechanics {
     display: flex;
     flex-direction: column;
     gap: 12px;
     margin: 0;
-    padding: 14px 16px;
+    padding: 0;
     list-style: none;
   }
   .mechanics li {
@@ -220,22 +208,15 @@
     min-width: 0;
   }
   .step-number {
-    display: grid;
     flex: none;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    color: var(--gold-bright);
-    font-weight: 600;
+    width: 20px;
+    font: 400 13px/21px var(--font-mono);
+    color: var(--faint);
   }
   .wiki-more {
-    display: inline-block;
-    margin: 0 16px 14px;
+    align-self: flex-start;
   }
-  .window-title .styles {
-    margin-left: auto;
+  header .styles {
     min-width: 0;
   }
   .styles :global(.choice-fieldset) {
@@ -255,11 +236,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .setup > div {
-    padding: 14px 16px;
-  }
-  .setup > div + div {
-    border-left: 1px solid var(--line);
+  .setup {
+    gap: 16px 32px;
   }
   .setup p {
     margin: 4px 0 8px;
@@ -277,45 +255,27 @@
     place-items: center;
     width: 40px;
     height: 40px;
-    background: var(--well);
-    border: 1px solid var(--line);
+    background: var(--raised);
     border-radius: 3px;
   }
   .gear a:hover {
-    border-color: var(--gold);
+    background: var(--card);
   }
   .gear :global(.gear-art) {
     width: 30px;
     height: 30px;
   }
-  .note {
-    margin: 0;
-    padding: 0 16px 14px;
-    font-size: var(--font-caption);
-    color: var(--muted);
-  }
-  .bring {
-    padding: 12px 16px;
-  }
   .get-there {
     display: flex;
-    gap: 12px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--line);
-  }
-  .get-there :global(svg) {
-    flex: none;
-    color: var(--blue);
-  }
-  .get-there span {
-    display: flex;
     flex-direction: column;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
   .iron-body {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 20px;
-    padding: 14px 16px;
   }
   .iron-body ul {
     margin: 4px 0 0;
@@ -330,7 +290,6 @@
     flex-direction: column;
     gap: 2px;
     margin: 0;
-    padding: 14px 16px;
   }
   .leads span {
     color: var(--muted);
@@ -340,10 +299,6 @@
     .setup,
     .iron-body {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .setup > div + div {
-      border-left: 0;
-      border-top: 1px solid var(--line);
     }
   }
 </style>

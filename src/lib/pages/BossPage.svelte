@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import { page } from "$app/state";
-  import { CircleAlert, CircleCheck, ExternalLink, Info } from "@lucide/svelte";
+  import { ExternalLink } from "@lucide/svelte";
   import { BOSS_GUIDES } from "../../bossGuides";
   import { BOSSES, bossById, bossUniques } from "../../bosses";
   import { QUESTS } from "../../data";
@@ -16,6 +16,7 @@
   import BossGuide from "../components/BossGuide.svelte";
   import BossLoot from "../components/BossLoot.svelte";
   import FallbackArt from "../components/FallbackArt.svelte";
+  import PageHeading from "../components/PageHeading.svelte";
   import StatusChip from "../components/StatusChip.svelte";
 
   let { selectedId }: { selectedId: string } = $props();
@@ -44,6 +45,8 @@
   let at = $derived(position.at);
   let nextOnLadder = $derived(position.next);
   let status = $derived(bossStatus(profile, boss));
+  // Badges are for exceptions only: a missing requirement or a members-only boss on an F2P profile.
+  let blocked = $derived(status.kind === "quest" || status.kind === "skill" || status.kind === "members");
   let log = $derived(bossLogProgress(profile, boss, bossUniques));
   let recorded = $derived(Object.keys(profile.levels).length > 0);
   let levelsOk = $derived(recorded && meetsTier(profile.levels, boss.tier));
@@ -88,19 +91,37 @@
   }
 </script>
 
-{#snippet check(state: "met" | "warn" | "info")}
-  {#if state === "met"}<CircleCheck class="check-met" size={18} aria-hidden="true" />{:else if state === "warn"}<CircleAlert
-      class="check-warn"
-      size={18}
-      aria-hidden="true"
-    />{:else}<Info class="check-info" size={18} aria-hidden="true" />{/if}
-{/snippet}
-
 <div class="boss-page page-enter">
   <!-- Desktop shows this bar in the app top bar; phones keep it in the page. -->
   <div class="boss-bar-phone"><BossBar {profile} {selectedId} /></div>
 
-  <section class="boss-hero" aria-labelledby="boss-title">
+  <PageHeading
+    id="boss-title"
+    title={boss.name}
+    subtitle={`${boss.tier} tier · level ${boss.level} · ${boss.team}${at >= 0 ? ` · step ${at + 1} of ${position.list.length}` : ""}`}
+  >
+    {#snippet trailing()}<a class="crumb" href="/bossing">‹ Boss ladder</a>{/snippet}
+    {#snippet tabs()}
+      <nav class="boss-tabs" aria-label="Boss sections">
+        <a href={bossPath(boss.id)} data-sveltekit-noscroll aria-current={tab === "loot" ? "page" : undefined}
+          >Loot &amp; collection log<span class="num">{log.got} / {log.total}</span></a
+        ><a
+          href="{bossPath(boss.id)}?tab=guide"
+          data-sveltekit-noscroll
+          aria-current={tab === "guide" ? "page" : undefined}>Guide</a
+        ><a
+          href="{bossPath(boss.id)}?tab=achievements"
+          data-sveltekit-noscroll
+          aria-current={tab === "achievements" ? "page" : undefined}
+          >Achievements<span class="num">{boss.achievements.length}</span></a
+        ><a class="tab-wiki" href={wikiHref(boss.wiki)} target="_blank" rel="noopener noreferrer"
+          >Wiki page <ExternalLink size={13} aria-hidden="true" /></a
+        >
+      </nav>
+    {/snippet}
+  </PageHeading>
+
+  <section class="boss-hero" aria-label="{boss.name} overview">
     <a
       class="boss-hero-art"
       href={wikiHref(boss.wiki)}
@@ -109,23 +130,11 @@
       aria-label={boss.name + " on RuneScape Wiki"}><FallbackArt file={boss.image} size={220} thumbnail className="hero-art" /></a
     >
     <div class="boss-hero-copy">
-      <a class="crumb" href="/bossing"
-        >‹ Boss ladder{at >= 0 ? ` · step ${at + 1} of ${position.list.length}` : ""}</a
-      >
-      <h1 id="boss-title">{boss.name}</h1>
-      <div class="tags">
-        <span class="tag tier">{boss.tier} tier</span>
-        {#if !boss.members}<span class="tag tier">F2P</span>{/if}
-        <span class="tag">Level {boss.level}</span>
-        {#if boss.lifepoints}<span class="tag">{boss.lifepoints.toLocaleString("en")} life points</span>{/if}
-        {#if boss.weakness}<span class="tag">Weakness: {boss.weakness.toLowerCase()}</span>{/if}
-        <span class="tag">{boss.team}</span>
-      </div>
-      <h2 class="why-title">Why fight it</h2>
+      <h2>Why fight it</h2>
       <ul class="why">
         {#if guide}<li>{guide.why}</li>{/if}
         {#if priceState === "ready" && rows.length}<li>
-            <strong>{summary.unrated > 0 ? "at least " : ""}~{compact.format(summary.average).toLowerCase()} average loot per kill</strong> at today's
+            <strong class="num">{summary.unrated > 0 ? "at least " : ""}~{compact.format(summary.average).toLowerCase()} gp</strong> average loot per kill at today's
             GE prices
           </li>{/if}
         {#if boss.achievements.length}<li>
@@ -133,71 +142,42 @@
             {boss.achievements.length === 1 ? "achievement" : "achievements"}
           </li>{/if}
       </ul>
+      {#if boss.lifepoints || boss.weakness}<p class="meta">
+          {#if boss.lifepoints}{boss.lifepoints.toLocaleString("en")} life points{/if}{#if boss.lifepoints && boss.weakness}{" · "}{/if}{#if boss.weakness}Weakness: {boss.weakness.toLowerCase()}{/if}
+        </p>{/if}
     </div>
-    <aside class="ready-card" aria-labelledby="ready-title">
-      <span class="eyebrow" id="ready-title">Ready to fight?</span>
-      <div class="ready-status">
-        {#if status.kind === "quest" && status.quest}<a href={questPath(status.quest)}
-            ><StatusChip tone={TONES[status.kind]} label={status.text} /></a
-          >{:else}<StatusChip tone={TONES[status.kind]} label={status.text} />{/if}
+    <aside class="ready" aria-labelledby="ready-title">
+      <h2 id="ready-title">Ready to fight?</h2>
+      {#if blocked}<div class="ready-status">
+          {#if status.kind === "quest" && status.quest}<a href={questPath(status.quest)}
+              ><StatusChip tone={TONES[status.kind]} label={status.text} /></a
+            >{:else}<StatusChip tone={TONES[status.kind]} label={status.text} />{/if}
+        </div>{/if}
+      <div class="dl">
+        <span>Recommended stats</span>
+        <span class:warn={recorded && !levelsOk}
+          >{recorded ? `${TIER_STATS[boss.tier]}+ combat stats` : "Levels not recorded"}</span
+        >
       </div>
-      <ul class="checks">
-        <li>
-          {@render check(!recorded ? "info" : levelsOk ? "met" : "warn")}<span>Recommended stats</span><strong
-            >{recorded ? `${TIER_STATS[boss.tier]}+ combat stats` : "Levels not recorded"}</strong
-          >
-        </li>
-        <li class="reqs">
-          {@render check(
-            boss.requirements.some(
-              (r) =>
-                (r.kind === "quest" && !profile.completedQuests.includes(r.quest)) ||
-                (r.kind === "skill" && recorded && (profile.levels[r.skill] ?? 1) < r.level),
-            )
-              ? "warn"
-              : boss.requirements.some((r) => r.kind === "text" || (r.kind === "skill" && !recorded))
-                ? "info"
-                : "met",
-          )}<span>Requirements</span>
-          {#if !boss.requirements.length}<strong>None</strong>{:else}<ul class="req-list">
-              {#each boss.requirements as req, i (i)}<li>
-                  {#if req.kind === "quest"}<a href={questPath(req.quest)}>{questName(req.quest)}</a
-                    >{profile.completedQuests.includes(req.quest) ? " ✓" : ""}{:else if req.kind === "skill"}{req.level}
-                    {req.skill}{:else}{req.text}{/if}
-                </li>{/each}
-            </ul>{/if}
-        </li>
-        <li>
-          {@render check(guide ? "warn" : "info")}<span>Bring</span><strong
-            >{guide ? guide.bring.join(", ") : "Guide coming"}</strong
-          >
-        </li>
-        {#if guide}<li class="get-there">
-            {@render check("info")}<span>Get there</span><small>{guide.getThere}</small>
-          </li>{/if}
-      </ul>
+      <div class="dl">
+        <span>Requirements</span>
+        {#if !boss.requirements.length}<span>None</span>{:else}<ul class="req-list">
+            {#each boss.requirements as req, i (i)}<li>
+                {#if req.kind === "quest"}<a href={questPath(req.quest)}>{questName(req.quest)}</a
+                  >{profile.completedQuests.includes(req.quest) ? " ✓" : ""}{:else if req.kind === "skill"}{req.level}
+                  {req.skill}{:else}{req.text}{/if}
+              </li>{/each}
+          </ul>{/if}
+      </div>
+      <div class="dl">
+        <span>Bring</span><span>{guide ? guide.bring.join(", ") : "Guide coming"}</span>
+      </div>
+      {#if guide}<div class="dl"><span>Get there</span><span>{guide.getThere}</span></div>{/if}
       <a class="btn btn-primary strategy" href={strategyHref} target="_blank" rel="noopener noreferrer"
         >{boss.strategyPage ? "Wiki strategy ↗" : "Boss page on the Wiki ↗"}</a
       >
     </aside>
   </section>
-
-  <nav class="boss-tabs" aria-label="Boss sections">
-    <a href={bossPath(boss.id)} data-sveltekit-noscroll aria-current={tab === "loot" ? "page" : undefined}
-      >Loot &amp; collection log<span>{log.got} / {log.total}</span></a
-    ><a
-      href="{bossPath(boss.id)}?tab=guide"
-      data-sveltekit-noscroll
-      aria-current={tab === "guide" ? "page" : undefined}>Guide</a
-    ><a
-      href="{bossPath(boss.id)}?tab=achievements"
-      data-sveltekit-noscroll
-      aria-current={tab === "achievements" ? "page" : undefined}
-      >Achievements<span>{boss.achievements.length}</span></a
-    ><a class="tab-wiki" href={wikiHref(boss.wiki)} target="_blank" rel="noopener noreferrer"
-      >Wiki page <ExternalLink size={13} aria-hidden="true" /></a
-    >
-  </nav>
 
   {#if tab === "loot"}<BossLoot
       {boss}
@@ -210,12 +190,12 @@
       {priceState}
       onToggle={toggle}
     />{:else if tab === "guide"}<BossGuide {boss} {profile} {guide} {strategyHref} next={nextOnLadder} />{:else}<section
-      class="tool-window"
+      class="flat-section"
       aria-labelledby="achievements-title"
     >
-      <header class="window-title">
+      <header>
         <h2 id="achievements-title">Achievements</h2>
-        <span>{boss.achievements.length}</span>
+        <span class="meta">{boss.achievements.length}</span>
       </header>
       {#if boss.achievements.length}<ul class="achievements">
           {#each boss.achievements as name (name)}<li>
@@ -232,7 +212,7 @@
     container: boss / inline-size;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 32px;
   }
   .boss-bar-phone {
     display: none;
@@ -241,26 +221,15 @@
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr) minmax(280px, 340px);
     align-items: start;
-    gap: 16px 24px;
-    position: relative;
-    isolation: isolate;
-    margin: -28px -32px 0;
-    padding: 28px 32px;
-  }
-  .boss-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0 -100vmax;
-    z-index: -1;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
+    gap: 16px 32px;
   }
   .boss-hero-art {
     display: grid;
     place-items: center;
     height: 220px;
-    background: var(--bg);
-    border-radius: 2px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
   }
   .boss-hero-art :global(.hero-art) {
     width: 100%;
@@ -274,44 +243,15 @@
     gap: 10px;
     min-width: 0;
   }
-  .crumb {
-    align-self: flex-start;
-    color: var(--gold-bright);
-    font-size: var(--font-caption);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .crumb:hover {
-    text-decoration: underline;
-  }
-  h1 {
+  .boss-hero h2 {
     margin: 0;
-    font: 600 30px/36px var(--font-title);
-    color: var(--heading);
+    font: 500 15px/20px var(--font-sans);
+    color: var(--text);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tag {
-    display: inline-block;
-    padding: 0 7px;
-    border: 1px solid var(--frame-line);
-    border-radius: 3px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 18px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
-  .tag.tier {
-    color: var(--blue);
-  }
-  .why-title {
-    margin: 4px 0 0;
-    font: 600 15px/20px var(--font-sans);
-    color: var(--heading);
+  .crumb {
+    align-self: flex-end;
+    padding-bottom: 16px;
+    font-size: 13px;
   }
   .why {
     display: flex;
@@ -321,25 +261,22 @@
     margin: 0;
     padding-left: 18px;
     line-height: 21px;
+    color: var(--muted);
   }
   .why strong {
-    color: var(--gold-bright);
+    font-weight: 500;
+    text-align: left;
   }
-  .ready-card {
+  .ready {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     min-width: 0;
-    padding: 14px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 2px;
   }
-  .eyebrow {
-    font-size: 12px;
-    line-height: 17px;
-    font-weight: 600;
-    color: var(--muted);
+  .ready h2 {
+    margin-bottom: 8px;
+  }
+  .ready-status {
+    margin-bottom: 8px;
   }
   .ready-status a {
     text-decoration: none;
@@ -347,83 +284,55 @@
   .ready-status a:hover :global(.status-chip) {
     text-decoration: underline;
   }
-  .checks {
+  .dl {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+  }
+  .dl > span:first-child {
+    color: var(--faint);
+  }
+  .dl .warn {
+    color: var(--warn);
+  }
+  .req-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .checks > li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
-    min-height: 40px;
-    padding: 4px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .checks > li > span {
-    flex: 1;
-  }
-  .checks strong {
-    font-weight: 600;
-    text-align: right;
-  }
-  .checks :global(.check-met) {
-    flex: none;
-    color: var(--green);
-  }
-  .checks :global(.check-warn) {
-    flex: none;
-    color: var(--warn);
-  }
-  .checks :global(.check-info) {
-    flex: none;
-    color: var(--blue);
-  }
-  .req-list,
-  .checks small {
-    flex: 1 1 100%;
-    margin: 0;
-    padding: 0 0 4px 30px;
-    list-style: none;
-    font-size: var(--font-caption);
-    color: var(--muted);
-  }
-  .req-list a {
-    color: var(--gold-bright);
-  }
   .strategy {
     align-self: flex-start;
-    margin-top: 4px;
+    margin-top: 8px;
   }
   .boss-tabs {
     display: flex;
     flex-wrap: wrap;
-    align-items: stretch;
-    gap: 4px;
-    border-bottom: 1px solid var(--line);
+    gap: 20px;
   }
   .boss-tabs > a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 36px;
+    padding: 0 0 8px;
     border-bottom: 2px solid transparent;
     color: var(--muted);
-    font: 600 var(--font-ui) / 1 "IBM Plex Sans", sans-serif;
     text-decoration: none;
+    white-space: nowrap;
   }
   .boss-tabs > a span {
-    font-weight: 400;
-    color: var(--muted);
+    color: var(--faint);
+    text-align: left;
   }
   .boss-tabs > a[aria-current="page"] {
-    color: var(--gold-bright);
-    border-bottom-color: var(--gold);
+    color: var(--text);
+    border-bottom-color: var(--acc);
   }
   .boss-tabs > a:hover {
-    color: var(--gold-bright);
+    color: var(--text);
   }
   .boss-tabs .tab-wiki {
     margin-left: auto;
@@ -433,29 +342,19 @@
     grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 6px 20px;
     margin: 0;
-    padding: 14px 16px;
+    padding: 0;
     list-style: none;
-  }
-  .achievements a {
-    color: var(--text);
-  }
-  .achievements a:hover {
-    color: var(--gold-bright);
   }
   .note {
     margin: 0;
-    padding: 0 16px 14px;
     font-size: var(--font-caption);
-    color: var(--muted);
-  }
-  .window-title + .note {
-    padding-top: 14px;
+    color: var(--faint);
   }
   @container boss (max-width: 1080px) {
     .boss-hero {
       grid-template-columns: 200px minmax(0, 1fr);
     }
-    .ready-card {
+    .ready {
       grid-column: 1 / -1;
     }
   }
@@ -463,29 +362,17 @@
     .boss-hero {
       grid-template-columns: minmax(0, 1fr);
     }
+    .dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
   }
   @media (max-width: 760px) {
     .boss-bar-phone {
       display: flex;
     }
-    .boss-hero {
-      grid-template-columns: minmax(0, 1fr);
-      margin: 0;
-      padding: 0 0 16px;
-      gap: 14px;
-    }
-    .boss-hero::before {
-      display: none;
-    }
     .boss-hero-art {
       height: 150px;
-    }
-    h1 {
-      font-size: 28px;
-      line-height: 32px;
-    }
-    .boss-tabs > a {
-      padding: 0 12px;
     }
   }
 </style>

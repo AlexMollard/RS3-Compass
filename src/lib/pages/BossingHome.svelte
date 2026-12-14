@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { CircleAlert, CircleCheck, Info } from "@lucide/svelte";
+  import { Package } from "@lucide/svelte";
   import { BOSS_GUIDES } from "../../bossGuides";
-  import { BOSSES, bossById, bossUniques } from "../../bosses";
+  import { BOSSES, bossById, bossUniques, itemImage } from "../../bosses";
   import type { BossRecord, BossTier } from "../../bossTypes";
   import { lootRows, lootSummary, type Prices } from "../bossLoot";
   import {
@@ -25,10 +25,10 @@
   import { bossPath, questPath } from "../navigation";
   import { fetchPrices } from "../priceClient";
   import BossRow from "../components/BossRow.svelte";
-  import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import FallbackArt from "../components/FallbackArt.svelte";
-  import GameWindow from "../components/GameWindow.svelte";
+  import NextUp from "../components/NextUp.svelte";
   import PageHeading from "../components/PageHeading.svelte";
+  import Tabs from "../components/Tabs.svelte";
 
   const compass = getCompass();
   const saved = compass.state;
@@ -63,17 +63,6 @@
       (s) => s.bosses.length,
     ),
   );
-
-  // Pets are only known where a guide's "why" says so; unguided bosses get no pet claim.
-  const hasPet = (boss: BossRecord) => /\bpets?\b/i.test(BOSS_GUIDES[boss.id]?.why ?? "");
-  const shorten = (name: string) => (name.length > 24 ? name.slice(0, 23).trimEnd() + "…" : name);
-  function whyTags(boss: BossRecord): string[] {
-    const tags: string[] = [];
-    if (hasPet(boss)) tags.push("Pet");
-    const signature = bossUniques(boss)[0];
-    if (signature) tags.push(shorten(signature));
-    return tags;
-  }
 
   let next = $derived(nextBoss(profile, BOSSES, new Set(profile.collected ?? []), bossUniques));
   let nextStatus = $derived(next ? bossStatus(profile, next) : undefined);
@@ -117,7 +106,7 @@
     if (average.value === null) return "Prices unavailable";
     return `${average.unrated > 0 ? "at least " : ""}~${new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
       .format(average.value)
-      .toLowerCase()} / kill`;
+      .toLowerCase()} gp / kill`;
   });
 
   let logBosses = $derived(
@@ -160,119 +149,101 @@
   }
 </script>
 
-{#snippet bossList(list: BossRecord[])}
-  <ol class="boss-list">
-    {#each list as boss (boss.id)}
-      <BossRow
-        {boss}
-        rank={rank.get(boss.id) ?? 0}
-        status={status.get(boss.id)!}
-        got={progress.get(boss.id)?.got ?? 0}
-        total={progress.get(boss.id)?.total ?? 0}
-        tags={whyTags(boss)}
-      />
-    {/each}
-  </ol>
+{#snippet bossTable(list: BossRecord[], caption: string)}
+  <table class="data-table ladder">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Boss</th>
+        <th scope="col" class="num">Level</th>
+        <th scope="col">Best drop</th>
+        <th scope="col" class="num">Log</th>
+      </tr>
+    </thead>
+    <tbody>
+      {#each list as boss (boss.id)}
+        <BossRow
+          {boss}
+          rank={rank.get(boss.id) ?? 0}
+          status={status.get(boss.id)!}
+          got={progress.get(boss.id)?.got ?? 0}
+          total={progress.get(boss.id)?.total ?? 0}
+        />
+      {/each}
+    </tbody>
+  </table>
 {/snippet}
 
 <div class="bossing-home page-enter">
-  <header class="bossing-head">
-    <PageHeading
-      title="Bossing"
-      subtitle={f2p
-        ? `The ${visible.length} bosses you can fight on a free account, easiest first. Drop tables show the F2P version.`
-        : "A ladder from your first boss to endgame, checked against your levels and quests. Tick drops in each boss's collection log."}
-    />
-    <ChoiceStrip
-      variant="joined"
-      label="View"
-      name="bossing-view"
-      value={view}
-      choices={[
-        { value: "ladder", label: "Ladder" },
-        { value: "all", label: "All bosses" },
-        { value: "log", label: "Collection log" },
-      ]}
-      onChange={(v) => {
-        view = v;
-        kept = [];
-      }}
-    />
-  </header>
+  <PageHeading
+    title="Bossing"
+    subtitle={`${f2p ? "F2P · " : ""}${visible.length} bosses · ${f2p ? "easiest first" : "tier, then level"}`}
+  >
+    {#snippet tabs()}
+      <Tabs
+        variant="page"
+        label="Bossing views"
+        value={view}
+        items={[
+          { value: "ladder", label: "Ladder" },
+          { value: "all", label: "All bosses" },
+          { value: "log", label: "Collection log" },
+        ]}
+        onChange={(v) => {
+          view = v;
+          kept = [];
+        }}
+      />
+    {/snippet}
+  </PageHeading>
 
-  {#if view !== "log"}<div class="filters" role="group" aria-label="Filters">
-      <button type="button" class="chip" aria-pressed={readyOnly} onclick={() => (readyOnly = !readyOnly)}
-        >Ready now</button
-      >
-      <button type="button" class="chip" aria-pressed={soloOnly} onclick={() => (soloOnly = !soloOnly)}
-        >Solo</button
-      >
-      {#if !f2p}<button type="button" class="chip" aria-pressed={f2pOnly} onclick={() => (f2pOnly = !f2pOnly)}
-          >F2P only</button
-        >{/if}
-      <span class="order">Order: tier, then level</span>
-    </div>{/if}
-
-  {#if next && nextStatus && view !== "log"}<section class="next-card tool-window" aria-labelledby="next-boss">
-      <a class="next-art" href={bossPath(next.id)} tabindex="-1" aria-hidden="true"><FallbackArt file={next.image} size={140} className="boss-art" /></a>
-      <div class="next-main">
-        <span class="eyebrow">Your next boss</span>
-        <h2 id="next-boss"><a href={bossPath(next.id)}>{next.name}</a></h2>
-        <div class="next-tags">
-          <span class="tag tier">{next.tier} tier</span>
-          {#if !next.members}<span class="tag tier">F2P</span>{/if}
-          <span class="tag">Level {next.level}</span>
-          <span class="tag">{next.team}</span>
+  {#if next && nextStatus && view !== "log"}
+    <NextUp title={next.name} detail={nextGuide?.why}>
+      {#snippet picture()}
+        <a class="next-art" href={bossPath(next!.id)} tabindex="-1" aria-hidden="true"
+          ><FallbackArt file={next!.image} size={56} className="next-art-img" /></a
+        >
+      {/snippet}
+      <p class="meta">Your next boss</p>
+      <div class="dl-list">
+        <div class="dl">
+          <span>Level</span><span class="num">{next.level} · {next.team}</span>
         </div>
-        {#if nextGuide}<p>{nextGuide.why}</p>{/if}
-        <div class="next-actions">
-          {#if nextGuide}<a class="btn btn-primary" href="{bossPath(next.id)}?tab=guide">Open guide</a>{/if}
-          <a class="btn btn-secondary" href={bossPath(next.id)}>Loot &amp; collection log</a>
+        <div class="dl">
+          <span>Combat levels</span>
+          <span class:warn={recorded && !nextLevelsOk}
+            >{recorded ? (nextLevelsOk ? "Ready" : `Around ${TIER_STATS[next.tier]}`) : "Levels not recorded"}</span
+          >
         </div>
+        {#if nextRequirement}<div class="dl">
+            <span>Requirements</span>
+            <span class:warn={!nextRequirement.ok}
+              >{#if nextRequirement.quest}<a href={questPath(nextRequirement.quest)}>{nextRequirement.text}</a
+                >{:else}{nextRequirement.text}{/if}</span
+            >
+          </div>{/if}
+        <div class="dl">
+          <span>Bring</span><span>{nextGuide ? nextGuide.bring.join(", ") : "Guide coming"}</span>
+        </div>
+        <div class="dl"><span>Average loot</span><span class="num">{averageText}</span></div>
+        {#if nextLog}<div class="dl">
+            <span>Collection log</span><span class="num">{nextLog.got} / {nextLog.total}</span>
+          </div>{/if}
       </div>
-      <dl class="next-checks">
-        <div class:ok={nextLevelsOk}>
-          <dt>
-            {#if nextLevelsOk}<CircleCheck size={18} aria-hidden="true" />{:else}<CircleAlert
-                size={18}
-                aria-hidden="true"
-              />{/if}Combat levels
-          </dt>
-          <dd>
-            {recorded ? (nextLevelsOk ? "Ready" : `Around ${TIER_STATS[next.tier]}`) : "Levels not recorded"}
-          </dd>
-        </div>
-        {#if nextRequirement}<div class:ok={nextRequirement.ok}>
-            <dt>
-              {#if nextRequirement.ok}<CircleCheck size={18} aria-hidden="true" />{:else}<CircleAlert
-                  size={18}
-                  aria-hidden="true"
-                />{/if}Requirements
-            </dt>
-            <dd>
-              {#if nextRequirement.quest}<a href={questPath(nextRequirement.quest)}>{nextRequirement.text}</a
-                >{:else}{nextRequirement.text}{/if}
-            </dd>
-          </div>{/if}
-        <div class="warn">
-          <dt><Info size={18} aria-hidden="true" />Bring</dt>
-          <dd>{nextGuide ? nextGuide.bring.join(", ") : "Guide coming"}</dd>
-        </div>
-        <div class="info">
-          <dt><Info size={18} aria-hidden="true" />Average loot</dt>
-          <dd class="gold">{averageText}</dd>
-        </div>
-        {#if nextLog}<div class="info">
-            <dt><Info size={18} aria-hidden="true" />Collection log</dt>
-            <dd>{nextLog.got} of {nextLog.total}</dd>
-          </div>{/if}
-      </dl>
-    </section>{/if}
+      {#snippet actions()}
+        {#if nextGuide}<a class="btn btn-primary" href="{bossPath(next!.id)}?tab=guide">Open guide</a>{/if}
+        <a class="btn {nextGuide ? 'btn-secondary' : 'btn-primary'}" href={bossPath(next!.id)}>Loot table</a>
+      {/snippet}
+    </NextUp>
+  {/if}
 
   <div class="bossing-body">
-    {#if view === "log"}<GameWindow title="Collection log" trailing="{logGot} of {logTotal} uniques">
-        <div class="log-tools">
-          <label class="missing-toggle"
+    <section class="main-col" aria-labelledby="boss-list-title">
+      {#if view === "log"}
+        <div class="section-head">
+          <h2 id="boss-list-title">Collection log</h2>
+          <label class="check"
             ><input type="checkbox" bind:checked={missingOnly} onchange={() => (kept = [])} />Missing only</label
           >
         </div>
@@ -280,7 +251,7 @@
             {#each shownLog as entry (entry.boss.id)}<section class="log-group" aria-label={entry.boss.name}>
                 <h3>
                   <a href={bossPath(entry.boss.id)}>{entry.boss.name}</a>
-                  <small
+                  <small class="num"
                     >{progress.get(entry.boss.id)?.got ?? 0} / {progress.get(entry.boss.id)?.total ?? 0}</small
                   >
                 </h3>
@@ -291,7 +262,7 @@
                           type="checkbox"
                           checked={isCollected(profile, tile.key)}
                           onchange={() => toggle(tile.key)}
-                        /><span
+                        /><FallbackArt file={itemImage(tile.item)} size={20} icon={Package} className="tile-art" /><span
                           >{tile.item}{#if isAutoCollected(profile, tile.key)}<small>auto from activity</small
                             >{/if}</span
                         ></label
@@ -300,57 +271,62 @@
                 </ul>
               </section>{/each}
           </div>{:else if missingOnly}<p class="empty">Every unique is ticked.</p>{/if}
-      </GameWindow>{:else}<GameWindow title={view === "all" ? "All bosses" : "Boss ladder"} trailing="{rows.length} bosses">
-        {#if !rows.length}<p class="empty">No bosses match these filters.</p>{:else if view === "all"}{@render bossList(
-            rows,
-          )}{:else if f2p}<div class="stage-head">
-            <h3>Free-to-play bosses</h3>
-            <span>{visible.length} bosses · from the Wiki's members flag</span>
+      {:else}
+        <div class="section-head">
+          <h2 id="boss-list-title">{view === "all" ? "All bosses" : "Ladder"}</h2>
+          <div class="filters" role="group" aria-label="Filters">
+            <label class="check"><input type="checkbox" bind:checked={readyOnly} />Ready now</label>
+            <label class="check"><input type="checkbox" bind:checked={soloOnly} />Solo</label>
+            {#if !f2p}<label class="check"><input type="checkbox" bind:checked={f2pOnly} />F2P only</label>{/if}
           </div>
-          {@render bossList(rows)}{:else}{#each stages as stage (stage.tier)}<div class="stage-head">
-              <h3>{stageOf(stage.tier)}</h3>
-              <span>{stage.tier} tier: around {TIER_STATS[stage.tier]} combat stats.</span>
-            </div>
-            {@render bossList(stage.bosses)}{/each}{/if}
-      </GameWindow>{/if}
+          <details class="how">
+            <summary>How it's ordered</summary>
+            <p>
+              Bosses are ordered by the Wiki's PvM tier, then boss level. Each is checked against your levels
+              and the quests you've completed. Drops are ticked by hand, or automatically when your activity
+              log shows one.
+            </p>
+          </details>
+        </div>
+        {#if !rows.length}<p class="empty">No bosses match these filters.</p>{:else if view === "all" || f2p}
+          {@render bossTable(rows, view === "all" ? "All bosses" : "Free-to-play bosses")}
+        {:else}{#each stages as stage (stage.tier)}<div class="stage">
+              <h3>{stageOf(stage.tier)}<span class="meta">{stage.tier} tier · around {TIER_STATS[stage.tier]} combat stats</span></h3>
+              {@render bossTable(stage.bosses, stageOf(stage.tier))}
+            </div>{/each}{/if}
+      {/if}
+    </section>
 
     <aside class="bossing-side">
-      <GameWindow title="Collection log" trailing="{logGot} of {logTotal} uniques">
-        <div class="log-summary">
-          <span class="bar"><span style:width="{logTotal ? (logGot / logTotal) * 100 : 0}%"></span></span>
-          {#if recent.length}<span class="rail-eyebrow">Recent</span>
-            <ul class="recent">
-              {#each recent as r (r.key)}<li>
-                  <strong>{r.item}</strong>
+      <section class="side-section" aria-labelledby="log-summary-title">
+        <h2 id="log-summary-title">Collection log</h2>
+        <div class="big num">{logGot} <span>of {logTotal} uniques</span></div>
+        <div class="track"><div style:width="{logTotal ? (logGot / logTotal) * 100 : 0}%"></div></div>
+        {#if recent.length}<p class="meta latest">Latest</p>
+          <ul class="recent">
+            {#each recent as r (r.key)}<li>
+                <FallbackArt file={itemImage(r.item)} size={32} icon={Package} className="recent-art" />
+                <span
+                  ><span>{r.item}</span>
                   <small
-                    ><a href={bossPath(r.boss.id)}>{r.boss.name}</a> · {isAutoCollected(profile, r.key)
-                      ? "auto from activity"
-                      : "Ticked by you"}</small
-                  >
-                </li>{/each}
-            </ul>{:else}<p class="empty">
-              Nothing ticked yet. Tick drops in a boss's collection log, or let your activity log tick them.
-            </p>{/if}
-        </div>
-      </GameWindow>
+                    ><a href={bossPath(r.boss.id)}>{r.boss.name}</a>{isAutoCollected(profile, r.key)
+                      ? " · auto from activity"
+                      : ""}</small
+                  ></span
+                >
+              </li>{/each}
+          </ul>{:else}<p class="empty">Nothing ticked yet.</p>{/if}
+      </section>
 
-      {#if iron && ironList.length}<GameWindow title="Ironman">
-          <p class="rail-copy">Bosses that feed your account first:</p>
+      {#if iron && ironList.length}<section class="side-section" aria-labelledby="iron-title">
+          <h2 id="iron-title">Ironman</h2>
           <ul class="iron-list">
             {#each ironList as boss (boss.id)}<li>
                 <a href="{bossPath(boss.id)}?tab=guide">{boss.name}</a>
                 <small>{BOSS_GUIDES[boss.id].ironman!.gives.slice(0, 2).join(", ")}</small>
               </li>{/each}
           </ul>
-        </GameWindow>{/if}
-
-      <GameWindow title="How the ladder works">
-        <p class="rail-copy">
-          Bosses are ordered by the Wiki's PvM tier, then boss level. Each is checked against your levels and
-          the quests you've completed. Drops are ticked by hand, or automatically when your activity log shows
-          one.
-        </p>
-      </GameWindow>
+        </section>{/if}
     </aside>
   </div>
 </div>
@@ -359,306 +335,219 @@
   .bossing-home {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 32px;
     container-type: inline-size;
-  }
-  .bossing-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 24px;
-  }
-  .bossing-head :global(.utility-heading) {
-    flex: 1 1 360px;
-    margin: 0;
-  }
-  .bossing-head :global(.choice-fieldset) {
-    margin: 0;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .chip {
-    min-height: 34px;
-    padding: 0 12px;
-    background: var(--panel);
-    border: 1px solid var(--edge);
-    border-radius: 4px;
-    color: var(--text);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .chip:hover {
-    border-color: var(--gold);
-    color: var(--gold-bright);
-  }
-  .chip[aria-pressed="true"] {
-    border-color: var(--gold-bright);
-    background: var(--raised);
-    color: var(--gold-bright);
-  }
-  .order {
-    margin-left: auto;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .next-card {
-    display: grid;
-    grid-template-columns: 160px minmax(0, 1fr) 260px;
-    gap: 20px;
-    padding: 16px;
-    background: var(--raised);
   }
   .next-art {
     display: grid;
     place-items: center;
-    height: 140px;
   }
-  .next-card :global(.boss-art) {
-    width: 140px;
-    height: 140px;
+  .bossing-home :global(.next-art-img) {
+    width: 56px;
+    height: 56px;
   }
-  .next-main {
-    display: flex;
-    flex-direction: column;
+  .dl-list {
+    margin-top: 12px;
+  }
+  .dl {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: 8px;
-    min-width: 0;
-  }
-  .eyebrow,
-  .rail-eyebrow {
-    font-size: 12px;
-    line-height: 17px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .next-main .eyebrow {
-    color: var(--green);
-  }
-  .next-main h2 {
-    margin: 0;
-    font: 600 18px var(--font-sans);
-  }
-  .next-main h2 a {
-    color: var(--heading);
-    text-decoration: none;
-  }
-  .next-main h2 a:hover {
-    color: var(--gold-bright);
-  }
-  .next-main p {
-    margin: 0;
-    max-width: 560px;
-  }
-  .next-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tag {
-    display: inline-block;
-    padding: 0 7px;
-    border: 1px solid var(--frame-line);
-    border-radius: 3px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 18px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
-  .tag.tier {
-    color: var(--blue);
-  }
-  .next-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-  }
-  .next-checks {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding-left: 16px;
-    border-left: 1px solid var(--line);
-  }
-  .next-checks > div {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 30px;
-  }
-  .next-checks dt {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
     color: var(--text);
   }
-  .next-checks dt :global(svg) {
-    flex: 0 0 18px;
+  .dl > span:first-child {
+    color: var(--faint);
+  }
+  .dl .num {
+    text-align: left;
+  }
+  .dl .warn,
+  .dl .warn a {
     color: var(--warn);
-  }
-  .next-checks .ok dt :global(svg) {
-    color: var(--green);
-  }
-  .next-checks .info dt :global(svg) {
-    color: var(--blue);
-  }
-  .next-checks dd {
-    margin: 0;
-    font-weight: 600;
-    text-align: right;
-    color: var(--text);
-  }
-  .next-checks .warn dd {
-    color: var(--warn);
-  }
-  .next-checks dd.gold {
-    color: var(--gold-bright);
   }
   .bossing-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    align-items: start;
-    gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 48px;
   }
-  .stage-head {
+  .main-col {
+    display: flex;
+    flex: 3 1 600px;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .section-head h2 {
+    flex: 1;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .check input {
+    accent-color: var(--acc);
+  }
+  .how {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .how summary {
+    color: var(--acct);
+    cursor: pointer;
+  }
+  .how p {
+    max-width: 420px;
+    margin: 8px 0 0;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stage + .stage {
+    margin-top: 16px;
+  }
+  .stage h3 {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 12px;
-    padding: 14px 14px 8px;
-    background: var(--raised);
-    border-bottom: 1px solid var(--line);
-  }
-  .stage-head h3 {
     margin: 0;
-    font: 600 15px/20px var(--font-sans);
-    color: var(--acct);
+    font: 500 15px/20px var(--font-sans);
+    color: var(--text);
   }
-  .stage-head span {
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .boss-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .ladder :global(.num) {
+    white-space: nowrap;
   }
   .bossing-side {
     display: flex;
+    flex: 1 1 260px;
     flex-direction: column;
-    gap: 20px;
+    gap: 32px;
     min-width: 0;
   }
-  .log-summary {
+  .side-section {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 12px 14px 14px;
+    gap: 12px;
   }
-  .bar {
-    display: block;
-    height: 6px;
-    background: var(--well);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    overflow: hidden;
+  .big {
+    font-size: 28px;
+    font-weight: 500;
+    text-align: left;
   }
-  .bar span {
-    display: block;
-    height: 100%;
-    background: var(--green);
+  .big span {
+    font: 400 14px var(--font-sans);
+    color: var(--faint);
   }
-  .rail-eyebrow {
-    margin-top: 4px;
+  .track {
+    height: 4px;
+    border-radius: 1px;
+    background: var(--raised);
+  }
+  .track > div {
+    min-width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background: var(--acc);
+  }
+  .latest {
+    margin: 12px 0 0;
   }
   .recent,
   .iron-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .iron-list {
-    padding: 0 14px 14px;
+  .recent li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
-  .recent li,
+  .recent li > span,
   .iron-list li {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
+  .side-section :global(.recent-art) {
+    width: 32px;
+    height: 32px;
+    border-radius: 2px;
+  }
   .recent small,
   .iron-list small {
     font-size: 12px;
     line-height: 16px;
-    color: var(--muted);
+    color: var(--faint);
   }
-  .rail-copy {
-    margin: 0;
-    padding: 12px 14px;
-    font-size: 13px;
-    line-height: 19px;
-    color: var(--muted);
+  .recent a,
+  .iron-list a {
+    color: var(--acct);
   }
   .empty {
     margin: 0;
-    padding: 10px 14px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
-  }
-  .log-tools {
-    display: flex;
-    justify-content: flex-end;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .missing-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 34px;
-    cursor: pointer;
   }
   .log-groups {
     display: flex;
     flex-direction: column;
   }
   .log-group {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
   }
   .log-group h3 {
     display: flex;
     align-items: baseline;
     gap: 10px;
     margin: 0 0 8px;
-    font: 600 15px/20px var(--font-sans);
+    font: 500 15px/20px var(--font-sans);
   }
   .log-group h3 a {
-    color: var(--acct);
-    text-decoration: none;
+    color: var(--text);
   }
   .log-group h3 a:hover {
-    color: var(--gold-bright);
+    color: var(--acct);
   }
   .log-group h3 small {
-    font: 12px/16px "IBM Plex Sans", system-ui, sans-serif;
-    color: var(--muted);
+    font-size: 12px;
+    color: var(--faint);
   }
   .log-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 4px 16px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -667,18 +556,20 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
-    height: 100%;
-    padding: 6px 10px;
-    background: var(--well);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    font-size: 13px;
+    min-height: 36px;
+    color: var(--muted);
     cursor: pointer;
   }
+  .log-tile input {
+    accent-color: var(--acc);
+  }
   .log-tile.got {
-    border-color: var(--edge);
-    background: var(--card);
+    color: var(--text);
+  }
+  .log-tile :global(.tile-art) {
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
   }
   .log-tile span {
     display: flex;
@@ -688,35 +579,15 @@
   }
   .log-tile small {
     font-size: 11px;
-    color: var(--green);
-  }
-  @container (max-width: 900px) {
-    .bossing-body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .order {
-      margin-left: 0;
-    }
-    .next-card {
-      grid-template-columns: 96px minmax(0, 1fr);
-    }
-    .next-art {
-      height: 96px;
-    }
-    .next-card :global(.boss-art) {
-      width: 96px;
-      height: 96px;
-    }
-    .next-checks {
-      grid-column: 1 / -1;
-      padding: 12px 0 0;
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
+    color: var(--faint);
   }
   @container (max-width: 520px) {
     .log-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
     }
   }
 </style>

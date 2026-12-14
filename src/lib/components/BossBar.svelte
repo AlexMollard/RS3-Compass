@@ -59,15 +59,14 @@
     gap: 8px;
     min-height: var(--control-size);
     padding: 0 14px;
-    border: 1px solid var(--gold);
-    border-radius: 4px;
-    color: var(--gold-bright);
-    font-weight: 600;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    color: var(--acct);
     text-decoration: none;
   }
   .ladder-link:hover {
-    background: var(--panel);
-    color: var(--heading);
+    background: var(--raised);
+    color: var(--text);
   }
   .boss-step {
     display: flex;
@@ -117,8 +116,8 @@
     align-items: flex-end;
   }
   .step-text small {
-    font-size: 9px;
-    line-height: 11px;
+    font-size: 12px;
+    line-height: 14px;
     color: var(--muted);
   }
   .step-text span {
