@@ -333,15 +333,44 @@ textarea {
 }
 .topbar-nav {
   display: flex;
-  align-items: center;
-  gap: 2px;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 4px;
   min-width: 0;
+  margin-left: 20px;
 }
 .nav-entry {
   position: relative;
 }
+/* Top-level sections: full bar height so the active underline sits on the bar edge. */
+.topbar-nav .nav-entry {
+  display: flex;
+}
 .topbar-nav .nav-entry > a {
-  gap: 4px;
+  gap: 8px;
+  height: auto;
+  padding: 0 10px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.topbar-nav .nav-entry > a:hover,
+.topbar-nav .nav-entry:focus-within > a {
+  color: var(--text);
+}
+.topbar-nav .nav-entry > a[aria-current="page"] {
+  color: var(--text);
+  background: none;
+  border-bottom-color: var(--acc);
+}
+.topbar-nav .nav-entry > a > .game-art {
+  opacity: 0.85;
+}
+.topbar-nav .nav-entry > a[aria-current="page"] > .game-art,
+.topbar-nav .nav-entry > a:hover > .game-art {
+  opacity: 1;
 }
 .topbar-nav .nav-entry > a > svg {
   color: var(--faint);
@@ -349,12 +378,14 @@ textarea {
 /* Section pages on hover or keyboard focus; phones use the row under the bar instead. */
 .nav-menu {
   position: absolute;
-  top: 100%;
-  left: -6px;
+  /* Opens just under the bar edge, like the player menu. */
+  top: calc(100% + 4px);
+  left: 0;
   z-index: 30;
   display: none;
   flex-direction: column;
-  min-width: 180px;
+  gap: 2px;
+  width: 220px;
   padding: 6px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
@@ -364,15 +395,34 @@ textarea {
   /* Bridges the gap so the pointer can travel from the link into the menu. */
   content: "";
   position: absolute;
-  inset: -8px 0 auto;
-  height: 8px;
+  inset: -6px 0 auto;
+  height: 6px;
 }
 .nav-entry:hover > .nav-menu,
 .nav-entry:focus-within > .nav-menu {
   display: flex;
 }
+.nav-entry:hover > a > svg,
+.nav-entry:focus-within > a > svg {
+  transform: rotate(180deg);
+}
 .topbar-nav .nav-menu a {
-  height: 34px;
+  gap: 10px;
+  height: 36px;
+  padding: 0 8px;
+  color: var(--muted);
+}
+.topbar-nav .nav-menu a:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.topbar-nav .nav-menu a[aria-current="page"] {
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 500;
+}
+.nav-menu .game-art {
+  opacity: 0.9;
 }
 .topbar-nav a,
 .topbar-sub a {
@@ -573,10 +623,11 @@ textarea {
 }
 .route-progress {
   height: 2px;
-  margin-bottom: -1px;
+  margin-bottom: -2px;
+  position: relative;
   background: var(--acc);
   transform-origin: left;
-  transform: scaleX(1);
+  transform: scaleX(0);
 }
 .route-progress.active {
   animation: route-progress 1.2s ease-out infinite;

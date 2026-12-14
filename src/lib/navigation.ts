@@ -97,7 +97,7 @@ const navItem = (id: RouteId) =>
   NAV_GROUPS.flatMap((g) => g.items).find((item) => item.id === id)!;
 
 /** Second-row links for sections with several pages. Players lives in the player menu. */
-export const SECTION_LINKS: Partial<Record<RouteId, { id: RouteId; label: string; href: string }[]>> = {
+export const SECTION_LINKS: Partial<Record<RouteId, { id: RouteId; label: string; href: string; image: string }[]>> = {
   quests: [{ ...navItem("quests"), label: "Quest log" }, navItem("group-quests")],
   players: (["compare", "activity", "groups"] as const).map(navItem),
 };

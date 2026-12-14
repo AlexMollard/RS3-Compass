@@ -327,7 +327,7 @@
               : TITLES[route]}</span
         >
         <nav class="topbar-nav" aria-label="Main navigation">
-          {#each PHONE_TABS as item (item.id)}
+          {#each PHONE_TABS.filter((tab) => tab.id !== "home") as item (item.id)}
             {@const links = SECTION_LINKS[item.id]}
             <div class="nav-entry">
               <a
@@ -336,7 +336,7 @@
                   ? "page"
                   : undefined}
                 onclick={() => compact.set(false)}
-                >{item.label}{#if links}<ChevronDown size={12} aria-hidden="true" />{/if}</a
+                ><GameArt file={item.image} size={18} />{item.label}{#if links}<ChevronDown size={12} aria-hidden="true" />{/if}</a
               >
               {#if links}<div class="nav-menu">
                   {#each links as link (link.id)}<a
@@ -346,7 +346,7 @@
                         // Drop focus so :focus-within lets the menu close after navigating.
                         event.currentTarget.blur();
                         compact.set(false);
-                      }}>{link.label}</a
+                      }}><GameArt file={link.image} size={20} />{link.label}</a
                     >{/each}
                 </div>{/if}
             </div>
