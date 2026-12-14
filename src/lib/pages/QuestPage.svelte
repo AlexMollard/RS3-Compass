@@ -228,7 +228,7 @@
     const cap = skillByName(skill)?.maxLevel ?? 99;
     const from = levelForXp(xp, cap);
     const to = levelForXp(xp + amount, cap);
-    return to > from ? `${from} → ${to}` : `stays ${from}`;
+    return to > from ? `${from} → ${to}` : undefined;
   }
 
   $effect(() => {
