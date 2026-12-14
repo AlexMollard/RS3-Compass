@@ -109,6 +109,16 @@
   let request: AbortController | undefined;
   let rememberedStarted = false;
   let main: HTMLElement, topbar: HTMLElement;
+  let playerButton = $state<HTMLButtonElement>();
+  // Popovers sit in the top layer, so place the menu under its button by hand.
+  function placePlayerMenu(event: ToggleEvent) {
+    if (event.newState !== "open" || !playerButton) return;
+    const menu = event.currentTarget as HTMLElement;
+    const box = playerButton.getBoundingClientRect();
+    menu.style.top = box.bottom + 6 + "px";
+    menu.style.right =
+      Math.max(8, document.documentElement.clientWidth - box.right) + "px";
+  }
   let section = $derived(PHONE_TABS.find((tab) => tab.matches.includes(route)));
   let sectionLinks = $derived(
     !page.error && !showFirstVisit && !questBar && !bossBar && section
@@ -362,6 +372,7 @@
         {#if profile && !showFirstVisit}
           <button
             class="player-button"
+            bind:this={playerButton}
             popovertarget="player-menu"
             aria-label={`${profile.name}, ${profile.mode === "f2p" ? "F2P" : "Members"}. Player menu`}
             >{@render portrait(profile, 24)}<span class="player-name"
@@ -370,7 +381,12 @@
               >· {profile.mode === "f2p" ? "F2P" : "Members"}</span
             ><ChevronDown size={14} /></button
           >
-          <div class="player-menu" id="player-menu" popover>
+          <div
+            class="player-menu"
+            id="player-menu"
+            popover
+            onbeforetoggle={placePlayerMenu}
+          >
             <div class="player-menu-head">
               {@render portrait(profile, 36)}<span
                 ><strong>{profile.name}</strong><small
