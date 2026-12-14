@@ -139,6 +139,8 @@ export interface TrainingOption {
   wiki: string;
   image: string;
   members?: boolean;
+  /** Only for this kind of account: "ironman" covers Solo and Group Ironman. Absent means every account. */
+  account?: "ironman" | "regular";
   locations: string[];
   sites: TrainingSite[];
   locationNote?: string;
@@ -554,10 +556,16 @@ export function trainingStage(skill: SkillRecord, profile: Profile) {
 export function availableTrainingOptions(
   stage: SkillRecord["stages"][number],
   mode: AccessMode,
+  kind?: AccountKind,
 ): TrainingOption[] {
   if (mode === "f2p" && stage.members) return [];
+  const ironman = kind !== undefined && kind !== "Regular account";
   return stage.options.filter(
-    (option) => mode === "members" || !option.members,
+    (option) =>
+      (mode === "members" || !option.members) &&
+      (kind === undefined ||
+        !option.account ||
+        (option.account === "ironman") === ironman),
   );
 }
 
@@ -567,7 +575,7 @@ export function trainingMethod(
   stage = trainingStage(skill, profile),
   selectedId = profile.trainingMethods?.[skill.name],
 ) {
-  const options = stage ? availableTrainingOptions(stage, profile.mode) : [];
+  const options = stage ? availableTrainingOptions(stage, profile.mode, profile.kind) : [];
   return options.find((option) => option.id === selectedId) ?? options[0];
 }
 

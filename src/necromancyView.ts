@@ -302,7 +302,7 @@ function xpRow(profile: Profile): XpRow | undefined {
   // The player's picked range would resolve the id in another stage, so plan from the level alone.
   const { trainingRanges: _picked, ...rest } = profile;
   const stage = trainingStage(NECROMANCY, { ...rest, levels: { ...profile.levels, Necromancy: level } });
-  const options = stage ? availableTrainingOptions(stage, profile.mode) : [];
+  const options = stage ? availableTrainingOptions(stage, profile.mode, profile.kind) : [];
   const option = options.find((o) => o.id === target.optionId);
   if (!option) return undefined;
   const alt = target.altOptionId ? options.find((o) => o.id === target.altOptionId) : undefined;

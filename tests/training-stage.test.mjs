@@ -53,6 +53,19 @@ test("a removed creature choice falls back within the selected range without edi
   assert.deepEqual(character, before);
 });
 
+test("account-tagged methods show only for their kind of account", () => {
+  const stage = {
+    members: false,
+    supplies: [],
+    options: [{ id: "both" }, { id: "iron", account: "ironman" }, { id: "main", account: "regular" }],
+  };
+  const ids = (kind) => availableTrainingOptions(stage, "members", kind).map((o) => o.id);
+  assert.deepEqual(ids("Regular account"), ["both", "main"]);
+  assert.deepEqual(ids("Solo Ironman"), ["both", "iron"]);
+  assert.deepEqual(ids("Group Ironman"), ["both", "iron"]);
+  assert.deepEqual(ids(undefined), ["both", "iron", "main"]);
+});
+
 test("packing combines common kit and selected-method ingredients without duplicate checks", () => {
   const range = { supplies: ["Food", "Coins"] };
   const choice = { supplies: ["Food", "Feathers"] };

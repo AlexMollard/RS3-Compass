@@ -26,7 +26,7 @@
     selectedId?: string;
     onSelect: (id: string) => void;
   } = $props();
-  const options = $derived(availableTrainingOptions(stage, profile.mode));
+  const options = $derived(availableTrainingOptions(stage, profile.mode, profile.kind));
   const selected = $derived(trainingMethod(skill, profile, stage, selectedId));
   const rangeLabel = $derived(trainingRangeLabel(skill, stage, profile.mode));
   // Computed from the profile's levels, not the range: it shows once the player can use Vannaka or above.
