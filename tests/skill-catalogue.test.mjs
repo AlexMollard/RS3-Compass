@@ -258,7 +258,7 @@ test("Every combat method says when it was checked and which Wiki guide it follo
   for (const { skill, stage } of combatStages())
     for (const option of stage.options) {
       const context = `${skill} ${stage.from} ${option.id}`;
-      assert.equal(option.checked, "2026-11-16", context);
+      assert.match(option.checked, /^2026-1[12]-\d\d$/, context);
       assert.ok(option.sources?.length, context + " has no source");
       assert.equal(new Set(option.sources).size, option.sources.length, context + " repeats a source");
       for (const source of option.sources) assert.match(source, /^https:\/\/runescape\.wiki\/w\/\S+$/, context);
@@ -299,11 +299,46 @@ test("The level 1 range leads with a quest for members and troll chuckers for fr
   assert.equal(trainingMethod(skillByName("Attack"), { ...p, mode: "f2p" }).id, "ankou");
 });
 
-test("Magic 50-80 opens on the Magic guide's 50-70 pick, not the Abyss it lists from 70", () => {
+test("Magic 50-60 opens on the Magic guide's bloodvelds, which lists neither ogres nor gargoyles", () => {
   const magic = skillByName("Magic").stages.find((stage) => stage.from === 50);
   const ids = availableTrainingOptions(magic, "members").map((option) => option.id);
-  assert.equal(ids[0], "ogres");
-  assert.ok(ids.indexOf("abyss-creatures") > ids.indexOf("ogres"));
+  assert.equal(ids[0], "bloodvelds");
+  for (const id of ["ankou", "ivar-king-of-bones", "bandit-camp"]) assert.ok(ids.includes(id), id);
+  const all = skillByName("Magic").stages.flatMap((stage) => stage.options.map((option) => option.id));
+  assert.ok(!all.includes("ogres") && !all.includes("gargoyles"));
+});
+
+const idsAt = (name, level, mode = "members") =>
+  availableTrainingOptions(trainingStage(skillByName(name), profile(name, level)), mode).map((option) => option.id);
+
+test("Melee, Ranged and Magic add sanguine bogolins from 70 and the AFK ghouls and vyrelords from 80", () => {
+  for (const name of ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic"]) {
+    assert.equal(idsAt(name, 75)[0], "sanguine-bogolins", name);
+    const late = idsAt(name, 85);
+    for (const id of ["sanguine-bogolins", "combat-ravenous-ghouls", "vyrelords"]) assert.ok(late.includes(id), name + " " + id);
+    assert.ok(!idsAt(name, 75, "f2p").includes("sanguine-bogolins"), name);
+  }
+  assert.ok(skillByName("Attack").stages.some((stage) => stage.from === 70 && stage.to === 80));
+});
+
+test("Magic opens on the circus and ends on abyssal beasts, with Superglass Make and Sift Soil", () => {
+  assert.equal(idsAt("Magic", 5)[0], "big-top-bonanza");
+  assert.equal(idsAt("Magic", 105)[0], "abyssal-beasts");
+  assert.ok(idsAt("Magic", 80).includes("superglass-make"));
+  assert.ok(idsAt("Magic", 95).includes("sift-soil"));
+  assert.ok(idsAt("Magic", 85).includes("muspahs"));
+  assert.ok(!idsAt("Magic", 105, "f2p").includes("abyssal-beasts"));
+});
+
+test("Ranged trains at the Bandit Camp and with waterfiends; Defence and Constitution link their own Wiki guides", () => {
+  assert.ok(idsAt("Ranged", 55).includes("bandit-camp"));
+  assert.ok(idsAt("Ranged", 90).includes("waterfiends"));
+  assert.equal(skillByName("Defence").trainingWiki, "Defence_training");
+  assert.equal(skillByName("Constitution").trainingWiki, "Pay-to-play_Constitution_training");
+  assert.equal(idsAt("Defence", 5)[0], "holy-grail-xp");
+  assert.equal(idsAt("Constitution", 5, "f2p")[0], "witchs-house-xp");
+  assert.ok(idsAt("Constitution", 30).includes("soul-wars") && idsAt("Constitution", 30).includes("pest-control"));
+  assert.ok(idsAt("Attack", 5, "f2p").includes("catacomb-cockroaches"));
 });
 
 test("A stored member method survives mode changes without being recommended in the free trial", () => {

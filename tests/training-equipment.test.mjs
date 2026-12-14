@@ -27,8 +27,8 @@ const maxed = Object.fromEntries(
 );
 const COMBAT = ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic", "Slayer", "Necromancy"];
 const RITUALS = ["communion", "greater-communion", "powerful-communion"];
-// Methods that aren't fights have no gear minimum: Necromancy rituals and Magic's High Level Alchemy.
-const NOT_FIGHTS = [...RITUALS, "high-alchemy"];
+// Methods that aren't fights have no gear minimum: Necromancy rituals and Magic's non-combat spells and circus.
+const NOT_FIGHTS = [...RITUALS, "high-alchemy", "big-top-bonanza", "superglass-make", "sift-soil"];
 const combatMethods = () =>
   COMBAT.flatMap((name) =>
     skillOf(name).stages.flatMap((stage) =>
@@ -42,7 +42,7 @@ test("Every combat method has a Wiki-checked minimum with a stated reason", () =
   for (const { skill, option } of methods) {
     const context = `${skill} ${option.id} (${option.title})`;
     assert.ok(option.gear, context + " has no gear minimum");
-    assert.equal(option.gear.checked, "2026-11-16", context);
+    assert.match(option.gear.checked, /^2026-1[12]-\d\d$/, context);
     assert.ok(Number.isInteger(option.gear.minTier) && option.gear.minTier >= 1 && option.gear.minTier <= 99, context);
     assert.ok(option.gear.reason.trim().length > 20, context + " needs a real reason");
   }
