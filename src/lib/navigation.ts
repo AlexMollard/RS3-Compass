@@ -93,6 +93,16 @@ export const NAV_GROUPS: {
   },
 ];
 
+const navItem = (id: RouteId) =>
+  NAV_GROUPS.flatMap((g) => g.items).find((item) => item.id === id)!;
+
+/** Second-row links for sections with several pages. Players lives in the player menu. */
+export const SECTION_LINKS: Partial<Record<RouteId, { id: RouteId; label: string; href: string }[]>> = {
+  quests: [{ ...navItem("quests"), label: "Quest log" }, navItem("group-quests")],
+  players: (["compare", "activity", "groups"] as const).map(navItem),
+};
+
+/** The main sections: the top bar on desktop, the bottom tabs on phones. */
 export const PHONE_TABS: {
   id: RouteId;
   label: "Home" | "Quests" | "Skills" | "Bossing" | "People";
@@ -112,7 +122,7 @@ export const PHONE_TABS: {
     label: "Quests",
     href: "/quests",
     image: "Quest.png",
-    matches: ["quests"],
+    matches: ["quests", "group-quests"],
   },
   {
     id: "skills",
@@ -131,8 +141,8 @@ export const PHONE_TABS: {
   {
     id: "players",
     label: "People",
-    href: "/players",
+    href: "/compare",
     image: "Friends_List_icon.png",
-    matches: ["players", "groups", "group-quests", "compare", "activity"],
+    matches: ["players", "groups", "compare", "activity"],
   },
 ];

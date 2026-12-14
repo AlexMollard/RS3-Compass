@@ -7,7 +7,7 @@
     ArrowDownToLine,
     ArrowUpRight,
     ChevronDown,
-    ChevronsUpDown,
+    Users,
     Compass,
     ExternalLink,
     Info,
@@ -28,7 +28,7 @@
   import { publicProfileId } from "./playerName";
   import { readRememberedPlayer } from "./rememberedPlayer";
   import {
-    NAV_GROUPS,
+    SECTION_LINKS,
     PHONE_TABS,
     questPath,
     routeFor,
@@ -109,7 +109,12 @@
   let request: AbortController | undefined;
   let rememberedStarted = false;
   let main: HTMLElement, topbar: HTMLElement;
-  const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+  let section = $derived(PHONE_TABS.find((tab) => tab.matches.includes(route)));
+  let sectionLinks = $derived(
+    !page.error && !showFirstVisit && !questBar && !bossBar && section
+      ? SECTION_LINKS[section.id]
+      : undefined,
+  );
   function closePlayerMenu() {
     document.getElementById("player-menu")?.hidePopover();
     compact.set(false);
@@ -322,13 +327,30 @@
               : TITLES[route]}</span
         >
         <nav class="topbar-nav" aria-label="Main navigation">
-          {#each NAV_ITEMS as item (item.id)}<a
-              href={item.href}
-              aria-current={!page.error && !showFirstVisit && route === item.id
-                ? "page"
-                : undefined}
-              onclick={() => compact.set(false)}>{item.label}</a
-            >{/each}
+          {#each PHONE_TABS as item (item.id)}
+            {@const links = SECTION_LINKS[item.id]}
+            <div class="nav-entry">
+              <a
+                href={item.href}
+                aria-current={!page.error && !showFirstVisit && item.matches.includes(route)
+                  ? "page"
+                  : undefined}
+                onclick={() => compact.set(false)}
+                >{item.label}{#if links}<ChevronDown size={12} aria-hidden="true" />{/if}</a
+              >
+              {#if links}<div class="nav-menu">
+                  {#each links as link (link.id)}<a
+                      href={link.href}
+                      aria-current={route === link.id ? "page" : undefined}
+                      onclick={(event) => {
+                        // Drop focus so :focus-within lets the menu close after navigating.
+                        event.currentTarget.blur();
+                        compact.set(false);
+                      }}>{link.label}</a
+                    >{/each}
+                </div>{/if}
+            </div>
+          {/each}
         </nav>
         <button
           class="search-trigger"
@@ -337,7 +359,6 @@
           onclick={openSearch}
           ><Search size={15} /><span>Search</span><kbd>{shortcut}</kbd></button
         >
-        <ThemePicker className="topbar-themes" />
         {#if profile && !showFirstVisit}
           <button
             class="player-button"
@@ -373,7 +394,7 @@
             <a class="menu-item" href="/levels" onclick={closePlayerMenu}
               ><RefreshCw size={15} />Update levels</a
             ><a class="menu-item" href="/players" onclick={closePlayerMenu}
-              ><ChevronsUpDown size={15} />Switch player</a
+              ><Users size={15} />Players</a
             ><button
               class="menu-item"
               onclick={() => {
@@ -396,6 +417,13 @@
         </div>{:else if bossBar && profile}<div class="topbar-quest">
           <BossBar {profile} selectedId={page.params.id ?? ""} />
         </div>{/if}
+      {#if sectionLinks}<nav class="topbar-sub" aria-label="{section?.label} pages">
+          {#each sectionLinks as link (link.id)}<a
+              href={link.href}
+              aria-current={route === link.id ? "page" : undefined}
+              onclick={() => compact.set(false)}>{link.label}</a
+            >{/each}
+        </nav>{/if}
       <div class="route-progress" class:active={!!navigating.to}></div>
     </header>
     <main id="main-content" class="main-content" bind:this={main} tabindex="-1">

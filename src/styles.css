@@ -336,10 +336,46 @@ textarea {
   align-items: center;
   gap: 2px;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.topbar-nav a {
+.nav-entry {
+  position: relative;
+}
+.topbar-nav .nav-entry > a {
+  gap: 4px;
+}
+.topbar-nav .nav-entry > a > svg {
+  color: var(--faint);
+}
+/* Section pages on hover or keyboard focus; phones use the row under the bar instead. */
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  left: -6px;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--card);
+}
+.nav-menu::before {
+  /* Bridges the gap so the pointer can travel from the link into the menu. */
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 8px;
+}
+.nav-entry:hover > .nav-menu,
+.nav-entry:focus-within > .nav-menu {
+  display: flex;
+}
+.topbar-nav .nav-menu a {
+  height: 34px;
+}
+.topbar-nav a,
+.topbar-sub a {
   display: flex;
   align-items: center;
   height: 32px;
@@ -349,10 +385,12 @@ textarea {
   white-space: nowrap;
   outline-offset: -2px;
 }
-.topbar-nav a:hover {
+.topbar-nav a:hover,
+.topbar-sub a:hover {
   color: var(--text);
 }
-.topbar-nav a[aria-current="page"] {
+.topbar-nav a[aria-current="page"],
+.topbar-sub a[aria-current="page"] {
   color: var(--text);
   background: var(--raised);
 }
@@ -517,6 +555,22 @@ textarea {
     display: none;
   }
 }
+/* A section's own pages (Quests, People), in a row under the bar. */
+.topbar-sub {
+  display: flex;
+  gap: 2px;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@media (min-width: 761px) {
+  .topbar-sub {
+    display: none;
+  }
+}
 .route-progress {
   height: 2px;
   margin-bottom: -1px;
@@ -533,12 +587,6 @@ textarea {
   }
   to {
     transform: scaleX(1);
-  }
-}
-@media (max-width: 1360px) {
-  /* Beats the picker's own scoped display rule; the player menu keeps a picker. */
-  .topbar .topbar-row .topbar-themes {
-    display: none;
   }
 }
 @media (max-width: 1100px) {

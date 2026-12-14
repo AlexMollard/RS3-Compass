@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import { Download, RefreshCw } from "@lucide/svelte";
+  import { RefreshCw } from "@lucide/svelte";
   import { getCompass } from "../compassContext";
   import { isSyncBusy } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
@@ -41,12 +41,6 @@
     subtitle={`${$saved.profiles.length} ${$saved.profiles.length === 1 ? "player" : "players"}`}
   >
     {#snippet trailing()}<div class="head-actions">
-        <a class="btn btn-quiet" href="/groups">Group Ironman</a>
-        <a class="btn btn-quiet" href="/compare">Compare players</a>
-        <a class="btn btn-quiet" href="/activity">Activity feeds</a>
-        <Button variant="quiet" onclick={controller.exportProgress}
-          ><Download size={16} aria-hidden="true" />Export progress</Button
-        >
         <Button disabled={!ids.length || busy} onclick={() => refresh(false)}
           ><RefreshCw size={16} aria-hidden="true" />{busy
             ? "Refreshing players…"

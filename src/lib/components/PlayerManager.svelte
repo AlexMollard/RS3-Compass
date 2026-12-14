@@ -96,6 +96,7 @@
     </p>
   </details>
 </div>
+<div class="players-layout">
 <div class="player-list">
   {#each players as player (player.id)}
     {@const status = $sync[player.id]}
@@ -117,14 +118,13 @@
         <div>
           <h2>{player.name}</h2>
           <p>
-            {player.kind} · {isPublic
-              ? "public player"
-              : "sample, entered by hand"}
+            {player.kind} · {player.mode === "f2p" ? "F2P" : "Members"}{isPublic
+              ? ""
+              : " · sample"}{#if selected}<span class="current"> · Current</span>{/if}
           </p>
         </div>
-        {#if selected}<span class="meta">Selected</span>{/if}
       </div>
-      <div class="stat-row">
+      <div class="stat-row row-stats">
         {#if isPublic}
           <GameStat
             label="Total level"
@@ -141,10 +141,6 @@
           />
           <GameStat label="Activities" value={activities(player)} />
         {/if}
-        <GameStat
-          label="Planning"
-          value={player.mode === "f2p" ? "F2P" : "Members"}
-        />
       </div>
       <div class="chips">
         {#if isPublic}
@@ -157,7 +153,7 @@
           {#if player.questImportStatus === "private-or-unavailable"}<StatusChip
               label="Quests private"
             />{/if}
-        {:else}<StatusChip label="No public data · sample player" />{/if}
+        {:else}{/if}
       </div>
       {#if player.hiscoresImportStatus && player.hiscoresImportStatus !== "available"}<SourceBanner
           notice={{
@@ -305,6 +301,7 @@
           : "Look up a public player to start a separate preparation journal."}
       </p>
     </div>{/each}
+</div>
   <form
     class="add-card"
     aria-labelledby="add-player"
@@ -378,22 +375,41 @@
     color: var(--muted);
     font-size: var(--font-caption);
   }
-  .player-list {
+  .players-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 32px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
   }
-  .player-card {
+  .player-list {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    gap: 12px;
   }
-  .player-card.selected {
-    border-top-color: var(--acc);
+  /* One roster row: who | figures | actions, then details full width. */
+  .player-card {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    /* Actions backfill the first row even when chips or notices sit between them. */
+    grid-auto-flow: row dense;
+    align-items: center;
+    gap: 8px 32px;
+    min-width: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .player-card > :not(.player-heading, .row-stats, .actions) {
+    grid-column: 1 / -1;
+  }
+  .current {
+    color: var(--acct);
+  }
+  .row-stats {
+    gap: 32px;
+  }
+  .row-stats :global(dd) {
+    font-size: 18px;
+    line-height: 24px;
   }
   .chips:empty {
     display: none;
@@ -409,9 +425,13 @@
   }
   h2 {
     margin: 0;
-    font: 500 18px var(--font-sans);
+    font: 500 15px var(--font-sans);
     color: var(--text);
     overflow-wrap: anywhere;
+  }
+  .player-heading :global(img) {
+    width: 40px;
+    height: 40px;
   }
   .player-heading p {
     margin: 2px 0 0;
@@ -438,14 +458,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: auto;
+    justify-content: flex-end;
   }
   .actions :global(.btn),
   .add-row :global(.btn) {
     min-height: 40px;
-  }
-  .actions > :global(.danger:last-child:not(:only-child)) {
-    margin-left: auto;
   }
   :global(.btn.danger) {
     color: var(--bad);
@@ -464,8 +481,7 @@
     font-size: var(--font-caption);
   }
   .settings {
-    border-top: 1px solid var(--line);
-    padding-top: 8px;
+    padding-top: 0;
   }
   summary {
     cursor: pointer;
@@ -478,7 +494,7 @@
     flex-direction: column;
     gap: 12px;
     padding: 18px;
-    border: 1px dashed var(--line-strong);
+    border: 1px solid var(--line);
     border-radius: 4px;
     background: var(--card);
   }
@@ -500,6 +516,9 @@
     display: flex;
     gap: 8px;
   }
+  .add-row :global(.btn) {
+    white-space: nowrap;
+  }
   .add-row input {
     flex-grow: 1;
     min-width: 0;
@@ -516,8 +535,12 @@
     .add-row input {
       font-size: 16px;
     }
-    .player-list {
+    .players-layout,
+    .player-card {
       grid-template-columns: 1fr;
+    }
+    .actions {
+      justify-content: flex-start;
     }
     .player-tools :global(.player-search) {
       flex-basis: 100%;
