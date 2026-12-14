@@ -420,30 +420,36 @@ test("short labels drop a shared prefix only when four letters would clash", asy
   assert.deepEqual(shortLabels(["Bob", "Bobby"]), ["BOB", "BOBB"]);
 });
 
-test("quest difference lists completions no other player has, and leaves out players without quest data", async () => {
-  const { questDifference } = await import("../src/lib/groupProgress.ts");
-  const quests = (...done) => ({
+test("quest gaps list what each player is missing and what nobody has done", async () => {
+  const { questGaps } = await import("../src/lib/groupProgress.ts");
+  const TITLES = ["Blood Pact", "Cook's Assistant", "Dragon Slayer", "Druidic Ritual", "Ernest the Chicken"];
+  const quests = (done, started = []) => ({
     questProgress: {
-      records: [
-        ...done.map((title) => ({ title, status: "COMPLETED" })),
-        { title: "Started Quest", status: "STARTED" },
-      ],
+      records: TITLES.map((title) => ({
+        title,
+        status: done.includes(title) ? "COMPLETED" : started.includes(title) ? "STARTED" : "NOT_STARTED",
+        questPoints: 1,
+        members: false,
+        difficulty: 0,
+      })),
     },
   });
-  const a = quests("Cook's Assistant", "Dragon Slayer", "Druidic Ritual");
-  const b = quests("cook's assistant", "Blood Pact");
-  assert.deepEqual(questDifference([a, b]), [
-    ["Dragon Slayer", "Druidic Ritual"],
+  const titles = (gaps) => gaps?.map((g) => g.title);
+  const a = quests(["Cook's Assistant", "Dragon Slayer"]);
+  const b = quests(["Cook's Assistant", "Blood Pact"], ["Dragon Slayer"]);
+  const two = questGaps([a, b]);
+  assert.deepEqual(two.missing.map(titles), [["Blood Pact"], ["Dragon Slayer"]]);
+  assert.deepEqual(two.missing[1][0].startedBy, [1]);
+  assert.deepEqual(titles(two.nobody), ["Druidic Ritual", "Ernest the Chicken"]);
+  // Two of three done still shows as missing for the third.
+  const three = questGaps([a, b, quests(["Dragon Slayer"])]);
+  assert.deepEqual(three.missing.map(titles), [
     ["Blood Pact"],
+    ["Dragon Slayer"],
+    ["Blood Pact", "Cook's Assistant"],
   ]);
-  assert.deepEqual(
-    questDifference([a, b, quests("Dragon Slayer", "Ernest the Chicken")]),
-    [["Druidic Ritual"], ["Blood Pact"], ["Ernest the Chicken"]],
-  );
-  assert.deepEqual(questDifference([a, {}, b]), [
-    ["Dragon Slayer", "Druidic Ritual"],
-    undefined,
-    ["Blood Pact"],
-  ]);
-  assert.equal(questDifference([quests("Dragon Slayer"), {}]), undefined);
+  assert.deepEqual(three.missing[2][1].doneBy, [0, 1]);
+  // Players without quest data are left out of everyone's comparison.
+  assert.deepEqual(questGaps([a, {}, b]).missing.map(titles), [["Blood Pact"], undefined, ["Dragon Slayer"]]);
+  assert.equal(questGaps([a, {}]), undefined);
 });

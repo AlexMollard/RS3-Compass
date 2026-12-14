@@ -1,6 +1,7 @@
 import type { Profile, QuestRecord } from "../data.ts";
 import type { GroupLookup, GroupMember } from "./groupTypes.ts";
 import { playerKey } from "./playerName.ts";
+import { questTitleKey } from "./playerProgress.ts";
 import type { PlayerStatistics } from "./playerTypes.ts";
 import { memberQuestState } from "./questPlanStatus.ts";
 
@@ -121,32 +122,56 @@ export function readyQuestCount(
   ).length;
 }
 
+export interface QuestGap {
+  title: string;
+  questPoints: number;
+  members: boolean;
+  /** Jagex's difficulty, 0 (novice) upwards. */
+  difficulty: number;
+  /** Indexes of the compared players who completed it. */
+  doneBy: number[];
+  /** Indexes of the compared players who started it. */
+  startedBy: number[];
+}
+
 /**
- * Quest titles each player completed that none of the others did. Players
- * without public quest data get undefined and are left out of everyone
- * else's comparison; fewer than two with data gives undefined.
+ * Per player, the quests at least one other player completed and they did not; plus the
+ * quests nobody completed. Players without public quest data get undefined and count for
+ * nobody; fewer than two with data gives undefined. Lists are in title order.
  */
-export function questDifference(
+export function questGaps(
   profiles: readonly (Profile | undefined)[],
-): (string[] | undefined)[] | undefined {
-  const done = profiles.map(
-    (p) =>
-      p?.questProgress &&
-      new Map(
-        p.questProgress.records
-          .filter((r) => r.status === "COMPLETED")
-          .map((r) => [r.title.toLocaleLowerCase("en"), r.title]),
-      ),
-  );
-  if (done.filter(Boolean).length < 2) return undefined;
-  return done.map(
-    (mine, i) =>
-      mine &&
-      [...mine]
-        .filter(([key]) => !done.some((other, j) => j !== i && other?.has(key)))
-        .map(([, title]) => title)
-        .sort(),
-  );
+): { missing: (QuestGap[] | undefined)[]; nobody: QuestGap[] } | undefined {
+  const logs = profiles.map((p) => p?.questProgress?.records);
+  if (logs.filter(Boolean).length < 2) return undefined;
+  const byKey = new Map<string, QuestGap>();
+  logs.forEach((records, i) => {
+    for (const r of records ?? []) {
+      const key = questTitleKey(r.title);
+      let gap = byKey.get(key);
+      if (!gap) {
+        gap = {
+          title: r.title,
+          questPoints: r.questPoints,
+          members: r.members,
+          difficulty: r.difficulty,
+          doneBy: [],
+          startedBy: [],
+        };
+        byKey.set(key, gap);
+      }
+      if (r.status === "COMPLETED") gap.doneBy.push(i);
+      else if (r.status === "STARTED") gap.startedBy.push(i);
+    }
+  });
+  const all = [...byKey.values()].sort((x, y) => x.title.localeCompare(y.title, "en"));
+  return {
+    missing: logs.map(
+      (records, i) =>
+        records && all.filter((g) => g.doneBy.length && !g.doneBy.includes(i)),
+    ),
+    nobody: all.filter((g) => !g.doneBy.length),
+  };
 }
 
 export interface SkillStanding {

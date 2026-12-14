@@ -8,10 +8,13 @@
   import { getCompass } from "../compassContext";
   import { fetchPlayer } from "../playerClient";
   import {
-    questDifference,
+    questGaps,
     togglePick,
     type ComparedPlayer,
+    type QuestGap,
   } from "../groupProgress";
+  import { blockerText, memberQuestState } from "../questPlanStatus";
+  import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import { publicProfileId } from "../playerName";
   import { relativeTime } from "../relativeTime";
   import {
@@ -40,8 +43,58 @@
       QUICK_GUIDES.has(page.replaceAll(" ", "_")) ? page + "/Quick guide" : page,
     );
   }
-  /** Players whose quest list is shown in full. */
+  /** Quest lists shown in full, by player id or "nobody". */
   let showAllQuests = $state<Record<string, boolean>>({});
+  let questSort = $state("next");
+  let questFilter = $state("all");
+
+  const CATALOGUE = new Map(QUESTS.map((q) => [questTitleKey(q.name), q]));
+  const BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
+  /** `text` is the first blockers in short; `full` lists them all. */
+  type Standing = {
+    kind: "started" | "ready" | "blocked" | "unknown";
+    text?: string;
+    full?: string;
+  };
+  /** A listed quest: a player's own standing when it is in their column, else how many could start it. */
+  type QuestItem = { gap: QuestGap; rank: number; state?: Standing; ready?: number; of?: number };
+  /** A player's standing on a quest they haven't completed. */
+  function standing(gap: QuestGap, profile: Profile): Standing {
+    const s = memberQuestState(
+      { title: gap.title },
+      CATALOGUE.get(questTitleKey(gap.title)),
+      profile,
+      BY_ID,
+    );
+    if (s.kind === "blocked") {
+      const full = blockerText(s);
+      const parts = full.split(", ");
+      return {
+        kind: "blocked",
+        full,
+        text: parts.length > 2 ? `${parts.slice(0, 2).join(", ")} +${parts.length - 2} more` : full,
+      };
+    }
+    return { kind: s.kind === "done" ? "unknown" : s.kind };
+  }
+  /** Filters by membership and sorts; `rank` orders "Next up": lower comes first. */
+  function arrange(items: QuestItem[]): QuestItem[] {
+    const by: Record<string, (x: QuestItem, y: QuestItem) => number> = {
+      next: (x, y) => x.rank - y.rank || y.gap.questPoints - x.gap.questPoints,
+      points: (x, y) => y.gap.questPoints - x.gap.questPoints,
+      difficulty: (x, y) => x.gap.difficulty - y.gap.difficulty,
+      name: () => 0,
+    };
+    return items
+      .filter(
+        ({ gap }) =>
+          questFilter === "all" || gap.members === (questFilter === "members"),
+      )
+      .sort((x, y) => by[questSort](x, y) || x.gap.title.localeCompare(y.gap.title, "en"));
+  }
+  const RANK = { started: 0, ready: 1, blocked: 2, unknown: 3 } as const;
+  const qpTotal = (items: { gap: QuestGap }[]) =>
+    items.reduce((sum, { gap }) => sum + gap.questPoints, 0);
   const controller = getCompass();
   const saved = controller.state;
   const sync = controller.syncState;
@@ -70,15 +123,40 @@
   let players = $derived<ComparedPlayer[]>(
     compared.map((profile) => ({ member: { name: profile.name }, profile })),
   );
-  let quests = $derived(questDifference(compared));
+  let quests = $derived(questGaps(compared));
   let questColumns = $derived(
     compared.flatMap((profile, i) => {
-      const titles = quests?.[i];
-      return titles ? [{ profile, titles, colour: playerColour(i) }] : [];
+      const gaps = quests?.missing[i];
+      if (!gaps) return [];
+      const items = arrange(
+        gaps.map((gap) => {
+          const state = standing(gap, profile);
+          return { gap, state, rank: RANK[state.kind] };
+        }),
+      );
+      return [{ profile, items, colour: playerColour(i) }];
     }),
   );
+  /** Quests no compared player has done, with how many of those with quest data could start them. */
+  let nobody = $derived.by(() => {
+    if (!quests) return [];
+    const known = compared.filter((p) => p.questProgress);
+    return arrange(
+      quests.nobody.map((gap) => {
+        const ready = known.filter((p) =>
+          ["ready", "started"].includes(standing(gap, p).kind),
+        ).length;
+        return {
+          gap,
+          ready,
+          of: known.length,
+          rank: ready === known.length ? 0 : ready ? 1 : 2,
+        };
+      }),
+    );
+  });
   let withoutQuests = $derived(
-    quests ? compared.filter((_, i) => !quests![i]).map((p) => p.name) : [],
+    quests ? compared.filter((_, i) => !quests!.missing[i]).map((p) => p.name) : [],
   );
   let syncKey = $derived(JSON.stringify(compared.map((p) => p.id)));
 
@@ -265,46 +343,112 @@
         : "Higher published level"}
       sourceNote="Each player's last check is shown under their name in Head to head."
     />
+    {#snippet questList(key: string, items: QuestItem[], empty: string)}
+      {@const all = showAllQuests[key]}
+      {#if items.length}
+        <ul id={"quests-" + key}>
+          {#each all ? items : items.slice(0, QUEST_LIST_LIMIT) as item (item.gap.title)}
+            <li>
+              <span class="quest-line">
+                <a href={questGuide(item.gap.title)} target="_blank" rel="noopener noreferrer"
+                  >{item.gap.title} ↗</a
+                >
+                <span class="qp">{item.gap.questPoints} QP</span>
+              </span>
+              <span class="quest-tags">
+                {#if item.state?.kind === "started"}<span class="tag info">Started</span>
+                {:else if item.state?.kind === "ready"}<span class="tag ok">Ready</span>
+                {:else if item.state?.kind === "blocked"}<span class="tag warn">Needs</span
+                  ><span class="why" title={item.state.full}>{item.state.text}</span>
+                {:else if item.of && item.ready === item.of}<span class="tag ok">Ready for all</span>
+                {:else if item.of && item.ready}<span class="tag info"
+                    >Ready for {item.ready} of {item.of}</span
+                  >{/if}
+                {#if item.state && compared.length > 2}<span class="why"
+                    >Done by {item.gap.doneBy.map((i) => compared[i].name).join(", ")}</span
+                  >{/if}
+              </span>
+            </li>
+          {/each}
+        </ul>
+        {#if items.length > QUEST_LIST_LIMIT}<button
+            type="button"
+            class="show-all"
+            aria-expanded={!!all}
+            aria-controls={"quests-" + key}
+            onclick={() => (showAllQuests[key] = !all)}
+            >{all ? "Show fewer" : `Show all ${items.length}`}</button
+          >{/if}
+      {:else}<p class="caption">
+          {questFilter === "all"
+            ? empty
+            : `None among ${questFilter === "free" ? "free" : "members"} quests.`}
+        </p>{/if}
+    {/snippet}
     <GameWindow
-      title={compared.length > 2 ? "Quests only one player has done" : "Quests only one of you has done"}
+      title="Quests"
       icon="Quest.png"
       trailing={quests ? "Each opens its Wiki quick guide" : undefined}
     >
       {#if quests}
+        <div class="quest-controls">
+          <ChoiceStrip
+            label="Sort"
+            legend="inline"
+            name="compare-quest-sort"
+            value={questSort}
+            choices={[
+              { value: "next", label: "Next up" },
+              { value: "points", label: "Quest points" },
+              { value: "difficulty", label: "Difficulty" },
+              { value: "name", label: "A–Z" },
+            ]}
+            onChange={(v) => (questSort = v)}
+          />
+          <ChoiceStrip
+            label="Show"
+            legend="inline"
+            name="compare-quest-filter"
+            value={questFilter}
+            choices={[
+              { value: "all", label: "All" },
+              { value: "free", label: "Free" },
+              { value: "members", label: "Members" },
+            ]}
+            onChange={(v) => (questFilter = v)}
+          />
+        </div>
         <div class="quest-columns">
           {#each questColumns as column (column.profile.id)}
-            {@const all = showAllQuests[column.profile.id]}
-            <section aria-label={"Quests only " + column.profile.name + " has done"}>
+            <section aria-label={"Quests " + column.profile.name + " is missing"}>
               <h3 style:--player={column.colour}>
-                Only {column.profile.name}
-                <span class="caption">{column.titles.length}</span>
+                {column.profile.name} is missing
+                <span class="caption"
+                  >{column.items.length} · {qpTotal(column.items)} QP</span
+                >
               </h3>
-              {#if column.titles.length}
-                <ul id={"quests-" + column.profile.id}>
-                  {#each all ? column.titles : column.titles.slice(0, QUEST_LIST_LIMIT) as title (title)}
-                    <li>
-                      <a href={questGuide(title)} target="_blank" rel="noopener noreferrer"
-                        >{title} ↗</a
-                      >
-                    </li>
-                  {/each}
-                </ul>
-                {#if column.titles.length > QUEST_LIST_LIMIT}<button
-                    type="button"
-                    class="show-all"
-                    aria-expanded={!!all}
-                    aria-controls={"quests-" + column.profile.id}
-                    onclick={() => (showAllQuests[column.profile.id] = !all)}
-                    >{all ? "Show fewer" : `Show all ${column.titles.length}`}</button
-                  >{/if}
-              {:else}<p class="caption">
-                  {compared.length > 2
-                    ? "Nothing the other players haven't also completed."
-                    : "Nothing the other player hasn't also completed."}
-                </p>{/if}
+              {@render questList(
+                column.profile.id,
+                column.items,
+                compared.length > 2
+                  ? "Nothing the other players have done that they haven't."
+                  : "Nothing the other player has done that they haven't.",
+              )}
             </section>
           {/each}
         </div>
+        <section class="nobody" aria-label="Quests none of you have done">
+          <h3>
+            None of you have done
+            <span class="caption">{nobody.length} · {qpTotal(nobody)} QP</span>
+            <a class="plan-link" href="/group-quests">Plan group quests</a>
+          </h3>
+          {@render questList(
+            "nobody",
+            nobody,
+            "Every quest here is done by at least one of you.",
+          )}
+        </section>
         {#if withoutQuests.length}<p class="side-copy">
             {withoutQuests.join(", ")}
             {withoutQuests.length === 1 ? "has" : "have"} no public quest data, so
@@ -449,8 +593,16 @@
     gap: 16px 32px;
     padding: 14px 16px 16px;
   }
-  .quest-columns h3 {
+  .quest-controls {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 14px 16px 0;
+  }
+  .quest-columns h3,
+  .nobody h3 {
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 8px;
     margin: 0 0 8px;
@@ -458,7 +610,72 @@
     font-size: 1.05rem;
     color: var(--heading);
     padding-left: 10px;
-    border-left: 3px solid var(--player);
+    border-left: 3px solid var(--player, #4b5f6d);
+  }
+  .nobody {
+    margin: 0 16px 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .plan-link {
+    margin-left: auto;
+    font-family: inherit;
+    font-size: var(--font-caption);
+    color: var(--gold-bright);
+    text-underline-offset: 4px;
+  }
+  .nobody ul {
+    columns: 2 320px;
+    column-gap: 32px;
+  }
+  .quest-columns li,
+  .nobody li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    break-inside: avoid;
+  }
+  .quest-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+  }
+  .qp {
+    color: var(--muted);
+    font-size: var(--font-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .quest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+  .quest-tags:empty {
+    display: none;
+  }
+  .tag {
+    padding: 0 6px;
+    border-radius: 3px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid currentColor;
+  }
+  .tag.ok {
+    color: #7fc796;
+  }
+  .tag.info {
+    color: #7fb4d9;
+  }
+  .tag.warn {
+    color: #d9a65a;
+  }
+  .why {
+    color: var(--muted);
+    font-size: var(--font-caption);
   }
   .show-all {
     min-height: 32px;
@@ -474,12 +691,14 @@
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .quest-columns ul {
+  .quest-columns ul,
+  .nobody ul {
     list-style: none;
     margin: 0 0 6px;
     padding: 0;
   }
-  .quest-columns li a {
+  .quest-columns li a,
+  .nobody li a {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
