@@ -1,5 +1,8 @@
 import type { ItemReference, SkillRecord } from "./data.ts";
 import type { LocationRecord } from "./locations.ts";
+import { ARCHAEOLOGY } from "./skills/archaeology.ts";
+import { DIVINATION } from "./skills/divination.ts";
+import { INVENTION } from "./skills/invention.ts";
 
 export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
   "Burthorpe Agility Course": {
@@ -178,7 +181,7 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
       [
         "Luminous wisp colony",
         "Luminous wisp",
-        "South of Sophanem.",
+        "Inside the walls of southern Sophanem; reaching it needs partial completion of Icthlarin's Little Helper.",
         "Luminous_wisp.png",
       ],
       [
@@ -202,7 +205,7 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
       [
         "Incandescent wisp colony",
         "Incandescent wisp",
-        "The colony is west of Castle Wars.",
+        "South of the Poison Waste in Tirannwn.",
         "Incandescent_wisp.png",
       ],
     ].map(([name, wiki, summary, image]) => [
@@ -210,6 +213,112 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
       { name, wiki, image, members: true, summary },
     ]),
   ),
+  // Cards for the Divination, Invention and Archaeology plans, from each linked Wiki page (2026-12-15).
+  "Elder wisp colony": {
+    name: "Elder wisp colony",
+    wiki: "Elder_wisp",
+    image: "Elder_wisp.png",
+    members: true,
+    summary: "In the Elder Halls on Freneskae.",
+    access:
+      "Requires Fate of the Gods. Go to the World Gate, then teleport to the Elder Hall.",
+  },
+  "Radiant wisp colony": {
+    name: "Radiant wisp colony",
+    wiki: "Radiant_wisp",
+    image: "Radiant_wisp_colony.png",
+    members: true,
+    summary: "On Dragontooth Island.",
+    access:
+      "Take the free boat from the ghost captain at the Port Phasmatys docks; it needs a ghostspeak amulet or cramulet.",
+  },
+  "Memorial to Guthix": {
+    name: "Memorial to Guthix",
+    wiki: "Memorial_to_Guthix",
+    image: "Memorial_to_Guthix_shrine.png",
+    members: true,
+    summary:
+      "In the Piscatoris Hunter area, just north of Nickolaus's camp. Orla Fairweather stands by the entrance.",
+    access:
+      "Teleport with memory strands, the Sixth-Age circuit or a charged engram, or use the Eagles' Peak lodestone and walk north-west.",
+  },
+  "Hall of Memories": {
+    name: "Hall of Memories",
+    wiki: "Hall_of_Memories",
+    image: "Hall_of_Memories.png",
+    members: true,
+    summary: "The dungeon below the Memorial to Guthix.",
+    access: "Requires 70 Divination. Enter the pool at the Memorial to Guthix.",
+  },
+  "The Empty Throne Room": {
+    name: "The Empty Throne Room",
+    wiki: "The_Empty_Throne_Room",
+    image: "The_Empty_Throne_Room.png",
+    members: true,
+    summary: "The excavated throne room of Zaros, east of the Varrock Dig Site.",
+    access:
+      "Full use needs 65 Agility and Divination and The Dig Site; either skill alone opens its own activity.",
+  },
+  "Divine Fall": {
+    name: "Divine Fall",
+    wiki: "Divine_Fall",
+    image: "Divine_Fall.png",
+    members: true,
+    summary: "The Colossi Divination area on Havenhythe, where Aurriel hands out memory stones.",
+    access: "Requires partial completion of Heralds of Crimson.",
+  },
+  "Guthixian Cache": {
+    name: "Guthixian Cache",
+    wiki: "Guthixian_Cache",
+    image: "Guthixian_cache.png",
+    members: true,
+    summary:
+      "Entered through the energy rift at any wisp colony except the pale one.",
+    access:
+      "Requires 35 Divination and 800 memories converted at a rift since the last cache.",
+  },
+  "Moonrise Dig Site": {
+    name: "Moonrise Dig Site",
+    wiki: "Moonrise_Dig_Site",
+    image: "Moonrise_Dig_Site.png",
+    members: true,
+    summary: "A Guthixian excavation in the north of Amberfell.",
+    access: "Requires 52 Archaeology and partial completion of Secrets of Amberfell.",
+  },
+  "Senntisten Dig Site": {
+    name: "Senntisten Dig Site",
+    wiki: "Senntisten_Dig_Site",
+    image: "Senntisten_Dig_Site_entrance.png",
+    members: true,
+    summary: "A Zarosian excavation in the ruins of Senntisten.",
+    access:
+      "Requires 60 Archaeology. Use the dig sites map in the Archaeology Guild.",
+  },
+  "Daemonheim Dig Site": {
+    name: "Daemonheim Dig Site",
+    wiki: "Daemonheim_Dig_Site",
+    image: "Daemonheim_Dig_Site.png",
+    members: true,
+    summary: "A dragonkin mini dig site on the Daemonheim peninsula.",
+    access: "Requires 73 Archaeology and Skaldrun freed in Daemonheim.",
+  },
+  "Shattered Worlds": {
+    name: "Shattered Worlds",
+    wiki: "Shattered_Worlds",
+    image: "Shattered_Worlds.png",
+    members: true,
+    summary: "A solo combat minigame run by the Abyssal Knights in the Void Knights' Outpost.",
+    access: "A combat level of 40 is recommended.",
+  },
+  "Tears of Guthix": {
+    name: "Tears of Guthix",
+    wiki: "Tears_of_Guthix",
+    image: "Tears_of_Guthix.png",
+    members: true,
+    summary:
+      "A weekly minigame in the cavern below Lumbridge Swamp, reached through the Lumbridge Swamp Caves.",
+    access: "Requires the Tears of Guthix quest. Bring a light source.",
+  },
 };
 
 export const SUPPORT_ITEMS: ItemReference[] = [
@@ -884,213 +993,6 @@ const dungeon = opt(
   "Bosses and rooms can kill you; free floors and rewards are restricted.",
   ["Ring of kinship"],
 );
-const pale = opt(
-  "pale-wisps",
-  "Pale wisps",
-  "Pale wisp",
-  "Pale_wisp_colony.png",
-  "Pale wisp colony",
-  "Harvest springs and convert memories at the rift.",
-  "Learn Divination and collect pale energy.",
-);
-const flicker = opt(
-  "flickering-wisps",
-  "Flickering wisps",
-  "Flickering wisp",
-  "Flickering_wisp_colony.png",
-  "Flickering wisp colony",
-  "Harvest springs and convert memories at the rift.",
-  "Energy supports Divination products.",
-  true,
-  ["10 Divination"],
-);
-const bright = opt(
-  "bright-wisps",
-  "Bright wisps",
-  "Bright wisp",
-  "Bright_wisp_colony.png",
-  "Bright wisp colony",
-  "Harvest springs and convert memories; keep energy when supplies matter more than speed.",
-  "Gather energy for signs and other products.",
-  true,
-  ["20 Divination"],
-);
-const sparkling = opt(
-  "sparkling-wisps",
-  "Sparkling wisps",
-  "Sparkling wisp",
-  "Divination-icon.png",
-  "Sparkling wisp colony",
-  "Harvest springs and convert memories or retain energy.",
-  "Gather sparkling energy for useful Divination products.",
-  true,
-  ["40 Divination"],
-);
-const vibrant = opt(
-  "vibrant-wisps",
-  "Vibrant wisps",
-  "Vibrant wisp",
-  "Divination-icon.png",
-  "Vibrant wisp colony",
-  "Harvest springs and convert memories or retain energy.",
-  "Advance towards the Divination requirement for Invention.",
-  true,
-  ["60 Divination"],
-);
-const brilliant = opt(
-  "brilliant-wisps",
-  "Brilliant wisps",
-  "Brilliant wisp",
-  "Divination-icon.png",
-  "Brilliant wisp colony",
-  "Harvest springs and convert memories or retain energy.",
-  "Gather higher-tier energy while training towards incandescent wisps.",
-  true,
-  ["80 Divination"],
-);
-const incandescent = opt(
-  "incandescent-wisps",
-  "Incandescent wisps",
-  "Incandescent wisp",
-  "Divination-icon.png",
-  "Incandescent wisp colony",
-  "Harvest incandescent springs and convert memories or retain energy.",
-  "Incandescent energy makes divine charges for augmented equipment.",
-  true,
-  ["95 Divination"],
-);
-const tutorial = opt(
-  "invention-tutorial",
-  "Doc's tutorial and discovery",
-  "Invention",
-  "Invention_Guild_entrance.png",
-  "Invention Guild",
-  "Complete Doc's tutorial and discover available blueprints at a workbench.",
-  "Unlock augmentation and receive discovery XP.",
-  true,
-  ["80 Crafting", "80 Smithing", "80 Divination"],
-);
-const disassemble = opt(
-  "augment-disassemble",
-  "Level and disassemble equipment",
-  "Invention training",
-  "Augmentor.png",
-  "Invention Guild",
-  "Augment replaceable equipment, use it in combat or its applicable gathering skill, then disassemble it at an unlocked item level.",
-  "Item XP converts to Invention XP and disassembly supplies components.",
-  true,
-  ["80 Crafting", "80 Smithing", "80 Divination", "Augmentable equipment"],
-  "Disassembly destroys equipment and augmentor; discover equipment-level blueprints as they unlock.",
-  ["Augmentor", "Divine charge"],
-);
-const siphon = opt(
-  "augment-siphon",
-  "Siphon augmented equipment",
-  "Equipment siphon",
-  "Equipment_siphon.png",
-  "Invention Guild",
-  "Discover equipment siphons, level augmented equipment through use, then siphon it; discover higher item-level blueprints as they unlock.",
-  "Gain Invention XP without destroying valuable gear; item level resets.",
-  true,
-  ["27 Invention", "80 Crafting", "80 Smithing", "80 Divination"],
-  "Siphons and charge cost materials.",
-  ["Equipment siphon", "Divine charge"],
-);
-const archTutorial = opt(
-  "archaeology-tutorial",
-  "Archaeology tutorial",
-  "Archaeology Guild",
-  "Archaeology_Guild.png",
-  "Archaeology Guild",
-  "Speak to Reiniger, excavate, screen soil and restore the tutorial artefact.",
-  "Receive an introduction and soil box.",
-  false,
-  [],
-  undefined,
-  ["Bronze mattock"],
-);
-const kharid = opt(
-  "kharid-et",
-  "Kharid-et excavation",
-  "Kharid-et Dig Site",
-  "Kharid-et.png",
-  "Kharid-et Dig Site",
-  "Excavate venator remains from level 5; restore artefacts with excavated materials and hand them to collectors.",
-  "Earn chronotes and complete collections; screen soil for extra materials.",
-  false,
-  ["5 Archaeology"],
-  undefined,
-  ["Bronze mattock"],
-);
-const infernal = opt(
-  "infernal-source",
-  "Infernal Source excavation",
-  "Infernal Source Dig Site",
-  "Archaeology-icon.png",
-  "Infernal Source Dig Site",
-  "Excavate unlocked hotspots, restore artefacts and complete mysteries and collections.",
-  "Progress Zamorakian collections and ancient summoning unlocks.",
-  true,
-  ["20 Archaeology"],
-  undefined,
-  ["Mattock"],
-);
-const everlight = opt(
-  "everlight",
-  "Everlight excavation",
-  "Everlight Dig Site",
-  "Archaeology-icon.png",
-  "Everlight Dig Site",
-  "Excavate level-appropriate hotspots and restore artefacts; follow mysteries to unlock further areas.",
-  "Complete Icyene collections and gather restoration materials.",
-  true,
-  ["42 Archaeology", "Access to Morytania"],
-  undefined,
-  ["Mattock"],
-);
-const stormguard = opt(
-  "stormguard",
-  "Stormguard Citadel excavation",
-  "Stormguard Citadel Dig Site",
-  "Archaeology-icon.png",
-  "Stormguard Citadel Dig Site",
-  "Excavate accessible hotspots and complete site mysteries to open further areas. Complete collections, mysteries and research for qualifications; associate qualification at 70 enables useful upgrades.",
-  "Advance Armadylean collections and ancient Invention research.",
-  true,
-  ["70 Archaeology", "Assistant qualification"],
-  undefined,
-  ["Mattock"],
-);
-const warforge = opt(
-  "warforge",
-  "Warforge excavation",
-  "Warforge Dig Site",
-  "Archaeology-icon.png",
-  "Warforge Dig Site",
-  "Excavate gladiatorial goblin remains in the Crucible arena, restore the three goblin artefacts and hand in collections. Complete site mysteries before entering deeper areas.",
-  "Earn Bandosian collection rewards and progress towards the Imcando mattock.",
-  true,
-  ["76 Archaeology", "Assistant qualification"],
-  undefined,
-  ["Mattock"],
-);
-const orthen = opt(
-  "orthen",
-  "Orthen excavation",
-  "Orthen Dig Site",
-  "Archaeology-icon.png",
-  "Orthen Dig Site",
-  "Excavate unlocked dragonkin hotspots, restore artefacts and complete mysteries to access deeper areas.",
-  "Dragonkin collections and discoveries provide late-game progression.",
-  true,
-  [
-    "90 Archaeology",
-    "Associate qualification",
-    "Anachronia base camp tutorial",
-  ],
-  undefined,
-  ["Mattock"],
-);
 // Hotspot map fields: Object map 722 for the praetorium and -1 plane 2 for the crypt.
 // Sources: https://runescape.wiki/w/Equipment_level, https://runescape.wiki/w/Dungeoneering_floors,
 // https://runescape.wiki/w/2026_Construction_update and the linked item/hotspot pages.
@@ -1253,50 +1155,6 @@ const eternal: Option = {
   benefit:
     "Convert late-game timber into high-level Construction XP; mahogany remains an alternative.",
 };
-const glowing = opt(
-  "glowing-wisps",
-  "Glowing wisps",
-  "Glowing wisp",
-  "Glowing_wisp.png",
-  "Glowing wisp colony",
-  "Harvest springs and convert memories or keep energy.",
-  "Collect energy and advance to stronger colonies.",
-  true,
-  ["30 Divination"],
-);
-const gleaming = opt(
-  "gleaming-wisps",
-  "Gleaming wisps",
-  "Gleaming wisp",
-  "Gleaming_wisp.png",
-  "Gleaming wisp colony",
-  "Harvest springs and convert memories or keep energy.",
-  "Collect gleaming energy while advancing Divination.",
-  true,
-  ["50 Divination"],
-);
-const lustrous = opt(
-  "lustrous-wisps",
-  "Lustrous wisps",
-  "Lustrous wisp",
-  "Lustrous_wisp.png",
-  "Lustrous wisp colony",
-  "Harvest springs and convert memories or keep energy.",
-  "Gather energy while approaching the Invention prerequisite.",
-  true,
-  ["70 Divination"],
-);
-const luminous = opt(
-  "luminous-wisps",
-  "Luminous wisps",
-  "Luminous wisp",
-  "Luminous_wisp.png",
-  "Luminous wisp colony",
-  "Harvest springs and convert memories or keep energy.",
-  "Gather luminous energy while approaching incandescent wisps.",
-  true,
-  ["90 Divination"],
-);
 const safecrack: Option = {
   ...market,
   id: "safecracking",
@@ -1324,62 +1182,6 @@ const safecrack: Option = {
     "Earn pilfer points for guild rewards while training; low-level safes are useful for filling the loot bag.",
   supplies: ["Stethoscope", "Small loot bag"],
 };
-const corpse = opt(
-  "coffin",
-  "Dragonkin coffins",
-  "Dragonkin coffin",
-  "Dragonkin_coffin.png",
-  "Orthen Dig Site",
-  "Excavate coffins in the Crypt of Varanus and restore their artefacts for collections.",
-  "Complete Dragonkin collections and gather restoration materials.",
-  true,
-  [
-    "99 Archaeology",
-    "Associate qualification",
-    "Anachronia base camp tutorial",
-  ],
-  undefined,
-  ["Mattock"],
-);
-const munitions = opt(
-  "munitions",
-  "Ancient magick munitions",
-  "Ancient magick munitions",
-  "Ancient_magick_munitions.png",
-  "Kharid-et Dig Site",
-  "Excavate the praetorium munitions and restore its artefacts.",
-  "Progress Zarosian collections with a chance of Inquisitor staff pieces.",
-  true,
-  ["107 Archaeology", "Praetorium access"],
-  undefined,
-  ["Mattock"],
-);
-const praetorian = opt(
-  "praetorian",
-  "Praetorian remains",
-  "Praetorian remains",
-  "Praetorian_remains.png",
-  "Kharid-et Dig Site",
-  "Excavate praetorian remains inside the praetorium and restore their artefacts.",
-  "Progress Zarosian collections and seek Inquisitor staff pieces.",
-  true,
-  ["114 Archaeology", "Praetorium access"],
-  undefined,
-  ["Mattock"],
-);
-const warTable = opt(
-  "war-table",
-  "War table debris",
-  "War table debris",
-  "War_table_debris.png",
-  "Kharid-et Dig Site",
-  "Excavate war table debris inside the praetorium and restore its artefacts.",
-  "Complete high-level Zarosian collections while seeking staff pieces.",
-  true,
-  ["118 Archaeology", "Praetorium access"],
-  undefined,
-  ["Mattock"],
-);
 const floorOption = (title: string, instruction: string): Option => ({
   ...dungeon,
   title,
@@ -1405,21 +1207,6 @@ const memberFloors: Option = {
   method:
     "Clear newly unlocked floors 36 and above, then reset after completing all accessible floors; repeat earlier floors to maintain prestige.",
   benefit: "Members can unlock occult and warped floors and higher prestige.",
-};
-const earlyGear: Option = {
-  ...disassemble,
-  method:
-    "Discover augmented item maximum level 5 at Invention 4. Level replaceable augmented equipment in combat and disassemble it at item level 5; this destroys it.",
-};
-const levelTen: Option = {
-  ...disassemble,
-  method:
-    "Discover augmented item maximum level 10 at Invention 27. Train replaceable augmented gear to item level 10 and disassemble for maximum disassembly XP.",
-};
-const levelTwelve: Option = {
-  ...siphon,
-  method:
-    "Discover augmented item maximum level 15 at Invention 60. Siphon valuable gear at item level 12 for maximum siphon XP without destroying it; levels above 12 do not increase siphon XP.",
 };
 
 export const SUPPORT_SKILLS: SkillRecord[] = [
@@ -1546,85 +1333,7 @@ export const SUPPORT_SKILLS: SkillRecord[] = [
       ]),
     ],
   },
-  {
-    name: "Divination",
-    category: "Gathering",
-    icon: "Divination-icon.png",
-    description: "Harvest wisps and convert memories.",
-    goal: 30,
-    maxLevel: 99,
-    payoff: "Gather energy for useful products and Invention.",
-    freeToPlayCap: 5,
-    wiki: "Divination",
-    trainingWiki: "Divination_training",
-    membersNote: "Free training is a level 5 trial.",
-    stages: [
-      stage(1, 5, "Pale wisps", [pale]),
-      stage(5, 10, "Continue pale wisps", [pale], true),
-      stage(10, 20, "Flickering wisps", [flicker], true),
-      stage(20, 30, "Bright wisps", [bright], true),
-      stage(30, 40, "Glowing wisps", [glowing, bright], true),
-      stage(40, 50, "Sparkling wisps", [sparkling, glowing], true),
-      stage(50, 60, "Gleaming wisps", [gleaming, sparkling], true),
-      stage(60, 70, "Vibrant wisps", [vibrant, gleaming], true),
-      stage(70, 80, "Lustrous wisps", [lustrous, vibrant], true),
-      stage(80, 90, "Brilliant wisps", [brilliant, lustrous], true),
-      stage(90, 95, "Luminous wisps", [luminous, brilliant], true),
-      stage(95, 99, "Incandescent energy", [incandescent, luminous], true),
-    ],
-  },
-  {
-    name: "Invention",
-    category: "Elite",
-    icon: "Invention-icon.png",
-    description: "Unlock and augment equipment with this elite skill.",
-    goal: 27,
-    maxLevel: 120,
-    payoff: "Discover blueprints and level augmented equipment.",
-    freeToPlayCap: 0,
-    wiki: "Invention",
-    trainingWiki: "Invention_training",
-    membersNote:
-      "Members need 80 Crafting, Smithing and Divination before starting Doc's tutorial.",
-    stages: [
-      stage(1, 4, "Unlock and discover", [tutorial], true),
-      stage(4, 27, "Item level 5", [earlyGear, tutorial], true),
-      stage(27, 60, "Item level 10 and siphons", [levelTen, siphon], true),
-      stage(60, 99, "Item level 12 siphons", [levelTwelve, levelTen], true),
-      stage(
-        99,
-        120,
-        "Continue equipment training",
-        [levelTwelve, levelTen],
-        true,
-      ),
-    ],
-  },
-  {
-    name: "Archaeology",
-    category: "Gathering",
-    icon: "Archaeology-icon.png",
-    description: "Excavate and restore artefacts, mysteries and collections.",
-    goal: 40,
-    maxLevel: 120,
-    payoff: "Unlock collections, relics and qualifications.",
-    freeToPlayCap: 20,
-    wiki: "Archaeology",
-    trainingWiki: "Archaeology_training",
-    membersNote:
-      "Free players can train to 20; membership is required beyond the trial.",
-    stages: [
-      stage(1, 5, "Tutorial", [archTutorial]),
-      stage(5, 20, "Kharid-et exterior", [kharid]),
-      stage(20, 42, "Infernal Source", [infernal], true),
-      stage(42, 70, "Everlight and collections", [everlight, infernal], true),
-      stage(70, 76, "Stormguard", [stormguard, everlight], true),
-      stage(76, 90, "Warforge", [warforge, stormguard], true),
-      stage(90, 99, "Varanusaur remains", [orthen, warforge], true),
-      stage(99, 107, "Dragonkin coffins", [corpse, orthen], true),
-      stage(107, 114, "Ancient magick munitions", [munitions, corpse], true),
-      stage(114, 118, "Praetorian remains", [praetorian, munitions], true),
-      stage(118, 120, "War table debris", [warTable, praetorian], true),
-    ],
-  },
+  DIVINATION,
+  INVENTION,
+  ARCHAEOLOGY,
 ];
