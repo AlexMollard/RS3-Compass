@@ -1,14 +1,18 @@
 <script lang="ts">
   import type { Profile } from "../../data";
   import GameText from "./GameText.svelte";
+  import GameStat from "./GameStat.svelte";
   let {
     profile,
     skill,
     activities = false,
+    row = false,
   }: {
     profile: Profile;
     skill?: string;
     activities?: boolean;
+    /** Home layout: a flat stat row; source lines only when stale or missing. */
+    row?: boolean;
   } = $props();
   let stats = $derived(
     skill ? profile.statistics?.skills[skill] : profile.statistics?.overall,
@@ -23,6 +27,27 @@
     class="player-statistics"
     aria-label={skill ? `${skill} Hiscores` : "Account snapshot"}
   >
+    {#if row}
+      <div class="stat-row">
+        <GameStat label="Total level" value={number(profile.statistics?.overall.level)} />
+        <GameStat label="Total XP" value={number(profile.statistics?.overall.xp)} />
+        <GameStat
+          label={profile.questProgress && profile.questImportStatus !== "available"
+            ? "Quest points · last available"
+            : "Quest points"}
+          value={profile.questProgress ? number(profile.questProgress.questPoints) : "Unavailable"}
+          detail={profile.questProgress ? "of " + number(profile.questProgress.maxQuestPoints) : undefined}
+        />
+        <GameStat
+          label="Overall rank"
+          value={profile.statistics
+            ? profile.statistics.overall.rank == null
+              ? "Unranked"
+              : number(profile.statistics.overall.rank)
+            : "Unavailable"}
+        />
+      </div>
+    {:else}
     <dl class="statistics-grid">
       {#if skill}
         <div>
@@ -80,7 +105,8 @@
         </div>
       {/if}
     </dl>
-    {#if profile.statistics}
+    {/if}
+    {#if profile.statistics && !(row && (!profile.hiscoresImportStatus || profile.hiscoresImportStatus === "available"))}
       <p class="statistics-source">
         {!skill &&
         profile.questProgress?.fetchedAt === profile.statistics.fetchedAt &&
@@ -99,12 +125,12 @@
           ? "Jagex has no main Hiscores entry. Available quests and activity are separate."
           : "The Hiscores refresh is unavailable; other public sources may still be loaded."}
       </p>
-    {:else}
+    {:else if !profile.statistics}
       <p class="statistics-source">
         Refresh in Players to load public XP and ranks.
       </p>
     {/if}
-    {#if !skill && profile.questProgress && (profile.questProgress.fetchedAt !== profile.statistics?.fetchedAt || profile.questImportStatus !== "available")}
+    {#if !skill && profile.questProgress && (row ? profile.questImportStatus !== "available" : profile.questProgress.fetchedAt !== profile.statistics?.fetchedAt || profile.questImportStatus !== "available")}
       <p class="statistics-source">
         Quest points fetched {date(
           profile.questProgress.fetchedAt,

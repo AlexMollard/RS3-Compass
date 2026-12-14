@@ -7,27 +7,37 @@
   import type { Profile, SkillRecord } from "../../data";
   import { skillPath } from "../navigation";
   import GameArt from "./GameArt.svelte";
+  import LevelBar from "./LevelBar.svelte";
   let {
     skills,
     levels,
     selected,
     compact = false,
+    table = false,
     label = "Skill guides",
   }: {
     skills: SkillRecord[];
     levels: Profile["levels"];
     selected?: string;
     compact?: boolean;
+    /** Two side-by-side tables (skill, level, bar to 120) instead of tiles. */
+    table?: boolean;
     label?: string;
   } = $props();
   const visibleSkills = $derived(
-    compact
+    compact || table
       ? skills.toSorted(
           (a, b) =>
             (gamePosition.get(a.name) ?? gameOrder.length) -
             (gamePosition.get(b.name) ?? gameOrder.length),
         )
       : skills,
+  );
+  const halves = $derived(
+    [
+      visibleSkills.slice(0, Math.ceil(visibleSkills.length / 2)),
+      visibleSkills.slice(Math.ceil(visibleSkills.length / 2)),
+    ].filter((half) => half.length),
   );
   function description(skill: SkillRecord) {
     const level = levels[skill.name];
@@ -47,6 +57,40 @@
   }
 </script>
 
+{#if table}
+  <nav class="skill-tables" aria-label={label}>
+    {#each halves as half, index (index)}
+      <table class="data-table">
+        <thead
+          ><tr
+            ><th scope="col">Skill</th><th scope="col" class="num">Level</th><th
+              scope="col">To 120</th
+            ></tr
+          ></thead
+        >
+        <tbody>
+          {#each half as skill (skill.name)}
+            {@const level = levels[skill.name]}
+            <tr>
+              <td
+                ><a
+                  class="cell-art"
+                  href={skillPath(skill.name)}
+                  title={description(skill)}
+                  ><GameArt file={skill.icon} size={20} />{skill.name}</a
+                ></td
+              >
+              <td class="num" title={level === undefined ? "Not recorded" : undefined}
+                >{level ?? "?"}</td
+              >
+              <td><LevelBar value={level ?? 0} /></td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {/each}
+  </nav>
+{:else}
 <nav class="skill-grid" class:compact aria-label={label}>
   {#each visibleSkills as skill (skill.name)}
     <a
@@ -68,8 +112,33 @@
     </a>
   {:else}<p class="empty-state">No skills match.</p>{/each}
 </nav>
+{/if}
 
 <style>
+  .skill-tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 40px;
+  }
+  .skill-tables > table {
+    flex: 1 1 280px;
+    min-width: 0;
+    align-self: flex-start;
+  }
+  .skill-tables th:first-child {
+    width: 50%;
+  }
+  .skill-tables th:last-child {
+    width: 35%;
+  }
+  .skill-tables a.cell-art {
+    min-height: 32px;
+    text-decoration: none;
+  }
+  .skill-tables a.cell-art:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
   .skill-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));

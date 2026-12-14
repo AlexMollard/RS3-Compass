@@ -14,8 +14,8 @@
   import SkillGrid from "../components/SkillGrid.svelte";
   import GameText from "../components/GameText.svelte";
   import GameArt from "../components/GameArt.svelte";
-  import WorldMap from "../components/WorldMap.svelte";
-  import GameWindow from "../components/GameWindow.svelte";
+  import NextUp from "../components/NextUp.svelte";
+  import GameStat from "../components/GameStat.svelte";
   import PageHeading from "../components/PageHeading.svelte";
   import WikiAction from "../components/WikiAction.svelte";
   import PlayerStatistics from "../components/PlayerStatistics.svelte";
@@ -30,9 +30,6 @@
   let next = $derived(nextQuest(profile));
   let done = (quest: QuestRecord) => profile.completedQuests.includes(quest.id);
   let complete = $derived(quests.filter(done).length);
-  let percent = $derived(
-    quests.length ? Math.round((complete / quests.length) * 100) : 0,
-  );
   let nextIndex = $derived(next ? quests.indexOf(next) : -1);
   let route = $derived.by(() => {
     if (!next) return [];
@@ -58,188 +55,138 @@
 </script>
 
 <div class="progression-page page-enter">
-  <PageHeading
-    title="Your route"
-    subtitle={`${complete} of ${quests.length} ${profile.mode === "f2p" ? "free-to-play " : ""}activities complete`}
-  >
-    {#snippet trailing()}<div
-        class="route-progress"
-        role="progressbar"
-        aria-label="Route progress"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-      >
-        <span class="route-progress-track"
-          ><span style:width={percent + "%"}></span></span
-        ><span class="route-progress-value">{percent}%</span>
-      </div>{/snippet}
-  </PageHeading>
-  <div class="home-trim" aria-hidden="true"></div>
+  <div class="home-main">
+    <PageHeading
+      title={next ? "Your route" : "Your route is complete"}
+      subtitle={`${profile.mode === "f2p" ? "F2P" : "Members"} route · ${complete} / ${quests.length}`}
+    />
 
-  <div class="home-workspace">
-    <div class="two">
-      <GameWindow
+    {#if next && readiness}
+      {@const start = next.start}
+      {@const location = LOCATIONS[start.location]}
+      <NextUp
         className="home-next"
-        icon="Quest.png"
-        title={next?.id === profile.activeTask ? "Current quest" : "Next quest"}
-        trailing={next ? "Route step " + (nextIndex + 1) : undefined}
+        title={(next.id === profile.activeTask ? "Current: " : "Next: ") + next.name}
       >
-        {#if next && readiness}
-          {@const start = next.start}
-          {@const location = LOCATIONS[start.location]}
-          <div class="next-quest">
-            <div class="next-quest-visual">
-              <a
-                class="next-quest-art"
-                href={wikiHref(next.wiki)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={next.name + " artwork on RuneScape Wiki"}
-                ><GameArt
-                  file={next.artwork}
-                  size={300}
-                  thumbnail
-                  className="next-quest-image"
-                /></a
-              >
-              <div class="next-quest-map">
-                <WorldMap point={start.map} label={start.npc} />
-              </div>
-            </div>
-            <div class="next-quest-body">
-              <span class="eyebrow"
-                >{next.members ? "Members" : "Free-to-play"} · {kindOf(
-                  next,
-                )}</span
-              >
-              <h3 class="next-quest-title">{next.name}</h3>
-              <p class="next-quest-why"><GameText text={next.why} /></p>
-              <ReadinessTiles {readiness} />
-              <div class="next-quest-start">
-                <GameArt file={start.image} alt="" size={48} thumbnail />
-                <span
-                  ><span class="cap">Speak to</span><br /><a
-                    href={wikiHref(start.npcWiki)}
-                    target="_blank"
-                    rel="noopener noreferrer"><strong>{start.npc}</strong></a
-                  >, {location?.name ?? start.location}</span
-                >
-              </div>
-              <div class="next-quest-actions">
-                <a class="btn btn-primary" href={questPath(next.id)}
-                  >Prepare quest →</a
-                >
-                <WikiAction page={next.wiki} label="Quest Wiki" />
-              </div>
-            </div>
-          </div>
-        {:else}<div class="home-empty">
-            <h3>Regular route complete</h3>
-            <p>Browse quests or choose a skill below.</p>
-          </div>{/if}
-      </GameWindow>
-
-      <GameWindow
-        className="home-route"
-        icon="Quest_start_map_icon.png"
-        title="Route"
-        trailing={profile.mode === "f2p" ? "F2P order" : "Members order"}
-      >
-        {#if route.length}
-          <ol class="route-list">
-            {#each route as quest (quest.id)}
-              {@const state = done(quest)
-                ? "done"
-                : quest.id === next?.id
-                  ? "now"
-                  : "later"}
-              <li class="route-step route-{state}">
-                <span class="route-node" aria-hidden="true"></span>
-                <a href={questPath(quest.id)}>
-                  <GameArt file={quest.icon} size={28} />
-                  <span class="route-name">
-                    <span class="route-title">{quest.name}</span>
-                    <span class="cap"
-                      >{state === "done"
-                        ? "Complete"
-                        : kindOf(quest) +
-                          " · " +
-                          (state === "now" ? "next" : quest.difficulty)}</span
-                    >
-                  </span>
-                </a>
-              </li>
-            {/each}
-          </ol>
-        {:else}<p class="route-empty">Nothing left on this route.</p>{/if}
-        <a class="route-all" href="/quests">See all {quests.length} activities</a>
-      </GameWindow>
-    </div>
-
-    <div class="two">
-      <GameWindow
-        className="home-skills"
-        icon="Skills_icon.png"
-        title="Skills"
-        trailing={`${recorded} of ${SKILLS.length} recorded${recorded ? " · total " + totalLevel : ""}`}
-      >
-        {#if profile.source === "hiscores"}<div class="home-statistics">
-            <PlayerStatistics {profile} />
-          </div>{/if}
-        <div class="home-skill-grid">
-          <SkillGrid
-            compact
-            skills={SKILLS}
-            levels={profile.levels}
-            label="Skill levels"
-          />
-        </div>
-        <p class="cap home-skill-note">
-          Levels shown as ? are not recorded yet. Compass never treats them as
-          zero. <a href="/levels">Update levels</a>
+        {#snippet picture()}<GameArt file={next.icon} size={48} />{/snippet}
+        <p class="meta">
+          {next.members ? "Members" : "Free-to-play"} · {kindOf(next)} · Route step {nextIndex + 1}
         </p>
-      </GameWindow>
+        <p class="next-quest-why"><GameText text={next.why} /></p>
+        <ReadinessTiles {readiness} />
+        <p class="next-quest-start">
+          <GameArt file={start.image} alt="" size={32} thumbnail />
+          <span
+            >Speak to <a
+              href={wikiHref(start.npcWiki)}
+              target="_blank"
+              rel="noopener noreferrer"><strong>{start.npc}</strong></a
+            >, {location?.name ?? start.location}</span
+          >
+        </p>
+        {#snippet actions()}
+          <a class="btn btn-primary" href={questPath(next.id)}>Prepare quest</a>
+          <a class="btn btn-secondary" href="/skills">Skills</a>
+          <WikiAction page={next.wiki} label="Quest Wiki" />
+        {/snippet}
+      </NextUp>
+    {:else}
+      <NextUp
+        className="home-next"
+        title="Next: pick a goal"
+        detail="Browse quests or choose a skill to train."
+      >
+        {#snippet actions()}
+          <a class="btn btn-primary" href="/quests">Pick a goal</a>
+          <a class="btn btn-secondary" href="/skills">Skills</a>
+        {/snippet}
+      </NextUp>
+    {/if}
 
-      <div class="home-side">
-        <GameWindow className="home-unlocks" title="Close to unlocking">
-          {#if unlocking.length}
-            <ul class="unlock-list">
-              {#each unlocking as row (row.quest.id + row.skill)}
-                {@const icon = skillIcon(row.skill)}
-                <li>
-                  {#if icon}<GameArt file={icon} size={28} />{/if}
-                  <span class="unlock-text">
-                    <a href={questPath(row.quest.id)}>{row.quest.name}</a>
-                    <a class="cap" href={skillPath(row.skill)}
-                      >{row.skill} {row.have} / {row.need}</a
-                    >
-                  </span>
-                </li>
-              {/each}
-            </ul>
-          {:else}<p class="unlock-empty">Nothing within 5 levels yet.</p>{/if}
-        </GameWindow>
-        <GameWindow className="home-activity" title="Recent activity">
-          <div class="home-activity-body">
-            {#if profile.source !== "hiscores"}
-              <p>
-                {profile.name} has no linked public player, so there is no
-                Adventurer's Log to show.
-              </p>
-              <a class="btn btn-secondary" href="/players">Add your own player</a>
-            {:else}
-              <RecentActivity
-                playerName={profile.name}
-                events={profile.eventLog?.events}
-                fetchedAt={profile.eventLog?.fetchedAt}
-                status={profile.eventImportStatus}
-                active
-              />
-            {/if}
-          </div>
-        </GameWindow>
-      </div>
-    </div>
+    <section class="home-skills" aria-label="Skills">
+      {#if profile.source === "hiscores"}
+        <PlayerStatistics {profile} row />
+      {:else if recorded}
+        <div class="stat-row"><GameStat label="Total level" value={totalLevel.toLocaleString()} /></div>
+      {/if}
+      <SkillGrid table skills={SKILLS} levels={profile.levels} label="Skill levels" />
+      <p class="meta">
+        ? means not recorded yet; Compass never counts it as zero.
+        <a href="/levels">Update levels</a>
+      </p>
+    </section>
   </div>
+
+  <aside class="home-side">
+    <section class="flat-section home-unlocks">
+      <h2>Close to unlocking</h2>
+      {#if unlocking.length}
+        <ul class="plain-list">
+          {#each unlocking as row (row.quest.id + row.skill)}
+            {@const icon = skillIcon(row.skill)}
+            <li>
+              {#if icon}<GameArt file={icon} size={20} />{/if}
+              <span class="side-text">
+                <a href={questPath(row.quest.id)}>{row.quest.name}</a>
+                <a class="meta" href={skillPath(row.skill)}
+                  >{row.skill} {row.have} / {row.need}</a
+                >
+              </span>
+            </li>
+          {/each}
+        </ul>
+      {:else}<p class="side-empty">Nothing within 5 levels</p>{/if}
+    </section>
+
+    <section class="flat-section home-route">
+      <h2>Route</h2>
+      {#if route.length}
+        <ol class="plain-list">
+          {#each route as quest (quest.id)}
+            {@const state = done(quest)
+              ? "done"
+              : quest.id === next?.id
+                ? "now"
+                : "later"}
+            <li class="route-{state}">
+              <GameArt file={quest.icon} size={20} />
+              <span class="side-text">
+                <a href={questPath(quest.id)}>{quest.name}</a>
+                <span class="meta"
+                  >{state === "done"
+                    ? "Complete"
+                    : kindOf(quest) +
+                      " · " +
+                      (state === "now" ? "next" : quest.difficulty)}</span
+                >
+              </span>
+            </li>
+          {/each}
+        </ol>
+      {:else}<p class="side-empty">
+          All {quests.length}
+          {profile.mode === "f2p" ? "F2P " : ""}activities done
+        </p>{/if}
+      <a href="/quests">See all {quests.length} activities</a>
+    </section>
+
+    <section class="flat-section home-activity">
+      <h2>Recent activity</h2>
+      {#if profile.source !== "hiscores"}
+        <p class="side-empty">
+          {profile.name} has no linked public player, so there is no
+          Adventurer's Log to show.
+        </p>
+        <a class="btn btn-secondary home-add" href="/players">Add your own player</a>
+      {:else}
+        <RecentActivity
+          playerName={profile.name}
+          events={profile.eventLog?.events}
+          fetchedAt={profile.eventLog?.fetchedAt}
+          status={profile.eventImportStatus}
+          active
+        />
+      {/if}
+    </section>
+  </aside>
 </div>
