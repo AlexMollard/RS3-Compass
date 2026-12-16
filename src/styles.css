@@ -85,6 +85,11 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-title: "Cinzel", Georgia, serif;
   --control-size: 40px;
+  /* Motion: short, ease-out, transform and opacity only where possible. */
+  --dur-fast: 120ms;
+  --dur: 160ms;
+  --dur-slow: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* The one data palette: categories, players, difficulty and status all draw
      from these five. Gold (--acc) is never a data colour; it means you, leads or selected. */
   --hue-red: #e88a80;
@@ -265,10 +270,17 @@ input,
 select,
 textarea {
   transition:
-    background-color 0.16s,
-    color 0.16s,
-    border-color 0.16s,
-    box-shadow 0.16s;
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+/* Press feedback: a quick squeeze, no layout change. */
+.btn:active:not(:disabled),
+.icon-button:active:not(:disabled),
+.page-tabs > button:active {
+  transform: scale(0.97);
 }
 ::selection {
   background: var(--acc-deep);
@@ -836,7 +848,7 @@ textarea {
   display: block;
   height: 100%;
   background: var(--acc);
-  transition: width 0.25s;
+  transition: width var(--dur-slow) var(--ease-out);
 }
 
 .workspace-footer {
@@ -1434,7 +1446,7 @@ textarea {
   display: block;
   height: 100%;
   background: var(--good);
-  transition: width 0.2s;
+  transition: width var(--dur-slow) var(--ease-out);
 }
 .pack-row {
   display: flex;
@@ -1756,7 +1768,7 @@ textarea {
   border: 0;
 }
 .page-enter {
-  animation: appear 0.25s ease-out;
+  animation: appear var(--dur-slow) var(--ease-out);
 }
 @keyframes appear {
   from {
@@ -1767,6 +1779,32 @@ textarea {
     opacity: 1;
     transform: translateY(0);
   }
+}
+/* Popovers and dialogs: fade and lift in on open (they are removed instantly on close). */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+.player-menu:popover-open {
+  animation: pop-in var(--dur) var(--ease-out);
+}
+.app-dialog[open] {
+  animation: pop-in var(--dur-slow) var(--ease-out);
+}
+.app-dialog[open]::backdrop {
+  animation: fade-in var(--dur-slow) var(--ease-out);
 }
 @media (min-width: 1550px) {
   .main-content {
@@ -2432,8 +2470,8 @@ textarea {
   border-radius: 2px;
   margin: 8px 0;
   transition:
-    border-color 120ms,
-    background-color 120ms;
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 .navigation-card:hover,
 .navigation-card.selected {
@@ -2854,6 +2892,9 @@ textarea::placeholder {
     border-width: 1px 0 0;
     border-radius: 4px 4px 0 0;
     overflow-y: auto;
+  }
+  .app-dialog.section-sheet[open] {
+    animation: sheet-up var(--dur-slow) var(--ease-out);
   }
   .section-sheet .dialog-heading {
     margin-bottom: 12px;

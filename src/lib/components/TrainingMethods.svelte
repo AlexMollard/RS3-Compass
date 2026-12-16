@@ -164,6 +164,11 @@
   .methods :is(th, td):last-child {
     padding-right: 12px;
   }
+  .methods td {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
   .methods tbody tr:has(input):hover td {
     background: color-mix(in srgb, var(--raised) 50%, transparent);
   }

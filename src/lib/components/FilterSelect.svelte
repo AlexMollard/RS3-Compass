@@ -155,7 +155,7 @@
   }
   .filter-select :global(svg) {
     color: var(--muted);
-    transition: transform 120ms ease;
+    transition: transform var(--dur-fast) var(--ease-out);
   }
   .open :global(svg) {
     transform: rotate(180deg);
@@ -175,6 +175,7 @@
   }
   .filter-list:popover-open {
     display: grid;
+    animation: pop-in var(--dur-fast) var(--ease-out);
   }
   [role="option"] {
     display: flex;
