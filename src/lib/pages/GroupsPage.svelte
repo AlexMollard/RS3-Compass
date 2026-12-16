@@ -27,6 +27,7 @@
   import SourceBanner from "../components/SourceBanner.svelte";
   import StatusChip from "../components/StatusChip.svelte";
   import Button from "../components/Button.svelte";
+  import GroupTogether from "../components/GroupTogether.svelte";
 
   const controller = getCompass();
   const saved = controller.state;
@@ -43,6 +44,7 @@
   let failures = $state<Record<number, string>>({});
   let removing = $state<number | null>(null);
   let mounted = $state(false);
+  let view = $state("skills");
   let request: AbortController | undefined;
   const attempted = new Map<number, number>();
   let groups = $derived($saved.groups ?? []);
@@ -439,7 +441,21 @@
         </article>
       {/each}
     </div>
-    <div class="two">
+    <ChoiceStrip
+      label="Group view"
+      legend="hidden"
+      variant="joined"
+      name="group-view"
+      value={view}
+      choices={[
+        { value: "skills", label: "Skills" },
+        { value: "together", label: "Together" },
+      ]}
+      onChange={(value) => (view = value)}
+    />
+    {#if view === "together"}<GroupTogether
+        members={members.map((m) => ({ name: m.member.name, profile: m.profile }))}
+      />{:else}<div class="two">
       <SkillComparison
         players={members}
         id="group"
@@ -453,7 +469,7 @@
           >
         </GameWindow>
       </aside>
-    </div>
+    </div>{/if}
     <div class="remove-group">
       {#if removing === group.id}<p role="alert">
           Remove this cached group? Individual players and their local plans
