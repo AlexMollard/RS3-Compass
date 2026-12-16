@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { getCompass } from "../compassContext";
+  import { activeProfile, getCompass } from "../compassContext";
+  import RecapScreen from "./RecapScreen.svelte";
   import { shortXp } from "../activityDigest";
   import { relativeTime } from "../relativeTime";
   import { playerKey } from "../playerName";
@@ -70,7 +71,7 @@
   let changed = $derived(rows.filter((r) => r.changed));
   let quiet = $derived(rows.filter((r) => !r.changed && !r.first));
   let firsts = $derived(rows.filter((r) => r.first));
-  let since = $derived(store && relativeTime(store.visitStart));
+  let since = $derived(store?.since ? relativeTime(store.since) : undefined);
   const cut = (list: string[], n = 3) =>
     list.length > n ? [...list.slice(0, n), `+${list.length - n}`] : list;
 
@@ -90,8 +91,14 @@
     aria-label="Since you last looked"
     onclick={(e) => e.target === dialog && dialog?.close()}
   >
-    {@render body()}
-    <button class="btn btn-primary" onclick={() => dialog?.close()}>Continue</button>
+    <RecapScreen
+      rows={changed.map((r) => ({ ...r, colour: rows.indexOf(r) }))}
+      quiet={quiet.map((r) => r.name)}
+      firsts={firsts.map((r) => r.name)}
+      since={store?.since}
+      activeName={activeProfile($saved).name}
+      onclose={() => dialog?.close()}
+    />
   </dialog>
 {:else if store && rows.length}
   <section class="recap flat-section" aria-label="Since you last looked">
@@ -130,7 +137,7 @@
         First look recorded for {firsts.map((r) => r.name).join(", ")}
       </p>
     {/if}
-    {#if changed.length || quiet.length}<p class="meta">Visit began {since}</p>{/if}
+    {#if since && (changed.length || quiet.length)}<p class="meta">Last looked {since}</p>{/if}
   {/if}
 {/snippet}
 
@@ -139,12 +146,11 @@
     margin-bottom: 14px;
   }
   .recap-screen {
-    width: min(34rem, calc(100vw - 24px));
+    width: min(42rem, calc(100vw - 24px));
+    max-height: calc(100dvh - 48px);
     margin: auto; /* the global reset zeroes dialog margins */
-    padding: 16px;
-  }
-  .recap-screen .btn {
-    margin-top: 10px;
+    padding: 20px;
+    overflow-y: auto;
   }
   h2 {
     font-size: 1rem;

@@ -25,6 +25,8 @@ export interface Snapshot {
 /** `base` is the snapshot a visit compares against: the latest one from before this visit. */
 export interface RecapStore {
   visitStart: number;
+  /** When the previous visit last saw fresh data; what "since" means. Missing on a first visit. */
+  since?: number;
   seenAt: number;
   players: Record<string, { base?: Snapshot; latest: Snapshot }>;
 }
@@ -60,7 +62,7 @@ export function startVisit(store: RecapStore | undefined, now: number): RecapSto
   const players: RecapStore["players"] = {};
   for (const [key, p] of Object.entries(store?.players ?? {}))
     players[key] = { base: p.latest, latest: p.latest };
-  return { visitStart: now, seenAt: now, players };
+  return { visitStart: now, since: store?.seenAt, seenAt: now, players };
 }
 
 /** Records fresh data without touching `base`. */
@@ -85,16 +87,26 @@ export interface LevelGain {
   to: number;
 }
 
+export interface SkillRecap {
+  skill: string;
+  xp: number;
+  /** Levels at the base and now; equal when no level was gained. */
+  from: number;
+  to: number;
+}
+
 export interface PlayerRecap {
   name: string;
   /** No earlier visit to compare with. */
   first: boolean;
   levels: LevelGain[];
+  /** Skills that gained XP or levels, biggest XP first. */
+  skills: SkillRecap[];
   xp: number;
   /** Completed quest ids new since the visit. */
   quests: string[];
   drops: string[];
-  kills: { name: string; count: number }[];
+  kills: { name: string; count: number; bossId?: string; image?: string }[];
   changed: boolean;
 }
 
@@ -104,7 +116,9 @@ export function diffPlayer(
   profile: RecapProfile,
 ): PlayerRecap {
   const now = takeSnapshot(profile);
-  const empty = { name, first: !base, levels: [], xp: 0, quests: [], drops: [], kills: [], changed: false };
+  const empty: PlayerRecap = {
+    name, first: !base, levels: [], skills: [], xp: 0, quests: [], drops: [], kills: [], changed: false,
+  };
   if (!base || !now) return empty;
   const levels: LevelGain[] = [];
   for (const [skill, to] of Object.entries(now.levels)) {
@@ -118,12 +132,16 @@ export function diffPlayer(
   const had = new Set(base.quests);
   const quests = now.quests.filter((id) => !had.has(id));
   const drops: string[] = [];
-  const kills = new Map<string, number>();
+  const kills = new Map<string, PlayerRecap["kills"][number]>();
   for (const event of profile.eventLog?.events ?? []) {
     if (eventTime(event) <= base.lastEvent) continue;
     const kill = parseKill(event);
     if (kill) {
-      kills.set(kill.name, (kills.get(kill.name) ?? 0) + kill.count);
+      const tally = kills.get(kill.name) ?? {
+        name: kill.name, count: 0, bossId: kill.boss?.id, image: kill.boss?.image,
+      };
+      tally.count += kill.count;
+      kills.set(kill.name, tally);
       continue;
     }
     if (activityCategory(event.type) === "Item drop") {
@@ -131,11 +149,19 @@ export function diffPlayer(
       if (subject) drops.push(subject.name);
     }
   }
-  const killList = [...kills].map(([n, count]) => ({ name: n, count }));
+  const killList = [...kills.values()].sort((a, b) => b.count - a.count);
+  const skills: SkillRecap[] = [];
+  for (const [skill, to] of Object.entries(now.levels)) {
+    const gained = Math.max(0, (now.xp[skill] ?? 0) - (base.xp[skill] ?? now.xp[skill] ?? 0));
+    const from = base.levels[skill] ?? to;
+    if (gained || to > from) skills.push({ skill, xp: gained, from, to: Math.max(to, from) });
+  }
+  skills.sort((a, b) => b.xp - a.xp || b.to - b.from - (a.to - a.from));
   return {
     name,
     first: false,
     levels: levels.sort((a, b) => b.to - b.from - (a.to - a.from) || b.to - a.to),
+    skills,
     xp,
     quests,
     drops,

@@ -47,6 +47,7 @@ test("diff reports levels, xp, quests, drops and kills since the base", () => {
   const r = diffPlayer("Zezima", base, next);
   assert.deepEqual(r.levels, [{ skill: "Attack", from: 50, to: 52 }]);
   assert.equal(r.xp, 500);
+  assert.deepEqual(r.skills, [{ skill: "Attack", xp: 500, from: 50, to: 52 }]);
   assert.deepEqual(r.quests, ["b"]);
   assert.deepEqual(r.drops, ["Third age wand"]);
   assert.equal(r.kills[0].count, 3);
@@ -70,6 +71,7 @@ test("a visit keeps its base until the gap passes, then advances to the latest",
   // Next visit: base becomes what was seen last.
   store = startVisit(store, VISIT_GAP + 10);
   assert.equal(store.players.zezima.base, a);
+  assert.equal(store.since, 1);
   store = observe(store, "Zezima", b, VISIT_GAP + 11);
   // Reload within the visit keeps the same base, so the recap survives.
   store = startVisit(store, VISIT_GAP + 20);
