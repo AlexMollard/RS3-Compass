@@ -82,6 +82,8 @@
       rows: shown.filter((r) => r.skill.category === name),
     })).filter((g) => g.rows.length),
   );
+  // Phones have no room for the preview panel, so a tap opens the skill itself.
+  const phone = () => matchMedia("(max-width: 760px)").matches;
   let selected = $derived(
     rows.find((r) => r.skill.name === picked) ??
       shown.find((r) => !r.capped && r.method) ??
@@ -130,7 +132,8 @@
             <!-- The skill link in the row is the keyboard path; the row click is a mouse shortcut. -->
             <tr
               class:on={r === selected}
-              onclick={() => (picked = r.skill.name)}
+              onclick={() =>
+                phone() ? void goto(skillPath(r.skill.name)) : (picked = r.skill.name)}
               ondblclick={() => void goto(skillPath(r.skill.name))}
             >
               <th scope="row">
@@ -139,7 +142,7 @@
                   href={skillPath(r.skill.name)}
                   onclick={(e) => {
                     // A plain click previews the plan here; the link still opens the skill page.
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && r !== selected) {
+                    if (!phone() && !e.metaKey && !e.ctrlKey && !e.shiftKey && r !== selected) {
                       e.preventDefault();
                       picked = r.skill.name;
                     }
@@ -346,6 +349,9 @@
     }
   }
   @media (max-width: 760px) {
+    .plan {
+      display: none;
+    }
     .skills th:nth-child(4),
     .skills td.next {
       display: none;

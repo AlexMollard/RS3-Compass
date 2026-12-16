@@ -7,6 +7,7 @@
     ArrowDownToLine,
     ArrowUpRight,
     ChevronDown,
+    ChevronUp,
     Users,
     Compass,
     ExternalLink,
@@ -28,6 +29,7 @@
   import { publicProfileId } from "./playerName";
   import { readRememberedPlayer } from "./rememberedPlayer";
   import {
+    NAV_GROUPS,
     SECTION_LINKS,
     PHONE_TABS,
     questPath,
@@ -120,6 +122,38 @@
       ? SECTION_LINKS[section.id]
       : undefined,
   );
+  // Tapping the phone tab you are already in opens every page of that section.
+  type SheetLink = { label: string; href: string; image?: string };
+  let sectionSheet: HTMLDialogElement;
+  let sheetTab = $state<(typeof PHONE_TABS)[number]>();
+  const PEOPLE_PAGES: RouteId[] = ["compare", "activity", "groups", "players"];
+  function sheetLinks(id: RouteId): SheetLink[] {
+    if (id === "skills")
+      return [
+        { label: "Overview", href: "/skills", image: "Skills_icon.png" },
+        // Same order as the Skills page list: by category, then as listed.
+        ...["Combat", "Gathering", "Artisan", "Support", "Elite"].flatMap((group) =>
+          SKILLS.filter((s) => s.category === group).map((s) => ({
+            label: s.name,
+            href: skillPath(s.name),
+            image: s.icon,
+          })),
+        ),
+      ];
+    if (id === "bossing")
+      return [
+        { label: "Ladder", href: "/bossing" },
+        { label: "All bosses", href: "/bossing?view=all" },
+        { label: "Collection log", href: "/bossing?view=log" },
+      ];
+    if (id === "players")
+      return PEOPLE_PAGES.map(
+        (page) => NAV_GROUPS.flatMap((g) => g.items).find((item) => item.id === page)!,
+      );
+    return SECTION_LINKS[id] ?? [];
+  }
+  let inSection = (tab: (typeof PHONE_TABS)[number]) =>
+    !page.error && !showFirstVisit && tab.matches.includes(route);
   function closePlayerMenu() {
     document.getElementById("player-menu")?.hidePopover();
     compact.set(false);
@@ -474,18 +508,61 @@
     </main>
     <nav class="phone-tabs" aria-label="Sections">
       {#each PHONE_TABS as tab}
+        {@const here = inSection(tab)}
         <a
           href={tab.href}
-          aria-current={!page.error &&
-          !showFirstVisit &&
-          tab.matches.includes(route)
-            ? "page"
-            : undefined}
-          onclick={() => compact.set(false)}
-          ><GameArt file={tab.image} size={22} />{tab.label}</a
+          aria-current={here ? "page" : undefined}
+          aria-haspopup={here && tab.id !== "home" ? "dialog" : undefined}
+          onclick={(event) => {
+            compact.set(false);
+            if (here && tab.id !== "home") {
+              event.preventDefault();
+              sheetTab = tab;
+              sectionSheet.showModal();
+            }
+          }}
+          ><GameArt file={tab.image} size={22} /><span class="tab-label"
+            >{tab.label}{#if here && tab.id !== "home"}<ChevronUp
+                size={12}
+                aria-hidden="true"
+              />{/if}</span
+          ></a
         >
       {/each}
     </nav>
+    <dialog
+      class="app-dialog section-sheet"
+      bind:this={sectionSheet}
+      aria-labelledby="section-sheet-title"
+      onclick={(event) => {
+        if (event.target === sectionSheet) sectionSheet.close();
+      }}
+    >
+      {#if sheetTab}
+        {@const links = sheetLinks(sheetTab.id)}
+        <div class="dialog-heading">
+          <h2 id="section-sheet-title">{sheetTab.label}</h2>
+          <IconButton
+            framed={false}
+            label="Close"
+            onclick={() => sectionSheet.close()}><X size={20} /></IconButton
+          >
+        </div>
+        <nav class="sheet-links" class:grid={sheetTab.id === "skills"}>
+          {#each links as link (link.href)}
+            <a
+              href={link.href}
+              aria-current={page.url.pathname + page.url.search === link.href ||
+              (page.url.pathname === link.href && !page.url.searchParams.has("view"))
+                ? "page"
+                : undefined}
+              onclick={() => sectionSheet.close()}
+              >{#if link.image}<GameArt file={link.image} size={20} />{/if}{link.label}</a
+            >
+          {/each}
+        </nav>
+      {/if}
+    </dialog>
   </div>
   {#if $notice}<div class="toast" role="status">
       <Info size={17} />{$notice}

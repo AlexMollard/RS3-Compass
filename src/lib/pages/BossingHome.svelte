@@ -1,5 +1,7 @@
 <script lang="ts">
   import { untrack } from "svelte";
+  import { page } from "$app/state";
+  import { goto } from "$app/navigation";
   import { Package } from "@lucide/svelte";
   import { BOSS_GUIDES } from "../../bossGuides";
   import { BOSSES, bossById, bossUniques, itemImage } from "../../bosses";
@@ -42,7 +44,16 @@
   let status = $derived(new Map(visible.map((b) => [b.id, bossStatus(profile, b)])));
   let progress = $derived(new Map(visible.map((b) => [b.id, bossLogProgress(profile, b, bossUniques)])));
 
-  let view = $state("ladder");
+  /** The open view lives in ?view= so a link can open straight to it. */
+  let view = $derived(
+    ["all", "log"].find((v) => v === page.url.searchParams.get("view")) ?? "ladder",
+  );
+  function selectView(next: string) {
+    const url = new URL(page.url.href);
+    if (next === "ladder") url.searchParams.delete("view");
+    else url.searchParams.set("view", next);
+    void goto(url, { replace: true, reset: false });
+  }
   let readyOnly = $state(false);
   let soloOnly = $state(false);
   let f2pOnly = $state(false);
@@ -191,7 +202,7 @@
           { value: "log", label: "Collection log" },
         ]}
         onChange={(v) => {
-          view = v;
+          selectView(v);
           kept = [];
         }}
       />
