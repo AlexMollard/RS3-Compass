@@ -41,16 +41,16 @@
   const ledBy = (player: ComparedPlayer) =>
     player.profile ? leads.sole[profiles.indexOf(player.profile)]?.length : undefined;
   let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
-  /** Which skill list is open: a player's row index, or the tied skills. */
-  let open = $state<number | "tied">();
-  const toggle = (which: number | "tied") => (open = open === which ? undefined : which);
+  /** Which player's lead list is open, by row index. */
+  let open = $state<number>();
+  const toggle = (which: number) => (open = open === which ? undefined : which);
   const ledSkills = (player: ComparedPlayer) =>
     player.profile ? (leads.sole[profiles.indexOf(player.profile)] ?? []) : [];
   /** With a list open, the bar segments to keep lit in each row; the rest dim. */
   let highlighted = $derived.by(() => {
     if (open === undefined) return undefined;
-    const lit = new Set(open === "tied" ? leads.tied : ledSkills(players[open]));
-    return (row: number) => (open === "tied" || open === row ? lit : new Set<string>());
+    const lit = new Set(ledSkills(players[open]));
+    return (row: number) => (open === row ? lit : new Set<string>());
   });
   let active = $state<{ row: number; skill: string; xp: number; share: number }>();
 
@@ -70,15 +70,13 @@
   }
 </script>
 
-{#snippet skillList(id: string, skills: string[], player: ComparedPlayer | undefined)}
-  <ul {id} class="skill-list" aria-label={player ? `Skills ${player.member.name} leads` : "Tied skills"}>
+{#snippet skillList(id: string, skills: string[], player: ComparedPlayer)}
+  <ul {id} class="skill-list" aria-label={`Skills ${player.member.name} leads`}>
     {#each skills as skill (skill)}
       <li>
-        {#if player}<button type="button" class="skill-chip" onclick={() => openTraining(player, skill)}
-            ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</button
-          >{:else}<a class="skill-chip" href={skillPath(skill)}
-            ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</a
-          >{/if}
+        <button type="button" class="skill-chip" onclick={() => openTraining(player, skill)}
+          ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</button
+        >
       </li>
     {/each}
   </ul>
@@ -92,18 +90,7 @@
           <li><span class="swatch" style:background={c.colour}></span>{c.name}</li>
         {/each}
       </ul>
-      {#if ranked >= 2}<span class="tied"
-          ><button
-            type="button"
-            class="count-button"
-            aria-expanded={open === "tied"}
-            aria-controls="lead-list-tied"
-            disabled={!leads.tied.length}
-            onclick={() => toggle("tied")}><strong>{leads.tied.length}</strong> tied</button
-          ></span
-        >{/if}
     </div>
-    {#if open === "tied"}{@render skillList("lead-list-tied", leads.tied, undefined)}{/if}
     {#each rows as { player, xp }, row (player.member.name)}
       {@const led = ledBy(player)}
       <div class="row">
