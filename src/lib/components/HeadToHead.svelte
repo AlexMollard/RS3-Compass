@@ -389,6 +389,10 @@
   .champ + .champ {
     border-left: 1px solid var(--line);
   }
+  /* Each card is edged in its player's colour, which the pinned strip repeats. */
+  .champ {
+    box-shadow: inset 0 2px 0 var(--player);
+  }
   .kicker {
     color: var(--muted);
     font-size: var(--font-caption);
@@ -515,14 +519,12 @@
     border-radius: 2px;
     overflow: hidden;
   }
+  /* Meters carry the player's colour; the gold number marks the best. */
   .meter span {
     display: block;
     height: 100%;
-    background: var(--faint);
+    background: var(--player, var(--faint));
     border-radius: 2px;
-  }
-  .cell.best .meter span {
-    background: var(--acc);
   }
   .group-head {
     padding: 14px 0 4px;
