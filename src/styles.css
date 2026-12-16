@@ -116,7 +116,8 @@
   --title-line: var(--line);
   --heading: var(--text);
   color-scheme: dark;
-  scroll-padding-top: calc(var(--topbar-height, 79px) + 12px);
+  --sticky-top: var(--topbar-height, 79px);
+  scroll-padding-top: calc(var(--sticky-top) + 12px);
 }
 * {
   box-sizing: border-box;
@@ -280,6 +281,24 @@ textarea {
   min-width: 0;
   /* Full-bleed bars (the quest action bar) stop here; clip keeps sticky working. */
   overflow-x: clip;
+}
+/* Desktop: the content scrolls under the top bar, so the scrollbar starts below it.
+   Phones keep page scrolling so the browser bar can hide and pull-to-refresh works. */
+@media (min-width: 761px) {
+  :root {
+    --sticky-top: 0px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+  .content-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    scroll-padding-top: 12px;
+  }
 }
 .topbar {
   position: sticky;
@@ -2716,7 +2735,7 @@ textarea::placeholder {
   align-items: center;
   flex-wrap: wrap;
   position: sticky;
-  top: calc(var(--topbar-height, 79px) + 12px);
+  top: calc(var(--sticky-top, 79px) + 12px);
   z-index: 10;
   background: var(--panel-raised);
 }

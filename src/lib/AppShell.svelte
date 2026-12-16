@@ -2,7 +2,7 @@
   import { onMount, untrack } from "svelte";
   import type { Snippet } from "svelte";
   import { navigating, page } from "$app/state";
-  import { goto } from "$app/navigation";
+  import { afterNavigate, beforeNavigate, goto } from "$app/navigation";
   import {
     ArrowDownToLine,
     ArrowUpRight,
@@ -105,7 +105,19 @@
     lookupDialog: HTMLDialogElement;
   let request: AbortController | undefined;
   let rememberedStarted = false;
-  let main: HTMLElement, topbar: HTMLElement;
+  let main: HTMLElement, topbar: HTMLElement, scroller: HTMLElement;
+  // On desktop the content scrolls under the top bar, so SvelteKit's window
+  // scroll handling can't reach it: start new pages at the top and give the
+  // back button its old position.
+  const scrollSpots = new Map<string, number>();
+  beforeNavigate(({ from }) => {
+    if (scroller && from) scrollSpots.set(from.url.href, scroller.scrollTop);
+  });
+  afterNavigate(({ from, to, type }) => {
+    if (!scroller) return;
+    if (type === "popstate") scroller.scrollTop = (to && scrollSpots.get(to.url.href)) ?? 0;
+    else if (!to?.url.hash && from?.url.pathname !== to?.url.pathname) scroller.scrollTop = 0;
+  });
   let playerButton = $state<HTMLButtonElement>();
   // Popovers sit in the top layer, so place the menu under its button by hand.
   function placePlayerMenu(event: ToggleEvent) {
@@ -469,6 +481,7 @@
         </nav>{/if}
       <div class="route-progress" class:active={!!navigating.to}></div>
     </header>
+    <div class="content-scroll" bind:this={scroller}>
     <main id="main-content" class="main-content" bind:this={main} tabindex="-1">
       {#if $storageError}<div class="notice storage-alert" role="alert">
           <div>
@@ -506,6 +519,7 @@
         >
       </footer>
     </main>
+    </div>
     <nav class="phone-tabs" aria-label="Sections">
       {#each PHONE_TABS as tab}
         {@const here = inSection(tab)}

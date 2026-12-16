@@ -291,7 +291,7 @@
   }
   .plan {
     position: sticky;
-    top: calc(var(--topbar-height, 64px) + 20px);
+    top: calc(var(--sticky-top, 64px) + 20px);
     display: flex;
     flex-direction: column;
     gap: 18px;
