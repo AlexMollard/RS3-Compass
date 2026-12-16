@@ -7,10 +7,11 @@
   import ActivityFeed from "../components/ActivityFeed.svelte";
   import ActivityDigest from "../components/ActivityDigest.svelte";
   import ActivityCalendar from "../components/ActivityCalendar.svelte";
-  import { defaultPeriod } from "../activityDigest";
+  import { PERIODS, defaultPeriod } from "../activityDigest";
   import PageHeading from "../components/PageHeading.svelte";
-  import ChoiceStrip from "../components/ChoiceStrip.svelte";
+  import FilterSelect from "../components/FilterSelect.svelte";
   import Button from "../components/Button.svelte";
+  import Tabs from "../components/Tabs.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import StatusChip from "../components/StatusChip.svelte";
@@ -87,9 +88,6 @@
   let eventCounts = $derived(
     new Map(sources.map((s) => [s.playerId, mergeActivity([s]).length])),
   );
-  let totalEvents = $derived(
-    [...eventCounts.values()].reduce((sum, n) => sum + n, 0),
-  );
   // Players with nothing loaded are explained under Needs attention, not offered as a filter.
   let playerChoices = $derived(profiles.filter((p) => eventCounts.get(p.id)));
   const plural = (n: number, word: string) =>
@@ -101,6 +99,24 @@
         state !== "refreshing" && state !== "queued" && chipFor(p).tone !== "ok"
       );
     }),
+  );
+  type Tab = "summary" | "calendar" | "log" | "attention";
+  let tab = $state<Tab>("summary");
+  let tabs = $derived([
+    { value: "summary", label: "Summary" },
+    { value: "calendar", label: "Calendar" },
+    { value: "log", label: `Log · ${rows.length}` },
+    ...(attention.length
+      ? [{ value: "attention", label: `Needs attention · ${attention.length}` }]
+      : []),
+  ]);
+  // Falls back when the attention tab empties or there is nothing to summarise yet.
+  let shownTab = $derived<Tab>(
+    tabs.some((t) => t.value === tab) && (rows.length || tab !== "summary")
+      ? tab
+      : rows.length
+        ? "summary"
+        : "log",
   );
   /** Mirrors chipFor's order so the chip and the sentence agree. */
   function attentionCopy(profile: Profile): { message: string; retry: boolean } {
@@ -196,78 +212,80 @@
     subtitle={profiles.length === 1 && profiles[0].eventLog
       ? `${profiles[0].name} · updated ${relativeTime(profiles[0].eventLog.fetchedAt, now)}`
       : plural(profiles.length, "player")}
+    tabs={profiles.length ? tabBar : undefined}
   >
-    {#snippet trailing()}<Button
-        onclick={() => refresh(false)}
-        disabled={!sourceIds.length || !!refreshing || !!queued}
-        >{refreshing || queued ? "Refreshing…" : "Refresh activity"}</Button
-      >{/snippet}
+    <!-- Every filter sits beside Refresh as a dropdown; the underlined tabs below only switch views. -->
+    {#snippet trailing()}<div class="toolbar">
+        {#if groups.length}<FilterSelect
+            label="Group"
+            value={selectedGroup ? groupFilter : "all"}
+            options={[
+              { value: "all", label: "Everyone saved" },
+              ...groups.map((g) => ({ value: String(g.id), label: g.name })),
+            ]}
+            onChange={(value) => {
+              groupFilter = value;
+              playerFilter = "all";
+            }}
+          />{/if}
+        {#if playerChoices.length > 1}<FilterSelect
+            label="Player"
+            value={selectedPlayer}
+            options={[
+              { value: "all", label: "All players" },
+              ...playerChoices.map((p) => ({ value: p.id, label: p.name })),
+            ]}
+            onChange={(value) => (playerFilter = value)}
+          />{/if}
+        {#if rows.length}<FilterSelect
+            label="Period"
+            marks={false}
+            value={String(days)}
+            options={PERIODS.map((p) => ({
+              value: String(p.days),
+              label: p.days ? `Last ${p.label}` : p.label,
+            }))}
+            onChange={(value) => (period = Number(value))}
+          />{/if}
+        <Button
+          onclick={() => refresh(false)}
+          disabled={!sourceIds.length || !!refreshing || !!queued}
+          >{refreshing || queued ? "Refreshing…" : "Refresh"}</Button
+        >
+      </div>{/snippet}
   </PageHeading>
-  {#if groups.length}<ChoiceStrip
-      label="Group"
-      legend="inline"
-      name="activity-group"
-      value={selectedGroup ? groupFilter : "all"}
-      choices={[
-        { value: "all", label: "All saved players" },
-        ...groups.map((g) => ({ value: String(g.id), label: g.name })),
-      ]}
-      onChange={(value) => {
-        groupFilter = value;
-        playerFilter = "all";
-      }}
-    />{/if}
-  {#if selectedGroup}<p class="source">
-      {profiles.length}/{selectedGroup.members.length} member players loaded.
-      <a href="/groups">Load missing members</a>.
+  {#snippet tabBar()}<Tabs
+      variant="page"
+      label="Activity views"
+      items={tabs}
+      value={shownTab}
+      onChange={(value) => (tab = value as Tab)}
+    />{/snippet}
+  {#if selectedGroup && profiles.length < selectedGroup.members.length}<p class="source">
+      {profiles.length} of {selectedGroup.members.length} members loaded.
+      <a href="/groups">Load the rest</a>.
     </p>{/if}
   {#if !profiles.length}<p>No saved public players in this scope.</p>
     <Button onclick={() => actions.lookup()}>Add a player</Button>
   {:else}
-    <div class="players">
-      {#if playerChoices.length > 1}<ChoiceStrip
-          label="Player"
-          legend="hidden"
-          name="activity-player"
-          value={selectedPlayer}
-          choices={[
-            {
-              value: "all",
-              label: "All players",
-              detail: plural(totalEvents, "event"),
-            },
-            ...playerChoices.map((p) => ({
-              value: p.id,
-              label: p.name,
-              detail: plural(eventCounts.get(p.id) ?? 0, "event"),
-            })),
-          ]}
-          onChange={(value) => (playerFilter = value)}
-        />{/if}
-      {#if attention.length}<a class="attention-link" href="#needs-attention"
-          >{plural(attention.length, "player")}
-          {attention.length === 1 ? "needs" : "need"} attention</a
-        >{/if}
-    </div>
-    {#if rows.length}<ActivityDigest {rows} {now} {days} onDays={(n) => (period = n)} />
-      <ActivityCalendar
+    {#if shownTab === "summary"}<ActivityDigest {rows} {now} {days} />{/if}
+    {#if shownTab === "calendar"}<ActivityCalendar
         {rows}
         players={lanePlayers}
         {now}
         span={Math.max(7, days)}
         onPlayer={lanePlayers.length > 1 ? (id) => (playerFilter = id) : undefined}
       />{/if}
-    <div class="two" class:solo={!attention.length}>
-      <ActivityFeed
+    {#if shownTab === "log"}<ActivityFeed
         {sources}
         active={true}
         showFilters={true}
         framed={true}
         initialLimit={20}
         playerId={selectedPlayer}
-      />
-      <div class="side">
-        {#if attention.length}<div id="needs-attention"><GameWindow title="Needs attention">
+      />{/if}
+    <div class="side">
+        {#if shownTab === "attention" && attention.length}<div id="needs-attention"><GameWindow title="Needs attention">
             <ul class="people">
               {#each attention as profile (profile.id)}
                 {@const chip = chipFor(profile)}
@@ -307,7 +325,6 @@
               </p>
             </details>
           </GameWindow></div>{/if}
-      </div>
     </div>
   {/if}
 </div>
@@ -316,32 +333,21 @@
   .activity-page :global(.utility-heading) {
     margin-bottom: 20px;
   }
-  .players {
+  .toolbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0 16px;
-  }
-  .attention-link {
-    display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    color: var(--muted);
-    text-underline-offset: 3px;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  @media (max-width: 700px) {
+    .toolbar {
+      justify-content: flex-start;
+    }
   }
   .source {
     color: var(--muted);
     font-size: var(--font-caption);
-  }
-  .two {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 24px;
-    align-items: start;
-    margin-top: 20px;
-  }
-  .two.solo {
-    grid-template-columns: minmax(0, 1fr);
   }
   .people {
     list-style: none;
@@ -404,9 +410,7 @@
     margin: 0;
     padding: 0 16px 16px;
   }
-  @media (max-width: 980px) {
-    .two {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .side:empty {
+    display: none;
   }
 </style>

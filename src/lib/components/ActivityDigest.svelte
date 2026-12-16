@@ -14,20 +14,17 @@
   import { activityWikiLookup, type ActivityWikiArticle } from "../activityWiki";
   import { wikiImage } from "../../wiki";
   import { QUESTS, skillByName } from "../../data";
-  import ChoiceStrip from "./ChoiceStrip.svelte";
   import GameArt from "./GameArt.svelte";
 
   let {
     rows,
     now,
     days,
-    onDays,
   }: {
     rows: ActivityRow[];
     now: number;
-    /** The period, shared with the calendar: 0 for today, else days back. */
+    /** The page's period: 0 for today, else days back. */
     days: number;
-    onDays: (days: number) => void;
   } = $props();
   const instance = $props.id();
   const questIds = new Map(QUESTS.map((q) => [q.name.toLocaleLowerCase("en"), q.id]));
@@ -87,8 +84,7 @@
 </script>
 
 <section class="digest" aria-label="Summary">
-  <div class="top">
-    <dl class="stats">
+  <dl class="stats">
       <div><dt>XP gained</dt><dd>{summary.xp ? shortXp(summary.xp) : "–"}</dd></div>
       <div><dt>Boss kills</dt><dd>{summary.kills}</dd></div>
       <div><dt>Drops</dt><dd>{summary.drops.length}</dd></div>
@@ -96,23 +92,13 @@
       {#if summary.quests}<div><dt>Quests</dt><dd>{summary.quests}</dd></div>{/if}
       {#if summary.levels}<div><dt>Levels</dt><dd>{summary.levels}</dd></div>{/if}
       <div><dt>Active days</dt><dd>{summary.activeDays}</dd></div>
-    </dl>
-    <ChoiceStrip
-      label="Period"
-      legend="hidden"
-      variant="joined"
-      name={instance + "-period"}
-      value={String(days)}
-      choices={PERIODS.map((p) => ({ value: String(p.days), label: p.label }))}
-      onChange={(value) => onDays(Number(value))}
-    />
-  </div>
+  </dl>
   {#if !summary.events}
     <p class="meta">Nothing in the {label(days).toLowerCase()} window. Jagex returns each player's latest 20 events.</p>
   {:else if summary.skills.length || summary.levelUps.length || summary.bosses.length || summary.questList.length || summary.drops.length}
     <div class="cols">
       {#if summary.skills.length}<section aria-labelledby={instance + "-xp"}>
-          <header><h2 id={instance + "-xp"}>XP by skill</h2><span class="meta">from milestones</span></header>
+          <header><h2 id={instance + "-xp"}>XP by skill</h2></header>
           <ul>
             {#each cut(summary.skills) as skill (skill.skill)}
               {@const icon = skillByName(skill.skill)?.icon}
@@ -199,21 +185,11 @@
 <style>
   .digest {
     display: grid;
-    gap: 28px;
-    margin-bottom: 28px;
+    gap: 24px;
+    margin-bottom: 20px;
   }
   .digest > :global(button) {
     justify-self: start;
-  }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px 40px;
-  }
-  .top :global(.choice-fieldset) {
-    margin: 0;
   }
   .stats {
     display: flex;

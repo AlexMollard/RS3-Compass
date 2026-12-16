@@ -81,7 +81,8 @@
 
 {#if rows.length}<section class="flat-section calendar" aria-labelledby={instance + "-title"}>
     <header>
-      <h2 id={instance + "-title"}>Calendar</h2>
+      <!-- The page's tab already says Calendar. -->
+      <h2 id={instance + "-title"} class="sr-only">Calendar</h2>
       <span class="meta">{played} of {span} days played</span>
       <ul class="key" aria-label="Key">
         {#each KINDS as [kind, label] (kind)}<li><i class="k-{kind}"></i>{label}</li>{/each}
@@ -172,6 +173,8 @@
 <style>
   .calendar {
     margin-bottom: 28px;
+    padding-top: 0;
+    border-top: 0;
   }
   .calendar > header {
     flex-wrap: wrap;

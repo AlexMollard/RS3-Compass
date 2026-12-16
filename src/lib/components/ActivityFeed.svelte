@@ -167,11 +167,9 @@
     </div>
   {/each}{/if}
   {#if framed}
-    <section class="flat-section" aria-labelledby={instance + "-log"}>
-      <header>
-        <h2 id={instance + "-log"}>Log</h2>
-        <span class="meta">{plural(filtered.length, "event")}</span>
-      </header>
+    <!-- Page mode sits under the page's Log tab, which names it and counts the events. -->
+    <section class="page-log" aria-labelledby={instance + "-log"}>
+      <h2 id={instance + "-log"} class="sr-only">Log</h2>
       {@render body()}
     </section>
   {:else}
@@ -427,8 +425,8 @@
     font: var(--font-caption) var(--font-mono);
     color: var(--muted);
   }
-  .categories {
-    padding-top: 12px;
+  .page-log .categories {
+    padding-top: 0;
   }
   .art.batch {
     font-size: var(--font-caption);
