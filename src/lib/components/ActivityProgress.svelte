@@ -39,15 +39,17 @@
   );
   const tracked = $derived(rows.filter((r) => r.gain).length);
 
-  const W = 72;
-  const H = 20;
+  const W = 160;
+  const H = 36;
+  /** Cumulative XP across the whole window, held flat from the last snapshot to now. */
   function path(line: { t: number; v: number }[]) {
     const t0 = now - days * DAY;
-    const max = Math.max(1, ...line.map((p) => p.v));
-    return line
+    const full = [...line, { t: now, v: line[line.length - 1].v }];
+    const max = Math.max(1, ...full.map((p) => p.v));
+    return full
       .map(
         (p) =>
-          `${(((p.t - t0) / (days * DAY)) * W).toFixed(1)},${(H - 1 - (p.v / max) * (H - 2)).toFixed(1)}`,
+          `${(((p.t - t0) / (days * DAY)) * W).toFixed(1)},${(H - 2 - (p.v / max) * (H - 6)).toFixed(1)}`,
       )
       .join(" ");
   }
@@ -94,8 +96,9 @@
           <span class="name"
             ><i class="sq" style:background={row.colour}></i>{row.name}</span
           >
-          <svg class="spark" viewBox="0 0 {W} {H}" width={W} height={H} aria-hidden="true">
-            {#if row.line.length > 1}<polyline points={path(row.line)} />{/if}
+          <svg class="spark" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">
+            <line class="base" x1="0" y1={H - 1} x2={W} y2={H - 1} />
+            {#if row.line.length > 1}{@const pts = path(row.line)}<polygon class="area" points="0,{H - 1} {pts} {W},{H - 1}" /><polyline points={pts} />{/if}
           </svg>
           <span class="bar"
             >{#if gain?.total}<i class:lead={i === 0} style:width="{(gain.total / top) * 100}%"></i>{/if}</span
@@ -162,7 +165,7 @@
   }
   .row {
     display: grid;
-    grid-template-columns: minmax(90px, 1.2fr) auto minmax(60px, 2fr) 64px;
+    grid-template-columns: minmax(90px, 1fr) minmax(120px, 1.2fr) minmax(60px, 1.6fr) 64px;
     align-items: center;
     gap: 12px;
     width: 100%;
@@ -192,13 +195,25 @@
     height: 8px;
   }
   .spark {
+    width: 100%;
+    height: 36px;
     color: var(--muted);
   }
-  .spark polyline {
+  .spark polyline,
+  .spark .base {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
+    stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+  }
+  .spark .base {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .spark .area {
+    fill: currentColor;
+    opacity: 0.14;
   }
   .bar {
     height: 6px;
@@ -252,7 +267,7 @@
   }
   @media (max-width: 560px) {
     .row {
-      grid-template-columns: 1fr auto 60px;
+      grid-template-columns: minmax(0, 1fr) 96px 60px;
     }
     .bar {
       display: none;
