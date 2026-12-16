@@ -114,9 +114,9 @@
   let tabs = $derived([
     { value: "summary", label: "Summary" },
     { value: "calendar", label: "Calendar" },
+    { value: "progress", label: "Progress" },
     { value: "log", label: `Log · ${rows.length}` },
     ...(attention.length
-    { value: "progress", label: "Progress" },
       ? [{ value: "attention", label: `Needs attention · ${attention.length}` }]
       : []),
   ]);
@@ -291,16 +291,16 @@
         span={Math.max(7, days)}
         onPlayer={lanePlayers.length > 1 ? (id) => (playerFilter = id) : undefined}
       />{/if}
+    {#if shownTab === "progress"}<ActivityProgress
+        players={watched.map((p) => ({ id: p.id, name: p.name }))}
+        {now}
+      />{/if}
     {#if shownTab === "log"}<ActivityFeed
         {sources}
         active={true}
         showFilters={true}
         framed={true}
         initialLimit={20}
-    {#if shownTab === "progress"}<ActivityProgress
-        players={watched.map((p) => ({ id: p.id, name: p.name }))}
-        {now}
-      />{/if}
         playerId={selectedPlayer}
       />{/if}
     <div class="side">
