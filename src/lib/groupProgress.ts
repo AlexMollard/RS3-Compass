@@ -1,4 +1,4 @@
-import type { Profile, QuestRecord } from "../data.ts";
+import { SKILLS, type Profile, type QuestRecord } from "../data.ts";
 import type { GroupLookup, GroupMember } from "./groupTypes.ts";
 import { playerKey } from "./playerName.ts";
 import { questTitleKey } from "./playerProgress.ts";
@@ -198,15 +198,64 @@ const TITLES: {
     value: (p) =>
       activity(p, (n) => !NOT_MINIGAMES.test(n))?.filter((a) => (a.score ?? 0) > 0).length,
   },
+  { title: "No weak links", reason: "Highest lowest skill", value: (p) => lowestLevel(p) },
+  { title: "Cape collector", reason: "Most skills at 99+", value: (p) => levelCount(p, 99) },
+  { title: "True master", reason: "Most skills at 120", value: (p) => levelCount(p, 120) },
+  { title: "200m club", reason: "Most skills at 200m XP", value: (p) => achievementSummary(p)?.at200m },
+  { title: "Battle-hardened", reason: "Most combat XP", value: (p) => categoryXp(p, "Combat") },
+  { title: "Master gatherer", reason: "Most gathering XP", value: (p) => categoryXp(p, "Gathering") },
+  { title: "Master artisan", reason: "Most artisan XP", value: (p) => categoryXp(p, "Artisan") },
+  { title: "Jack of all trades", reason: "Most support XP", value: (p) => categoryXp(p, "Support") },
+  { title: "Elite skiller", reason: "Most elite skill XP", value: (p) => categoryXp(p, "Elite") },
+  { title: "Slayer master", reason: "Most Slayer XP", value: (p) => skillXp(p, "Slayer") },
+  { title: "Necromancer", reason: "Most Necromancy XP", value: (p) => skillXp(p, "Necromancy") },
+  { title: "Archaeologist", reason: "Most Archaeology XP", value: (p) => skillXp(p, "Archaeology") },
+  { title: "Inventor", reason: "Most Invention XP", value: (p) => skillXp(p, "Invention") },
+  { title: "Dungeon delver", reason: "Most Dungeoneering XP", value: (p) => skillXp(p, "Dungeoneering") },
+  {
+    title: "Treasure hunter",
+    reason: "Most elite and master clues",
+    value: (p) =>
+      activity(p, (n) => /^Clue Scrolls \((elite|master)\)/.test(n))?.reduce(
+        (s, a) => s + (a.score ?? 0),
+        0,
+      ),
+  },
+  {
+    title: "Quest juggler",
+    reason: "Most quests in progress",
+    value: (p) => p.questProgress?.records.filter((r) => r.status === "STARTED").length,
+  },
 ];
 
+function lowestLevel(p: Profile) {
+  const levels = Object.values(p.hiscoresLevels ?? {});
+  return levels.length ? Math.min(...levels) : undefined;
+}
+function levelCount(p: Profile, at: number) {
+  const levels = Object.values(p.hiscoresLevels ?? {});
+  return levels.length ? levels.filter((l) => l >= at).length : undefined;
+}
+function categoryXp(p: Profile, category: string) {
+  if (!p.statistics) return undefined;
+  return SKILLS.filter((s) => s.category === category).reduce(
+    (sum, s) => sum + (skillXp(p, s.name) ?? 0),
+    0,
+  );
+}
+
+/** How many titles each player shows. */
+const TITLES_SHOWN = 2;
+
 /**
- * One title per player: the first title they lead outright, else a specialist title when one
- * skill holds over half their XP, else "Rising adventurer". Nobody leads with a zero or a tie.
+ * Up to two titles per player, each held by them alone: the highest-priority titles they lead
+ * outright. A player leading nothing gets a specialist title when one skill holds over half
+ * their XP, else "Rising adventurer". Nobody leads with a zero or a tie. `title` and `reason`
+ * describe the first title; `titles` lists all shown.
  */
 export function playerTitles(
   profiles: readonly Profile[],
-): { title: string; reason: string }[] {
+): { title: string; reason: string; titles: { title: string; reason: string }[] }[] {
   const won = profiles.map(() => [] as { title: string; reason: string }[]);
   for (const t of TITLES) {
     const s = statStandings(profiles.map(t.value), t.lowerIsBetter);
@@ -215,19 +264,23 @@ export function playerTitles(
       won[i].push({ title: t.title, reason: t.reason });
   }
   return profiles.map((p, i) => {
-    if (won[i].length)
-      return {
-        title: won[i][0].title,
-        reason: won[i].map((w) => w.reason).join(" · "),
-      };
-    const top = topSkillShare(p.statistics);
-    return top && top.share > 0.5
-      ? {
-          title: `${top.skill} specialist`,
-          reason: `${Math.round(top.share * 100)}% of their XP is ${top.skill}`,
-        }
-      : { title: "Rising adventurer", reason: "Doesn't lead a category yet" };
+    if (won[i].length) {
+      const titles = won[i].slice(0, TITLES_SHOWN);
+      return { ...titles[0], titles };
+    }
+    const fallback = fallbackTitle(p);
+    return { ...fallback, titles: [fallback] };
   });
+}
+
+function fallbackTitle(p: Profile): { title: string; reason: string } {
+  const top = topSkillShare(p.statistics);
+  return top && top.share > 0.5
+    ? {
+        title: `${top.skill} specialist`,
+        reason: `${Math.round(top.share * 100)}% of their XP is ${top.skill}`,
+      }
+    : { title: "Rising adventurer", reason: "Doesn't lead a category yet" };
 }
 
 /** Catalogue quests a player could start now; undefined without public quest data. */

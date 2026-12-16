@@ -214,8 +214,11 @@
         <div class="identity">
           <PlayerPortrait name={profile.name} size={44} />
           <div class="who">
-            <span class="kicker" title={titles[i].reason}
-              >{titles[i].title}<span class="sr-only">: {titles[i].reason}</span></span
+            <span class="kicker"
+              >{#each titles[i].titles as t, n (t.title)}{#if n}<span class="title-sep" aria-hidden="true">·</span
+                  >{/if}<span title={t.reason}
+                  >{t.title}<span class="sr-only">: {t.reason}{n < titles[i].titles.length - 1 ? ";" : ""}</span></span
+                >{/each}</span
             >
             <a class="name" href={"/activity?player=" + encodeURIComponent(profile.id)}
               >{profile.name}</a
@@ -393,6 +396,10 @@
     color: var(--muted);
     font-size: var(--font-caption);
     cursor: help;
+  }
+  .title-sep {
+    margin: 0 6px;
+    color: var(--faint);
   }
   .headline {
     display: flex;

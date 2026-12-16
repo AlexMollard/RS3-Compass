@@ -96,8 +96,14 @@ test("player titles give each player their highest-priority lead, else a fallbac
   const grinder = p({ rank: 900, xp: 5000, qp: 100, clues: 5 });
   const titles = playerTitles([best, grinder]);
   assert.equal(titles[0].title, "Best overall");
-  assert.match(titles[0].reason, /quest points.*RuneScore/);
+  // Two titles at most, in priority order, each held by one player only.
+  assert.deepEqual(
+    titles[0].titles.map((t) => t.title),
+    ["Best overall", "Best quester"],
+  );
   assert.equal(titles[1].title, "XP grinder");
+  const held = titles.flatMap((t) => t.titles.map((x) => x.title));
+  assert.equal(new Set(held).size, held.length);
   // Leading nothing falls back to a specialist title, then to Rising adventurer.
   const third = p({ rank: 950, xp: 80, qp: 10 });
   assert.equal(playerTitles([best, grinder, third])[2].title, "Thieving specialist");
