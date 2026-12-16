@@ -5,6 +5,7 @@
   import { playerKey } from "../playerName";
   import { mergeActivity, type ActivitySource } from "../activityFeed";
   import ActivityFeed from "../components/ActivityFeed.svelte";
+  import RecapCard from "../components/RecapCard.svelte";
   import ActivityDigest from "../components/ActivityDigest.svelte";
   import ActivityCalendar from "../components/ActivityCalendar.svelte";
   import { PERIODS, defaultPeriod } from "../activityDigest";
@@ -207,6 +208,7 @@
 </script>
 
 <div class="page-enter activity-page">
+  <RecapCard />
   <PageHeading
     title="Activity"
     subtitle={profiles.length === 1 && profiles[0].eventLog

@@ -19,6 +19,7 @@
   import PageHeading from "../components/PageHeading.svelte";
   import WikiAction from "../components/WikiAction.svelte";
   import PlayerStatistics from "../components/PlayerStatistics.svelte";
+  import RecapCard from "../components/RecapCard.svelte";
   import RecentActivity from "../components/RecentActivity.svelte";
   import ReadinessTiles from "../components/ReadinessTiles.svelte";
   import "../../Journey.css";
@@ -56,6 +57,7 @@
 
 <div class="progression-page page-enter">
   <div class="home-main">
+    <RecapCard />
     <PageHeading
       title={next ? "Your route" : "Your route is complete"}
       subtitle={`${profile.mode === "f2p" ? "F2P" : "Members"} route · ${complete} / ${quests.length}`}
