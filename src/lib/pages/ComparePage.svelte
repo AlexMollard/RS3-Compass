@@ -363,7 +363,6 @@
     {#if tab === "overview"}
     <HeadToHead part="detail" profiles={compared} status={freshness} />
     {:else if tab === "skills"}
-    <HeadToHead part="leads" profiles={compared} status={freshness} />
     <XpBreakdown {players} />
     <SkillComparison
       {players}

@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { SKILL_GAME_ORDER } from "../../skillNames";
-  import { QUESTS, skillByName, type Profile } from "../../data";
+  import { QUESTS, type Profile } from "../../data";
   import {
-    leadSplit,
     playerTitles,
     readyQuestCount,
     skillSpread,
@@ -12,7 +11,6 @@
     topSkillShare,
   } from "../groupProgress";
   import { playerColour } from "../playerColours";
-  import GameArt from "./GameArt.svelte";
   import GameWindow from "./GameWindow.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
 
@@ -24,8 +22,8 @@
     profiles: Profile[];
     /** Each player's freshness chip, drawn under their name. */
     status: Snippet<[Profile]>;
-    /** The always-visible banner, the Overview detail rows, or the Skills tab's skill leads. */
-    part: "banner" | "detail" | "leads";
+    /** The always-visible banner, or the detail rows shown on the Overview tab. */
+    part: "banner" | "detail";
   } = $props();
 
   const fullFormat = new Intl.NumberFormat("en");
@@ -206,30 +204,6 @@
   const band = (level: number | undefined) =>
     level === undefined ? undefined : [...BANDS].reverse().find((b) => level >= b.from);
 
-  let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
-  let leads = $derived(leadSplit(profiles, SKILL_GAME_ORDER));
-  let segments = $derived([
-    ...profiles.flatMap((p, i) =>
-      leads.sole[i] === undefined
-        ? []
-        : [
-            {
-              label: `${p.name} alone`,
-              summary: `${p.name} leads alone in`,
-              skills: leads.sole[i]!,
-              colour: playerColour(i),
-            },
-          ],
-    ),
-    {
-      label: "Tied at the top",
-      summary: "Tied at the top in",
-      skills: leads.tied,
-      colour: "var(--faint)",
-    },
-  ]);
-  let counted = $derived(segments.reduce((sum, s) => sum + s.skills.length, 0));
-  const skillIcon = (skill: string) => skillByName(skill)?.icon ?? `${skill}.png`;
 </script>
 
 {#if part === "banner"}
@@ -303,7 +277,7 @@
       >{/each}
   </p>
 </GameWindow>
-{:else if part === "detail"}
+{:else}
 <GameWindow title="Account breakdown">
   <div class="h2h" style:--players={profiles.length}>
     <div class="grid" role="table" aria-label="Totals compared">
@@ -351,37 +325,6 @@
         </div>
       {/each}
     </div>
-  </div>
-</GameWindow>
-{:else if ranked >= 2 && counted}
-<GameWindow title="Who leads each skill">
-  <div class="leads">
-    <p class="caption">By level, over the {counted} skills every player publishes.</p>
-    <div class="bar" aria-hidden="true">
-      {#each segments as s (s.label)}{#if s.skills.length}<span
-            style:flex-grow={s.skills.length}
-            style:--seg={s.colour}
-          ></span>{/if}{/each}
-    </div>
-    <table class="data-table lead-rows">
-      <tbody>
-        {#each segments as s (s.label)}
-          <tr>
-            <th scope="row"
-              ><span class="dot" style:--seg={s.colour} aria-hidden="true"></span>{s.label}</th
-            >
-            <td class="num">{s.skills.length}</td>
-            <td>
-              {#if s.skills.length}<span class="skill-icons"
-                  >{#each s.skills as skill (skill)}<span title={skill}
-                      ><GameArt file={skillIcon(skill)} size={20} alt={skill} /></span
-                    >{/each}</span
-                >{:else}<span class="caption">None</span>{/if}
-            </td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
   </div>
 </GameWindow>
 {/if}
@@ -525,10 +468,6 @@
     color: var(--text);
     text-underline-offset: 4px;
   }
-  .caption {
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
   .label {
     color: var(--muted);
   }
@@ -646,62 +585,6 @@
   .cell.best strong,
   .cell.best .note {
     color: var(--acct);
-  }
-  .leads {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px 20px 20px;
-  }
-  .leads .caption {
-    margin: 0;
-  }
-  /* Player colours toned toward the panel so the bar sits with the gold meters. */
-  .bar {
-    display: flex;
-    gap: 2px;
-    height: 6px;
-  }
-  .bar span,
-  .dot {
-    background: color-mix(in srgb, var(--seg) 70%, var(--card));
-  }
-  .bar span {
-    flex-basis: 0;
-    border-radius: 1px;
-  }
-  .lead-rows th {
-    padding: 8px 12px 8px 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--text);
-    font-size: var(--font-ui);
-    font-weight: 500;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .lead-rows :is(th, td.num) {
-    width: 1%;
-  }
-  .lead-rows td.num {
-    padding-right: 20px;
-  }
-  .lead-rows tr:last-child :is(th, td) {
-    border-bottom: 0;
-  }
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 8px;
-    border-radius: 1px;
-  }
-  .skill-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .skill-icons span {
-    display: inline-flex;
   }
   @media (max-width: 760px) {
     .h2h {

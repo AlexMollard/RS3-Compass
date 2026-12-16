@@ -3,8 +3,9 @@
   import { skillByName } from "../../data";
   import { SKILL_GAME_ORDER } from "../../skillNames";
   import { getCompass } from "../compassContext";
-  import { xpBySkill, type ComparedPlayer } from "../groupProgress";
+  import { leadSplit, xpBySkill, type ComparedPlayer } from "../groupProgress";
   import { skillPath } from "../navigation";
+  import { playerColour } from "../playerColours";
   import GameWindow from "./GameWindow.svelte";
 
   let { players }: { players: ComparedPlayer[] } = $props();
@@ -17,14 +18,13 @@
   });
   const compact = (n: number) => compactFormat.format(n).toLowerCase();
 
-  // Fixed hues, not theme tokens: every theme is dark, and some themes reuse
-  // one token for another (rune's accent is its info colour).
+  // The shared data palette (styles.css), never the theme accent.
   const CATEGORIES = [
-    { name: "Combat", colour: "#e88a80" },
-    { name: "Gathering", colour: "#7fbf98" },
-    { name: "Artisan", colour: "#e0a35e" },
-    { name: "Support", colour: "#8db4d6" },
-    { name: "Elite", colour: "#b9a0e3" },
+    { name: "Combat", colour: "var(--hue-red)" },
+    { name: "Gathering", colour: "var(--hue-green)" },
+    { name: "Artisan", colour: "var(--hue-amber)" },
+    { name: "Support", colour: "var(--hue-blue)" },
+    { name: "Elite", colour: "var(--hue-violet)" },
   ];
   const colourOf = (skill: string) =>
     CATEGORIES.find((c) => c.name === skillByName(skill)?.category)?.colour ?? "var(--faint)";
@@ -34,6 +34,12 @@
   );
 
   let rows = $derived(players.map((p) => ({ player: p, xp: xpBySkill(p.profile, ORDER) })));
+  let profiles = $derived(players.flatMap((p) => (p.profile ? [p.profile] : [])));
+  let leads = $derived(leadSplit(profiles, SKILL_GAME_ORDER));
+  /** Skills this player alone has the highest level in; undefined without published levels. */
+  const ledBy = (player: ComparedPlayer) =>
+    player.profile ? leads.sole[profiles.indexOf(player.profile)]?.length : undefined;
+  let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
   let active = $state<{ row: number; skill: string; xp: number; share: number }>();
 
   /** Arrow keys move along one bar, so each bar is a single tab stop. */
@@ -52,17 +58,26 @@
   }
 </script>
 
-<GameWindow title="Total XP by skill" icon="Antique_lamp.png">
+<GameWindow title="Skills at a glance" icon="Antique_lamp.png">
   <div class="breakdown">
-    <ul class="legend" aria-label="Skill categories">
-      {#each CATEGORIES as c (c.name)}
-        <li><span class="swatch" style:background={c.colour}></span>{c.name}</li>
-      {/each}
-    </ul>
+    <div class="key">
+      <ul class="legend" aria-label="Skill categories">
+        {#each CATEGORIES as c (c.name)}
+          <li><span class="swatch" style:background={c.colour}></span>{c.name}</li>
+        {/each}
+      </ul>
+      {#if ranked >= 2}<span class="tied"
+          >Leads count skills where that player alone has the highest level; {leads.tied.length} tied</span
+        >{/if}
+    </div>
     {#each rows as { player, xp }, row (player.member.name)}
+      {@const led = ledBy(player)}
       <div class="row">
         <div class="head">
-          <span class="name">{player.member.name}</span>
+          <span class="name" style:--player={playerColour(row)}>{player.member.name}</span>
+          {#if ranked >= 2 && led !== undefined}<span class="leads"
+              >Leads <strong>{led}</strong></span
+            >{/if}
           {#if xp}
             <span class="total" title={fullFormat.format(xp.total) + " XP"}
               >{fullFormat.format(xp.total)} XP</span
@@ -117,16 +132,23 @@
     gap: 14px;
     padding: 12px 16px 16px;
   }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
     margin: 0;
-    padding: 0 0 12px;
+    padding: 0;
     list-style: none;
-    color: var(--muted);
-    font-size: var(--font-caption);
-    border-bottom: 1px solid var(--line);
   }
   .legend li {
     display: flex;
@@ -145,15 +167,32 @@
   .head {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
   }
   .name {
     color: var(--text);
     font-size: var(--font-ui);
     font-weight: 500;
   }
+  .name::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 1px;
+    background: var(--player);
+  }
+  .leads {
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .leads strong {
+    color: var(--text);
+    font-weight: 600;
+  }
   .total {
+    margin-left: auto;
     color: var(--text);
     font: 0.8125rem var(--font-mono);
     font-variant-numeric: tabular-nums;

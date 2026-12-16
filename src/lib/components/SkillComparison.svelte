@@ -200,13 +200,12 @@
               <th scope="col" class="skill-col">Skill</th>
               {#each players as player, index (player.member.name)}
                 <th scope="col" class="player-col" style:--player={playerColour(index)}
-                  ><span class="long-name">{player.member.name}</span><span class="short-name" aria-hidden="true"
+                  ><i class="player-key" aria-hidden="true"></i><span class="long-name">{player.member.name}</span><span class="short-name" aria-hidden="true"
                     >{labels[index]}</span
                   ></th
                 >
               {/each}
-              <th scope="col" class="gap-col">XP gap</th>
-              <th scope="col" class="gap-col level-gap">Level gap</th>
+              <th scope="col" class="gap-col">Gap</th>
             </tr>
           </thead>
           <tbody>
@@ -214,6 +213,7 @@
               {@const standings = skillStandings(players, skill.name)}
               {@const xp = xpView(skill.name)}
               {@const behinds = standings.flatMap((s) => (s.behind === undefined ? [] : [s.behind]))}
+              {@const levelGap = behinds.length ? Math.max(...behinds) : 0}
               <tr>
                 <th scope="row" class="skill-col">
                   <a
@@ -242,11 +242,7 @@
                         onclick={() => openTraining(player, skill.name)}
                       >
                         <span class="cell-line" aria-hidden="true"
-                          ><strong>{level}</strong><span class="xp">{mine ? compact(mine.xp) : ""}</span
-                          ><em class="behind">{behind ? `−${behind}` : ""}</em></span
-                        >
-                        <span class="xp-bar" aria-hidden="true"
-                          >{#if mine}<span style:width="{mine.share}%"></span>{/if}</span
+                          ><strong>{level}</strong><span class="xp">{mine ? compact(mine.xp) : ""}</span></span
                         >
                       </button>
                     {:else}
@@ -257,10 +253,14 @@
                     {/if}
                   </td>
                 {/each}
-                <td class="gap-cell" title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
-                  >{xp.gap ? compact(xp.gap) : "—"}<span class="gap-word">&nbsp;gap</span></td
+                <td
+                  class="gap-cell"
+                  title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
                 >
-                <td class="gap-cell level-gap">{behinds.length ? Math.max(...behinds) : "—"}</td>
+                  {#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
+                    >{:else}<span class="even">Even</span>{/if}
+                  {#if xp.gap}<span class="xp-gap-line">{compact(xp.gap)} XP</span>{/if}
+                </td>
               </tr>
             {/each}
           </tbody>
@@ -629,14 +629,21 @@
     width: 180px;
   }
   .skill-table thead .gap-col {
-    width: 84px;
+    width: 96px;
     text-align: right;
   }
   .skill-table thead .player-col {
     color: var(--text);
   }
-  .short-name,
-  .gap-word {
+  .player-key {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 0 6px;
+    border-radius: 1px;
+    background: var(--player);
+  }
+  .short-name {
     display: none;
   }
   .skill-table tbody tr {
@@ -655,8 +662,7 @@
   .skill-table .skill-title > span:first-of-type {
     white-space: nowrap;
   }
-  /* Unboxed, as in the design: only the leader's level is gold, and the
-     player's colour lives in the thin XP bar alone. */
+  /* Unboxed: only the leader's level is gold; the player's colour is the key in the header. */
   .cell {
     display: flex;
     flex-direction: column;
@@ -686,16 +692,6 @@
   .cell.unk {
     color: var(--muted);
   }
-  .cell .xp-bar {
-    position: static;
-    display: block;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--raised);
-  }
-  .cell .xp-bar span {
-    border-radius: 2px;
-  }
   .cell-line {
     display: flex;
     flex-wrap: wrap;
@@ -713,17 +709,19 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .cell .behind {
-    margin-left: auto;
-    font: 0.75rem var(--font-mono);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
   .gap-cell {
     color: var(--muted);
     font: var(--font-caption) var(--font-mono);
     font-variant-numeric: tabular-nums;
     text-align: right !important;
+  }
+  .gap-cell strong {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .xp-gap-line {
+    display: block;
   }
   /* Narrow panels: the skill name spans a line above one box per player, the
      XP gap rides at the end of that line, and players go by their short label. */
@@ -743,13 +741,16 @@
     }
     .skill-table thead .skill-col,
     .skill-table thead .gap-col,
-    .level-gap,
     .long-name {
       display: none;
     }
-    .short-name,
-    .gap-word {
+    .short-name {
       display: inline;
+    }
+    .gap-cell strong,
+    .xp-gap-line {
+      display: inline;
+      margin-left: 8px;
     }
     .skill-table thead .player-col {
       width: auto;
