@@ -1,6 +1,6 @@
 import { BOSSES } from "../bosses.ts";
 import type { BossRecord } from "../bossTypes.ts";
-import type { ActivityRow } from "./activityFeed.ts";
+import { levelUp, type ActivityRow } from "./activityFeed.ts";
 import { activitySubject } from "./activityPresentation.ts";
 import type { PlayerEvent } from "./playerTypes.ts";
 
@@ -89,6 +89,16 @@ export interface Drop {
   rare: boolean;
 }
 
+export interface LevelGain {
+  skill: string;
+  /** Lowest and highest level reached; unknown when Jagex's text names none. */
+  from?: number;
+  to?: number;
+  count: number;
+  playerId: string;
+  playerName: string;
+}
+
 export interface Digest {
   xp: number;
   skills: SkillGain[];
@@ -96,7 +106,9 @@ export interface Digest {
   bosses: BossTally[];
   drops: Drop[];
   quests: number;
+  questList: { name: string; row: ActivityRow }[];
   levels: number;
+  levelUps: LevelGain[];
   activeDays: number;
   events: number;
 }
@@ -113,6 +125,8 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
   const before = new Map<string, number>();
   const bosses = new Map<string, BossTally>();
   const drops: Drop[] = [];
+  const questList: Digest["questList"] = [];
+  const levelGains = new Map<string, LevelGain>();
   const days = new Set<string>();
   let quests = 0,
     levels = 0,
@@ -149,12 +163,31 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
       bosses.set(kill.name, tally);
       continue;
     }
-    if (row.category === "Item drop" || row.category === "Item found") {
+    const up = levelUp(row.event);
+    if (up) {
+      levels++;
+      const levelKey = `${row.playerId}\n${up.skill}`;
+      const gain = levelGains.get(levelKey) ?? {
+        skill: up.skill,
+        count: 0,
+        playerId: row.playerId,
+        playerName: row.playerName,
+      };
+      gain.count++;
+      if (up.level) {
+        gain.from = Math.min(gain.from ?? up.level, up.level);
+        gain.to = Math.max(gain.to ?? up.level, up.level);
+      }
+      levelGains.set(levelKey, gain);
+    } else if (row.category === "Item drop" || row.category === "Item found") {
       const subject = activitySubject(row.event);
       if (subject)
         drops.push({ name: subject.name, row, rare: row.category === "Item drop" });
-    } else if (row.category === "Quest completed") quests++;
-    else if (row.category === "Level gained") levels++;
+    } else if (row.category === "Quest completed") {
+      quests++;
+      const subject = activitySubject(row.event);
+      if (subject) questList.push({ name: subject.name, row });
+    }
   }
   const gains = new Map<string, SkillGain>();
   for (const [key, gain] of skills) {
@@ -183,10 +216,138 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     bosses: bossList,
     drops,
     quests,
+    questList,
     levels,
+    levelUps: [...levelGains.values()].sort(
+      (a, b) => b.count - a.count || (b.to ?? 0) - (a.to ?? 0),
+    ),
     activeDays: days.size,
     events,
   };
+}
+
+export type ActivityKind = "level" | "xp" | "boss" | "quest" | "drop" | "other";
+
+export interface DayEntry {
+  label: string;
+  /** Skill name for its icon, or a boss for its art and page. */
+  skill?: string;
+  boss?: BossRecord;
+}
+
+export interface DayGroup {
+  kind: ActivityKind;
+  /** Events behind the group: each level-up, milestone, kill line, drop… */
+  events: number;
+  entries: DayEntry[];
+}
+
+export interface DayCell {
+  events: number;
+  groups: DayGroup[];
+}
+
+const KIND_ORDER: ActivityKind[] = ["level", "xp", "boss", "quest", "drop", "other"];
+
+/** Local calendar day, the same key groupActivity uses. */
+export const dayKey = (time: number) => {
+  const d = new Date(time);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+};
+
+/** `span` consecutive local days ending today, oldest first. */
+export function calendarDays(now: number, span: number): { key: string; date: Date }[] {
+  const days = [];
+  for (let back = span - 1; back >= 0; back--) {
+    const date = new Date(now);
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() - back);
+    days.push({ key: dayKey(date.getTime()), date });
+  }
+  return days;
+}
+
+const capital = (s: string) => s.charAt(0).toLocaleUpperCase("en") + s.slice(1);
+
+/** Everything each player did on each day, keyed `playerId\nday`, merged by kind so nothing is cut off. */
+export function dayCells(rows: readonly ActivityRow[]): Map<string, DayCell> {
+  const raw = new Map<string, { events: number; kinds: Map<ActivityKind, { events: number; entries: Map<string, DayEntry & { lo?: number; hi?: number; n: number }> }> }>();
+  for (const row of rows) {
+    const time = Date.parse(row.event.date);
+    if (!Number.isFinite(time)) continue;
+    const key = `${row.playerId}\n${dayKey(time)}`;
+    const cell = raw.get(key) ?? { events: 0, kinds: new Map() };
+    raw.set(key, cell);
+    cell.events++;
+    const add = (kind: ActivityKind, id: string, entry: DayEntry, value?: number, n = 1) => {
+      const group = cell.kinds.get(kind) ?? { events: 0, entries: new Map() };
+      cell.kinds.set(kind, group);
+      group.events++;
+      const existing = group.entries.get(id) ?? { ...entry, n: 0 };
+      existing.n += n;
+      if (value != null) {
+        existing.lo = Math.min(existing.lo ?? value, value);
+        existing.hi = Math.max(existing.hi ?? value, value);
+      }
+      group.entries.set(id, existing);
+    };
+    const milestone = parseMilestone(row.event);
+    const kill = !milestone && parseKill(row.event);
+    const up = !milestone && !kill && levelUp(row.event);
+    if (milestone) add("xp", milestone.skill, { label: milestone.skill, skill: milestone.skill }, milestone.xp);
+    else if (kill) add("boss", kill.name, { label: kill.name, boss: kill.boss }, undefined, kill.count);
+    else if (up) add("level", up.skill, { label: up.skill, skill: up.skill }, up.level);
+    else if (row.category === "Quest completed") {
+      const name = activitySubject(row.event)?.name ?? row.event.text;
+      add("quest", name, { label: name });
+    } else if (row.category === "Item drop" || row.category === "Item found") {
+      const name = capital(activitySubject(row.event)?.name ?? row.event.text);
+      add("drop", name, { label: name });
+    } else {
+      const text = capital(row.event.text.trim().replace(/^I /, "").replace(/\.$/, ""));
+      add("other", text, { label: text });
+    }
+  }
+  const cells = new Map<string, DayCell>();
+  for (const [key, cell] of raw) {
+    const groups = KIND_ORDER.filter((kind) => cell.kinds.has(kind)).map((kind) => {
+      const group = cell.kinds.get(kind)!;
+      const entries = [...group.entries.values()].map(({ lo, hi, n, ...entry }) => ({
+        ...entry,
+        label:
+          kind === "xp"
+            ? lo !== hi ? `${entry.label} ${shortXp(lo!)} → ${shortXp(hi!)}` : `${entry.label} ${shortXp(hi!)}`
+            : kind === "level"
+              ? hi == null ? entry.label : lo !== hi ? `${entry.label} ${lo} → ${hi}` : `${entry.label} ${hi}`
+              : kind === "boss"
+                ? `${entry.label} ×${n}`
+                : n > 1 ? `${entry.label} ×${n}` : entry.label,
+      }));
+      return { kind, events: group.events, entries };
+    });
+    cells.set(key, { events: cell.events, groups });
+  }
+  return cells;
+}
+
+/** One line for a calendar cell: the entry itself when there is one, else a count. */
+export function groupSummary(group: DayGroup): string {
+  if (group.entries.length === 1) return group.entries[0].label;
+  const n = group.entries.length;
+  switch (group.kind) {
+    case "level":
+      return `${group.events} levels`;
+    case "xp":
+      return `XP in ${n} skills`;
+    case "boss":
+      return `${n} bosses`;
+    case "quest":
+      return `${n} quests`;
+    case "drop":
+      return `${n} drops`;
+    default:
+      return `${n} other`;
+  }
 }
 
 export const PERIODS = [

@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { Activity, Package, Swords } from "@lucide/svelte";
+  import { Activity, Package, ScrollText, Swords } from "@lucide/svelte";
   import Button from "./Button.svelte";
   import {
     PERIODS,
-    defaultPeriod,
     digest,
     periodStart,
     shortXp,
@@ -14,14 +13,28 @@
   import { BOSS_ITEM_IMAGES } from "../../bossesImported";
   import { activityWikiLookup, type ActivityWikiArticle } from "../activityWiki";
   import { wikiImage } from "../../wiki";
-  import { skillByName } from "../../data";
+  import { QUESTS, skillByName } from "../../data";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import GameArt from "./GameArt.svelte";
 
-  let { rows, now }: { rows: ActivityRow[]; now: number } = $props();
+  let {
+    rows,
+    now,
+    days,
+    onDays,
+  }: {
+    rows: ActivityRow[];
+    now: number;
+    /** The period, shared with the calendar: 0 for today, else days back. */
+    days: number;
+    onDays: (days: number) => void;
+  } = $props();
   const instance = $props.id();
-  let picked = $state<number>();
-  let days = $derived(picked ?? defaultPeriod(rows, now));
+  const questIds = new Map(QUESTS.map((q) => [q.name.toLocaleLowerCase("en"), q.id]));
+  const questIdByName = (name: string) =>
+    questIds.get(name.replaceAll("’", "'").toLocaleLowerCase("en"));
+  // Several players: say whose level or quest each row is.
+  let multi = $derived(new Set(rows.map((r) => r.playerId)).size > 1);
   let summary = $derived(digest(rows, periodStart(days, now)));
   let top = $derived(Math.max(1, ...summary.skills.map((s) => s.gain)));
   let prices = $state<Prices>({});
@@ -63,7 +76,13 @@
   let expanded = $state(false);
   const cut = <T,>(list: T[]) => (expanded ? list : list.slice(0, CAP));
   let longest = $derived(
-    Math.max(summary.skills.length, summary.bosses.length, summary.drops.length),
+    Math.max(
+      summary.skills.length,
+      summary.levelUps.length,
+      summary.bosses.length,
+      summary.questList.length,
+      summary.drops.length,
+    ),
   );
 </script>
 
@@ -85,12 +104,12 @@
       name={instance + "-period"}
       value={String(days)}
       choices={PERIODS.map((p) => ({ value: String(p.days), label: p.label }))}
-      onChange={(value) => (picked = Number(value))}
+      onChange={(value) => onDays(Number(value))}
     />
   </div>
   {#if !summary.events}
     <p class="meta">Nothing in the {label(days).toLowerCase()} window. Jagex returns each player's latest 20 events.</p>
-  {:else if summary.skills.length || summary.bosses.length || summary.drops.length}
+  {:else if summary.skills.length || summary.levelUps.length || summary.bosses.length || summary.questList.length || summary.drops.length}
     <div class="cols">
       {#if summary.skills.length}<section aria-labelledby={instance + "-xp"}>
           <header><h2 id={instance + "-xp"}>XP by skill</h2><span class="meta">from milestones</span></header>
@@ -102,10 +121,26 @@
                 <div class="grow">
                   <div class="line"><span>{skill.skill}</span><span class="num">{skill.gain ? "+" + shortXp(skill.gain) : ""}</span></div>
                   <div class="line">
-                    <span class="bar"><i style:width="{(skill.gain / top) * 100}%"></i></span>
-                    <span class="meta">{skill.gain ? `${shortXp(skill.from)} → ${shortXp(skill.to)}` : `reached ${shortXp(skill.to)}`}</span>
+                    {#if skill.gain}<span class="bar"><i style:width="{(skill.gain / top) * 100}%"></i></span>{/if}
+                    <span class="meta">{skill.gain ? `${shortXp(skill.from)} → ${shortXp(skill.to)}` : `reached ${shortXp(skill.to)} XP`}</span>
                   </div>
                 </div>
+              </li>
+            {/each}
+          </ul>
+        </section>{/if}
+      {#if summary.levelUps.length}<section aria-labelledby={instance + "-lvl"}>
+          <header><h2 id={instance + "-lvl"}>Levels</h2><span class="meta">{summary.levels} gained</span></header>
+          <ul>
+            {#each cut(summary.levelUps) as gain (gain.playerId + gain.skill)}
+              {@const icon = skillByName(gain.skill)?.icon}
+              <li>
+                <span class="tile">{#if icon}<GameArt file={icon} size={24} />{:else}<Activity size={18} />{/if}</span>
+                <div class="grow">
+                  <div>{gain.skill}</div>
+                  {#if multi}<div class="meta">{gain.playerName}</div>{/if}
+                </div>
+                <span class="num">{gain.to == null ? `+${gain.count}` : gain.from !== gain.to ? `${gain.from} → ${gain.to}` : gain.to}</span>
               </li>
             {/each}
           </ul>
@@ -118,6 +153,21 @@
                 <span class="tile">{#if tally.boss?.image}<GameArt file={tally.boss.image} size={28} />{:else}<Swords size={18} />{/if}</span>
                 {#if tally.boss}<a class="grow" href={`/bossing/${tally.boss.id}`}>{tally.name}</a>{:else}<span class="grow">{tally.name}</span>{/if}
                 <span class="num">{tally.kills}</span>
+              </li>
+            {/each}
+          </ul>
+        </section>{/if}
+      {#if summary.questList.length}<section aria-labelledby={instance + "-quest"}>
+          <header><h2 id={instance + "-quest"}>Quests</h2><span class="meta">{summary.quests} completed</span></header>
+          <ul>
+            {#each cut(summary.questList) as quest (quest.row.key)}
+              {@const id = questIdByName(quest.name)}
+              <li>
+                <span class="tile"><ScrollText size={18} /></span>
+                <div class="grow">
+                  {#if id}<a href={`/quests/${id}`}>{quest.name}</a>{:else}<div>{quest.name}</div>{/if}
+                  {#if multi}<div class="meta">{quest.row.playerName}</div>{/if}
+                </div>
               </li>
             {/each}
           </ul>
@@ -236,7 +286,8 @@
     flex: 1;
     min-width: 0;
   }
-  a.grow {
+  a.grow,
+  .grow a {
     color: var(--text);
   }
   .line {

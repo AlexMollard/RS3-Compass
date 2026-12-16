@@ -364,6 +364,15 @@
     font-size: var(--font-caption);
     font-weight: 600;
   }
+  .col-name::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 1px;
+    background: var(--player);
+  }
   /* Players side by side, divided by a hairline. */
   .banner {
     display: grid;
@@ -441,6 +450,16 @@
   @media (max-width: 760px) {
     .champ {
       padding: 12px;
+    }
+  }
+  /* Phones: one player per row, so names and skill strips keep the full width. */
+  @media (max-width: 560px) {
+    .banner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .champ + .champ {
+      border-left: 0;
+      border-top: 1px solid var(--line);
     }
   }
   .status {

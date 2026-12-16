@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  calendarDays,
+  dayCells,
+  groupSummary,
   defaultPeriod,
   digest,
   matchBoss,
@@ -75,6 +78,41 @@ test("adds two players' gains in one skill separately", () => {
   ]);
   const d = digest(all, 0);
   assert.equal(d.skills[0].gain, 110);
+});
+
+test("calendar days run consecutively to today, across a month end", () => {
+  const days = calendarDays(new Date("2026-12-02T09:00:00").getTime(), 4);
+  assert.deepEqual(days.map((d) => d.key), ["2026-11-29", "2026-11-30", "2026-12-1", "2026-12-2"]);
+});
+
+test("day cells merge a player's day by kind without dropping anything", () => {
+  const level = (skill, n, date) => ev("rs_plog_levelup", `Levelled up ${skill}.`, date, `I levelled my ${skill} skill, I am now level ${n}.`);
+  const cells = dayCells(
+    rows("A", [
+      level("Agility", 54, "2026-12-13T15:00:00"),
+      level("Agility", 53, "2026-12-13T14:00:00"),
+      level("Prayer", 43, "2026-12-13T13:00:00"),
+      milestone(14000000, "Thieving", "2026-12-13T12:00:00"),
+      kill("I killed 3 Vindictas.", "2026-12-13T11:00:00"),
+      kill("I killed 6 Vindictas.", "2026-12-13T10:00:00"),
+      ev("rs_plog_quest", "Quest complete: Pirate's Treasure", "2026-12-13T09:00:00"),
+      ev("rs_plog_item_found", "I found a soul fragment", "2026-12-13T08:00:00"),
+      ev("rs_plog_level_total", "1400 Total levels gained", "2026-12-13T07:00:00"),
+    ]),
+  );
+  const cell = cells.get("A\n2026-12-13");
+  assert.equal(cell.events, 9);
+  assert.deepEqual(
+    cell.groups.map((g) => [g.kind, g.events, g.entries.map((e) => e.label), groupSummary(g)]),
+    [
+      ["level", 3, ["Agility 53 → 54", "Prayer 43"], "3 levels"],
+      ["xp", 1, ["Thieving 14m"], "Thieving 14m"],
+      ["boss", 2, ["Vindicta & Gorvek ×9"], "Vindicta & Gorvek ×9"],
+      ["quest", 1, ["Pirate's Treasure"], "Pirate's Treasure"],
+      ["drop", 1, ["Soul fragment"], "Soul fragment"],
+      ["other", 1, ["1400 Total levels gained"], "1400 Total levels gained"],
+    ],
+  );
 });
 
 test("defaults to 30 days only when the last 7 are empty", () => {

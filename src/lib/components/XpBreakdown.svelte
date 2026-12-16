@@ -119,7 +119,9 @@
             >{/if}
           {#if xp}
             <span class="total" title={fullFormat.format(xp.total) + " XP"}
-              >{fullFormat.format(xp.total)} XP</span
+              ><span class="long">{fullFormat.format(xp.total)}</span><span class="short"
+                >{compact(xp.total)}</span
+              > XP</span
             >
           {/if}
         </div>
@@ -169,9 +171,22 @@
 
 <style>
   .breakdown {
+    container-type: inline-size;
     display: grid;
     gap: 14px;
     padding: 12px 16px 16px;
+  }
+  .short {
+    display: none;
+  }
+  /* Narrow panels: the short total leaves the name room on one line. */
+  @container (max-width: 520px) {
+    .long {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
   }
   .key {
     display: flex;
@@ -205,10 +220,18 @@
     display: grid;
     gap: 6px;
   }
+  /* Lead count and total share a right-hand column, so they line up across players. */
   .head {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem auto;
     align-items: baseline;
     gap: 16px;
+  }
+  .head .total {
+    grid-column: 3;
+  }
+  .head .count-button {
+    justify-self: end;
   }
   .name {
     color: var(--text);
@@ -282,7 +305,6 @@
     opacity: 0.2;
   }
   .total {
-    margin-left: auto;
     color: var(--text);
     font: 0.8125rem var(--font-mono);
     font-variant-numeric: tabular-nums;

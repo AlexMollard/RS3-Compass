@@ -6,7 +6,8 @@
   import { mergeActivity, type ActivitySource } from "../activityFeed";
   import ActivityFeed from "../components/ActivityFeed.svelte";
   import ActivityDigest from "../components/ActivityDigest.svelte";
-  import ActivityLanes from "../components/ActivityLanes.svelte";
+  import ActivityCalendar from "../components/ActivityCalendar.svelte";
+  import { defaultPeriod } from "../activityDigest";
   import PageHeading from "../components/PageHeading.svelte";
   import ChoiceStrip from "../components/ChoiceStrip.svelte";
   import Button from "../components/Button.svelte";
@@ -76,6 +77,8 @@
         : sources.filter((s) => s.playerId === selectedPlayer),
     ),
   );
+  let period = $state<number>();
+  let days = $derived(period ?? defaultPeriod(rows, now));
   let lanePlayers = $derived(
     sources
       .filter((s) => rows.some((r) => r.playerId === s.playerId))
@@ -246,8 +249,14 @@
           {attention.length === 1 ? "needs" : "need"} attention</a
         >{/if}
     </div>
-    {#if rows.length}<ActivityDigest {rows} {now} />{/if}
-    {#if lanePlayers.length > 1}<ActivityLanes {rows} players={lanePlayers} {now} />{/if}
+    {#if rows.length}<ActivityDigest {rows} {now} {days} onDays={(n) => (period = n)} />
+      <ActivityCalendar
+        {rows}
+        players={lanePlayers}
+        {now}
+        span={Math.max(7, days)}
+        onPlayer={lanePlayers.length > 1 ? (id) => (playerFilter = id) : undefined}
+      />{/if}
     <div class="two" class:solo={!attention.length}>
       <ActivityFeed
         {sources}

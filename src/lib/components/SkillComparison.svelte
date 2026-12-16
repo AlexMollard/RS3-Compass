@@ -333,7 +333,7 @@
                   onclick={() => openTraining(player, skill.name)}
                 >
                   <span class="lv-line" aria-hidden="true"
-                    ><i class="player-key"></i><small>{labels[index]}</small><strong>{level}</strong><span
+                    ><i class="player-key"></i><small>{player.member.name}</small><strong>{level}</strong><span
                       class="xp">{mine ? compact(mine.xp) : ""}</span
                     ></span
                   >
@@ -349,7 +349,7 @@
                   aria-label={player.member.name + ": " + skill.name + " unrecorded"}
                 >
                   <span class="lv-line" aria-hidden="true"
-                    ><i class="player-key"></i><small>{labels[index]}</small><strong>?</strong></span
+                    ><i class="player-key"></i><small>{player.member.name}</small><strong>?</strong></span
                   >
                 </div>
               {/if}
