@@ -7,12 +7,14 @@
     status,
     active = false,
     playerName,
+    help = true,
   }: {
     events?: PlayerEvent[];
     fetchedAt?: number;
     status?: PlayerImportStatus;
     active?: boolean;
     playerName: string;
+    help?: boolean;
   } = $props();
 </script>
 
@@ -24,6 +26,7 @@
     ]}
     {active}
     initialLimit={5}
+    {help}
   />
 </section>
 

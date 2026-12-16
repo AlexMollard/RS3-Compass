@@ -73,6 +73,7 @@
             file={next.artwork}
             alt=""
             size={72}
+            thumbnail
             className="next-quest-art"
           />{/snippet}
         <p class="meta">
@@ -116,10 +117,6 @@
         <div class="stat-row"><GameStat label="Total level" value={totalLevel.toLocaleString()} /></div>
       {/if}
       <SkillGrid table skills={SKILLS} levels={profile.levels} label="Skill levels" />
-      <p class="meta">
-        ? means not recorded yet; Compass never counts it as zero.
-        <a href="/levels">Update levels</a>
-      </p>
     </section>
   </div>
 
@@ -156,7 +153,7 @@
                 ? "now"
                 : "later"}
             <li class="route-{state}">
-              <GameArt file={quest.icon} size={20} />
+              <GameArt file={quest.artwork} size={20} thumbnail className="route-art" />
               <span class="side-text">
                 <a href={questPath(quest.id)}>{quest.name}</a>
                 <span class="meta"
@@ -192,6 +189,7 @@
           fetchedAt={profile.eventLog?.fetchedAt}
           status={profile.eventImportStatus}
           active
+          help={false}
         />
       {/if}
     </section>

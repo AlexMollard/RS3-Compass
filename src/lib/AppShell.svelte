@@ -700,51 +700,58 @@
   >
     <div class="dialog-heading">
       <div>
+        <p class="about-kicker">Unofficial RuneScape fan project</p>
         <h2 id="about-title">About Compass</h2>
       </div>
       <IconButton
         framed={false}
-        label="Close prototype notes"
+        label="Close About"
         onclick={() => aboutDialog.close()}><X size={20} /></IconButton
       >
     </div>
-    <p>
+    <p class="about-lead">
       Plan preparation for all current free-to-play quests, miniquests and
       sagas, plus training for all 29 skills. Seasonal content and the tutorial
       are labelled. Members coverage is still selective. Use the Wiki or in-game
       quest helper for walkthroughs.
     </p>
-    <h3>Your data</h3>
-    <p>
-      Hiscores supplies public levels and statistics. Jagex's Adventurer's Log
-      supplies available quest status and recent events; unavailable data never
-      clears existing checks. Regular and Ironman accounts are detected from the
-      Ironman Hiscores on each refresh; membership and Group Ironman are
-      planning choices. Sample profiles are fictional.
-    </p>
-    <p>
-      Progress stays in this browser. A functional cookie remembers the selected
-      player name for later visits; no Jagex login is used. Saved-player
-      management can switch, refresh or remove local profiles.
-    </p>
-    <Button onclick={controller.exportProgress}
-      ><ArrowDownToLine size={16} /> Export progress</Button
-    >
-    <h3>Artwork and scope</h3>
-    <p>
-      RuneScape artwork belongs to Jagex and loads from RuneScape Wiki. No
-      artwork is bundled. Shared boards, task claiming and shared supplies are
-      not included; exports are not compatible with the original Ironbound
-      guide.
-    </p>
-    <div class="credit-links">
-      <a href="https://runescape.wiki/" target="_blank" rel="noreferrer"
-        >RuneScape Wiki ↗</a
-      ><a
-        href="https://ironbound-rs3-alex.alexmollard93.chatgpt.site/guide/"
-        target="_blank"
-        rel="noreferrer">Original guide ↗</a
+    <section class="about-section">
+      <h3>Your data</h3>
+      <p>
+        Hiscores supplies public levels and statistics. Jagex's Adventurer's Log
+        supplies available quest status and recent events; unavailable data
+        never clears existing checks. Regular and Ironman accounts are detected
+        from the Ironman Hiscores on each refresh; membership and Group Ironman
+        are planning choices. Sample profiles are fictional.
+      </p>
+      <p>
+        Progress stays in this browser. A functional cookie remembers the
+        selected player name for later visits; no Jagex login is used.
+        Saved-player management can switch, refresh or remove local profiles.
+      </p>
+    </section>
+    <section class="about-section">
+      <h3>Artwork and scope</h3>
+      <p>
+        RuneScape artwork belongs to Jagex and loads from RuneScape Wiki. No
+        artwork is bundled. Shared boards, task claiming and shared supplies are
+        not included; exports are not compatible with the original Ironbound
+        guide.
+      </p>
+    </section>
+    <div class="about-footer">
+      <Button onclick={controller.exportProgress}
+        ><ArrowDownToLine size={16} /> Export progress</Button
       >
+      <div class="credit-links">
+        <a href="https://runescape.wiki/" target="_blank" rel="noreferrer"
+          >RuneScape Wiki ↗</a
+        ><a
+          href="https://ironbound-rs3-alex.alexmollard93.chatgpt.site/guide/"
+          target="_blank"
+          rel="noreferrer">Original guide ↗</a
+        >
+      </div>
     </div>
   </dialog>
   <dialog

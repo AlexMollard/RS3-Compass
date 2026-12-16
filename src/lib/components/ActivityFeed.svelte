@@ -34,6 +34,7 @@
     initialLimit = 20,
     playerId = "all",
     framed = false,
+    help = true,
   }: {
     sources: ActivitySource[];
     active?: boolean;
@@ -43,6 +44,8 @@
     playerId?: string;
     /** Page mode: the feed sits in a window and per-player status lives in a separate panel. */
     framed?: boolean;
+    /** Shows the About this log and Event settings notes. */
+    help?: boolean;
   } = $props();
   // Re-stamped whenever a refresh brings new sources, so ages do not freeze at mount.
   let now = $derived.by(() => {
@@ -349,7 +352,7 @@
   {:else if framed}
     <p class="source">No public events yet for the players in scope.</p>
   {/if}
-  <details class="help">
+  {#if help}<details class="help">
     <summary>About this log</summary>
     <p class="source">
       Jagex returns each player's latest 20 events, and Jagex and Compass can
@@ -357,7 +360,8 @@
       what a player holds now.
     </p>
   </details>
-  {#if !framed}<details class="help">
+  {/if}
+  {#if help && !framed}<details class="help">
       <summary>Event settings</summary>
       <p>
         Active members can enable event types in Settings → Gameplay → Chat
