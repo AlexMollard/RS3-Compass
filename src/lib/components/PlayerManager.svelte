@@ -1,4 +1,11 @@
 <script lang="ts">
+  import {
+    ChevronDown,
+    Activity,
+    Ellipsis,
+    RefreshCw,
+    Trash2,
+  } from "@lucide/svelte";
   import { getCompass, getPlayerActions } from "../compassContext";
   import {
     ACCOUNT_KINDS,
@@ -18,7 +25,6 @@
   import GameArt from "./GameArt.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
   import StatusChip from "./StatusChip.svelte";
-  import GameStat from "./GameStat.svelte";
   import Button from "./Button.svelte";
   import SearchField from "./SearchField.svelte";
   import ChoiceStrip from "./ChoiceStrip.svelte";
@@ -57,6 +63,7 @@
           a.name.localeCompare(b.name),
       ),
   );
+  type Player = (typeof players)[number];
   const scopes = [
     ["all", "All"],
     ["public", "Public"],
@@ -64,11 +71,45 @@
   ] as const;
   const date = (value: number) => new Date(value).toLocaleString();
   const number = (value?: number) => (value == null ? "?" : value.toLocaleString());
-  function activities(profile: (typeof players)[number]) {
+  function activities(profile: Player) {
     const quests = progressionQuests(profile);
     const done = quests.filter((q) => profile.completedQuests.includes(q.id));
-    return `${done.length} / ${quests.length}`;
+    return { done: done.length, of: quests.length };
   }
+  /** One short status per row; the full message lives in the expanded panel. */
+  function rowStatus(player: Player) {
+    const status = $sync[player.id];
+    if (player.source !== "hiscores")
+      return { tone: "neutral", label: "Sample" } as const;
+    if (isSyncBusy(status))
+      return {
+        tone: "info",
+        label: status?.state === "queued" ? "Queued" : "Refreshing…",
+      } as const;
+    if (status?.state === "error")
+      return status.rateLimited
+        ? ({ tone: "warn", label: "Rate limited" } as const)
+        : ({ tone: "bad", label: "Refresh failed" } as const);
+    if (player.hiscoresImportStatus === "unranked-or-unavailable")
+      return { tone: "neutral", label: "Not on Hiscores" } as const;
+    const fetched = snapshotFetchedAt(player);
+    if (fetched == null) return { tone: "neutral", label: "No snapshot" } as const;
+    return {
+      tone: isSnapshotStale(player, status) ? "warn" : "ok",
+      label: "Updated " + relativeTime(fetched),
+    } as const;
+  }
+  function placeMenu(event: ToggleEvent, button: string) {
+    if (event.newState !== "open") return;
+    const anchor = document.getElementById(button);
+    if (!anchor) return;
+    const menu = event.currentTarget as HTMLElement;
+    const box = anchor.getBoundingClientRect();
+    menu.style.top = box.bottom + 4 + "px";
+    menu.style.right =
+      Math.max(8, document.documentElement.clientWidth - box.right) + "px";
+  }
+  const closeMenu = (id: string) => document.getElementById(id)?.hidePopover();
 </script>
 
 <div class="player-tools">
@@ -86,222 +127,225 @@
         onclick={() => (scope = value)}>{label} {counts[value]}</button
       >{/each}
   </div>
-  <details class="how-refresh">
-    <summary>How refresh works</summary>
-    <p class="sync-policy">
-      Public snapshots refresh while this view is visible, when their cache
-      expires. Jagex and Compass caching can each add delay. Notes, packing and
-      planning settings stay on this device; refreshes do not switch your
-      character.
-    </p>
-  </details>
 </div>
+
 <div class="players-layout">
-<div class="player-list">
-  {#each players as player (player.id)}
-    {@const status = $sync[player.id]}
-    {@const busy = isSyncBusy(status)}
-    {@const isPublic = player.source === "hiscores"}
-    {@const selected = player.id === $saved.activeId}
-    {@const fetched = snapshotFetchedAt(player)}
-    {@const stale = isSnapshotStale(player, status)}
-    <section
-      class="player-card"
-      class:selected
-      aria-label={player.name}
-    >
-      <div class="player-heading">
-        {#if isPublic}<PlayerPortrait name={player.name} size={64} />{:else}<GameArt
-            file={accountBadge(player.kind)}
-            size={64}
-          />{/if}
-        <div>
-          <h2>{player.name}</h2>
-          <p>
-            {player.kind} · {player.mode === "f2p" ? "F2P" : "Members"}{isPublic
-              ? ""
-              : " · sample"}{#if selected}<span class="current"> · Current</span>{/if}
-          </p>
-        </div>
+  <div class="roster">
+    {#if players.length}
+      <div class="roster-head" aria-hidden="true">
+        <span>Player</span><span class="num-col">Total level</span><span
+          class="num-col">Quest points</span
+        ><span>Status</span><span></span>
       </div>
-      <div class="stat-row row-stats">
-        {#if isPublic}
-          <GameStat
-            label="Total level"
-            value={number(player.statistics?.overall.level)}
-          />
-          <GameStat
-            label="Quest points"
-            value={number(player.questProgress?.questPoints)}
-          />
-        {:else}
-          <GameStat
-            label="Recorded"
-            value={`${Object.keys(player.levels).length} / ${SKILLS.length}`}
-          />
-          <GameStat label="Activities" value={activities(player)} />
-        {/if}
-      </div>
-      <div class="chips">
-        {#if isPublic}
-          {#if fetched != null}
-            {#if stale}<StatusChip
-                tone="warn"
-                label={"Hiscores from " + relativeTime(fetched)}
-              />{/if}
-          {:else}<StatusChip label="No public snapshot" />{/if}
-          {#if player.questImportStatus === "private-or-unavailable"}<StatusChip
-              label="Quests private"
+    {/if}
+    {#each players as player, i (player.id)}
+      {@const status = $sync[player.id]}
+      {@const busy = isSyncBusy(status)}
+      {@const isPublic = player.source === "hiscores"}
+      {@const selected = player.id === $saved.activeId}
+      {@const open = expanded[player.id] ?? false}
+      {@const chip = rowStatus(player)}
+      {@const done = activities(player)}
+      {@const menuId = "player-row-menu-" + i}
+      {@const panelId = "player-row-panel-" + i}
+      <section class="player-row" class:selected class:open aria-label={player.name}>
+        <div class="who">
+          {#if isPublic}<PlayerPortrait name={player.name} size={36} />{:else}<GameArt
+              file={accountBadge(player.kind)}
+              size={36}
             />{/if}
-        {:else}{/if}
-      </div>
-      {#if player.hiscoresImportStatus && player.hiscoresImportStatus !== "available"}<SourceBanner
-          notice={{
-            tone:
-              player.hiscoresImportStatus === "unranked-or-unavailable"
-                ? "private"
-                : "failed",
-            title: "Hiscores data unavailable",
-            message:
-              player.hiscoresImportStatus === "unranked-or-unavailable"
-                ? "No main Hiscores entry; available quests and activity are kept."
-                : "Latest Hiscores refresh unavailable; previous public levels are kept.",
-            retry: false,
-          }}
-        />{/if}
-      {#if status?.state === "error"}<SourceBanner
-          notice={status.rateLimited
-            ? rateLimitNotice(status.nextRefreshAt)
-            : {
-                tone: "failed",
-                title: "The latest public-data refresh failed",
-                message:
-                  (status.message ?? "") +
-                  (status.nextRefreshAt && !busy
-                    ? ` Next request after ${date(status.nextRefreshAt)}.`
-                    : ""),
-                retry: false,
-              }}
-        />
-      {:else if status}<p
-          class="note sync-status"
-          role="status"
-        >
-          {status.state === "queued"
-            ? "Queued for refresh…"
-            : status.state === "refreshing"
-              ? "Refreshing public data…"
-              : (status.message ?? "Snapshot loaded.")}
-          {#if status.nextRefreshAt && !busy}<small
-              >Next request after {date(status.nextRefreshAt)}</small
-            >{/if}
-        </p>{/if}
-      <div class="actions">
-        {#if !selected}<Button
-            variant="primary"
-            onclick={() => controller.selectProfile(player.id)}
-            >Use {player.name}</Button
-          >{/if}
-        {#if isPublic}<Button
-            disabled={busy}
-            onclick={() => void controller.refreshPlayers([player.id])}
-            >{busy ? "Refreshing…" : "Refresh"}</Button
-          >{/if}
-        {#if isPublic}<a
-            class="btn btn-quiet"
-            href={"/activity?player=" + encodeURIComponent(player.id)}
-            >Activity</a
-          >{/if}
-        {#if removing !== player.id}<Button
-            variant="quiet"
-            className="danger"
-            aria-label={"Remove " + player.name + " from this device"}
-            onclick={() => (removing = player.id)}>Remove</Button
-          >{/if}
-      </div>
-      {#if removing === player.id}<div class="removal">
-          <p role="alert">
-            Remove {player.name} and their local notes, packing and plans? This cannot
-            be undone. Export anything you want to keep first.
-          </p>
-          <div class="actions">
-            <Button
-              className="danger"
-              onclick={() => {
-                controller.removePlayer(player.id);
-                removing = null;
-              }}>Remove from this device</Button
-            ><Button onclick={() => (removing = null)}>Keep player</Button>
+          <div>
+            <h2>
+              {player.name}{#if selected}<span class="current">Current</span>{/if}
+            </h2>
+            <p>{player.kind} · {player.mode === "f2p" ? "F2P" : "Members"}</p>
           </div>
-        </div>{/if}
-      <details class="settings">
-        <summary>Planning settings</summary>
-        <ChoiceStrip
-          label={"Planning type for " + player.name}
-          name={"kind-" + player.id}
-          value={player.kind}
-          choices={ACCOUNT_KINDS.map(({ kind, image }) => ({
-            value: kind,
-            label: kind,
-            image,
-          }))}
-          onChange={(value) =>
-            controller.updatePlayer(player.id, {
-              kind: value as AccountKind,
-              mode: player.mode,
-            })}
-        />
-        <ChoiceStrip
-          label={"Access planning for " + player.name}
-          name={"mode-" + player.id}
-          value={player.mode}
-          choices={[
-            { value: "f2p", label: "F2P" },
-            { value: "members", label: "Members" },
-          ]}
-          onChange={(value) =>
-            controller.updatePlayer(player.id, {
-              kind: player.kind,
-              mode: value as "f2p" | "members",
-            })}
-        />
-        <p class="note">
-          For public players, each refresh sets regular or Solo Ironman from
-          the Ironman Hiscores. Group Ironman and membership are not checked.
-        </p>
-      </details>
-      {#if isPublic}<details
-          class="settings snapshot"
-          ontoggle={(event) => (expanded[player.id] = event.currentTarget.open)}
-        >
-          <summary>Public statistics and recent activity</summary>
-          <PlayerStatistics profile={player} activities />
-          {#if player.questImportStatus && player.questImportStatus !== "available"}<p
-              class="note"
+        </div>
+        <div class="figures">
+        <div class="num-col" data-label="Total level">
+          {#if isPublic}<span class="num">{number(player.statistics?.overall.level)}</span
+            >{:else}<span class="num">{Object.keys(player.levels).length}</span><small
+              >/ {SKILLS.length} skills</small
+            >{/if}
+        </div>
+        <div class="num-col" data-label="Quest points">
+          {#if isPublic}<span class="num">{number(player.questProgress?.questPoints)}</span
+            >{:else}<span class="num">{done.done}</span><small>/ {done.of} done</small
+            >{/if}
+        </div>
+        </div>
+        <div class="status-col">
+          <span
+            title={status?.state === "error" ? (status.message ?? undefined) : undefined}
+            ><StatusChip tone={chip.tone} label={chip.label} /></span
+          >
+        </div>
+        <div class="row-actions">
+          {#if selected}<span class="use-placeholder"></span>{:else}<Button
+              variant="primary"
+              onclick={() => controller.selectProfile(player.id)}>Use</Button
+            >{/if}
+          <button
+            type="button"
+            class="icon-btn"
+            id={menuId + "-btn"}
+            popovertarget={menuId}
+            aria-haspopup="menu"
+            aria-label={"More for " + player.name}><Ellipsis size={18} /></button
+          >
+          <button
+            type="button"
+            class="icon-btn expand"
+            aria-expanded={open}
+            aria-controls={panelId}
+            aria-label={(open ? "Hide details for " : "Show details for ") + player.name}
+            onclick={() => (expanded[player.id] = !open)}><ChevronDown size={18} /></button
+          >
+          <div
+            class="player-menu row-menu"
+            id={menuId}
+            popover
+            role="menu"
+            onbeforetoggle={(event) => placeMenu(event, menuId + "-btn")}
+          >
+            {#if isPublic}<button
+                class="menu-item"
+                role="menuitem"
+                disabled={busy}
+                onclick={() => {
+                  closeMenu(menuId);
+                  void controller.refreshPlayers([player.id]);
+                }}><RefreshCw size={15} />{busy ? "Refreshing…" : "Refresh"}</button
+              ><a
+                class="menu-item"
+                role="menuitem"
+                href={"/activity?player=" + encodeURIComponent(player.id)}
+                onclick={() => closeMenu(menuId)}><Activity size={15} />Activity</a
+              >{/if}<button
+              class="menu-item danger"
+              role="menuitem"
+              onclick={() => {
+                closeMenu(menuId);
+                removing = player.id;
+              }}><Trash2 size={15} />Remove…</button
             >
-              Latest quest data is unavailable. Existing Compass checks and any
-              previous snapshot are kept.
-            </p>{/if}
-          <RecentActivity
-            playerName={player.name}
-            events={player.eventLog?.events}
-            fetchedAt={player.eventLog?.fetchedAt}
-            status={player.eventImportStatus}
-            active={expanded[player.id] ?? false}
-          />
-        </details>{/if}
-    </section>
-  {:else}<div class="empty-state">
-      <h2>
-        {search || scope !== "all" ? "No matching players" : "No saved players"}
-      </h2>
-      <p>
-        {search || scope !== "all"
-          ? "Change the search or filter."
-          : "Look up a public player to start a separate preparation journal."}
-      </p>
-    </div>{/each}
-</div>
+          </div>
+        </div>
+
+        {#if removing === player.id}<div class="removal">
+            <p role="alert">
+              Remove {player.name} and their local notes, packing and plans? This
+              cannot be undone. Export anything you want to keep first.
+            </p>
+            <div class="removal-actions">
+              <Button
+                className="danger"
+                onclick={() => {
+                  controller.removePlayer(player.id);
+                  removing = null;
+                }}>Remove from this device</Button
+              ><Button onclick={() => (removing = null)}>Keep player</Button>
+            </div>
+          </div>{/if}
+
+        {#if open}<div class="row-panel" id={panelId}>
+            {#if player.hiscoresImportStatus && player.hiscoresImportStatus !== "available"}<SourceBanner
+                notice={{
+                  tone:
+                    player.hiscoresImportStatus === "unranked-or-unavailable"
+                      ? "private"
+                      : "failed",
+                  title: "Hiscores data unavailable",
+                  message:
+                    player.hiscoresImportStatus === "unranked-or-unavailable"
+                      ? "No main Hiscores entry; available quests and activity are kept."
+                      : "Latest Hiscores refresh unavailable; previous public levels are kept.",
+                  retry: false,
+                }}
+              />{/if}
+            {#if status?.state === "error"}<SourceBanner
+                notice={status.rateLimited
+                  ? rateLimitNotice(status.nextRefreshAt)
+                  : {
+                      tone: "failed",
+                      title: "The latest public-data refresh failed",
+                      message:
+                        (status.message ?? "") +
+                        (status.nextRefreshAt && !busy
+                          ? ` Next request after ${date(status.nextRefreshAt)}.`
+                          : ""),
+                      retry: false,
+                    }}
+              />{:else if status?.nextRefreshAt && !busy}<p class="note">
+                Next request after {date(status.nextRefreshAt)}
+              </p>{/if}
+            {#if player.questImportStatus === "private-or-unavailable"}<p class="note">
+                Quest data is private or unavailable. Existing Compass checks and
+                any previous snapshot are kept.
+              </p>{/if}
+            <div class="panel-section">
+              <h3>Planning settings</h3>
+              <ChoiceStrip
+                label={"Planning type for " + player.name}
+                name={"kind-" + player.id}
+                value={player.kind}
+                choices={ACCOUNT_KINDS.map(({ kind, image }) => ({
+                  value: kind,
+                  label: kind,
+                  image,
+                }))}
+                onChange={(value) =>
+                  controller.updatePlayer(player.id, {
+                    kind: value as AccountKind,
+                    mode: player.mode,
+                  })}
+              />
+              <ChoiceStrip
+                label={"Access planning for " + player.name}
+                name={"mode-" + player.id}
+                value={player.mode}
+                choices={[
+                  { value: "f2p", label: "F2P" },
+                  { value: "members", label: "Members" },
+                ]}
+                onChange={(value) =>
+                  controller.updatePlayer(player.id, {
+                    kind: player.kind,
+                    mode: value as "f2p" | "members",
+                  })}
+              />
+              <p class="note">
+                {isPublic
+                  ? "Each refresh sets regular or Solo Ironman from the Ironman Hiscores. Group Ironman and membership are not checked."
+                  : "A sample player with fictional data."}
+              </p>
+            </div>
+            {#if isPublic}<div class="panel-section">
+                <h3>Public statistics</h3>
+                <PlayerStatistics profile={player} activities />
+                <RecentActivity
+                  playerName={player.name}
+                  events={player.eventLog?.events}
+                  fetchedAt={player.eventLog?.fetchedAt}
+                  status={player.eventImportStatus}
+                  active={open}
+                  help={false}
+                  compact
+                />
+              </div>{/if}
+          </div>{/if}
+      </section>
+    {:else}<div class="empty-state">
+        <h2>
+          {search || scope !== "all" ? "No matching players" : "No saved players"}
+        </h2>
+        <p>
+          {search || scope !== "all"
+            ? "Change the search or filter."
+            : "Look up a public player to start a separate preparation journal."}
+        </p>
+      </div>{/each}
+  </div>
   <form
     class="add-card"
     aria-labelledby="add-player"
@@ -323,6 +367,15 @@
       <Button type="submit" variant="primary">Look up</Button>
     </div>
     <p class="note">Public profiles only</p>
+    <details class="how-refresh">
+      <summary>How refresh works</summary>
+      <p class="note">
+        Public snapshots refresh while this view is visible, when their cache
+        expires. Jagex and Compass caching can each add delay. Notes, packing and
+        planning settings stay on this device; refreshes do not switch your
+        character.
+      </p>
+    </details>
   </form>
 </div>
 
@@ -358,70 +411,71 @@
     background: var(--raised);
     color: var(--text);
   }
-  .how-refresh {
-    margin-left: auto;
-  }
-  .how-refresh summary {
-    cursor: pointer;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
-  .sync-policy {
-    max-width: 380px;
-    margin: 6px 0 0;
-    color: var(--muted);
-    font-size: var(--font-caption);
-  }
   .players-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 48px;
     align-items: start;
   }
-  .player-list {
-    display: flex;
-    flex-direction: column;
+
+  /* Every row shares the roster's columns through subgrid, so figures line up. */
+  .roster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7.5rem 7.5rem 11rem auto;
+    column-gap: 24px;
     min-width: 0;
   }
-  /* One roster row: who | figures | actions, then details full width. */
-  .player-card {
+  .roster-head,
+  .player-row {
     display: grid;
-    grid-template-columns: minmax(200px, 1fr) auto auto;
-    /* Actions backfill the first row even when chips or notices sit between them. */
-    grid-auto-flow: row dense;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
-    gap: 8px 32px;
-    min-width: 0;
-    padding: 16px 0;
+  }
+  .roster-head {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font: 400 var(--font-caption) var(--font-mono);
+    color: var(--faint);
+  }
+  .player-row {
+    row-gap: 12px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
-  .player-card > :not(.player-heading, .row-stats, .actions) {
+  .player-row > .removal,
+  .player-row > .row-panel {
     grid-column: 1 / -1;
   }
-  .current {
-    color: var(--acct);
+  /* Transparent on desktop so each figure sits in the shared roster column. */
+  .figures {
+    display: contents;
   }
-  .row-stats {
-    gap: 32px;
+  .num-col {
+    text-align: right;
   }
-  .row-stats :global(dd) {
-    font-size: 18px;
-    line-height: 24px;
+  .num-col .num {
+    font: 500 16px var(--font-mono);
+    color: var(--text);
   }
-  .chips:empty {
-    display: none;
+  .num-col small {
+    margin-left: 4px;
+    font: var(--font-caption) var(--font-mono);
+    color: var(--faint);
   }
-  .player-heading {
+  .who {
     display: flex;
     align-items: center;
-    gap: 14px;
-  }
-  .player-heading > div {
-    flex-grow: 1;
+    gap: 12px;
     min-width: 0;
+  }
+  .who > div {
+    min-width: 0;
+  }
+  .who :global(img) {
+    flex: none;
+    width: 36px;
+    height: 36px;
   }
   h2 {
     margin: 0;
@@ -429,40 +483,70 @@
     color: var(--text);
     overflow-wrap: anywhere;
   }
-  .player-heading :global(img) {
-    width: 40px;
-    height: 40px;
-  }
-  .player-heading p {
-    margin: 2px 0 0;
+  .who p {
+    margin: 1px 0 0;
     color: var(--muted);
     font-size: var(--font-caption);
   }
-  .chips {
+  .current {
+    margin-left: 8px;
+    font: 500 var(--font-caption) var(--font-mono);
+    color: var(--acct);
+  }
+  .row-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .note {
-    margin: 0;
-    color: var(--muted);
-    font-size: var(--font-caption);
-    overflow-wrap: anywhere;
-  }
-  .note small {
-    display: block;
-    margin-top: 4px;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
     justify-content: flex-end;
+    gap: 4px;
   }
-  .actions :global(.btn),
-  .add-row :global(.btn) {
-    min-height: 40px;
+  .row-actions :global(.btn) {
+    min-height: 34px;
+    margin-right: 4px;
+  }
+  /* Keeps the icon buttons in line on the current player's row, which has no Use. */
+  .use-placeholder {
+    width: 0;
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: var(--raised);
+    color: var(--text);
+  }
+  .expand :global(svg) {
+    transition: transform var(--dur, 0.15s) var(--ease-out, ease);
+  }
+  .open .expand :global(svg) {
+    transform: rotate(180deg);
+  }
+  .row-menu {
+    width: 180px;
+    padding: 6px;
+  }
+  .row-menu .menu-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-ui);
+    cursor: pointer;
+  }
+  .row-menu .menu-item:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .menu-item.danger,
+  .menu-item.danger:hover {
+    color: var(--bad);
   }
   :global(.btn.danger) {
     color: var(--bad);
@@ -473,21 +557,51 @@
   }
   .removal {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
   }
   .removal p {
+    flex: 1 1 260px;
     margin: 0;
     font-size: var(--font-caption);
   }
-  .settings {
-    padding-top: 0;
+  .removal-actions {
+    display: flex;
+    gap: 8px;
   }
-  summary {
-    cursor: pointer;
-    min-height: 36px;
+  .row-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px 0 8px 48px;
+  }
+  .panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .panel-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .panel-section h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .note {
+    margin: 0;
     color: var(--muted);
     font-size: var(--font-caption);
+    overflow-wrap: anywhere;
   }
   .add-card {
     display: flex;
@@ -501,13 +615,6 @@
   .add-card h2 {
     font-size: 18px;
   }
-  .add-card p {
-    margin: 0;
-    color: var(--muted);
-  }
-  .add-card p.note {
-    font-size: var(--font-caption);
-  }
   .add-card label {
     color: var(--muted);
     font-size: var(--font-caption);
@@ -517,6 +624,7 @@
     gap: 8px;
   }
   .add-row :global(.btn) {
+    min-height: 40px;
     white-space: nowrap;
   }
   .add-row input {
@@ -531,31 +639,95 @@
     padding: 0 12px;
     font: inherit;
   }
+  .how-refresh {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .how-refresh summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: var(--font-caption);
+  }
+  .how-refresh .note {
+    margin-top: 8px;
+  }
+  .empty-state {
+    grid-column: 1 / -1;
+  }
+
+  /* Tablet: drop the side card under the roster. */
+  @media (max-width: 1100px) {
+    .players-layout {
+      grid-template-columns: 1fr;
+    }
+    .add-card {
+      order: -1;
+    }
+  }
+  /* Phone: name and actions on top, figures and status on a second line. */
   @media (max-width: 760px) {
     .add-row input {
       font-size: 16px;
     }
-    .players-layout,
-    .player-card {
-      grid-template-columns: 1fr;
+    .roster {
+      display: flex;
+      flex-direction: column;
     }
-    .actions {
-      justify-content: flex-start;
+    .roster-head {
+      display: none;
+    }
+    .player-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "who actions"
+        "figures figures"
+        "status status";
+      column-gap: 16px;
+      row-gap: 8px;
+    }
+    .player-row > .who {
+      grid-area: who;
+    }
+    .player-row > .row-actions {
+      grid-area: actions;
+    }
+    .player-row > .figures {
+      grid-area: figures;
+      display: flex;
+      gap: 16px;
+      padding-left: 48px;
+    }
+    .player-row > .status-col {
+      grid-area: status;
+      padding-left: 48px;
+    }
+    .num-col {
+      text-align: left;
+      white-space: nowrap;
+    }
+    .num-col::before {
+      content: attr(data-label);
+      display: block;
+      font: var(--font-caption) var(--font-mono);
+      color: var(--faint);
+    }
+    .row-panel {
+      padding-left: 0;
     }
     .player-tools :global(.player-search) {
       flex-basis: 100%;
       max-width: none;
     }
-    .how-refresh {
-      margin-left: 0;
-      flex-basis: 100%;
-    }
-    .actions :global(.btn),
     .seg button,
     .add-row :global(.btn),
-    .add-row input {
+    .add-row input,
+    .row-actions :global(.btn),
+    .icon-btn {
       min-height: 44px;
       height: auto;
+    }
+    .icon-btn {
+      width: 44px;
     }
   }
 </style>
