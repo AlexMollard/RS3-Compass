@@ -23,15 +23,38 @@
   gap: 20px;
 }
 
-/* Next quest */
+/* Next quest: picture, text and actions share the title's top line. */
+.progression-page .home-next {
+  align-items: flex-start;
+}
 .progression-page .home-next .next-up-text {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+.progression-page .home-next .next-up-text > .meta {
+  margin-top: 0;
+}
 .next-quest-why {
   margin: 0;
   color: var(--text);
+}
+/* The readiness stats read as one hairline row, not three boxes. */
+.progression-page .home-next .readiness {
+  gap: 0;
+  margin: 4px 0;
+  border-block: 1px solid var(--line);
+}
+.progression-page .home-next .readiness-tile {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+}
+.progression-page .home-next .readiness-tile:first-child {
+  padding-left: 0;
+}
+.progression-page .home-next .readiness-tile + .readiness-tile {
+  border-left: 1px solid var(--line);
 }
 .next-quest-start {
   display: flex;
@@ -39,6 +62,12 @@
   gap: 8px;
   margin: 0;
   color: var(--muted);
+}
+.next-quest-start .game-art {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 .progression-page .home-next .next-up-actions {
   align-items: center;

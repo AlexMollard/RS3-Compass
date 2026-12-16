@@ -4,7 +4,7 @@
   import RecapScreen from "./RecapScreen.svelte";
   import { shortXp } from "../activityDigest";
   import { relativeTime } from "../relativeTime";
-  import { playerKey } from "../playerName";
+  import { keyOf } from "../recap";
   import {
     diffPlayer,
     observe,
@@ -61,7 +61,7 @@
   let rows = $derived(
     store
       ? players.map((p) => {
-          const base = store!.players[playerKey(p.name)]?.base;
+          const base = store!.players[keyOf(p.name)]?.base;
           const titles = new Map((p.questProgress?.records ?? []).map((q) => [q.id, q.title]));
           const r = diffPlayer(p.name, base, p);
           return { ...r, questNames: r.quests.map((id) => titles.get(id) ?? id) };

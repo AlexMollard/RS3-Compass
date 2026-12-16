@@ -1,6 +1,15 @@
 import { parseKill } from "./activityDigest.ts";
 import { activityCategory, activitySubject } from "./activityPresentation.ts";
 import { playerKey } from "./playerName.ts";
+
+/** A player's key; saved names Jagex would reject still get one rather than throwing. */
+export const keyOf = (name: string) => {
+  try {
+    return playerKey(name);
+  } catch {
+    return name.trim().toLowerCase();
+  }
+};
 import type { PlayerEvent, PlayerStatistics, PlayerQuestProgress } from "./playerTypes.ts";
 
 /** The slice of a saved profile the recap reads. */
@@ -72,7 +81,7 @@ export function observe(
   snapshot: Snapshot,
   now: number,
 ): RecapStore {
-  const key = playerKey(name);
+  const key = keyOf(name);
   const previous = store.players[key];
   return {
     ...store,
@@ -175,7 +184,7 @@ export function orderPlayers<T extends { name: string }>(
   players: readonly T[],
   groupNames: readonly string[],
 ): T[] {
-  const members = new Set(groupNames.map(playerKey));
-  const inGroup = players.filter((p) => members.has(playerKey(p.name)));
-  return [...inGroup, ...players.filter((p) => !members.has(playerKey(p.name)))];
+  const members = new Set(groupNames.map(keyOf));
+  const inGroup = players.filter((p) => members.has(keyOf(p.name)));
+  return [...inGroup, ...players.filter((p) => !members.has(keyOf(p.name)))];
 }

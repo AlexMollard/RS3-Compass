@@ -84,3 +84,8 @@ test("group members come first", () => {
   const out = orderPlayers([{ name: "A" }, { name: "B" }, { name: "C" }], ["c"]);
   assert.deepEqual(out.map((p) => p.name), ["C", "A", "B"]);
 });
+
+test("a saved name Jagex would reject still orders instead of throwing", () => {
+  const out = orderPlayers([{ name: "A" }, { name: "Far Too Long A Name" }], ["far too long a name"]);
+  assert.deepEqual(out.map((p) => p.name), ["Far Too Long A Name", "A"]);
+});

@@ -77,7 +77,7 @@
         <p class="next-quest-why"><GameText text={next.why} /></p>
         <ReadinessTiles {readiness} />
         <p class="next-quest-start">
-          <GameArt file={start.image} alt="" size={32} thumbnail />
+          <GameArt file={start.image} alt="" size={24} thumbnail />
           <span
             >Speak to <a
               href={wikiHref(start.npcWiki)}
