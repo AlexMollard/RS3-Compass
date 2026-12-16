@@ -49,9 +49,10 @@ export function matchBoss(jagexName: string): BossRecord | undefined {
 /** "I killed 10 Croesus's." → Croesus ×10. */
 export function parseKill(event: PlayerEvent): Kill | undefined {
   if (!event.type.startsWith("rs_plog_npc_kill")) return undefined;
-  const match = /^I killed (\d+|an?) (.+?)\.?$/i.exec(event.text.trim());
+  // A first kill has no number: "I killed  Telos."
+  const match = /^I killed\s+(?:(\d+|an?)\s+)?(.+?)\.?$/i.exec(event.text.trim());
   if (!match) return undefined;
-  const count = /^\d+$/.test(match[1]) ? Number(match[1]) : 1;
+  const count = match[1] && /^\d+$/.test(match[1]) ? Number(match[1]) : 1;
   const boss = matchBoss(match[2]);
   return {
     name: boss?.name ?? match[2].replace(/'s$/i, ""),
@@ -338,7 +339,7 @@ export function groupSummary(group: DayGroup): string {
     case "level":
       return `${group.events} levels`;
     case "xp":
-      return `XP in ${n} skills`;
+      return group.entries.map((e) => e.skill).join(", ");
     case "boss":
       return `${n} bosses`;
     case "quest":

@@ -34,6 +34,9 @@ test("parses Jagex milestone and kill lines", () => {
   assert.equal(parseKill(kill("I killed 3 Vindictas.", "x")).boss?.id, "vindicta-and-gorvek");
   assert.equal(parseKill(kill("I killed 4 Chaos Elementals.", "x")).boss?.id, "chaos-elemental");
   assert.equal(parseKill(kill("I killed a Telos, the Warden.", "x")).count, 1);
+  const first = parseKill(kill("I killed  Rasial, the First Necromancer.", "x"));
+  assert.deepEqual([first.boss?.id, first.count], ["rasial-the-first-necromancer", 1]);
+  assert.equal(parseKill(kill("I killed  Telos.", "x")).boss?.id, "telos-the-warden");
   assert.equal(matchBoss("(Hard mode) Gregorovics")?.name, "Gregorovic");
   assert.equal(matchBoss("Magisters")?.name, "The Magister");
   assert.equal(matchBoss("Not A Boss"), undefined);
