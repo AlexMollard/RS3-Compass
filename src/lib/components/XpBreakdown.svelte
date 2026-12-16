@@ -220,9 +220,8 @@
   .head .count-button {
     justify-self: end;
   }
-  /* The name takes the player's colour; the bar below keeps the category colours. */
   .name {
-    color: var(--player);
+    color: var(--text);
     font-size: var(--font-ui);
     font-weight: 500;
   }

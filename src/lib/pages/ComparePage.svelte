@@ -696,9 +696,6 @@
   .pin-player + .pin-player {
     border-left: 1px solid var(--line);
   }
-  .pin-player {
-    box-shadow: inset 0 -2px 0 var(--player);
-  }
   .pin-player::before {
     content: "";
     flex: none;

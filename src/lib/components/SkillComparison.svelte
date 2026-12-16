@@ -632,12 +632,11 @@
     border-radius: 2px;
     background: var(--raised);
   }
-  /* Bars carry the player's colour; gold on the level number still marks the leader. */
   .xp-bar span {
     display: block;
     height: 100%;
     border-radius: 2px;
-    background: var(--player, var(--faint));
+    background: var(--faint);
   }
   .table-wrap {
     container-type: inline-size;
