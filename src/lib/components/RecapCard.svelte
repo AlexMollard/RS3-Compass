@@ -121,7 +121,7 @@
   }
   li {
     display: grid;
-    grid-template-columns: minmax(6rem, 9rem) 1fr;
+    grid-template-columns: fit-content(12rem) 1fr;
     gap: 2px 12px;
     padding: 4px 0;
     border-top: 1px solid var(--line);
