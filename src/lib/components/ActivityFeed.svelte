@@ -35,6 +35,7 @@
     playerId = "all",
     framed = false,
     help = true,
+    compact = false,
   }: {
     sources: ActivitySource[];
     active?: boolean;
@@ -46,6 +47,8 @@
     framed?: boolean;
     /** Shows the About this log and Event settings notes. */
     help?: boolean;
+    /** Side-column density: small art, tight rows, plain day labels. */
+    compact?: boolean;
   } = $props();
   // Re-stamped whenever a refresh brings new sources, so ages do not freeze at mount.
   let now = $derived.by(() => {
@@ -129,7 +132,7 @@
   });
 </script>
 
-<div class="feed" aria-busy={resolving}>
+<div class="feed" class:compact aria-busy={resolving}>
   {#if !framed}{#each scopedSources as source (source.playerId)}
     <div class="source">
       <strong>{source.name}</strong>
@@ -495,6 +498,36 @@
   .ev-main {
     flex: 1 1 0;
     min-width: 0;
+  }
+  .compact .day {
+    margin-top: 12px;
+    padding: 0 0 4px;
+    font-size: var(--font-caption);
+    border-bottom: 0;
+  }
+  .compact .events > li {
+    gap: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-top: 0;
+  }
+  .compact .art {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: none;
+  }
+  .compact .title {
+    font-weight: 400;
+  }
+  .compact .levels {
+    margin: 2px 0;
+  }
+  .compact .levels li {
+    line-height: 1.5;
+  }
+  .compact p.detail {
+    margin: 0;
   }
   .meta {
     display: flex;

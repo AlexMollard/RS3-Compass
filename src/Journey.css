@@ -22,6 +22,11 @@
   flex-direction: column;
   gap: 20px;
 }
+/* No divider above whichever side section comes first. */
+.progression-page .home-side > :first-child {
+  padding-top: 0;
+  border-top: 0;
+}
 /* The side column is too narrow for the recap's name column: stack name over details. */
 .progression-page .home-side .recap {
   margin-bottom: 0;

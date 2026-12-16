@@ -3,9 +3,9 @@
 
 # RS3 Compass
 
-**RuneScape 3 quest preparation and skill planning for regular and Ironman accounts.**
+**Keep up with your RuneScape 3 group: who levelled, who's ahead, and what you can do together.**
 
-[Open the app](https://rs3-compass.mollard.deno.net/) · [Browse quests](https://rs3-compass.mollard.deno.net/quests) · [Explore skills](https://rs3-compass.mollard.deno.net/skills)
+[Open the app](https://rs3-compass.mollard.deno.net/) · [Compare players](https://rs3-compass.mollard.deno.net/compare) · [Group Ironman](https://rs3-compass.mollard.deno.net/groups) · [Activity](https://rs3-compass.mollard.deno.net/activity)
 
 </div>
 
@@ -13,86 +13,98 @@
 
 _Quest preparation with fictional sample-player data. Game artwork and maps: Jagex / RuneScape Wiki._
 
-## What you can plan
+## Who it's for
 
-| Workspace                                                        | What it does                                                                                                                                                                                                                     |
-| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Quests**                                                       | Check levels, gather supplies, review combat risks and find the starting NPC on a map. Packing, notes and completion share one page.                                                                                             |
-| **Skills**                                                       | Browse all 29 skills and compare methods, equipment and locations. Pack supplies, save notes and record manual session completion directly in the guide, with an optional compact view. Completion does not add XP or levels.    |
-| **Equipment**                                                    | Compare a training range's target kit with current-level alternatives. Use requirements and self-supply requirements stay separate: being able to equip mithril does not mean you can smith it.                                  |
-| **[Players](https://rs3-compass.mollard.deno.net/players)**      | Open Players from the workspace navigation to find, switch, refresh and remove saved players. Each character keeps separate planning settings, notes, packing and quest completion.                                              |
-| **[Group Ironman](https://rs3-compass.mollard.deno.net/groups)** | View official rosters in portrait cards, compare published levels in an icon-led skill grid and open a member's training guide. RuneScape artwork and textured panels frame the workspace; manual edits stay out of comparisons. |
-| **[Group quests](https://rs3-compass.mollard.deno.net/group-quests)** | The group's agreed quest plan: which quests wait for everyone, who is holding each one up and why, and the solo quests worth doing early with each player's status. Works from a saved Group Ironman roster or up to five picked players, using their public Jagex quest logs. |
-| **[Compare](https://rs3-compass.mollard.deno.net/compare)**      | Put any two public players side by side: totals, quest points, the same skill grid as Group Ironman with XP bars and a widest-gap sort, and quests only one of them has completed. |
-| **[Activity](https://rs3-compass.mollard.deno.net/activity)**    | Read individual or combined-group feeds, newest first. Filter by player and event type, follow Wiki references and see availability separately for each player.                                                                  |
+Compass is built for **a Group Ironman team, or a few friends, who play RS3 together** and want one place to see how everyone is doing. Add your players once. From then on, opening Compass tells you what changed since you last looked, who leads where, and what the group can take on next.
 
-Switch between **F2P and Members** planning. The catalogue includes all 54 F2P quests and 9 miniquests/sagas, checked against November 2026 sources, plus about 300 Members quests, miniquests and sagas imported from the RuneScape Wiki in its progression-guide order. Members quests carry the members shield in the quest log. Seasonal quests and the tutorial remain available outside the regular progression route.
+It uses only public Jagex data, with no sign-in, and keeps everything you save in your own browser.
 
-Compass prepares you to start an activity; it does **not** replace quest walkthroughs, the in-game journal or the [RuneScape Wiki](https://runescape.wiki/). Named items, skills, quests and locations link to their references, with Wiki artwork throughout the app.
+## What it does
 
-## Public player data
+### Keep up with the group
 
-Lookups use the official [RuneScape Platform APIs](https://developer.runescape.com/platform/), without a Jagex login or API key:
+- **Since you last looked:** on your first visit of a session, a recap shows each player's level-ups, XP, quests, boss kills and drops since your last visit.
+- **[Activity](https://rs3-compass.mollard.deno.net/activity):** see what everyone did, in four views:
+  - a summary of the chosen period;
+  - a calendar;
+  - progress, meaning XP gained over time and who is on pace to overtake whom;
+  - the full Adventurer's Log feed, filterable by player and event type.
+- **Share image:** copy a themed summary card of a comparison or an activity period to paste into your group chat.
 
-- **Hiscores:** recorded levels, XP, overall and skill ranks, and activity scores. Ranks are from the main RS3 Hiscores, not Ironman-only rankings.
-- **Quest progress:** completed and started quests, reported eligibility, and authoritative quest-point totals. Eligibility is not a packing check.
-- **Recent activity:** up to 20 published events, with linked references where a subject can be identified. Availability depends on active membership and the in-game RuneMetrics Event Log settings.
+### Compare players
 
-These sources are independent: a player without a main Hiscores entry can still import public quests or activity. Missing levels, XP and ranks remain unknown, not zero. A teammate's quest completion never completes your own quests.
+- **[Compare](https://rs3-compass.mollard.deno.net/compare):** put two or three players side by side.
+  - **Head to head:** rank, total level, quest points and total XP.
+  - **Titles:** each player earns up to two titles that nobody else holds, such as *Best overall*, *Master gatherer* or *Quest juggler*.
+  - **Skills table:** leads are decided by XP, with the widest gaps easy to find.
+  - **Quests:** who can do what next, and who is behind on what.
+- A slim pinned strip keeps each player's name above their column as you scroll.
 
-The Members planning toggle does not change an account's actual membership. Public data does not reveal your bank, inventory or owned equipment.
+### Plan as a Group Ironman team
 
-<details>
-<summary>Group Ironman data source</summary>
+- **[Group Ironman](https://rs3-compass.mollard.deno.net/groups):** load an official group roster by name.
+  - **Skills:** a shared skill grid for the whole group.
+  - **Together:** bosses and quests the whole group can do now, plus near misses showing who is short and by how much.
+  - **Who can make it:** for crafted products, which member has the levels to make each one.
+- **[Group quests](https://rs3-compass.mollard.deno.net/group-quests):** the group's quest plan. It shows which quests wait on everyone, who is holding each one up, and the solo quests worth doing early.
 
-`GET /api/group?name=ironmanies&size=3&competitive=true` retrieves a public group snapshot from the official RuneScape group Hiscores.
+### Plan your own account
 
-Group Hiscores are separate from the Platform APIs. Compass validates the exact name, size and category against the official listing's structured data, then reads member identities from the official roster. Successful lookups are cached for 10 minutes and matching requests are coalesced. If Jagex changes the source format, lookup reports unavailable rather than inventing a roster or zero progress.
+- **Your route:** the home screen shows your next quest on a progression route, with level checks, a packing list, the danger and where to start.
+- **[Quests](https://rs3-compass.mollard.deno.net/quests):** prepare for any quest. Covers all 54 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
+- **[Skills](https://rs3-compass.mollard.deno.net/skills):** training plans for all 29 skills, with methods, equipment and locations by level.
+- **[Bossing](https://rs3-compass.mollard.deno.net/bossing):** a boss ladder, every boss, and your collection log.
 
-</details>
+Switch between **F2P and Members** planning per player. The toggle doesn't change the account's real membership.
 
-<details>
-<summary>Refresh timing and unavailable data</summary>
+Compass helps you get ready for an activity. It does **not** replace quest walkthroughs, the in-game journal or the [RuneScape Wiki](https://runescape.wiki/), and it links to the Wiki throughout.
 
-Public snapshots refresh when their cache expires while the relevant workspace is visible. Refresh a player without switching characters, or refresh all saved players from Players. Matching requests are coalesced, with at most two player requests running at once; background tabs pause the queue and leaving a view withdraws its queued automatic work.
+### Works on your phone
 
-Successful player lookups are cached for 10 minutes. Refresh does not bypass that cache. Temporary source failures retry sooner with a cooldown; rate-limit responses are respected. Jagex also caches data, so delays can stack; quest progress may update after logout, a world hop or periodic synchronization.
+- The bottom navigation opens a section sheet when you tap the tab you're on.
+- Every page is laid out for a narrow screen.
+- Pick from five colour themes: Slate, Ember, Moss, Rune and Dragon.
 
-If a source becomes unavailable, Compass keeps its last successful snapshot and original timestamp. A failed overall refresh shows an error without erasing data or changing source privacy settings. Removing a player cancels pending work; late responses cannot recreate the removed profile.
+## Where the data comes from
 
-Artwork and map tiles use browser caching. Additional activity references are resolved only for displayed feed entries, using bounded, cached Wiki requests with at most 50 subjects per batch.
+All lookups use the official [RuneScape Platform APIs](https://developer.runescape.com/platform/), with no Jagex login or API key:
 
-</details>
+- **Hiscores:** levels, XP, ranks and activity scores.
+- **Quest progress:** completed and started quests, and quest points.
+- **Adventurer's Log:** up to 20 recent events per player. A player only has events if they're an active member and have turned on the RuneMetrics Event Log in game (Settings → Gameplay → Chat & Social).
+- **Group Hiscores:** the roster of a public Group Ironman group.
 
-## Your data stays in this browser
+Missing data stays **unknown, never zero**. A failed refresh keeps the last good snapshot. Lookups are cached for 10 minutes on the server, and Jagex caches too, so a fresh level-up can take a while to appear. Public data never shows a bank, inventory or owned equipment.
 
-Notes, packing, planning settings and saved group references are **local, not cloud-synced**. Export progress to back them up. A functional cookie remembers the explicitly selected player name; background refreshes do not change it. Public lookup responses are server-cached. Removing a saved profile does not change its RuneScape account; removing a cached group keeps its individual player journals.
+## Your data stays in your browser
 
-Changing domains, browsers or devices does not carry your local workspace across. Export progress before moving or clearing site data. Wiki images, map tiles and activity-reference queries contact the RuneScape Wiki directly.
+- **Saved in this browser only:** saved players, notes, packing lists, planning settings and recap history. None of it is synced to the cloud.
+- **Backups:** use **Export progress** in the About dialog. A different browser or device starts empty.
+- **Cookie:** one functional cookie remembers which player you last selected.
+- **Wiki requests:** artwork, map tiles and activity references load straight from the RuneScape Wiki.
 
-Group support is a public-data dashboard, not shared storage or a collaborative board. There is no sign-in, cross-device synchronization, task claiming or visibility into private inventories.
+Compass has no accounts, shared storage, task claiming or view into private inventories. It's a dashboard over public data, not a collaborative board.
 
 ## Run locally
 
-**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · Leaflet · Deno Deploy with the Node adapter.
-
-Requires **Node 22.12+ or 24 LTS**.
+**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · Leaflet · Deno Deploy with the Node adapter. Requires **Node 22.12+ or 24 LTS**.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Vite prints the local URL. To verify changes:
+Before pushing, run the type check, the tests and the production build:
 
 ```sh
+npm run check
 npm test
 npm run build
 ```
 
 To refresh the imported Members quests from the Wiki, run `node --experimental-strip-types scripts/import-quests.mjs`. It rewrites `src/questsImported.ts` and never overrides the hand-written quests in `src/quests*.ts`.
 
-The production build includes Svelte checks. Deno serves `build/index.js`; the stable deployment is **[rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/)**. The player lookup requires a server and cannot run on GitHub Pages alone.
+Deno serves `build/index.js` at **[rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/)**. Player lookups need the server, so a static host such as GitHub Pages can't run the app on its own.
 
 ## Credits
 

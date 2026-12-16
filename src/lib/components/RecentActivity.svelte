@@ -8,6 +8,7 @@
     active = false,
     playerName,
     help = true,
+    compact = false,
   }: {
     events?: PlayerEvent[];
     fetchedAt?: number;
@@ -15,6 +16,7 @@
     active?: boolean;
     playerName: string;
     help?: boolean;
+    compact?: boolean;
   } = $props();
 </script>
 
@@ -27,6 +29,7 @@
     {active}
     initialLimit={5}
     {help}
+    {compact}
   />
 </section>
 

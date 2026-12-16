@@ -190,6 +190,7 @@
           status={profile.eventImportStatus}
           active
           help={false}
+          compact
         />
       {/if}
     </section>
