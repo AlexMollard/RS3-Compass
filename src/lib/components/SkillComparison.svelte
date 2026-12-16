@@ -54,7 +54,24 @@
   let reversed = $state(false);
   let category = $state("");
   let gapsOnly = $state(false);
+  // The last view picked on this device, shared by every comparison page.
+  const VIEW_KEY = "compass.skillComparisonView";
   let view = $state<"table" | "cards">("table");
+  $effect(() => {
+    try {
+      if (localStorage.getItem(VIEW_KEY) === "cards") view = "cards";
+    } catch {
+      // Storage can be unavailable; the table stays the default.
+    }
+  });
+  function chooseView(next: "table" | "cards") {
+    view = next;
+    try {
+      localStorage.setItem(VIEW_KEY, next);
+    } catch {
+      // Storage can be unavailable; the choice lasts until reload.
+    }
+  }
 
   function openTraining(player: ComparedPlayer, skill: string) {
     controller.selectProfile(player.profile!.id);
@@ -176,10 +193,10 @@
       <div class="field">
         <span class="field-label" id={id + "-view"}>View</span>
         <div class="joined view" role="group" aria-labelledby={id + "-view"}>
-          <button type="button" aria-pressed={view === "table"} onclick={() => (view = "table")}
+          <button type="button" aria-pressed={view === "table"} onclick={() => chooseView("table")}
             ><Table2 size={16} aria-hidden="true" />Table</button
           >
-          <button type="button" aria-pressed={view === "cards"} onclick={() => (view = "cards")}
+          <button type="button" aria-pressed={view === "cards"} onclick={() => chooseView("cards")}
             ><LayoutGrid size={16} aria-hidden="true" />Cards</button
           >
         </div>
@@ -274,6 +291,8 @@
       {#each skills as skill (skill.name)}
         {@const standings = skillStandings(players, skill.name)}
         {@const xp = xpView(skill.name)}
+        {@const behinds = standings.flatMap((s) => (s.behind === undefined ? [] : [s.behind]))}
+        {@const levelGap = behinds.length ? Math.max(...behinds) : 0}
         <section
           class="comparison-card"
           aria-label={skill.name + " comparison"}
@@ -291,16 +310,14 @@
                 aria-hidden="true">↗</span
               >
             </a>
-            {#if xp.gap}<span
-                class="xp-gap"
-                title={fullFormat.format(xp.gap) + " XP between highest and lowest"}
-                >{compact(xp.gap)} gap</span
-              >{/if}
+            <span
+              class="xp-gap"
+              title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
+              >{#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
+                >{:else}Even{/if}</span
+            >
           </div>
-          <div
-            class="member-levels"
-            style:--cols={Math.min(players.length, 4)}
-          >
+          <div class="member-levels">
             {#each players as player, index (player.member.name)}
               {@const { level, top, behind } = standings[index]}
               {@const mine = xp.players[index]}
@@ -315,30 +332,24 @@
                   aria-label={`${player.member.name}: ${skill.name} ${level}${mine ? `, ${fullFormat.format(mine.xp)} XP` : ""}. ${top ? highestLabel + ". " : behind ? behind + " behind the leader. " : ""}Open training as this player`}
                   onclick={() => openTraining(player, skill.name)}
                 >
-                  <!-- Every box keeps all four lines, blank when empty, so cards line up. -->
-                  <strong>{level}</strong><span class="xp" aria-hidden="true"
-                    >{mine ? compact(mine.xp) : " "}</span
-                  ><small aria-hidden="true">{labels[index]}</small><em
-                    class="behind"
-                    aria-hidden="true">{behind ? `−${behind}` : " "}</em
-                  >{#if mine}<span class="xp-bar" aria-hidden="true"
-                      ><span style:width="{mine.share}%"></span></span
-                    >{/if}
+                  <span class="lv-line" aria-hidden="true"
+                    ><i class="player-key"></i><small>{labels[index]}</small><strong>{level}</strong><span
+                      class="xp">{mine ? compact(mine.xp) : ""}</span
+                    ></span
+                  >
+                  <span class="xp-bar" aria-hidden="true"
+                    >{#if mine}<span style:width="{mine.share}%"></span>{/if}</span
+                  >
                 </button>
               {:else}
                 <div
                   class="lv unk"
+                  style:--player={playerColour(index)}
                   role="img"
-                  aria-label={player.member.name +
-                    ": " +
-                    skill.name +
-                    " unrecorded"}
+                  aria-label={player.member.name + ": " + skill.name + " unrecorded"}
                 >
-                  <strong>?</strong><span class="xp" aria-hidden="true"
-                    >{" "}</span
-                  ><small aria-hidden="true">{labels[index]}</small><em
-                    class="behind"
-                    aria-hidden="true">{" "}</em
+                  <span class="lv-line" aria-hidden="true"
+                    ><i class="player-key"></i><small>{labels[index]}</small><strong>?</strong></span
                   >
                 </div>
               {/if}
@@ -352,10 +363,10 @@
       <p>
         Published Hiscores levels only; manual Compass edits are excluded. Gold
         marks the highest published level, shared on a tie, not item ownership
-        or every required unlock. A minus figure is how many levels that player
-        is behind the leader. The figure under each level is that player's XP
-        in the skill (hover for the exact number), and the bar along the bottom
-        fills to their share of the highest XP. Each character still needs
+        or every required unlock. Gap is the widest level difference, with the
+        XP difference under it. The figure beside each level is that player's XP
+        in the skill (hover for the exact number), and the bar under it fills to
+        their share of the highest XP. Each character still needs
         their own use levels and quest requirements. {sourceNote}
       </p>
     </details>
@@ -530,6 +541,10 @@
     font: 0.75rem var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+  .xp-gap strong {
+    color: var(--text);
+    font-weight: 500;
+  }
   .skill-title {
     display: flex;
     align-items: center;
@@ -547,68 +562,79 @@
     font-weight: 400;
     color: var(--muted);
   }
+  /* One row per player: key, label, level (gold for the leader), XP, then the share bar. */
   .member-levels {
-    display: grid;
-    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
-    gap: 4px;
-  }
-  .lv {
-    position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 0;
-    padding: 2px 2px 6px;
+  }
+  .lv {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    padding: 6px 4px;
     color: var(--text);
-    background: var(--deep);
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    line-height: 1.1;
-    text-align: center;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    font: inherit;
+    text-align: left;
+  }
+  button.lv {
+    cursor: pointer;
+  }
+  button.lv:hover,
+  button.lv:focus-visible {
+    background: var(--raised);
+  }
+  .lv-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .lv .player-key {
+    margin: 0;
+    align-self: center;
+  }
+  .lv small {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--font-caption);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .lv strong {
     font: 500 0.9375rem var(--font-mono);
-  }
-  .lv small {
-    font-size: 0.625rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .lv .xp {
-    font-size: 0.6875rem;
-    color: var(--text);
     font-variant-numeric: tabular-nums;
   }
+  .lv .xp {
+    min-width: 4.5ch;
+    color: var(--muted);
+    font: 0.75rem var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .lv.top strong {
+    color: var(--acct);
+  }
+  .lv.unk {
+    color: var(--muted);
+  }
   .xp-bar {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    display: block;
     height: 3px;
+    border-radius: 2px;
     background: var(--raised);
   }
   .xp-bar span {
     display: block;
     height: 100%;
+    border-radius: 2px;
     background: var(--faint);
-  }
-  .lv .behind {
-    font: 0.6875rem var(--font-mono);
-    color: var(--muted);
-  }
-  button.lv:hover {
-    border-color: var(--faint);
-  }
-  .lv.top {
-    color: var(--acct);
-    border-color: var(--acc);
-  }
-  .lv.unk {
-    color: var(--muted);
-    border-style: dashed;
   }
   .table-wrap {
     container-type: inline-size;
