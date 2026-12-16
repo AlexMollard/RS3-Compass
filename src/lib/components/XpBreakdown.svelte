@@ -6,6 +6,7 @@
   import { leadSplit, xpBySkill, type ComparedPlayer } from "../groupProgress";
   import { skillPath } from "../navigation";
   import { playerColour } from "../playerColours";
+  import GameArt from "./GameArt.svelte";
   import GameWindow from "./GameWindow.svelte";
 
   let { players }: { players: ComparedPlayer[] } = $props();
@@ -40,6 +41,17 @@
   const ledBy = (player: ComparedPlayer) =>
     player.profile ? leads.sole[profiles.indexOf(player.profile)]?.length : undefined;
   let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
+  /** Which skill list is open: a player's row index, or the tied skills. */
+  let open = $state<number | "tied">();
+  const toggle = (which: number | "tied") => (open = open === which ? undefined : which);
+  const ledSkills = (player: ComparedPlayer) =>
+    player.profile ? (leads.sole[profiles.indexOf(player.profile)] ?? []) : [];
+  /** With a list open, the bar segments to keep lit in each row; the rest dim. */
+  let highlighted = $derived.by(() => {
+    if (open === undefined) return undefined;
+    const lit = new Set(open === "tied" ? leads.tied : ledSkills(players[open]));
+    return (row: number) => (open === "tied" || open === row ? lit : new Set<string>());
+  });
   let active = $state<{ row: number; skill: string; xp: number; share: number }>();
 
   /** Arrow keys move along one bar, so each bar is a single tab stop. */
@@ -58,6 +70,20 @@
   }
 </script>
 
+{#snippet skillList(id: string, skills: string[], player: ComparedPlayer | undefined)}
+  <ul {id} class="skill-list" aria-label={player ? `Skills ${player.member.name} leads` : "Tied skills"}>
+    {#each skills as skill (skill)}
+      <li>
+        {#if player}<button type="button" class="skill-chip" onclick={() => openTraining(player, skill)}
+            ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</button
+          >{:else}<a class="skill-chip" href={skillPath(skill)}
+            ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</a
+          >{/if}
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
 <GameWindow title="Skills at a glance" icon="Antique_lamp.png">
   <div class="breakdown">
     <div class="key">
@@ -67,16 +93,29 @@
         {/each}
       </ul>
       {#if ranked >= 2}<span class="tied"
-          >Leads count skills where that player alone has the highest level; {leads.tied.length} tied</span
+          ><button
+            type="button"
+            class="count-button"
+            aria-expanded={open === "tied"}
+            aria-controls="lead-list-tied"
+            disabled={!leads.tied.length}
+            onclick={() => toggle("tied")}><strong>{leads.tied.length}</strong> tied</button
+          ></span
         >{/if}
     </div>
+    {#if open === "tied"}{@render skillList("lead-list-tied", leads.tied, undefined)}{/if}
     {#each rows as { player, xp }, row (player.member.name)}
       {@const led = ledBy(player)}
       <div class="row">
         <div class="head">
           <span class="name" style:--player={playerColour(row)}>{player.member.name}</span>
-          {#if ranked >= 2 && led !== undefined}<span class="leads"
-              >Leads <strong>{led}</strong></span
+          {#if ranked >= 2 && led !== undefined}<button
+              type="button"
+              class="count-button"
+              aria-expanded={open === row}
+              aria-controls={"lead-list-" + row}
+              disabled={!led}
+              onclick={() => toggle(row)}>Leads <strong>{led}</strong></button
             >{/if}
           {#if xp}
             <span class="total" title={fullFormat.format(xp.total) + " XP"}
@@ -97,6 +136,7 @@
                 class="segment"
                 style:flex-grow={s.xp}
                 style:background={colourOf(s.skill)}
+                class:dim={highlighted !== undefined && !highlighted(row).has(s.skill)}
                 tabindex={i === 0 ? 0 : -1}
                 title={`${s.skill}: ${fullFormat.format(s.xp)} XP`}
                 aria-label={`${s.skill}: ${fullFormat.format(s.xp)} XP, ${share.toFixed(1)}% of ${player.member.name}'s total`}
@@ -121,6 +161,7 @@
         {:else}
           <p class="none">No XP data</p>
         {/if}
+        {#if open === row}{@render skillList("lead-list-" + row, ledSkills(player), player)}{/if}
       </div>
     {/each}
   </div>
@@ -183,13 +224,62 @@
     border-radius: 1px;
     background: var(--player);
   }
-  .leads {
+  .count-button {
+    padding: 2px 6px;
     color: var(--muted);
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    font: inherit;
     font-size: var(--font-caption);
+    cursor: pointer;
   }
-  .leads strong {
+  .count-button strong {
     color: var(--text);
     font-weight: 600;
+  }
+  .count-button:hover:not(:disabled),
+  .count-button[aria-expanded="true"] {
+    background: var(--raised);
+    border-color: var(--acc);
+    color: var(--text);
+  }
+  .count-button:disabled {
+    cursor: default;
+    border-color: transparent;
+  }
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 8px 0 4px;
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font: inherit;
+    font-size: var(--font-caption);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .skill-chip:hover,
+  .skill-chip:focus-visible {
+    border-color: var(--acc);
+  }
+  .segment {
+    transition: opacity 120ms;
+  }
+  .segment.dim {
+    opacity: 0.2;
   }
   .total {
     margin-left: auto;

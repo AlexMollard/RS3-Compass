@@ -244,6 +244,9 @@
                         <span class="cell-line" aria-hidden="true"
                           ><strong>{level}</strong><span class="xp">{mine ? compact(mine.xp) : ""}</span></span
                         >
+                        <span class="xp-bar" aria-hidden="true"
+                          >{#if mine}<span style:width="{mine.share}%"></span>{/if}</span
+                        >
                       </button>
                     {:else}
                       <span class="cell unk" title="Not recorded"
@@ -691,6 +694,16 @@
   }
   .cell.unk {
     color: var(--muted);
+  }
+  .cell .xp-bar {
+    position: static;
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--raised);
+  }
+  .cell .xp-bar span {
+    border-radius: 2px;
   }
   .cell-line {
     display: flex;
