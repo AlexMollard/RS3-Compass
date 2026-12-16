@@ -167,7 +167,7 @@ const ascension = method({
   id: "ascension-bolts",
   title: "Ascension bolts",
   wiki: "Ascension bolts",
-  image: "Ascension_bolts.png",
+  image: "Ascension_bolts_4.png",
   location: "Lumbridge Castle",
   method: "Fletch ascension shards into bolts, up to 60 sets of 10 at once. Shards come from the Grand Exchange or Monastery of Ascension drops.",
   benefit: "20 XP per bolt (200 a set). The Grand Exchange buy limit caps how many shards you can buy.",

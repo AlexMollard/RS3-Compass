@@ -3,6 +3,7 @@
   import { artisanProducts, matchesQuery, productMakers } from "../artisanMakers";
   import type { ComparedPlayer } from "../groupProgress";
   import { playerColour } from "../playerColours";
+  import GameArt from "./GameArt.svelte";
   import SearchField from "./SearchField.svelte";
 
   let { players }: { players: readonly ComparedPlayer[] } = $props();
@@ -34,6 +35,7 @@
           {#each list as row (row.product.id)}
             <li>
               <div class="item">
+                <GameArt file={row.product.image} size={24} />
                 <a
                   href={"https://runescape.wiki/w/" +
                     row.product.wiki.replaceAll(" ", "_")}
@@ -92,8 +94,11 @@
   .item {
     display: flex;
     gap: 8px;
-    align-items: baseline;
+    align-items: center;
     min-width: 0;
+  }
+  .item :global(.game-art) {
+    flex: none;
   }
   .item a {
     color: var(--text);
