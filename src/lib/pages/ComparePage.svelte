@@ -49,6 +49,7 @@
   import SkillComparison from "../components/SkillComparison.svelte";
   import XpBreakdown from "../components/XpBreakdown.svelte";
   import { playerColour } from "../playerColours";
+  import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import Button from "../components/Button.svelte";
   import Tabs from "../components/Tabs.svelte";
 
@@ -252,9 +253,78 @@
       slot: compared.findIndex((q) => q.id === p.id),
     })),
   );
+  /** Once the Head to head cards scroll away, a slim strip of them stays pinned. */
+  let banner = $state<HTMLElement>();
+  let pinned = $state(false);
+  $effect(() => {
+    if (!banner) return;
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-height")) || 57;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        pinned = !entry.isIntersecting && entry.boundingClientRect.bottom < bar;
+      },
+      { rootMargin: `-${Math.round(bar)}px 0px 0px 0px` },
+    );
+    watch.observe(banner);
+    return () => watch.disconnect();
+  });
+  // While pinned, each name sits over its player's column in the section under the
+  // strip; without side-by-side columns there (cards, phones) it keeps even columns.
+  let strip = $state<HTMLElement>();
+  let spots = $state<{ left: number; width: number }[]>();
+  function align() {
+    if (!strip || !pinned) return;
+    const bar = strip.getBoundingClientRect();
+    const section = [...document.querySelectorAll<HTMLElement>("#compare-panel [data-player-cols]")].find(
+      (el) => {
+        const box = el.getBoundingClientRect();
+        return box.top <= bar.bottom && box.bottom >= bar.bottom;
+      },
+    );
+    const cols = compared.map((_, i) =>
+      section?.querySelector<HTMLElement>(`[data-player-col="${i}"]`)?.getBoundingClientRect(),
+    );
+    const sideBySide = cols.every((box, i) => box && (i === 0 || box.left >= cols[i - 1]!.right - 1));
+    spots = sideBySide ? cols.map((box) => ({ left: box!.left - bar.left, width: box!.width })) : undefined;
+  }
+  $effect(() => {
+    if (!pinned) return;
+    let frame = 0;
+    const queue = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(align);
+    };
+    align();
+    // Capture: the desktop content scrolls in its own element, whose scroll events don't bubble.
+    document.addEventListener("scroll", queue, { capture: true, passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("scroll", queue, { capture: true });
+      window.removeEventListener("resize", queue);
+    };
+  });
 </script>
 
 <div class="compare-page page-enter">
+  {#if compared.length >= 2}
+    <!-- A visual repeat of the Head to head names, so screen readers skip it. -->
+    <div class="pin" class:shown={pinned} aria-hidden="true">
+      <div class="pin-bar" class:placed={!!spots} style:--players={compared.length} bind:this={strip}>
+        {#each compared as profile, i (profile.id)}
+          <span
+            class="pin-player"
+            style:--player={playerColour(i)}
+            style:left={spots ? spots[i].left + "px" : undefined}
+            style:width={spots ? spots[i].width + "px" : undefined}
+            ><PlayerPortrait name={profile.name} size={24} /><span class="pin-name"
+              >{spots && spots[i].width < 120 ? labels[i] : profile.name}</span
+            ></span
+          >
+        {/each}
+      </div>
+    </div>
+  {/if}
   {#snippet pageTabs()}<Tabs
       variant="page"
       label="Compare sections"
@@ -357,7 +427,9 @@
         />
       {/if}
     {/snippet}
-    <HeadToHead part="banner" profiles={compared} status={freshness} />
+    <div bind:this={banner}>
+      <HeadToHead part="banner" profiles={compared} status={freshness} />
+    </div>
     {@render pageTabs()}
     <div id="compare-panel" class="compare-panel">
     {#if tab === "overview"}
@@ -378,12 +450,13 @@
       icon="Quest.png"
     >
       {#if quests}
-        <div class="quest-columns">
+        <div class="quest-columns" data-player-cols>
           {#each questColumns as column (column.profile.id)}
             {@const all = showAllQuests[column.profile.id]}
             {@const hidden = column.groups.some((g) => g.rows.length > GROUP_LIMIT)}
             <section
               class="catch-up"
+              data-player-col={compared.indexOf(column.profile)}
               style:--player={column.colour}
               aria-label={"Quests " + column.profile.name + " is missing"}
             >
@@ -492,10 +565,11 @@
       title="Achievements"
       icon="RuneScore.png"
     >
-      <div class="trophy-columns">
+      <div class="trophy-columns" data-player-cols>
         {#each trophyColumns as c (c.profile.id)}
           <section
             class="trophies"
+            data-player-col={compared.indexOf(c.profile)}
             style:--player={c.colour}
             aria-label={"Achievements of " + c.profile.name}
           >
@@ -579,6 +653,85 @@
     display: grid;
     gap: 20px;
     min-width: 0;
+  }
+  /* Zero height, so it takes no room until it pins under the top bar. */
+  .pin {
+    position: sticky;
+    top: var(--sticky-top, 0px);
+    z-index: 12;
+    align-self: start;
+    height: 0;
+    margin-bottom: -20px;
+  }
+  .pin-bar {
+    display: grid;
+    grid-template-columns: repeat(var(--players), minmax(0, 1fr));
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+    opacity: 0;
+    transform: translateY(-4px);
+    visibility: hidden;
+    transition:
+      opacity 0.15s,
+      transform 0.15s,
+      visibility 0.15s;
+  }
+  .pin.shown .pin-bar {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  .pin-player {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 20px;
+    color: var(--text);
+    font-size: var(--font-caption);
+    font-weight: 600;
+  }
+  .pin-player + .pin-player {
+    border-left: 1px solid var(--line);
+  }
+  .pin-player::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    background: var(--player);
+  }
+  .pin-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Over a section's columns: each name sits on its column, edges matching its text. */
+  .pin-bar.placed {
+    position: relative;
+    height: 37px;
+  }
+  .pin-bar.placed .pin-player {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding: 0 4px;
+    border-left: 0;
+    transition:
+      left 0.15s,
+      width 0.15s;
+  }
+  @media (max-width: 560px) {
+    .pin-player {
+      padding: 6px 10px;
+    }
+    .pin-player :global(.player-portrait) {
+      display: none;
+    }
   }
   .compare-page :global(.btn) {
     min-height: 44px;

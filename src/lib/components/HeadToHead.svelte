@@ -280,11 +280,11 @@
 {:else}
 <GameWindow title="Account breakdown">
   <div class="h2h" style:--players={profiles.length}>
-    <div class="grid" role="table" aria-label="Totals compared">
+    <div class="grid" role="table" aria-label="Totals compared" data-player-cols>
       <div class="row head" role="row">
         <span role="columnheader"><span class="sr-only">Stat</span></span>
         {#each profiles as profile, i (profile.id)}
-          <span class="col-name" role="columnheader" style:--player={playerColour(i)}
+          <span class="col-name" role="columnheader" data-player-col={i} style:--player={playerColour(i)}
             >{profile.name}</span
           >
         {/each}

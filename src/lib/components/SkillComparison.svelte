@@ -211,7 +211,7 @@
       </p>{/if}
     {#if view === "table" && skills.length}
       <div class="table-wrap" style:--players={players.length}>
-        <table class="skill-table">
+        <table class="skill-table" data-player-cols>
           <thead>
             <tr>
               <th scope="col" class="skill-col">Skill</th>
@@ -246,7 +246,7 @@
                 {#each players as player, index (player.member.name)}
                   {@const { level, top, behind } = standings[index]}
                   {@const mine = xp.players[index]}
-                  <td class="player-cell">
+                  <td class="player-cell" data-player-col={index}>
                     {#if level !== undefined}
                       <button
                         class="cell"
