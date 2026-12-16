@@ -14,6 +14,8 @@
   import PageHeading from "../components/PageHeading.svelte";
   import FilterSelect from "../components/FilterSelect.svelte";
   import Button from "../components/Button.svelte";
+  import ShareImageButton from "../components/ShareImageButton.svelte";
+  import { activityCard } from "../shareCards";
   import Tabs from "../components/Tabs.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
@@ -261,6 +263,10 @@
           disabled={!sourceIds.length || !!refreshing || !!queued}
           >{refreshing || queued ? "Refreshing…" : "Refresh"}</Button
         >
+        {#if rows.length && lanePlayers.length}<ShareImageButton
+            card={() => activityCard(rows, lanePlayers, days, now)}
+            filename="rs3-compass-activity.png"
+          />{/if}
       </div>{/snippet}
   </PageHeading>
   {#snippet tabBar()}<Tabs

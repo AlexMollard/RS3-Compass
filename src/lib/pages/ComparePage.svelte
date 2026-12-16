@@ -51,6 +51,8 @@
   import { playerColour } from "../playerColours";
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import Button from "../components/Button.svelte";
+  import ShareImageButton from "../components/ShareImageButton.svelte";
+  import { compareCard } from "../shareCards";
   import Tabs from "../components/Tabs.svelte";
 
   /** Quests shown per status group until a column is expanded. */
@@ -335,7 +337,12 @@
   <PageHeading
     title="Compare players"
     subtitle={`${compared.length} of ${candidates.length} players`}
-  />
+  >
+    {#snippet trailing()}{#if compared.length >= 2}<ShareImageButton
+          card={() => compareCard(compared)}
+          filename="rs3-compass-compare.png"
+        />{/if}{/snippet}
+  </PageHeading>
   {#if candidates.length >= 2}
     <div class="roster" role="group" aria-labelledby="roster-label">
       <span id="roster-label" class="roster-label">Players</span>
