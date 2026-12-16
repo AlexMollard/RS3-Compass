@@ -41,6 +41,7 @@
   import PlayerPortrait from "./components/PlayerPortrait.svelte";
   import SearchField from "./components/SearchField.svelte";
   import Button from "./components/Button.svelte";
+  import RecapCard from "./components/RecapCard.svelte";
   import SourceBanner from "./components/SourceBanner.svelte";
   import FirstVisit from "./components/FirstVisit.svelte";
   import BossBar from "./components/BossBar.svelte";
@@ -578,6 +579,7 @@
       {/if}
     </dialog>
   </div>
+  <RecapCard screen />
   {#if $notice}<div class="toast" role="status">
       <Info size={17} />{$notice}
     </div>{/if}

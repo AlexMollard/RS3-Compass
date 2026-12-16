@@ -13,7 +13,11 @@
     type RecapStore,
   } from "../recap";
 
+  /** `screen`: a modal shown once per visit when something changed, instead of the inline card. */
+  let { screen = false }: { screen?: boolean } = $props();
   const KEY = "compass.recap.v1";
+  const SEEN = "compass.recap.screen";
+  let dialog = $state<HTMLDialogElement>();
   const controller = getCompass();
   const saved = controller.state;
 
@@ -69,10 +73,34 @@
   let since = $derived(store && relativeTime(store.visitStart));
   const cut = (list: string[], n = 3) =>
     list.length > n ? [...list.slice(0, n), `+${list.length - n}`] : list;
+
+  // Opens once per visit, the first time there is something to say.
+  $effect(() => {
+    if (!screen || !store || !dialog || !changed.length || dialog.open) return;
+    if (sessionStorage.getItem(SEEN) === String(store.visitStart)) return;
+    sessionStorage.setItem(SEEN, String(store.visitStart));
+    dialog.showModal();
+  });
 </script>
 
-{#if store && rows.length}
+{#if screen}
+  <dialog
+    class="app-dialog recap-screen"
+    bind:this={dialog}
+    aria-label="Since you last looked"
+    onclick={(e) => e.target === dialog && dialog?.close()}
+  >
+    {@render body()}
+    <button class="btn btn-primary" onclick={() => dialog?.close()}>Continue</button>
+  </dialog>
+{:else if store && rows.length}
   <section class="recap flat-section" aria-label="Since you last looked">
+    {@render body()}
+  </section>
+{/if}
+
+{#snippet body()}
+  {#if store && rows.length}
     <h2>Since you last looked</h2>
     {#if changed.length}
       <ul class="plain-list">
@@ -103,12 +131,20 @@
       </p>
     {/if}
     {#if changed.length || quiet.length}<p class="meta">Visit began {since}</p>{/if}
-  </section>
-{/if}
+  {/if}
+{/snippet}
 
 <style>
   .recap {
     margin-bottom: 14px;
+  }
+  .recap-screen {
+    width: min(34rem, calc(100vw - 24px));
+    margin: auto; /* the global reset zeroes dialog margins */
+    padding: 16px;
+  }
+  .recap-screen .btn {
+    margin-top: 10px;
   }
   h2 {
     font-size: 1rem;
