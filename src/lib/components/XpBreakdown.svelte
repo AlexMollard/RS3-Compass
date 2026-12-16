@@ -37,7 +37,7 @@
   let rows = $derived(players.map((p) => ({ player: p, xp: xpBySkill(p.profile, ORDER) })));
   let profiles = $derived(players.flatMap((p) => (p.profile ? [p.profile] : [])));
   let leads = $derived(leadSplit(profiles, SKILL_GAME_ORDER));
-  /** Skills this player alone has the highest level in; undefined without published levels. */
+  /** Skills this player alone leads (level, then XP); undefined without published levels. */
   const ledBy = (player: ComparedPlayer) =>
     player.profile ? leads.sole[profiles.indexOf(player.profile)]?.length : undefined;
   let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);

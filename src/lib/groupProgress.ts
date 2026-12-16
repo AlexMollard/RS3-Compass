@@ -15,8 +15,22 @@ export interface GroupPlayer extends ComparedPlayer {
   member: GroupMember;
 }
 
+const skillXp = (profile: Profile | undefined, skill: string) =>
+  profile?.statistics?.skills?.[skill]?.xp;
+
 /**
- * Per player, the skills they lead alone; plus the skills with a shared top,
+ * Of players level on top, those with the most XP. When any of them has no
+ * known XP the tie can’t be broken, so all of them stay.
+ */
+function mostXp<T>(leaders: T[], xp: (leader: T) => number | undefined): T[] {
+  const values = leaders.map(xp);
+  if (values.some((v) => v === undefined)) return leaders;
+  const most = Math.max(...(values as number[]));
+  return leaders.filter((_, i) => values[i] === most);
+}
+
+/**
+ * Per player, the skills they lead alone (highest level, then most XP); plus the skills with a shared top,
  * all in `skills` order. Only skills every player with published levels
  * publishes count; a player without published levels gets undefined, never [].
  */
@@ -32,7 +46,10 @@ export function leadSplit(
       const levels = ranked.map((p) => p.hiscoresLevels![skill]);
       if (levels.some((level) => level === undefined)) continue;
       const highest = Math.max(...(levels as number[]));
-      const leaders = ranked.filter((_, i) => levels[i] === highest);
+      const leaders = mostXp(
+        ranked.filter((_, i) => levels[i] === highest),
+        (p) => skillXp(p, skill),
+      );
       if (leaders.length > 1) tied.push(skill);
       else sole.get(leaders[0])!.push(skill);
     }
@@ -289,13 +306,13 @@ export function skillStandings(
   players: readonly ComparedPlayer[],
   skill: string,
 ): SkillStanding[] {
-  const { highest, known } = groupSkillSummary(players, skill);
+  const { highest, known, leaders } = groupSkillSummary(players, skill);
   return players.map(({ member, profile }) => {
     const level = profile?.hiscoresLevels?.[skill];
     return {
       name: member.name,
       level,
-      top: level !== undefined && level === highest,
+      top: leaders.includes(member.name),
       behind:
         level !== undefined && highest !== undefined && known >= 2
           ? highest - level
@@ -347,17 +364,18 @@ export function groupSkillSummary(
 ) {
   let highest: number | undefined;
   let known = 0;
-  const leaders: string[] = [];
-  for (const { member, profile } of players) {
-    const level = profile?.hiscoresLevels?.[skill];
+  let top: ComparedPlayer[] = [];
+  for (const player of players) {
+    const level = player.profile?.hiscoresLevels?.[skill];
     if (level === undefined) continue;
     known++;
     if (highest === undefined || level > highest) {
       highest = level;
-      leaders.length = 0;
-      leaders.push(member.name);
-    } else if (level === highest) leaders.push(member.name);
+      top = [player];
+    } else if (level === highest) top.push(player);
   }
+  // At the same level, more XP leads.
+  const leaders = mostXp(top, (p) => skillXp(p.profile, skill)).map((p) => p.member.name);
   return { highest, known, leaders };
 }
 

@@ -278,8 +278,9 @@
                   title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
                 >
                   {#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
-                    >{:else}<span class="even">Even</span>{/if}
-                  {#if xp.gap}<span class="xp-gap-line">{compact(xp.gap)} XP</span>{/if}
+                    >{#if xp.gap}<span class="xp-gap-line">{compact(xp.gap)} XP</span>{/if}
+                  {:else if xp.gap}<strong>{compact(xp.gap)} XP</strong>
+                  {:else}<span class="even">Even</span>{/if}
                 </td>
               </tr>
             {/each}
@@ -314,7 +315,7 @@
               class="xp-gap"
               title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
               >{#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
-                >{:else}Even{/if}</span
+                >{:else if xp.gap}<strong>{compact(xp.gap)} XP</strong>{:else}Even{/if}</span
             >
           </div>
           <div class="member-levels">
@@ -362,9 +363,10 @@
       <summary>About these levels</summary>
       <p>
         Published Hiscores levels only; manual Compass edits are excluded. Gold
-        marks the highest published level, shared on a tie, not item ownership
-        or every required unlock. Gap is the widest level difference, with the
-        XP difference under it. The figure beside each level is that player's XP
+        marks the highest published level, then the most XP at that level,
+        shared only on an exact tie; not item ownership or every required
+        unlock. Gap is the widest level difference, with the XP difference
+        under it, or the XP difference alone when levels match. The figure beside each level is that player's XP
         in the skill (hover for the exact number), and the bar under it fills to
         their share of the highest XP. Each character still needs
         their own use levels and quest requirements. {sourceNote}

@@ -389,6 +389,31 @@ test("lead split names the skills each player leads alone and those with a share
   });
 });
 
+test("at the same level more XP leads, unless someone's XP is unknown", async () => {
+  const { leadSplit, skillStandings } = await import("../src/lib/groupProgress.ts");
+  const withXp = (name, levels, xp) => ({
+    ...player(name, levels),
+    statistics: { skills: Object.fromEntries(Object.entries(xp).map(([s, v]) => [s, { xp: v }])) },
+  });
+  const a = withXp("A", { Mining: 99, Cooking: 99 }, { Mining: 14_000_000, Cooking: 200_000_000 });
+  const b = withXp("B", { Mining: 99, Cooking: 99 }, { Mining: 13_100_000, Cooking: 200_000_000 });
+  const c = player("C", { Mining: 99, Cooking: 50 });
+  assert.deepEqual(leadSplit([a, b], ["Mining", "Cooking"]), {
+    sole: [["Mining"], []],
+    tied: ["Cooking"],
+  });
+  // C's Mining XP is unknown, so the 99s stay tied.
+  assert.deepEqual(leadSplit([a, b, c], ["Mining"]), { sole: [[], [], []], tied: ["Mining"] });
+  const rows = [a, b].map((profile) => ({ member: { name: profile.name }, profile }));
+  assert.deepEqual(
+    skillStandings(rows, "Mining").map((s) => [s.top, s.behind]),
+    [
+      [true, 0],
+      [false, 0],
+    ],
+  );
+});
+
 test("roster picks add up to three, replace the third when full and never drop below two", async () => {
   const { togglePick } = await import("../src/lib/groupProgress.ts");
   assert.deepEqual(togglePick(["a", "b"], "c"), ["a", "b", "c"]);
