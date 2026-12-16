@@ -19,6 +19,7 @@
   import { RefreshCw } from "@lucide/svelte";
   import PageHeading from "../components/PageHeading.svelte";
   import ChoiceStrip from "../components/ChoiceStrip.svelte";
+  import FilterSelect from "../components/FilterSelect.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import GameArt from "../components/GameArt.svelte";
   import GameStat from "../components/GameStat.svelte";
@@ -255,14 +256,13 @@
   {/if}
   {#if group}
     {#if groups.length > 1}<div class="saved-group-picker">
-        <ChoiceStrip
-          label="Saved groups"
-          name="saved-group"
+        <FilterSelect
+          label="Group"
+          marks={false}
           value={String(group.id)}
-          choices={groups.map((g) => ({
+          options={groups.map((g) => ({
             value: String(g.id),
-            label: g.name,
-            detail: `${g.size} players · ${g.isCompetitive ? "Competitive" : "Regular"}`,
+            label: `${g.name} · ${g.size} players`,
           }))}
           onChange={(value) => {
             cancelLookup();

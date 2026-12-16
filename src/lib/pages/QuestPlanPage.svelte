@@ -40,7 +40,7 @@
   import { startVisibleRefresh } from "../visibleRefresh";
   import { wikiHref } from "../../wiki";
   import Button from "../components/Button.svelte";
-  import ChoiceStrip from "../components/ChoiceStrip.svelte";
+  import FilterSelect from "../components/FilterSelect.svelte";
   import GameArt from "../components/GameArt.svelte";
   import GameWindow from "../components/GameWindow.svelte";
   import PageHeading from "../components/PageHeading.svelte";
@@ -388,22 +388,13 @@
 
     <div class="sources">
       {#if groups.length}
-        <ChoiceStrip
+        <FilterSelect
           label="Check quests for"
-          legend="inline"
-          name="quest-plan-source"
+          marks={false}
           value={picking ? "pick" : "group:" + group?.id}
-          choices={[
-            ...groups.map((g) => ({
-              value: "group:" + g.id,
-              label: g.name,
-              image: "Group_Ironman_badge.png",
-            })),
-            {
-              value: "pick",
-              label: "Pick players",
-              image: "Friends_List_icon.png",
-            },
+          options={[
+            ...groups.map((g) => ({ value: "group:" + g.id, label: g.name })),
+            { value: "pick", label: "Pick players" },
           ]}
           onChange={choose}
         />
