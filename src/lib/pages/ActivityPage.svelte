@@ -8,6 +8,8 @@
   import RecapCard from "../components/RecapCard.svelte";
   import ActivityDigest from "../components/ActivityDigest.svelte";
   import ActivityCalendar from "../components/ActivityCalendar.svelte";
+  import ActivityProgress from "../components/ActivityProgress.svelte";
+  import { recordXp } from "../xpHistoryStore";
   import { PERIODS, defaultPeriod } from "../activityDigest";
   import PageHeading from "../components/PageHeading.svelte";
   import FilterSelect from "../components/FilterSelect.svelte";
@@ -101,13 +103,18 @@
       );
     }),
   );
-  type Tab = "summary" | "calendar" | "log" | "attention";
+  type Tab = "summary" | "calendar" | "progress" | "log" | "attention";
+  // Every saved player is recorded, whatever the group or player filter shows.
+  $effect(() => {
+    if (mounted) recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
+  });
   let tab = $state<Tab>("summary");
   let tabs = $derived([
     { value: "summary", label: "Summary" },
     { value: "calendar", label: "Calendar" },
     { value: "log", label: `Log · ${rows.length}` },
     ...(attention.length
+    { value: "progress", label: "Progress" },
       ? [{ value: "attention", label: `Needs attention · ${attention.length}` }]
       : []),
   ]);
@@ -284,6 +291,10 @@
         showFilters={true}
         framed={true}
         initialLimit={20}
+    {#if shownTab === "progress"}<ActivityProgress
+        players={watched.map((p) => ({ id: p.id, name: p.name }))}
+        {now}
+      />{/if}
         playerId={selectedPlayer}
       />{/if}
     <div class="side">
