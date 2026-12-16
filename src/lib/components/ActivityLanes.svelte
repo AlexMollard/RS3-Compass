@@ -156,18 +156,18 @@
     background: var(--faint);
   }
   .k-xp {
-    background: #8db4d6;
+    background: var(--hue-blue);
   }
   .k-level {
-    background: #b9a2e0;
+    background: var(--hue-violet);
   }
   .k-boss {
-    background: #e88a80;
+    background: var(--hue-red);
   }
   .k-drop {
-    background: #e0a35e;
+    background: var(--hue-amber);
   }
   .k-quest {
-    background: #7fbf98;
+    background: var(--hue-green);
   }
 </style>

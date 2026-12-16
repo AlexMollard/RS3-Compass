@@ -16,10 +16,6 @@
   --acct: #e2c58f;
   --onacc: #1b1710;
   --icon: #3a4350;
-  --good: #8fc1a6;
-  --warn: #e3a466;
-  --bad: #ec8f86;
-  --info: #9cbacc;
 }
 :root[data-theme="ember"] {
   --deep: #121110;
@@ -34,10 +30,6 @@
   --acct: #e2c58f;
   --onacc: #1b1710;
   --icon: #52442f;
-  --good: #93bfa0;
-  --warn: #e3a466;
-  --bad: #ec8f86;
-  --info: #a9bcc9;
 }
 :root[data-theme="moss"] {
   --deep: #10120f;
@@ -52,10 +44,6 @@
   --acct: #c3d9a8;
   --onacc: #141a0f;
   --icon: #3f4a35;
-  --good: #8fc1a6;
-  --warn: #e3a466;
-  --bad: #ec8f86;
-  --info: #a3c0d0;
 }
 :root[data-theme="rune"] {
   --deep: #0e0f12;
@@ -70,10 +58,6 @@
   --acct: #b2cbee;
   --onacc: #0d1420;
   --icon: #34405a;
-  --good: #8fc1a6;
-  --warn: #e3a466;
-  --bad: #ec8f86;
-  --info: #8fb3e0;
 }
 :root[data-theme="dragon"] {
   --deep: #120f0e;
@@ -88,10 +72,6 @@
   --acct: #eaa585;
   --onacc: #1f0f08;
   --icon: #5a3a2c;
-  --good: #93bfa0;
-  --warn: #e8b46a;
-  --bad: #ec8f86;
-  --info: #b5a7a0;
 }
 :root {
   font-family: "IBM Plex Sans", system-ui, sans-serif;
@@ -105,6 +85,17 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-title: "Cinzel", Georgia, serif;
   --control-size: 40px;
+  /* The one data palette: categories, players, difficulty and status all draw
+     from these five. Gold (--acc) is never a data colour; it means you, leads or selected. */
+  --hue-red: #e88a80;
+  --hue-green: #7fbf98;
+  --hue-amber: #e0a35e;
+  --hue-blue: #8db4d6;
+  --hue-violet: #b9a0e3;
+  --good: var(--hue-green);
+  --warn: var(--hue-amber);
+  --bad: var(--hue-red);
+  --info: var(--hue-blue);
   /* Hairlines are the text colour at low strength, so they suit every theme. */
   --line: rgb(var(--ink) / 0.09);
   --line-strong: rgb(var(--ink) / 0.16);

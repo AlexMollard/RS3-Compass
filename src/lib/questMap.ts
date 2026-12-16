@@ -8,12 +8,12 @@ export type QuestStatus = "done" | "ready" | "levels" | "locked";
 /** Difficulty edge colours, matching the dots in the quest finder. */
 export const difficultyColor = (difficulty: string) =>
   ({
-    Novice: "#8fc79a",
-    Intermediate: "#86b4d6",
-    Experienced: "#d9c27a",
-    Master: "#e09a5f",
-    Grandmaster: "#e07a74",
-  })[difficulty] ?? "#b59fd6";
+    Novice: "var(--hue-green)",
+    Intermediate: "var(--hue-blue)",
+    Experienced: "var(--hue-amber)",
+    Master: "var(--hue-red)",
+    Grandmaster: "var(--hue-violet)",
+  })[difficulty] ?? "var(--faint)";
 
 /** A quest's name without the "(miniquest)" style suffix, for tight labels. */
 export const shortQuestName = (name: string) =>

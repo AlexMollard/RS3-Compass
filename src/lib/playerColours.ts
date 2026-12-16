@@ -1,14 +1,14 @@
 /**
  * One fixed colour per compared player slot, by position, never by rank.
- * The first three pass colour-blind separation on the dark surface; four and
- * five rely on each box's position and label, so colour never carries identity alone.
+ * Drawn from the shared data palette in styles.css; each player box also shows
+ * its name and slot number, so colour never carries identity alone.
  */
 export const PLAYER_COLOURS = [
-  "#3987e5",
-  "#d95926",
-  "#199e70",
-  "#d55181",
-  "#9085e9",
+  "var(--hue-blue)",
+  "var(--hue-amber)",
+  "var(--hue-green)",
+  "var(--hue-violet)",
+  "var(--hue-red)",
 ] as const;
 
 export const playerColour = (index: number) =>
