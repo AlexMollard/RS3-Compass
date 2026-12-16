@@ -96,6 +96,8 @@ export interface LevelGain {
   from?: number;
   to?: number;
   count: number;
+  /** Levels climbed: each message names the level reached, so to - from + 1, else the message count. */
+  gained: number;
   playerId: string;
   playerName: string;
 }
@@ -166,11 +168,11 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     }
     const up = levelUp(row.event);
     if (up) {
-      levels++;
       const levelKey = `${row.playerId}\n${up.skill}`;
       const gain = levelGains.get(levelKey) ?? {
         skill: up.skill,
         count: 0,
+        gained: 0,
         playerId: row.playerId,
         playerName: row.playerName,
       };
@@ -208,6 +210,10 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
         : next,
     );
   }
+  for (const gain of levelGains.values()) {
+    gain.gained = gain.from != null && gain.to != null ? Math.max(gain.count, gain.to - gain.from + 1) : gain.count;
+    levels += gain.gained;
+  }
   const skillList = [...gains.values()].sort((a, b) => b.gain - a.gain || b.to - a.to);
   const bossList = [...bosses.values()].sort((a, b) => b.kills - a.kills);
   return {
@@ -220,7 +226,7 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     questList,
     levels,
     levelUps: [...levelGains.values()].sort(
-      (a, b) => b.count - a.count || (b.to ?? 0) - (a.to ?? 0),
+      (a, b) => b.gained - a.gained || (b.to ?? 0) - (a.to ?? 0),
     ),
     activeDays: days.size,
     events,

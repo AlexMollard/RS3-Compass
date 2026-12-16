@@ -120,13 +120,13 @@
           <ul>
             {#each cut(summary.levelUps) as gain (gain.playerId + gain.skill)}
               {@const icon = skillByName(gain.skill)?.icon}
+              {@const reached = gain.to == null ? "" : gain.from !== gain.to ? `${gain.from! - 1} → ${gain.to}` : `Level ${gain.to}`}
               <li>
                 <span class="tile">{#if icon}<GameArt file={icon} size={24} />{:else}<Activity size={18} />{/if}</span>
                 <div class="grow">
-                  <div>{gain.skill}</div>
-                  {#if multi}<div class="meta">{gain.playerName}</div>{/if}
+                  <div class="line"><span>{gain.skill}</span><span class="num">+{gain.gained}</span></div>
+                  {#if multi || reached}<div class="meta">{[multi ? gain.playerName : "", reached].filter(Boolean).join(" · ")}</div>{/if}
                 </div>
-                <span class="num">{gain.to == null ? `+${gain.count}` : gain.from !== gain.to ? `${gain.from} → ${gain.to}` : gain.to}</span>
               </li>
             {/each}
           </ul>

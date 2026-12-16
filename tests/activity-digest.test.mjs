@@ -83,6 +83,20 @@ test("adds two players' gains in one skill separately", () => {
   assert.equal(d.skills[0].gain, 110);
 });
 
+test("counts levels climbed, not level-up messages", () => {
+  const level = (skill, n, date) => ev("rs_plog_levelup", `Levelled up ${skill}.`, date, `I levelled my ${skill} skill, I am now level ${n}.`);
+  const d = digest(
+    rows("A", [
+      level("Archaeology", 38, "2026-12-13T15:00:00"),
+      level("Archaeology", 33, "2026-12-13T14:00:00"),
+      level("Crafting", 64, "2026-12-13T13:00:00"),
+    ]),
+    0,
+  );
+  assert.deepEqual(d.levelUps.map((g) => [g.skill, g.gained]), [["Archaeology", 6], ["Crafting", 1]]);
+  assert.equal(d.levels, 7);
+});
+
 test("calendar days run consecutively to today, across a month end", () => {
   const days = calendarDays(new Date("2026-12-02T09:00:00").getTime(), 4);
   assert.deepEqual(days.map((d) => d.key), ["2026-11-29", "2026-11-30", "2026-12-1", "2026-12-2"]);
