@@ -27,6 +27,7 @@
   import SourceBanner from "../components/SourceBanner.svelte";
   import StatusChip from "../components/StatusChip.svelte";
   import Button from "../components/Button.svelte";
+  import WhoCanMake from "../components/WhoCanMake.svelte";
   import GroupTogether from "../components/GroupTogether.svelte";
 
   const controller = getCompass();
@@ -450,11 +451,14 @@
       choices={[
         { value: "skills", label: "Skills" },
         { value: "together", label: "Together" },
+        { value: "makers", label: "Who can make it" },
       ]}
       onChange={(value) => (view = value)}
     />
     {#if view === "together"}<GroupTogether
         members={members.map((m) => ({ name: m.member.name, profile: m.profile }))}
+      />{:else if view === "makers"}<WhoCanMake
+        players={members}
       />{:else}<div class="two">
       <SkillComparison
         players={members}
