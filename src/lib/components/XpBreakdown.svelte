@@ -259,6 +259,7 @@
     border-color: transparent;
   }
   .skill-list {
+    animation: fade-in var(--dur) var(--ease-out);
     display: flex;
     flex-wrap: wrap;
     gap: 6px;

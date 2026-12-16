@@ -1797,6 +1797,18 @@ textarea {
     transform: translateY(100%);
   }
 }
+/* Bars grow from the left when they first appear (transform only, so no reflow). */
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.level-bar > i,
+.progress-track > span,
+.packing-progress > span {
+  transform-origin: left;
+  animation: bar-in var(--dur-slow) var(--ease-out) backwards;
+}
 .player-menu:popover-open {
   animation: pop-in var(--dur) var(--ease-out);
 }
