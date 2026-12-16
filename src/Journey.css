@@ -22,10 +22,25 @@
   flex-direction: column;
   gap: 20px;
 }
+/* The side column is too narrow for the recap's name column: stack name over details. */
+.progression-page .home-side .recap {
+  margin-bottom: 0;
+}
+.progression-page .home-side .recap li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
 
 /* Next quest: picture, text and actions share the title's top line. */
 .progression-page .home-next {
   align-items: flex-start;
+}
+.progression-page .home-next .next-quest-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
 }
 .progression-page .home-next .next-up-text {
   display: flex;

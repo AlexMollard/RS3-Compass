@@ -100,7 +100,7 @@
       onclose={() => dialog?.close()}
     />
   </dialog>
-{:else if store && rows.length}
+{:else if store && changed.length}
   <section class="recap flat-section" aria-label="Since you last looked">
     {@render body()}
   </section>

@@ -57,7 +57,6 @@
 
 <div class="progression-page page-enter">
   <div class="home-main">
-    <RecapCard />
     <PageHeading
       title={next ? "Your route" : "Your route is complete"}
       subtitle={`${profile.mode === "f2p" ? "F2P" : "Members"} route · ${complete} / ${quests.length}`}
@@ -70,7 +69,12 @@
         className="home-next"
         title={(next.id === profile.activeTask ? "Current: " : "Next: ") + next.name}
       >
-        {#snippet picture()}<GameArt file={next.icon} size={48} />{/snippet}
+        {#snippet picture()}<GameArt
+            file={next.artwork}
+            alt=""
+            size={72}
+            className="next-quest-art"
+          />{/snippet}
         <p class="meta">
           {next.members ? "Members" : "Free-to-play"} · {kindOf(next)} · Route step {nextIndex + 1}
         </p>
@@ -120,6 +124,7 @@
   </div>
 
   <aside class="home-side">
+    <RecapCard />
     <section class="flat-section home-unlocks">
       <h2>Close to unlocking</h2>
       {#if unlocking.length}
