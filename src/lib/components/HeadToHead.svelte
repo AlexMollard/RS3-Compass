@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { SKILL_GAME_ORDER } from "../../skillNames";
-  import { QUESTS, type Profile } from "../../data";
+  import { QUESTS, skillByName, type Profile } from "../../data";
   import {
     leadSplit,
     playerTitles,
@@ -12,6 +12,7 @@
     topSkillShare,
   } from "../groupProgress";
   import { playerColour } from "../playerColours";
+  import GameArt from "./GameArt.svelte";
   import GameWindow from "./GameWindow.svelte";
   import PlayerPortrait from "./PlayerPortrait.svelte";
 
@@ -23,8 +24,8 @@
     profiles: Profile[];
     /** Each player's freshness chip, drawn under their name. */
     status: Snippet<[Profile]>;
-    /** The always-visible banner, or the detail rows shown on the Overview tab. */
-    part: "banner" | "detail";
+    /** The always-visible banner, the Overview detail rows, or the Skills tab's skill leads. */
+    part: "banner" | "detail" | "leads";
   } = $props();
 
   const fullFormat = new Intl.NumberFormat("en");
@@ -228,10 +229,7 @@
     },
   ]);
   let counted = $derived(segments.reduce((sum, s) => sum + s.skills.length, 0));
-  /** The segment being hovered, focused or tapped; its skills are listed under the bar. */
-  let active = $state<string | undefined>();
-  let shown = $derived(segments.find((s) => s.label === active));
-  const pick = (label: string) => (active = active === label ? undefined : label);
+  const skillIcon = (skill: string) => skillByName(skill)?.icon ?? `${skill}.png`;
 </script>
 
 {#if part === "banner"}
@@ -305,7 +303,7 @@
       >{/each}
   </p>
 </GameWindow>
-{:else}
+{:else if part === "detail"}
 <GameWindow title="Account breakdown">
   <div class="h2h" style:--players={profiles.length}>
     <div class="grid" role="table" aria-label="Totals compared">
@@ -353,58 +351,37 @@
         </div>
       {/each}
     </div>
-    {#if ranked >= 2 && counted}
-      <div class="leads">
-        <div class="leads-head">
-          <h3>Who leads each skill</h3>
-          <span class="caption">By level, over the {counted} skills every player publishes</span>
-        </div>
-        <!-- Pointer-only shortcut; the legend buttons below give keyboard and screen-reader access. -->
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <div
-          class="bar"
-          class:focused={shown}
-          role="img"
-          aria-label={segments.map((s) => `${s.label} ${s.skills.length}`).join(", ")}
-          onpointerleave={(e) => e.pointerType === "mouse" && (active = undefined)}
-        >
-          {#each segments as s (s.label)}{#if s.skills.length}<!-- svelte-ignore a11y_no_static_element_interactions --><span
-                class:on={active === s.label}
-                style:flex-grow={s.skills.length}
-                style:background={s.colour}
-                onpointerenter={(e) => e.pointerType === "mouse" && (active = s.label)}
-                onclick={() => pick(s.label)}
-              ></span>{/if}{/each}
-        </div>
-        <ul class="legend">
-          {#each segments as s (s.label)}
-            <li>
-              <button
-                type="button"
-                class:on={active === s.label}
-                class:dim={shown && active !== s.label}
-                aria-pressed={active === s.label}
-                disabled={!s.skills.length}
-                onpointerenter={(e) => e.pointerType === "mouse" && (active = s.label)}
-                onpointerleave={(e) => e.pointerType === "mouse" && (active = undefined)}
-                onclick={() => pick(s.label)}
-              >
-                <span class="dot" style:background={s.colour} aria-hidden="true"></span>{s.label}
-                <strong>{s.skills.length}</strong>
-              </button>
-            </li>
-          {/each}
-        </ul>
-        <p class="detail" aria-live="polite">
-          {#if shown}
-            <span class="dot" style:background={shown.colour} aria-hidden="true"></span>
-            <span><strong>{shown.summary} {shown.skills.length}:</strong> {shown.skills.join(", ")}</span>
-          {:else}
-            <span class="hint">Hover or tap a segment to see its skills</span>
-          {/if}
-        </p>
-      </div>
-    {/if}
+  </div>
+</GameWindow>
+{:else if ranked >= 2 && counted}
+<GameWindow title="Who leads each skill">
+  <div class="leads">
+    <p class="caption">By level, over the {counted} skills every player publishes.</p>
+    <div class="bar" aria-hidden="true">
+      {#each segments as s (s.label)}{#if s.skills.length}<span
+            style:flex-grow={s.skills.length}
+            style:--seg={s.colour}
+          ></span>{/if}{/each}
+    </div>
+    <table class="data-table lead-rows">
+      <tbody>
+        {#each segments as s (s.label)}
+          <tr>
+            <th scope="row"
+              ><span class="dot" style:--seg={s.colour} aria-hidden="true"></span>{s.label}</th
+            >
+            <td class="num">{s.skills.length}</td>
+            <td>
+              {#if s.skills.length}<span class="skill-icons"
+                  >{#each s.skills as skill (skill)}<span title={skill}
+                      ><GameArt file={skillIcon(skill)} size={20} alt={skill} /></span
+                    >{/each}</span
+                >{:else}<span class="caption">None</span>{/if}
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
   </div>
 </GameWindow>
 {/if}
@@ -673,94 +650,58 @@
   .leads {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
+    padding: 14px 20px 20px;
   }
-  .leads-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 12px;
-  }
-  .leads h3 {
+  .leads .caption {
     margin: 0;
-    font-size: var(--font-ui);
-    font-weight: 600;
-    color: var(--text);
   }
+  /* Player colours toned toward the panel so the bar sits with the gold meters. */
   .bar {
     display: flex;
     gap: 2px;
-    height: 14px;
+    height: 6px;
+  }
+  .bar span,
+  .dot {
+    background: color-mix(in srgb, var(--seg) 70%, var(--card));
   }
   .bar span {
     flex-basis: 0;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: opacity 120ms;
+    border-radius: 1px;
   }
-  .bar.focused span:not(.on) {
-    opacity: 0.35;
-  }
-  .bar span.on {
-    outline: 1px solid var(--text);
-    outline-offset: 1px;
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    margin: 0 -8px;
-    padding: 0;
-    list-style: none;
-  }
-  .legend button {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    padding: 0 8px;
+  .lead-rows th {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--line);
     color: var(--text);
-    background: none;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    font: inherit;
-    cursor: pointer;
-    transition: opacity 120ms;
+    font-size: var(--font-ui);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
   }
-  .legend button:hover:not(:disabled),
-  .legend button.on {
-    background: var(--raised);
-    border-color: var(--line-strong);
+  .lead-rows :is(th, td.num) {
+    width: 1%;
   }
-  .legend button.dim {
-    opacity: 0.55;
+  .lead-rows td.num {
+    padding-right: 20px;
   }
-  .legend button:disabled {
-    cursor: default;
-    color: var(--muted);
+  .lead-rows tr:last-child :is(th, td) {
+    border-bottom: 0;
   }
   .dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 1px;
   }
-  /* Room for two lines so the panel doesn't jump as segments change. */
-  .detail {
+  .skill-icons {
     display: flex;
-    gap: 8px;
-    align-items: baseline;
-    min-height: 2lh;
-    margin: 0;
-    font-size: var(--font-caption);
+    flex-wrap: wrap;
+    gap: 6px;
   }
-  .detail strong {
-    font-weight: 600;
-    color: var(--text);
-  }
-  .hint {
-    color: var(--muted);
+  .skill-icons span {
+    display: inline-flex;
   }
   @media (max-width: 760px) {
     .h2h {

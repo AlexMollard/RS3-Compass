@@ -265,7 +265,6 @@
   <PageHeading
     title="Compare players"
     subtitle={`${compared.length} of ${candidates.length} players`}
-    tabs={a && b ? pageTabs : undefined}
   />
   {#if candidates.length >= 2}
     <div class="roster" role="group" aria-labelledby="roster-label">
@@ -359,10 +358,12 @@
       {/if}
     {/snippet}
     <HeadToHead part="banner" profiles={compared} status={freshness} />
+    {@render pageTabs()}
     <div id="compare-panel" class="compare-panel">
     {#if tab === "overview"}
     <HeadToHead part="detail" profiles={compared} status={freshness} />
     {:else if tab === "skills"}
+    <HeadToHead part="leads" profiles={compared} status={freshness} />
     <XpBreakdown {players} />
     <SkillComparison
       {players}
