@@ -378,6 +378,19 @@
   .dl .warn a {
     color: var(--warn);
   }
+  /* Phone: facts in two columns, label above value, instead of one tall stack. */
+  @media (max-width: 760px) {
+    .dl-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+    .dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+      font-size: var(--font-ui);
+    }
+  }
   .bossing-body {
     display: flex;
     flex-wrap: wrap;

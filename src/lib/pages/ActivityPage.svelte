@@ -359,9 +359,17 @@
     justify-content: flex-end;
     gap: 8px;
   }
-  @media (max-width: 700px) {
+  @media (max-width: 760px) {
+    /* One scrolling row of filters instead of three stacked ones. */
     .toolbar {
+      flex: 1 0 100%;
+      flex-wrap: nowrap;
       justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toolbar > :global(*) {
+      flex: none;
     }
   }
   .source {

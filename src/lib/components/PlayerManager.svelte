@@ -666,6 +666,20 @@
   }
   /* Phone: name and actions on top, figures and status on a second line. */
   @media (max-width: 760px) {
+    /* The roster is the content; the add form follows it instead of leading. */
+    .add-card {
+      order: 1;
+      gap: 8px;
+      padding: 12px;
+    }
+    .add-card h2 {
+      font-size: 15px;
+    }
+    .add-row input,
+    .add-row :global(.btn) {
+      height: 44px;
+      min-height: 44px;
+    }
     .add-row input {
       font-size: 16px;
     }
