@@ -1,6 +1,6 @@
 // The group's agreed quest plan: which quests wait for the whole group, and the solo quests
 // worth doing early. Membership is the group's own rule (Discord, December 2026); difficulty,
-// series order, unlocks and rewards were checked on the RuneScape Wiki on 11 December 2026:
+// series order, unlocks and rewards were checked on the RuneScape Wiki on 18 December 2026:
 // https://runescape.wiki/w/Category:Grandmaster_quests and each quest's own article.
 
 export interface PlanQuest {
@@ -46,6 +46,7 @@ export const GROUP_SECTIONS: PlanSection[] = [
       q("birthright-of-the-dwarves", "Birthright of the Dwarves"),
       q("the-brink-of-extinction", "The Brink of Extinction"),
       q("children-of-mah", "Children of Mah"),
+      // Unreleased: announced at RuneFest 2026 for summer 2027.
       { title: "The Curse of Arposandra" },
       q("eclipse-of-the-heart", "Eclipse of the Heart"),
       q("extinction", "Extinction"),
@@ -74,7 +75,11 @@ export const GROUP_SECTIONS: PlanSection[] = [
         "Biohazard",
         "West Ardougne gate and Combat Training Camp",
       ),
-      q("underground-pass", "Underground Pass", "Route into Tirannwn"),
+      q(
+        "underground-pass",
+        "Underground Pass",
+        "Iban's staff; needed for Regicide",
+      ),
       q("regicide", "Regicide", "Isafdar, Arandar and Port Tyras"),
       q("roving-elves", "Roving Elves", "Crystal bow or ward"),
       q(
@@ -87,7 +92,11 @@ export const GROUP_SECTIONS: PlanSection[] = [
         "Mourning's End Part II",
         "Temple of Light and the Death Altar",
       ),
-      q("within-the-light", "Within the Light", "Passage to Prifddinas"),
+      q(
+        "within-the-light",
+        "Within the Light",
+        "Seren prayers and the Temple of Light teleport",
+      ),
       q("plagues-end", "Plague's End", "Prifddinas (Grandmaster)"),
       q(
         "the-light-within",
@@ -115,17 +124,29 @@ export const GROUP_SECTIONS: PlanSection[] = [
       q(
         "the-fremennik-trials",
         "The Fremennik Trials",
-        "Rellekka, Miscellania, Etceteria and Waterbirth Island",
+        "Miscellania, Etceteria and Rellekka citizenship",
       ),
       q("impressing-the-locals", "Impressing the Locals", "The Arc"),
-      q("the-giant-dwarf", "The Giant Dwarf", "Keldagrim"),
       q("lost-city", "Lost City", "Zanaris"),
       q("monkey-madness", "Monkey Madness", "Ape Atoll"),
       q("icthlarins-little-helper", "Icthlarin's Little Helper", "Sophanem"),
       q("the-jack-of-spades", "The Jack of Spades", "Menaphos"),
+      q("shilo-village", "Shilo Village", "Shilo Village"),
+      q("cabin-fever", "Cabin Fever", "Mos Le'Harmless"),
+      q("in-aid-of-the-myreque", "In Aid of the Myreque", "Burgh de Rott"),
+      q(
+        "the-darkness-of-hallowvale",
+        "The Darkness of Hallowvale",
+        "Meiyerditch",
+      ),
       q("the-branches-of-darkmeyer", "The Branches of Darkmeyer", "Darkmeyer"),
+      q("visions-of-havenhythe", "Visions of Havenhythe", "Havenhythe"),
       q("secrets-of-amberfell", "Secrets of Amberfell", "Amberfell"),
-      q("heralds-of-crimson", "Heralds of Crimson", "Havenhythe"),
+      q(
+        "heralds-of-crimson",
+        "Heralds of Crimson",
+        "The rest of Havenhythe",
+      ),
       q(
         "lunar-diplomacy",
         "Lunar Diplomacy",
@@ -168,7 +189,7 @@ export const SOLO_SECTIONS: PlanSection[] = [
       q(
         "family-crest",
         "Family Crest",
-        "Smelting, cooking or chaos gauntlets. Smelting gauntlets are a big Smithing XP boost.",
+        "Smelting, cooking or chaos gauntlets. Smelting gauntlets bank bars as you smelt and allow 60 per Make-X.",
       ),
       q("dwarf-cannon", "Dwarf Cannon", "The Dwarf multicannon."),
       q(
@@ -190,6 +211,7 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "one-small-favour",
         "One Small Favour",
         "Steel key ring and two 10,000 XP lamps.",
+        ["shilo-village"],
       ),
       q(
         "rune-memories",
@@ -224,7 +246,7 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "a-fairy-tale-ii-cure-a-queen",
         "A Fairy Tale II - Cure a Queen",
         "Fairy ring network; 8,500 XP.",
-        ["lost-city"],
+        ["lost-city", "nature-spirit"],
       ),
       q(
         "enlightened-journey",
@@ -403,7 +425,7 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "king-of-the-dwarves",
         "King of the Dwarves",
         "150,000 XP in Strength, Smithing and Mining; the Lava Flow Mine and golden mining suit.",
-        ["the-giant-dwarf", "troll-stronghold"],
+        ["troll-stronghold"],
       ),
       q(
         "the-lord-of-vampyrium",
@@ -415,7 +437,7 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "the-mighty-fall",
         "The Mighty Fall",
         "285,000 XP, including 80,000 each in Attack and Strength; the Kyzaj and God Wars Dungeon Teleport.",
-        ["the-giant-dwarf", "death-to-the-dorgeshuun"],
+        ["death-to-the-dorgeshuun"],
       ),
     ],
   },

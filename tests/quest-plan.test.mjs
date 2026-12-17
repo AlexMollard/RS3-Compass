@@ -31,6 +31,21 @@ test("solo quests never repeat a group quest, and their prerequisites are group 
     }
 });
 
+test("a solo quest names every group quest its requirement tree reaches", () => {
+  const tree = (id, seen = new Set()) => {
+    for (const r of byId.get(id)?.questRequirements ?? [])
+      if (!seen.has(r)) seen.add(r), tree(r, seen);
+    return seen;
+  };
+  for (const section of SOLO_SECTIONS)
+    for (const plan of section.quests) {
+      const covered = new Set(plan.after ?? []);
+      for (const id of plan.after ?? []) for (const r of tree(id)) covered.add(r);
+      for (const id of tree(plan.id))
+        if (groupIds.has(id)) assert.ok(covered.has(id), `${plan.id} needs ${id}`);
+    }
+});
+
 const plagueEnd = byId.get("plagues-end");
 const plan = { id: "plagues-end", title: "Plague's End" };
 const profile = (records, hiscoresLevels = {}) => ({
