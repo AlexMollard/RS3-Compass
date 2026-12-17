@@ -750,10 +750,10 @@
           <GameWindow title={section.title} icon={section.icon}>
             <div class="section-head"><p>{section.why}</p></div>
             <div class="table-scroll">
-              <table>
+              <table style:--players={players.length}>
                 <thead>
                   <tr>
-                    <th scope="col">Quest</th>
+                    <th scope="col" class="quest-col">Quest</th>
                     {#each players as player, i (player.name)}
                       <th
                         scope="col"
@@ -1451,9 +1451,15 @@
     overflow-x: auto;
     padding: 4px 16px 12px;
   }
+  /* Fixed layout so every section's table shares the same column widths, whatever its rows hold. */
   table {
     width: 100%;
+    min-width: calc(var(--quest-min, 230px) + var(--players, 1) * 130px);
+    table-layout: fixed;
     border-collapse: collapse;
+  }
+  .quest-col {
+    width: 55%;
   }
   thead th {
     padding: 8px 10px 8px 0;
@@ -1473,15 +1479,11 @@
     white-space: nowrap;
   }
   tbody th {
-    min-width: 230px;
-    max-width: 380px;
     padding: 10px 16px 10px 0;
     text-align: left;
     font-weight: 400;
   }
   tbody td {
-    min-width: 130px;
-    max-width: 250px;
     padding: 10px 10px 10px 0;
     vertical-align: middle;
   }
@@ -1556,8 +1558,8 @@
     }
   }
   @media (max-width: 760px) {
-    tbody th {
-      min-width: 170px;
+    table {
+      --quest-min: 170px;
     }
     .unlock,
     .after {
