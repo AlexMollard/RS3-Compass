@@ -1,6 +1,5 @@
 import { QUESTS, type Profile } from "../data.ts";
 import type { BossRecord, BossTier } from "../bossTypes.ts";
-import { logKey } from "./collectionLog.ts";
 
 export const TIER_ORDER: Record<BossTier, number> = {
   Free: 0,
@@ -115,26 +114,6 @@ export function bossStatus(profile: Profile, boss: BossRecord): BossStatus {
     kind: "levels",
     text: `Around ${TIER_STATS[boss.tier]} combat stats`,
   };
-}
-
-export function nextBoss(
-  profile: Profile,
-  bosses: readonly BossRecord[],
-  collected: ReadonlySet<string>,
-  uniquesOf: (boss: BossRecord) => readonly string[] = (b) => b.uniques,
-): BossRecord | undefined {
-  const visible = visibleBosses(profile, bosses);
-  const logComplete = (b: BossRecord) => {
-    const uniques = uniquesOf(b);
-    return (
-      uniques.length > 0 && uniques.every((u) => collected.has(logKey(b.id, u)))
-    );
-  };
-  return (
-    visible.find(
-      (b) => bossStatus(profile, b).kind === "ready" && !logComplete(b),
-    ) ?? visible.find((b) => bossStatus(profile, b).kind !== "ready")
-  );
 }
 
 export function defaultDropVersion(

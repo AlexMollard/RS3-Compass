@@ -8,7 +8,6 @@ import {
   ladder,
   ladderPosition,
   meetsTier,
-  nextBoss,
   stageOf,
   visibleBosses,
 } from "../src/lib/bossLadder.ts";
@@ -143,26 +142,6 @@ test("meetsTier counts a Necromancy main", () => {
   const tanky = { Defence: 99, Constitution: 99 };
   assert.equal(meetsTier({ ...others, ...tanky, Necromancy: 99 }, "High"), true);
   assert.equal(meetsTier({ ...others, ...tanky, Necromancy: 70 }, "High"), false);
-});
-
-test("nextBoss", () => {
-  const a = boss("a", "Free", 1);
-  const b = boss("b", "Free", 2);
-  const high = boss("h", "High", 1);
-  const p = profile();
-  assert.equal(nextBoss(p, [a, b], new Set(["boss:a:Thing"]))?.id, "b");
-  // Everything ready and complete: nothing to suggest.
-  assert.equal(
-    nextBoss(p, [a, high], new Set(["boss:a:Thing", "boss:h:Thing"])),
-    undefined,
-  );
-  const weak = profile({ levels: { Attack: 70, Strength: 70, Defence: 70, Constitution: 70 } });
-  assert.equal(nextBoss(weak, [a, high], new Set(["boss:a:Thing"]))?.id, "h");
-  // Zero uniques never counts as log complete.
-  const none = boss("n", "Free", 1, { uniques: [] });
-  assert.equal(nextBoss(p, [none], new Set())?.id, "n");
-  // Custom uniques function.
-  assert.equal(nextBoss(p, [a, b], new Set(["boss:a:Thing"]), () => []) ?.id, "a");
 });
 
 test("defaultDropVersion", () => {

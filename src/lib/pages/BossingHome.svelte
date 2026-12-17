@@ -1,21 +1,11 @@
 <script lang="ts">
-  import { untrack } from "svelte";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import { Package } from "@lucide/svelte";
   import { BOSS_GUIDES } from "../../bossGuides";
   import { BOSSES, bossById, bossUniques, itemImage } from "../../bosses";
   import type { BossRecord, BossTier } from "../../bossTypes";
-  import { lootRows, lootSummary, type Prices } from "../bossLoot";
-  import {
-    TIER_STATS,
-    bossStatus,
-    defaultDropVersion,
-    meetsTier,
-    nextBoss,
-    stageOf,
-    visibleBosses,
-  } from "../bossLadder";
+  import { TIER_STATS, bossStatus, stageOf, visibleBosses } from "../bossLadder";
   import {
     bossLogProgress,
     isAutoCollected,
@@ -24,11 +14,9 @@
     toggleCollected,
   } from "../collectionLog";
   import { activeProfile, getCompass } from "../compassContext";
-  import { bossPath, questPath } from "../navigation";
-  import { fetchPrices } from "../priceClient";
+  import { bossPath } from "../navigation";
   import BossRow from "../components/BossRow.svelte";
   import FallbackArt from "../components/FallbackArt.svelte";
-  import NextUp from "../components/NextUp.svelte";
   import PageHeading from "../components/PageHeading.svelte";
   import Tabs from "../components/Tabs.svelte";
 
@@ -74,51 +62,6 @@
       (s) => s.bosses.length,
     ),
   );
-
-  let next = $derived(nextBoss(profile, BOSSES, new Set(profile.collected ?? []), bossUniques));
-  let nextStatus = $derived(next ? bossStatus(profile, next) : undefined);
-  let nextGuide = $derived(next ? BOSS_GUIDES[next.id] : undefined);
-  let nextLog = $derived(next ? bossLogProgress(profile, next, bossUniques) : undefined);
-  let nextVersion = $derived(next ? defaultDropVersion(next, profile.mode) : undefined);
-  let recorded = $derived(Object.keys(profile.levels).length > 0);
-  let nextLevelsOk = $derived(!!next && recorded && meetsTier(profile.levels, next.tier));
-  let nextRequirement = $derived.by(() => {
-    if (!next || !nextStatus) return undefined;
-    if (nextStatus.kind === "quest" || nextStatus.kind === "skill" || nextStatus.kind === "members")
-      return { ok: false, text: nextStatus.text, quest: nextStatus.quest };
-    const text = next.requirements.find((r) => r.kind === "text");
-    if (text?.kind === "text") return { ok: false, text: text.text };
-    return { ok: true, text: next.requirements.length ? "Met" : "None" };
-  });
-
-  // Average loot for the next boss only: undefined while loading, null when prices failed.
-  let average = $state<
-    { key: string; value: number | null; unrated: number } | undefined
-  >();
-  $effect(() => {
-    if (!next || !nextVersion) return;
-    const key = `${next.id}|${nextVersion}`;
-    const drops = next.drops[nextVersion] ?? [];
-    const names = [...new Set(drops.map((d) => d.item).filter((item) => item !== "Coins"))];
-    if (untrack(() => average?.key) === key) return;
-    average = undefined;
-    const finish = (prices: Prices | undefined, failed: boolean) => {
-      if (untrack(() => `${next?.id}|${nextVersion}`) !== key) return;
-      const summary = lootSummary(lootRows(drops, prices));
-      average = { key, value: failed ? null : summary.average, unrated: summary.unrated };
-    };
-    // Coins need no price; a coins-only table still has an average.
-    if (!names.length) finish(undefined, false);
-    else void fetchPrices(names).then((prices) => finish(prices, prices === undefined));
-  });
-  let averageText = $derived.by(() => {
-    if (!next || !nextVersion) return "No drop table";
-    if (!average || average.key !== `${next.id}|${nextVersion}`) return "—";
-    if (average.value === null) return "Prices unavailable";
-    return `${average.unrated > 0 ? "at least " : ""}~${new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 })
-      .format(average.value)
-      .toLowerCase()} gp / kill`;
-  });
 
   let logBosses = $derived(
     visible
@@ -208,46 +151,6 @@
       />
     {/snippet}
   </PageHeading>
-
-  {#if next && nextStatus && view !== "log"}
-    <NextUp title={next.name} detail={nextGuide?.why}>
-      {#snippet picture()}
-        <a class="next-art" href={bossPath(next!.id)} tabindex="-1" aria-hidden="true"
-          ><FallbackArt file={next!.image} size={56} className="next-art-img" /></a
-        >
-      {/snippet}
-      <p class="meta">Your next boss</p>
-      <div class="dl-list">
-        <div class="dl">
-          <span>Level</span><span class="num">{next.level} · {next.team}</span>
-        </div>
-        <div class="dl">
-          <span>Combat levels</span>
-          <span class:warn={recorded && !nextLevelsOk}
-            >{recorded ? (nextLevelsOk ? "Ready" : `Around ${TIER_STATS[next.tier]}`) : "Levels not recorded"}</span
-          >
-        </div>
-        {#if nextRequirement}<div class="dl">
-            <span>Requirements</span>
-            <span class:warn={!nextRequirement.ok}
-              >{#if nextRequirement.quest}<a href={questPath(nextRequirement.quest)}>{nextRequirement.text}</a
-                >{:else}{nextRequirement.text}{/if}</span
-            >
-          </div>{/if}
-        <div class="dl">
-          <span>Bring</span><span>{nextGuide ? nextGuide.bring.join(", ") : "Guide coming"}</span>
-        </div>
-        <div class="dl"><span>Average loot</span><span class="num">{averageText}</span></div>
-        {#if nextLog}<div class="dl">
-            <span>Collection log</span><span class="num">{nextLog.got} / {nextLog.total}</span>
-          </div>{/if}
-      </div>
-      {#snippet actions()}
-        {#if nextGuide}<a class="btn btn-primary" href="{bossPath(next!.id)}?tab=guide">Open guide</a>{/if}
-        <a class="btn {nextGuide ? 'btn-secondary' : 'btn-primary'}" href={bossPath(next!.id)}>Loot table</a>
-      {/snippet}
-    </NextUp>
-  {/if}
 
   <div class="bossing-body">
     <section class="main-col" aria-labelledby="boss-list-title">
@@ -348,48 +251,6 @@
     flex-direction: column;
     gap: 32px;
     container-type: inline-size;
-  }
-  .next-art {
-    display: grid;
-    place-items: center;
-  }
-  .bossing-home :global(.next-art-img) {
-    width: 56px;
-    height: 56px;
-  }
-  .dl-list {
-    margin-top: 12px;
-  }
-  .dl {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 8px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-    color: var(--text);
-  }
-  .dl > span:first-child {
-    color: var(--faint);
-  }
-  .dl .num {
-    text-align: left;
-  }
-  .dl .warn,
-  .dl .warn a {
-    color: var(--warn);
-  }
-  /* Phone: facts in two columns, label above value, instead of one tall stack. */
-  @media (max-width: 760px) {
-    .dl-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 16px;
-    }
-    .dl {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2px;
-      font-size: var(--font-ui);
-    }
   }
   .bossing-body {
     display: flex;
@@ -608,10 +469,6 @@
   @container (max-width: 520px) {
     .log-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .dl {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2px;
     }
   }
 </style>
