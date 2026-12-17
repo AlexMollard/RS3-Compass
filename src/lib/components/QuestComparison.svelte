@@ -662,20 +662,35 @@
     gap: 8px 10px;
     padding: 14px 20px 0;
   }
+  /* One 40px row: the house controls each bring their own height and margins. */
   .toolbar :global(.search-field) {
     width: min(100%, 220px);
+    height: 40px;
   }
   .view-switch {
     margin-left: auto;
+  }
+  .toolbar :global(.filter-select) {
+    align-self: center;
+  }
+  .view-switch :global(.choice-fieldset) {
+    margin: 0;
+  }
+  /* Two short labels never overflow; auto here showed a stray scrollbar. */
+  .view-switch :global(.choice-strip) {
+    overflow: visible;
+  }
+  .view-switch :global(.choice-option) {
+    min-height: 39px;
   }
   .overlap-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 36px;
+    height: 40px;
     padding: 0 10px 0 12px;
     border: 1px solid var(--acc);
-    border-radius: 18px;
+    border-radius: 3px;
     background: transparent;
     color: var(--acct);
     font: inherit;
@@ -879,6 +894,16 @@
     padding: 12px 20px 14px;
     color: var(--muted);
     font-size: var(--font-ui);
+  }
+  /* styles.css grows .filter-select to a 44px touch target here; the rest of the row follows. */
+  @media (max-width: 760px) {
+    .toolbar :global(.search-field),
+    .overlap-chip {
+      height: 44px;
+    }
+    .view-switch :global(.choice-option) {
+      min-height: 43px;
+    }
   }
   @media (max-width: 640px) {
     .view-switch {
