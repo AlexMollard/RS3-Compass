@@ -182,6 +182,22 @@ export const SOLO_SECTIONS: PlanSection[] = [
       ),
       q("kili-row", "Kili Row", "Upgrades Necromancy gear to tier 20."),
       q(
+        "vessel-of-the-harbinger",
+        "Vessel of the Harbinger",
+        "10,000 Necromancy and 5,000 Prayer XP lamps; leads to The Spirit of War.",
+      ),
+      q(
+        "the-spirit-of-war",
+        "The Spirit of War",
+        "45,000 Necromancy XP; Hermodic plate, needed for Necromancy gear above tier 70 and Deathdealer.",
+      ),
+      q("druidic-ritual", "Druidic Ritual", "The Herblore skill; 250 Herblore XP."),
+      q(
+        "wolf-whistle",
+        "Wolf Whistle",
+        "The Summoning skill; 276 Summoning XP and 275 gold charms.",
+      ),
+      q(
         "new-foundations",
         "New Foundations",
         "Fort Forinthry and its facilities; about 40,000 Construction XP while you build it.",
@@ -291,6 +307,18 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "Sumona, a Slayer master; 5,000 Slayer XP.",
         ["icthlarins-little-helper"],
       ),
+      q(
+        "throne-of-miscellania",
+        "Throne of Miscellania",
+        "Miscellania kingdom: resources collected for you every day; Miscellania teleport.",
+        ["the-fremennik-trials"],
+      ),
+      q(
+        "royal-trouble",
+        "Royal Trouble",
+        "More kingdom resources and the Miscellania dungeon; 5,000 XP lamps for Agility, Slayer and Constitution.",
+        ["the-fremennik-trials"],
+      ),
     ],
   },
   {
@@ -340,6 +368,27 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "10,000 XP combat-skill lamp, 5,000 XP Fishing and Cooking lamps, and the monthly Giant Oyster (Fishing and Farming XP plus a clue reward roll).",
       ),
       q("grim-tales", "Grim Tales", "40,000 XP, including 14,000 Woodcutting."),
+      q(
+        "missing-presumed-death",
+        "Missing, Presumed Death",
+        "Empyrean Citadel; then 50,000 Constitution, 50,000 Thieving and 30,000 any-skill XP at level 75.",
+      ),
+      q(
+        "housing-of-parliament",
+        "Housing of Parliament",
+        "20,000 Necromancy XP lamp for a short quest.",
+      ),
+      q(
+        "contact",
+        "Contact!",
+        "Sophanem bank and the Keris; 7,000 Thieving XP and two 7,000 XP combat lamps.",
+        ["icthlarins-little-helper"],
+      ),
+      q(
+        "ancient-awakening",
+        "Ancient Awakening",
+        "15,000 Necromancy and 10,000 any-skill XP lamps; the Botanist's Workbench at Fort Forinthry.",
+      ),
       q(
         "back-to-my-roots",
         "Back to my Roots",
@@ -438,6 +487,29 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "The Mighty Fall",
         "285,000 XP, including 80,000 each in Attack and Strength; the Kyzaj and God Wars Dungeon Teleport.",
         ["death-to-the-dorgeshuun"],
+      ),
+      q(
+        "battle-of-forinthry",
+        "Battle of Forinthry",
+        "30,000 Necromancy XP lamp; the Vorkath boss.",
+      ),
+      q(
+        "tomes-of-the-warlock",
+        "Tomes of the Warlock",
+        "60,000 Necromancy and 40,000 Archaeology XP; four Ancient Necromancy spells.",
+        ["the-jack-of-spades"],
+      ),
+      q(
+        "requiem-for-a-dragon",
+        "Requiem for a Dragon",
+        "100,000 Necromancy and 100,000 Archaeology XP; Ungael Teleport.",
+        ["the-jack-of-spades"],
+      ),
+      q(
+        "ode-of-the-devourer",
+        "Ode of the Devourer",
+        "200,000 XP in four 50,000 XP lamps; the Amulet of Offerings and the Gate of Elidinis.",
+        ["the-jack-of-spades"],
       ),
     ],
   },
