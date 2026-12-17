@@ -1,5 +1,5 @@
 import { writable } from "svelte/store";
-import { playerKey } from "./playerName.ts";
+import { keyOf } from "./playerName.ts";
 import { addPoint, isHistory, takePoint, type XpPoint, type XpProfile } from "./xpProgress.ts";
 
 const KEY = "rs3-compass-xp-history-v1";
@@ -33,7 +33,7 @@ export function recordXp(profiles: (XpProfile & { name: string })[]): void {
     for (const p of profiles) {
       const point = takePoint(p);
       if (!point) continue;
-      const key = playerKey(p.name);
+      const key = keyOf(p.name);
       const before = next[key] ?? [];
       const after = addPoint(before, point);
       if (after !== before) next = { ...next, [key]: after };

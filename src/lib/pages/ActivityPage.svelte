@@ -2,7 +2,7 @@
   import { onMount, untrack } from "svelte";
   import { page } from "$app/state";
   import { getCompass, getPlayerActions } from "../compassContext";
-  import { playerKey } from "../playerName";
+  import { keyOf } from "../playerName";
   import { mergeActivity, type ActivitySource } from "../activityFeed";
   import ActivityFeed from "../components/ActivityFeed.svelte";
   import RecapCard from "../components/RecapCard.svelte";
@@ -37,13 +37,13 @@
     groups.find((g) => String(g.id) === groupFilter),
   );
   let roster = $derived(
-    new Set((selectedGroup?.members ?? []).map((m) => playerKey(m.name))),
+    new Set((selectedGroup?.members ?? []).map((m) => keyOf(m.name))),
   );
   let profiles = $derived(
     $saved.profiles.filter(
       (p) =>
         p.source === "hiscores" &&
-        (!selectedGroup || roster.has(playerKey(p.name))),
+        (!selectedGroup || roster.has(keyOf(p.name))),
     ),
   );
   let selectedPlayer = $derived(

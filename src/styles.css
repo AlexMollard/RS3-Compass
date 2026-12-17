@@ -310,6 +310,8 @@ textarea {
     min-height: 0;
     overflow: hidden auto;
     scroll-padding-top: 12px;
+    /* Contains absolute children (sr-only captions), which would otherwise stretch the page and add a second scrollbar. */
+    position: relative;
   }
 }
 .topbar {

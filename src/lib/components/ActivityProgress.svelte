@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { playerKey } from "../playerName";
+  import { keyOf } from "../playerName";
   import { playerColour } from "../playerColours";
   import { shortXp } from "../activityDigest";
   import { xpHistory } from "../xpHistoryStore";
@@ -16,7 +16,7 @@
   let rows = $derived(
     players
       .map((p, i) => {
-        const history = $xpHistory[playerKey(p.name)] ?? [];
+        const history = $xpHistory[keyOf(p.name)] ?? [];
         return {
           ...p,
           colour: playerColour(i),
@@ -32,7 +32,7 @@
     overtakes(
       players.map((p) => ({
         name: p.name,
-        history: $xpHistory[playerKey(p.name)] ?? [],
+        history: $xpHistory[keyOf(p.name)] ?? [],
       })),
       now,
     ).slice(0, 6),

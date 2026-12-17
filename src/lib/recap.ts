@@ -1,15 +1,7 @@
 import { parseKill } from "./activityDigest.ts";
 import { activityCategory, activitySubject } from "./activityPresentation.ts";
-import { playerKey } from "./playerName.ts";
-
-/** A player's key; saved names Jagex would reject still get one rather than throwing. */
-export const keyOf = (name: string) => {
-  try {
-    return playerKey(name);
-  } catch {
-    return name.trim().toLowerCase();
-  }
-};
+import { keyOf } from "./playerName.ts";
+export { keyOf };
 import type { PlayerEvent, PlayerStatistics, PlayerQuestProgress } from "./playerTypes.ts";
 
 /** The slice of a saved profile the recap reads. */

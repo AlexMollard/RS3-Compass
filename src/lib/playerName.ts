@@ -16,6 +16,15 @@ export function playerKey(name: unknown): string {
   return normalizePlayerName(name).toLowerCase();
 }
 
+/** A saved player's key; names Jagex would reject still get one rather than throwing. */
+export function keyOf(name: string): string {
+  try {
+    return playerKey(name);
+  } catch {
+    return name.trim().toLowerCase();
+  }
+}
+
 /** Persisted id of a public profile. Stored in localStorage: never change the format. */
 export function publicProfileId(name: unknown): string {
   return "rs3:" + playerKey(name);

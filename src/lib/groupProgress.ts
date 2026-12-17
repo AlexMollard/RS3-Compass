@@ -1,6 +1,6 @@
 import { SKILLS, type Profile, type QuestRecord } from "../data.ts";
 import type { GroupLookup, GroupMember } from "./groupTypes.ts";
-import { playerKey } from "./playerName.ts";
+import { keyOf } from "./playerName.ts";
 import { questTitleKey } from "./playerProgress.ts";
 import type { PlayerStatistics } from "./playerTypes.ts";
 import { memberQuestState } from "./questPlanStatus.ts";
@@ -403,11 +403,11 @@ export function groupPlayers(
   const byName = new Map(
     profiles
       .filter((p) => p.source === "hiscores")
-      .map((p) => [playerKey(p.name), p]),
+      .map((p) => [keyOf(p.name), p]),
   );
   return group.members.map((member) => ({
     member,
-    profile: byName.get(playerKey(member.name)),
+    profile: byName.get(keyOf(member.name)),
   }));
 }
 
