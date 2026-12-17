@@ -6,32 +6,21 @@
     Award,
     Crown,
     Gem,
-    Hourglass,
-    Play,
     TrendingUp,
-    TriangleAlert,
   } from "@lucide/svelte";
   import {
-    QUESTS,
     accountBadge,
-    skillByName,
     type Profile,
-    type QuestRecord,
   } from "../../data";
-  import { QUICK_GUIDES } from "../../questsImported";
-  import { questTitleKey } from "../playerProgress";
   import { getCompass } from "../compassContext";
   import { fetchPlayer } from "../playerClient";
   import {
     achievementSummary,
-    questGaps,
     shortLabels,
     statStandings,
     togglePick,
     type ComparedPlayer,
-    type QuestGap,
   } from "../groupProgress";
-  import { memberQuestState, type MemberQuestState } from "../questPlanStatus";
   import { publicProfileId } from "../playerName";
   import { relativeTime } from "../relativeTime";
   import {
@@ -39,7 +28,6 @@
     isSyncBusy,
   } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
-  import { wikiHref } from "../../wiki";
   import PageHeading from "../components/PageHeading.svelte";
   import GameArt from "../components/GameArt.svelte";
   import GameWindow from "../components/GameWindow.svelte";
@@ -47,6 +35,7 @@
   import SourceBanner from "../components/SourceBanner.svelte";
   import StatusChip from "../components/StatusChip.svelte";
   import SkillComparison from "../components/SkillComparison.svelte";
+  import QuestComparison from "../components/QuestComparison.svelte";
   import XpBreakdown from "../components/XpBreakdown.svelte";
   import { playerColour } from "../playerColours";
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
@@ -55,16 +44,6 @@
   import { compareCard } from "../shareCards";
   import Tabs from "../components/Tabs.svelte";
 
-  /** Quests shown per status group until a column is expanded. */
-  const GROUP_LIMIT = 5;
-  const QUEST_PAGES = new Map(QUESTS.map((q) => [questTitleKey(q.name), q.wiki]));
-  /** A Hiscores quest title's Wiki quick guide, or its Wiki page when it has none. */
-  function questGuide(title: string) {
-    const page = QUEST_PAGES.get(questTitleKey(title)) ?? title;
-    return wikiHref(
-      QUICK_GUIDES.has(page.replaceAll(" ", "_")) ? page + "/Quick guide" : page,
-    );
-  }
   const TABS = [
     { id: "overview", label: "Overview" },
     { id: "skills", label: "Skills" },
@@ -82,24 +61,6 @@
     void goto(url, { replace: true, reset: false });
   }
 
-  /** Players whose quest column is shown in full, by id. */
-  let showAllQuests = $state<Record<string, boolean>>({});
-
-  const CATALOGUE = new Map(QUESTS.map((q) => [questTitleKey(q.name), q]));
-  const BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
-  const skillIcon = (skill: string) => skillByName(skill)?.icon ?? `${skill}.png`;
-  /** Status groups in a player's column, in reading order; the icons match Group quests. */
-  const QUEST_GROUPS = [
-    { kind: "ready", label: "Ready now", icon: Play },
-    { kind: "started", label: "Started", icon: Hourglass },
-    { kind: "blocked", label: "Needs requirements", icon: TriangleAlert },
-  ] as const;
-  type QuestRow = { gap: QuestGap; quest?: QuestRecord; state: MemberQuestState };
-  /** Not-started quests that are neither ready nor blocked (no catalogue entry) sit with blocked. */
-  const groupOf = (s: MemberQuestState) =>
-    s.kind === "ready" || s.kind === "started" ? s.kind : "blocked";
-  const qpTotal = (rows: QuestRow[]) =>
-    rows.reduce((sum, { gap }) => sum + gap.questPoints, 0);
   const controller = getCompass();
   const saved = controller.state;
   const sync = controller.syncState;
@@ -128,9 +89,7 @@
   let players = $derived<ComparedPlayer[]>(
     compared.map((profile) => ({ member: { name: profile.name }, profile })),
   );
-  let quests = $derived(questGaps(compared));
   let labels = $derived(shortLabels(compared.map((p) => p.name)));
-  /** Per player with quest data, what the others have done that they haven't, by status, most QP first. */
   /** Per compared player, their achievement summary, whether they lead on score, and latest log entries. */
   let trophyColumns = $derived.by(() => {
     const sums = compared.map(achievementSummary);
@@ -155,33 +114,6 @@
       };
     });
   });
-  let questColumns = $derived(
-    compared.flatMap((profile, i) => {
-      const gaps = quests?.[i];
-      if (!gaps) return [];
-      const rows: QuestRow[] = gaps
-        .map((gap) => {
-          const quest = CATALOGUE.get(questTitleKey(gap.title));
-          return {
-            gap,
-            quest,
-            state: memberQuestState({ title: gap.title }, quest, profile, BY_ID),
-          };
-        })
-        .sort(
-          (x, y) =>
-            y.gap.questPoints - x.gap.questPoints || x.gap.title.localeCompare(y.gap.title, "en"),
-        );
-      const groups = QUEST_GROUPS.map((g) => ({
-        ...g,
-        rows: rows.filter((r) => groupOf(r.state) === g.kind),
-      })).filter((g) => g.rows.length);
-      return [{ profile, rows, groups, colour: playerColour(i) }];
-    }),
-  );
-  let withoutQuests = $derived(
-    quests ? compared.filter((_, i) => !quests![i]).map((p) => p.name) : [],
-  );
   let syncKey = $derived(JSON.stringify(compared.map((p) => p.id)));
 
   /** Adds or removes a player on the roster; the URL keeps the picked order. */
@@ -452,120 +384,7 @@
       sourceNote="Each player's last check is shown under their name in Head to head."
     />
     {:else}
-    <GameWindow
-      title="Quests to catch up on"
-      icon="Quest.png"
-    >
-      {#if quests}
-        <div class="quest-columns" data-player-cols>
-          {#each questColumns as column (column.profile.id)}
-            {@const all = showAllQuests[column.profile.id]}
-            {@const hidden = column.groups.some((g) => g.rows.length > GROUP_LIMIT)}
-            <section
-              class="catch-up"
-              data-player-col={compared.indexOf(column.profile)}
-              style:--player={column.colour}
-              aria-label={"Quests " + column.profile.name + " is missing"}
-            >
-              <div class="catch-up-head">
-                <h3>{column.profile.name}</h3>
-                <span class="caption"
-                  >Missing {column.rows.length} · {qpTotal(column.rows)} QP</span
-                >
-              </div>
-              {#if column.rows.length}
-                <div id={"quests-" + column.profile.id} class="status-groups">
-                  {#each column.groups as g (g.kind)}
-                    <div class="status-group">
-                      <h4 class={"group-" + g.kind}>
-                        <span><g.icon size={12} aria-hidden="true" />{g.label}</span>
-                        <span class="count">{g.rows.length}</span>
-                      </h4>
-                      <ul>
-                        {#each all ? g.rows : g.rows.slice(0, GROUP_LIMIT) as r (r.gap.title)}
-                          <li>
-                            <GameArt file={r.quest?.icon ?? "Quest.png"} size={24} />
-                            <span class="quest-main">
-                              <a
-                                href={questGuide(r.gap.title)}
-                                target="_blank"
-                                rel="noopener noreferrer">{r.gap.title}</a
-                              >
-                              {#if r.state.kind === "blocked"}
-                                <span class="reqs">
-                                  {#each r.state.levels as level (level.skill)}
-                                    <span
-                                      class="req"
-                                      title={`${level.skill}: ${level.have} of ${level.need}`}
-                                      ><GameArt file={skillIcon(level.skill)} size={14} /><span
-                                        ><span class="have">{level.have}</span>/{level.need}</span
-                                      ></span
-                                    >
-                                  {/each}
-                                  {#each r.state.quests.slice(0, 2) as name (name)}
-                                    <span class="req" title={"Finish " + name}>{name}</span>
-                                  {/each}
-                                  {#if r.state.quests.length > 2}<span
-                                      class="req"
-                                      title={r.state.quests.slice(2).join(", ")}
-                                      >+{r.state.quests.length - 2}
-                                      {r.state.quests.length === 3 ? "quest" : "quests"}</span
-                                    >{/if}
-                                  {#if !r.state.levels.length && !r.state.quests.length}<span
-                                      class="req">Jagex says requirements not met</span
-                                    >{/if}
-                                </span>
-                              {:else if r.state.kind === "unknown"}
-                                <span class="reqs"><span class="req">Not checked</span></span>
-                              {/if}
-                            </span>
-                            {#if compared.length > 2}
-                              <span
-                                class="done-by"
-                                title={"Done by " +
-                                  r.gap.doneBy.map((j) => compared[j].name).join(", ")}
-                              >
-                                {#each r.gap.doneBy as j (j)}<span
-                                    style:--player={playerColour(j)}>{labels[j]}</span
-                                  >{/each}
-                              </span>
-                            {/if}
-                            <span class="qp">{r.gap.questPoints} QP</span>
-                          </li>
-                        {/each}
-                      </ul>
-                    </div>
-                  {/each}
-                </div>
-                {#if hidden}<button
-                    type="button"
-                    class="show-all"
-                    aria-expanded={!!all}
-                    aria-controls={"quests-" + column.profile.id}
-                    onclick={() => (showAllQuests[column.profile.id] = !all)}
-                    >{all ? "Show fewer" : `Show all ${column.rows.length}`}</button
-                  >{/if}
-              {:else}<p class="caption">
-                  {compared.length > 2
-                    ? "Nothing the other players have done that they haven't."
-                    : "Nothing the other player has done that they haven't."}
-                </p>{/if}
-            </section>
-          {/each}
-        </div>
-        {#if withoutQuests.length}<p class="side-copy">
-            {withoutQuests.join(", ")}
-            {withoutQuests.length === 1 ? "has" : "have"} no public quest data, so
-            {withoutQuests.length === 1 ? "they are" : "they are all"} left out of
-            quest differences.
-          </p>{/if}
-      {:else}
-        <p class="side-copy">
-          Quest differences need public quest data from at least two players. A
-          private Adventurer's Log hides it.
-        </p>
-      {/if}
-    </GameWindow>
+    <QuestComparison profiles={compared} {labels} />
     {/if}
     {#if tab === "overview"}
     <GameWindow
@@ -840,19 +659,6 @@
     font-size: var(--font-caption);
     margin: 0;
   }
-  /* One column per player, divided by rules; each topped with the player's colour. */
-  .quest-columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  }
-  .catch-up {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-    padding: 16px 20px;
-  }
-  .catch-up + .catch-up,
   .trophies + .trophies {
     border-left: 1px solid var(--line);
   }
@@ -1018,117 +824,6 @@
     grid-template-columns: 6.5em minmax(0, 1fr);
     gap: 8px;
     align-items: baseline;
-  }
-  .catch-up-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px 12px;
-  }
-  .catch-up h3 {
-    margin: 0;
-    font: 500 1.125rem var(--font-sans);
-    color: var(--text);
-  }
-  .status-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .status-group h4 {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 2px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text);
-    font-size: var(--font-caption);
-    font-weight: 600;
-  }
-  .status-group h4 > span:first-child {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .count {
-    color: var(--muted);
-    font-weight: 400;
-  }
-  .status-group li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 0;
-  }
-  .quest-main {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-  }
-  .reqs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-  }
-  .req {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    color: var(--warn);
-    font-size: var(--font-caption);
-  }
-  .have {
-    font-weight: 600;
-  }
-  .done-by {
-    display: flex;
-    gap: 3px;
-  }
-  .done-by span {
-    color: var(--player);
-    font: 500 var(--font-caption) var(--font-mono);
-  }
-  .qp {
-    flex: none;
-    width: 3.5em;
-    text-align: right;
-    color: var(--muted);
-    font: var(--font-caption) var(--font-mono);
-  }
-  .show-all {
-    min-height: 32px;
-    padding: 0;
-    color: var(--acct);
-    background: none;
-    border: 0;
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .show-all:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .status-group ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .quest-main a {
-    color: var(--acct);
-    font-weight: 500;
-    text-underline-offset: 4px;
-  }
-  .show-all {
-    align-self: flex-start;
-  }
-  .side-copy {
-    margin: 0;
-    padding: 12px 16px 14px;
-    color: var(--muted);
-    font-size: var(--font-ui);
   }
   .empty-state {
     margin: 0;
