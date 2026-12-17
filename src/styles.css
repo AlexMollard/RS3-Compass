@@ -294,25 +294,23 @@ textarea {
   /* Full-bleed bars (the quest action bar) stop here; clip keeps sticky working. */
   overflow-x: clip;
 }
-/* Desktop: the content scrolls under the top bar, so the scrollbar starts below it.
-   Phones keep page scrolling so the browser bar can hide and pull-to-refresh works. */
-@media (min-width: 761px) {
-  :root {
-    --sticky-top: 0px;
-  }
-  .workspace {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-  }
-  .content-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden auto;
-    scroll-padding-top: 12px;
-    /* Contains absolute children (sr-only captions), which would otherwise stretch the page and add a second scrollbar. */
-    position: relative;
-  }
+/* The content scrolls between the top bar and (on phones) the bottom tabs, so neither bar
+   needs position: fixed; Firefox for Android moves fixed bottom bars as its toolbar slides. */
+:root {
+  --sticky-top: 0px;
+}
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.content-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scroll-padding-top: 12px;
+  /* Contains absolute children (sr-only captions), which would otherwise stretch the page and add a second scrollbar. */
+  position: relative;
 }
 .topbar {
   position: sticky;
@@ -1971,7 +1969,7 @@ textarea {
 @media (max-width: 760px) {
   .main-content {
     padding: 20px 20px 0;
-    min-height: calc(100vh - 57px);
+    min-height: 0;
   }
 
   .preview-label {
@@ -2889,10 +2887,7 @@ textarea::placeholder {
   }
   .phone-tabs {
     display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    flex: none;
     z-index: 18;
     padding-bottom: env(safe-area-inset-bottom);
     background: color-mix(in srgb, var(--bg) 96%, transparent);
@@ -2961,9 +2956,6 @@ textarea::placeholder {
   .sheet-links a[aria-current="page"] {
     border-color: var(--acc);
     color: var(--acct);
-  }
-  .main-content {
-    padding-bottom: calc(60px + env(safe-area-inset-bottom));
   }
   .toast {
     bottom: calc(72px + env(safe-area-inset-bottom));
