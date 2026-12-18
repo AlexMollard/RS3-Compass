@@ -88,6 +88,8 @@
     $saved.profiles.filter((p) => SAMPLE_PROFILES.some((s) => s.id === p.id)),
   );
   let search = $state(""),
+    // Results render only while the dialog is open: ~400 rows otherwise bloat every page's HTML.
+    searchOpen = $state(false),
     lookupName = $state(""),
     lookupError = $state(""),
     lookupLoading = $state(false),
@@ -226,6 +228,7 @@
     lookupDialog.close();
   }
   function openSearch() {
+    searchOpen = true;
     if (!searchDialog.open) searchDialog.showModal();
     searchDialog.querySelector<HTMLInputElement>("input")?.focus();
   }
@@ -586,6 +589,7 @@
   <dialog
     class="app-dialog search-dialog"
     bind:this={searchDialog}
+    onclose={() => (searchOpen = false)}
     aria-labelledby="search-title"
   >
     <h2 id="search-title" class="sr-only">Search quests and skills</h2>
@@ -624,6 +628,7 @@
       >
     </div>
     <div class="search-results">
+      {#if searchOpen}
       {#if questMatches.length}<span class="rail-eyebrow">Quests</span>{/if}
       {#each questMatches as q (q.id)}
         <div class="search-row">
@@ -684,6 +689,7 @@
         >
           No guides match that search.
         </p>{/if}
+      {/if}
     </div>
     <div class="search-foot">
       <span><kbd>Enter</kbd> open in Compass</span><span

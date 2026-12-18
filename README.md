@@ -102,7 +102,7 @@ npm test
 npm run build
 ```
 
-To refresh the imported Members quests from the Wiki, run `node --experimental-strip-types scripts/import-quests.mjs`. It rewrites `src/questsImported.ts` and never overrides the hand-written quests in `src/quests*.ts`.
+To refresh everything imported from the Wiki (quests, bosses, equipment, Necromancy and Slayer), run `npm run import:wiki`. It reruns each importer in dependency order, rewrites the `src/*Imported.ts` files and prints which ones changed. It never overrides the hand-written data, such as the quests in `src/quests*.ts`. Review the diff and run the tests before committing.
 
 Deno serves `build/index.js` at **[rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/)**. Player lookups need the server, so a static host such as GitHub Pages can't run the app on its own.
 
