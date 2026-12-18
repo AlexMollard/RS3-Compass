@@ -6,8 +6,10 @@
   import { DAY, gainSince, overtakes, trend } from "../xpProgress";
   import ChoiceStrip from "./ChoiceStrip.svelte";
 
-  let { players, now }: { players: { id: string; name: string }[]; now: number } =
-    $props();
+  let {
+    players,
+    now,
+  }: { players: { id: string; name: string }[]; now: number } = $props();
 
   let span = $state<"7" | "30">("7");
   let open = $state<string>();
@@ -54,7 +56,10 @@
       .join(" ");
   }
   const since = (t: number) =>
-    new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    new Date(t).toLocaleDateString(undefined, {
+      day: "numeric",
+      month: "short",
+    });
   const pastLabel = (d: number) => (d === 1 ? "~1 day" : `~${d} days`);
 </script>
 
@@ -96,12 +101,23 @@
           <span class="name"
             ><i class="sq" style:background={row.colour}></i>{row.name}</span
           >
-          <svg class="spark" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">
+          <svg
+            class="spark"
+            viewBox="0 0 {W} {H}"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
             <line class="base" x1="0" y1={H - 1} x2={W} y2={H - 1} />
-            {#if row.line.length > 1}{@const pts = path(row.line)}<polygon class="area" points="0,{H - 1} {pts} {W},{H - 1}" /><polyline points={pts} />{/if}
+            {#if row.line.length > 1}{@const pts = path(row.line)}<polygon
+                class="area"
+                points="0,{H - 1} {pts} {W},{H - 1}"
+              /><polyline points={pts} />{/if}
           </svg>
           <span class="bar"
-            >{#if gain?.total}<i class:lead={i === 0} style:width="{(gain.total / top) * 100}%"></i>{/if}</span
+            >{#if gain?.total}<i
+                class:lead={i === 0}
+                style:width="{(gain.total / top) * 100}%"
+              ></i>{/if}</span
           >
           <span class="num">{gain ? "+" + shortXp(gain.total) : "–"}</span>
         </button>
@@ -109,10 +125,14 @@
             Tracked since {since(gain.from)}.
           </p>{/if}
         {#if gain && open === row.id}
-          {@const skills = Object.entries(gain.skills).sort((a, b) => b[1] - a[1])}
+          {@const skills = Object.entries(gain.skills).sort(
+            (a, b) => b[1] - a[1],
+          )}
           <ul class="skills">
             {#each skills as [skill, xp] (skill)}
-              <li><span>{skill}</span><span class="num">+{shortXp(xp)}</span></li>
+              <li>
+                <span>{skill}</span><span class="num">+{shortXp(xp)}</span>
+              </li>
             {:else}
               <li class="meta">No skill gains.</li>
             {/each}
@@ -165,7 +185,10 @@
   }
   .row {
     display: grid;
-    grid-template-columns: minmax(90px, 1fr) minmax(120px, 1.2fr) minmax(60px, 1.6fr) 64px;
+    grid-template-columns: minmax(90px, 1fr) minmax(120px, 1.2fr) minmax(
+        60px,
+        1.6fr
+      ) 64px;
     align-items: center;
     gap: 12px;
     width: 100%;

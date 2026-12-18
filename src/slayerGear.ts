@@ -1,7 +1,10 @@
 // What a Slayer task card hands to the gear window: a method built from the master's own Slayer option (so the
 // "wear at least" tier comes from that master's assignment table), and the few items a task needs on top.
 import { skillByName, type TrainingOption } from "./data.ts";
-import { SLAYER_MASTER_OPTIONS, type CombatClass } from "./trainingEquipment.ts";
+import {
+  SLAYER_MASTER_OPTIONS,
+  type CombatClass,
+} from "./trainingEquipment.ts";
 import type { TaskVerdict } from "./slayerGuide.ts";
 import { SLAYER_MASTERS } from "./slayerMastersImported.ts";
 import { byLadder } from "./slayerMasters.ts";
@@ -14,7 +17,16 @@ import type { SlayerMaster, SlayerTask } from "./slayerTypes.ts";
  * inventory icon (file names checked against the Wiki's API, 2026-11-16).
  */
 export const SLAYER_TASK_EXTRAS: Readonly<
-  Record<string, { item: string; image: string; why: string; helmet: boolean; source: string }[]>
+  Record<
+    string,
+    {
+      item: string;
+      image: string;
+      why: string;
+      helmet: boolean;
+      source: string;
+    }[]
+  >
 > = {
   Gargoyles: [
     {
@@ -94,8 +106,9 @@ export const SLAYER_TASK_EXTRAS: Readonly<
 export const SLAYER_HELMET_IMAGE = "Slayer_helmet.png";
 
 /** The gear style the gear window opens on. "any" means melee; the window still lets the player switch. */
-export const gearStyleFor = (style: NonNullable<TaskVerdict["fastest"]>["style"]): CombatClass =>
-  style === "any" ? "melee" : style;
+export const gearStyleFor = (
+  style: NonNullable<TaskVerdict["fastest"]>["style"],
+): CombatClass => (style === "any" ? "melee" : style);
 
 /**
  * A training method for the gear window: the task's name and map site over the master's Slayer option. Masters with
@@ -107,13 +120,16 @@ export function slayerGearMethod(
   task: SlayerTask,
   site?: TrainingOption["sites"][number],
 ): TrainingOption | undefined {
-  const options = skillByName("Slayer")?.stages.flatMap((stage) => stage.options) ?? [];
+  const options =
+    skillByName("Slayer")?.stages.flatMap((stage) => stage.options) ?? [];
   const own = options.find((option) => option.id === master.id && option.gear);
-  const borrowed = SLAYER_MASTERS
-    .filter((m) => SLAYER_MASTER_OPTIONS.includes(m.id) && byLadder(m, master) < 0)
+  const borrowed = SLAYER_MASTERS.filter(
+    (m) => SLAYER_MASTER_OPTIONS.includes(m.id) && byLadder(m, master) < 0,
+  )
     .sort(byLadder)
     .at(-1);
-  const base = own ?? options.find((option) => option.id === borrowed?.id && option.gear);
+  const base =
+    own ?? options.find((option) => option.id === borrowed?.id && option.gear);
   if (!base?.gear) return undefined;
   return {
     ...base,

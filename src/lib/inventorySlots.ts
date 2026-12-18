@@ -10,10 +10,17 @@ import type { RewardReference } from "./questRewards.ts";
 type LineLinks = Readonly<Record<number, Readonly<Record<string, string>>>>;
 
 /** The catalogue's art for exactly this phrase ("food", "pickaxe"), for links whose page has no sprite. */
-function catalogueArt(phrase: string): Pick<GameTextReference, "image" | "imageUrl"> {
+function catalogueArt(
+  phrase: string,
+): Pick<GameTextReference, "image" | "imageUrl"> {
   const [only, ...rest] = tokenizeGameText(phrase);
-  const art = !rest.length && !only?.reference?.search ? only?.reference : undefined;
-  return art?.image ? { image: art.image } : art?.imageUrl ? { imageUrl: art.imageUrl } : {};
+  const art =
+    !rest.length && !only?.reference?.search ? only?.reference : undefined;
+  return art?.image
+    ? { image: art.image }
+    : art?.imageUrl
+      ? { imageUrl: art.imageUrl }
+      : {};
 }
 
 /**
@@ -72,7 +79,8 @@ function mainClause(line: string): string {
 }
 
 // What may sit between list items: separators, an optional count, an article, and noted/unnoted.
-const LEAD = /^(?:optional:?\s*(?:pack\s+)?)?(?:,|\band\b|\bplus\b|\s)*(?:(\d[\d,]*)\s+|an?\s+)?(unnoted\s+|noted\s+)?$/i;
+const LEAD =
+  /^(?:optional:?\s*(?:pack\s+)?)?(?:,|\band\b|\bplus\b|\s)*(?:(\d[\d,]*)\s+|an?\s+)?(unnoted\s+|noted\s+)?$/i;
 
 interface LineItem {
   reference: GameTextReference;
@@ -86,7 +94,12 @@ export function lineItems(line: string): LineItem[] {
   let gap = "";
   for (const segment of tokenizeGameText(mainClause(line))) {
     const reference = segment.reference;
-    if (!reference || reference.kind !== "item" || reference.search || !(reference.image || reference.imageUrl)) {
+    if (
+      !reference ||
+      reference.kind !== "item" ||
+      reference.search ||
+      !(reference.image || reference.imageUrl)
+    ) {
       gap += segment.text;
       continue;
     }
@@ -102,13 +115,16 @@ export function lineItems(line: string): LineItem[] {
     items.push({
       reference,
       quantity,
-      stackable: noting === "noted" || (noting !== "unnoted" && STACKABLE.test(reference.name)),
+      stackable:
+        noting === "noted" ||
+        (noting !== "unnoted" && STACKABLE.test(reference.name)),
     });
   }
   return items;
 }
 
-const pageKey = (page: string) => page.replaceAll("_", " ").toLocaleLowerCase("en");
+const pageKey = (page: string) =>
+  page.replaceAll("_", " ").toLocaleLowerCase("en");
 
 /**
  * Lays a quest's supplies into backpack slots; `packed` holds packing keys. Slots come from the
@@ -127,15 +143,26 @@ export function inventorySlots(
     const items = lineItems(line);
     const linked = references?.get(line);
     if (!items.length) {
-      slots.push({ id: key, line, key, packed: isPacked, art: lineArt(line, linked), title: line });
+      slots.push({
+        id: key,
+        line,
+        key,
+        packed: isPacked,
+        art: lineArt(line, linked),
+        title: line,
+      });
       continue;
     }
-    const sprites = (linked ?? []).filter((reference) => reference.kind === "item" && reference.image);
+    const sprites = (linked ?? []).filter(
+      (reference) => reference.kind === "item" && reference.image,
+    );
     items.forEach(({ reference, quantity, stackable }, index) => {
       const names = [reference.name, ...(reference.aliases ?? [])].map(pageKey);
       const art =
         sprites.find(
-          (sprite) => pageKey(sprite.wiki) === pageKey(reference.wiki) || names.includes(pageKey(sprite.name)),
+          (sprite) =>
+            pageKey(sprite.wiki) === pageKey(reference.wiki) ||
+            names.includes(pageKey(sprite.name)),
         ) ?? reference;
       const base = { line, key, packed: isPacked, art };
       if (stackable) {
@@ -148,7 +175,11 @@ export function inventorySlots(
         return;
       }
       for (let n = 0; n < quantity; n++) {
-        slots.push({ ...base, id: `${key}#${index}.${n}`, title: reference.name });
+        slots.push({
+          ...base,
+          id: `${key}#${index}.${n}`,
+          title: reference.name,
+        });
       }
     });
   }

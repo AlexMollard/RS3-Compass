@@ -78,7 +78,8 @@ export function createPriceLookup({
       } catch {
         throw new PriceLookupError("Prices unavailable", 502);
       }
-      if (!isRecord(body)) throw new PriceLookupError("Prices unavailable", 502);
+      if (!isRecord(body))
+        throw new PriceLookupError("Prices unavailable", 502);
       const fetchedAt = now();
       for (const name of stale) {
         const row = body[name];

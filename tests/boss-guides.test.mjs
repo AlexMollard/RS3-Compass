@@ -8,7 +8,12 @@ import {
   filterUniques,
 } from "../src/bosses.ts";
 
-const F2P = ["ivar-king-of-bones", "giant-mole", "king-black-dragon", "chaos-elemental"];
+const F2P = [
+  "ivar-king-of-bones",
+  "giant-mole",
+  "king-black-dragon",
+  "chaos-elemental",
+];
 
 test("every guide belongs to a known boss", () => {
   for (const id of Object.keys(BOSS_GUIDES)) assert.ok(bossById(id), id);
@@ -54,9 +59,14 @@ test("every guide's uniques.remove still names an imported, unfiltered unique", 
 });
 
 test("applyUniqueOverrides removes, then adds without duplicates", () => {
-  const guides = { mole: { uniques: { remove: ["Mole skin"], add: ["Molly", "Rotten fang"] } } };
+  const guides = {
+    mole: { uniques: { remove: ["Mole skin"], add: ["Molly", "Rotten fang"] } },
+  };
   assert.deepEqual(
-    applyUniqueOverrides(["Mole skin", "Rotten fang", "Dragon 2h sword"], guides.mole),
+    applyUniqueOverrides(
+      ["Mole skin", "Rotten fang", "Dragon 2h sword"],
+      guides.mole,
+    ),
     ["Rotten fang", "Dragon 2h sword", "Molly"],
   );
   assert.deepEqual(applyUniqueOverrides(["A"], undefined), ["A"]);

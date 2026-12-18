@@ -80,7 +80,10 @@
           of: (p) => Object.keys(p.hiscoresLevels ?? {}).length || undefined,
           detail: (p) => {
             const s = spread(p);
-            return s && `${s.atLeast[HIGH]} at ${HIGH}+ · ${s.atLeast[TOP]} at ${TOP}+`;
+            return (
+              s &&
+              `${s.atLeast[HIGH]} at ${HIGH}+ · ${s.atLeast[TOP]} at ${TOP}+`
+            );
           },
         },
         { label: "Median skill level", value: (p) => spread(p)?.median },
@@ -91,7 +94,9 @@
             const skills = spread(p)?.lowest.skills;
             return (
               skills &&
-              (skills.length > 2 ? `${skills[0]} +${skills.length - 1} more` : skills.join(", "))
+              (skills.length > 2
+                ? `${skills[0]} +${skills.length - 1} more`
+                : skills.join(", "))
             );
           },
         },
@@ -170,7 +175,8 @@
           detail: value === undefined ? undefined : stat.detail?.(profiles[i]),
           text: value === undefined ? "Not recorded" : full(value),
           of: of === undefined ? undefined : full(of),
-          brief: value === undefined || !stat.brief ? undefined : stat.brief(value),
+          brief:
+            value === undefined || !stat.brief ? undefined : stat.brief(value),
           fill: Math.min(1, Math.max(0, fill)),
           best: s.best,
           note: s.best
@@ -187,7 +193,10 @@
 
   let headlines = $derived(HEADLINES.map(statRow));
   let groups = $derived(
-    GROUPS.map((group) => ({ label: group.label, rows: group.stats.map(statRow) })),
+    GROUPS.map((group) => ({
+      label: group.label,
+      rows: group.stats.map(statRow),
+    })),
   );
 
   /** Level bands for the skill strip, lowest first; a skill takes the last band it reaches. */
@@ -202,134 +211,168 @@
   /** Per player id, the strip cell being hovered or tapped, as "Skill level". */
   let readout = $state<Record<string, string>>({});
   const band = (level: number | undefined) =>
-    level === undefined ? undefined : [...BANDS].reverse().find((b) => level >= b.from);
-
+    level === undefined
+      ? undefined
+      : [...BANDS].reverse().find((b) => level >= b.from);
 </script>
 
 {#if part === "banner"}
-<GameWindow title="Head to head">
-  <div class="banner" style:--players={profiles.length}>
-    {#each profiles as profile, i (profile.id)}
-      <section class="champ" style:--player={playerColour(i)} aria-label={profile.name}>
-        <div class="identity">
-          <PlayerPortrait name={profile.name} size={44} />
-          <div class="who">
-            <span class="kicker"
-              >{#each titles[i].titles as t, n (t.title)}{#if n}<span class="title-sep" aria-hidden="true">·</span
-                  >{/if}<span title={t.reason}
-                  >{t.title}<span class="sr-only">: {t.reason}{n < titles[i].titles.length - 1 ? ";" : ""}</span></span
-                >{/each}</span
-            >
-            <a class="name" href={"/activity?player=" + encodeURIComponent(profile.id)}
-              >{profile.name}</a
-            >
-          </div>
-        </div>
-        <dl class="headline">
-          {#each headlines as row (row.label)}
-            {@const cell = row.cells[i]}
-            <div class:best={cell.best} title={cell.note || undefined}>
-              <dt>{row.label}</dt>
-              <dd class:unknown={cell.value === undefined}>
-                {cell.text}{#if cell.of}<span class="of">&nbsp;/ {cell.of}</span>{/if}{#if cell.note}<span
-                    class="sr-only">, {cell.note}</span
-                  >{/if}
-              </dd>
-            </div>
-          {/each}
-        </dl>
-        {#if profile.hiscoresLevels}
-              {@const s = spread(profile)}
-              <div class="strip-head" aria-hidden="true">
-                <span>Skill levels</span>
-                <span class="readout">{readout[profile.id] ?? "Hover a cell"}</span>
-              </div>
-              <!-- Pointer-only readout; the strip's label carries the summary for screen readers. -->
-              <!-- svelte-ignore a11y_no_static_element_interactions -->
-              <div
-                onpointerleave={() => delete readout[profile.id]}
-                class="strip"
-                style:--skills={SKILL_GAME_ORDER.length}
-                role="img"
-                aria-label={s
-                  ? `Skill levels: ${s.atLeast[SPREAD_THRESHOLDS[0]]} at ${SPREAD_THRESHOLDS[0]}+, ${s.atLeast[HIGH]} at ${HIGH}+, ${s.atLeast[TOP]} at ${TOP}+`
-                  : "No published skill levels"}
+  <GameWindow title="Head to head">
+    <div class="banner" style:--players={profiles.length}>
+      {#each profiles as profile, i (profile.id)}
+        <section
+          class="champ"
+          style:--player={playerColour(i)}
+          aria-label={profile.name}
+        >
+          <div class="identity">
+            <PlayerPortrait name={profile.name} size={44} />
+            <div class="who">
+              <span class="kicker"
+                >{#each titles[i].titles as t, n (t.title)}{#if n}<span
+                      class="title-sep"
+                      aria-hidden="true">·</span
+                    >{/if}<span title={t.reason}
+                    >{t.title}<span class="sr-only"
+                      >: {t.reason}{n < titles[i].titles.length - 1
+                        ? ";"
+                        : ""}</span
+                    ></span
+                  >{/each}</span
               >
-                {#each SKILL_GAME_ORDER as skill (skill)}
-                  {@const level = profile.hiscoresLevels[skill]}
-                  {@const text = level === undefined ? `${skill}: not published` : `${skill} ${level}`}
-                  <!-- svelte-ignore a11y_click_events_have_key_events -->
-                  <span
-                    title={text}
-                    class:on={readout[profile.id] === text}
-                    style:background={band(level)?.colour}
-                    onpointerenter={() => (readout[profile.id] = text)}
-                    onclick={() => (readout[profile.id] = text)}
-                  ></span>
-                {/each}
-              </div>
-            {/if}
-        <div class="status">{@render status(profile)}</div>
-      </section>
-    {/each}
-  </div>
-  <p class="strip-key">
-    <span>Skill strip, in game order:</span>
-    {#each BANDS as b (b.label)}<span class="key"
-        ><span class="swatch" style:background={b.colour} aria-hidden="true"></span>{b.label}</span
-      >{/each}
-  </p>
-</GameWindow>
-{:else}
-<GameWindow title="Account breakdown">
-  <div class="h2h" style:--players={profiles.length}>
-    <div class="grid" role="table" aria-label="Totals compared" data-player-cols>
-      <div class="row head" role="row">
-        <span role="columnheader"><span class="sr-only">Stat</span></span>
-        {#each profiles as profile, i (profile.id)}
-          <span class="col-name" role="columnheader" data-player-col={i} style:--player={playerColour(i)}
-            >{profile.name}</span
-          >
-        {/each}
-      </div>
-      {#each groups as group (group.label)}
-        <div class="group" role="rowgroup" aria-label={group.label}>
-          <div class="group-head" aria-hidden="true">{group.label}</div>
-          {#each group.rows as row (row.label)}
-            <div class="row" role="row">
-              <span class="label" role="rowheader">{row.label}</span>
-              {#each row.cells as cell, i (i)}
-                <span
-                  class="cell"
-                  role="cell"
-                  class:best={cell.best}
-                  style:--player={playerColour(i)}
-                >
-                  <span class="figure">
-                    <strong
-                      class:unknown={cell.value === undefined}
-                      title={cell.brief ? cell.text : undefined}
-                      >{#if cell.brief}<span class="long">{cell.text}</span><span
-                          class="brief"
-                          aria-hidden="true">{cell.brief}</span
-                        >{:else}{cell.text}{/if}{#if cell.of}<span class="of">&nbsp;/ {cell.of}</span
-                        >{/if}</strong
-                    >
-                    {#if cell.note}<span class="note">{cell.note}</span>{/if}
-                  </span>
-                  {#if cell.value !== undefined}<span class="meter" aria-hidden="true"
-                      ><span style:width={cell.fill * 100 + "%"}></span></span
+              <a
+                class="name"
+                href={"/activity?player=" + encodeURIComponent(profile.id)}
+                >{profile.name}</a
+              >
+            </div>
+          </div>
+          <dl class="headline">
+            {#each headlines as row (row.label)}
+              {@const cell = row.cells[i]}
+              <div class:best={cell.best} title={cell.note || undefined}>
+                <dt>{row.label}</dt>
+                <dd class:unknown={cell.value === undefined}>
+                  {cell.text}{#if cell.of}<span class="of"
+                      >&nbsp;/ {cell.of}</span
+                    >{/if}{#if cell.note}<span class="sr-only"
+                      >, {cell.note}</span
                     >{/if}
-                  {#if cell.detail}<span class="detail-line">{cell.detail}</span>{/if}
-                </span>
+                </dd>
+              </div>
+            {/each}
+          </dl>
+          {#if profile.hiscoresLevels}
+            {@const s = spread(profile)}
+            <div class="strip-head" aria-hidden="true">
+              <span>Skill levels</span>
+              <span class="readout"
+                >{readout[profile.id] ?? "Hover a cell"}</span
+              >
+            </div>
+            <!-- Pointer-only readout; the strip's label carries the summary for screen readers. -->
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <div
+              onpointerleave={() => delete readout[profile.id]}
+              class="strip"
+              style:--skills={SKILL_GAME_ORDER.length}
+              role="img"
+              aria-label={s
+                ? `Skill levels: ${s.atLeast[SPREAD_THRESHOLDS[0]]} at ${SPREAD_THRESHOLDS[0]}+, ${s.atLeast[HIGH]} at ${HIGH}+, ${s.atLeast[TOP]} at ${TOP}+`
+                : "No published skill levels"}
+            >
+              {#each SKILL_GAME_ORDER as skill (skill)}
+                {@const level = profile.hiscoresLevels[skill]}
+                {@const text =
+                  level === undefined
+                    ? `${skill}: not published`
+                    : `${skill} ${level}`}
+                <!-- svelte-ignore a11y_click_events_have_key_events -->
+                <span
+                  title={text}
+                  class:on={readout[profile.id] === text}
+                  style:background={band(level)?.colour}
+                  onpointerenter={() => (readout[profile.id] = text)}
+                  onclick={() => (readout[profile.id] = text)}
+                ></span>
               {/each}
             </div>
-          {/each}
-        </div>
+          {/if}
+          <div class="status">{@render status(profile)}</div>
+        </section>
       {/each}
     </div>
-  </div>
-</GameWindow>
+    <p class="strip-key">
+      <span>Skill strip, in game order:</span>
+      {#each BANDS as b (b.label)}<span class="key"
+          ><span class="swatch" style:background={b.colour} aria-hidden="true"
+          ></span>{b.label}</span
+        >{/each}
+    </p>
+  </GameWindow>
+{:else}
+  <GameWindow title="Account breakdown">
+    <div class="h2h" style:--players={profiles.length}>
+      <div
+        class="grid"
+        role="table"
+        aria-label="Totals compared"
+        data-player-cols
+      >
+        <div class="row head" role="row">
+          <span role="columnheader"><span class="sr-only">Stat</span></span>
+          {#each profiles as profile, i (profile.id)}
+            <span
+              class="col-name"
+              role="columnheader"
+              data-player-col={i}
+              style:--player={playerColour(i)}>{profile.name}</span
+            >
+          {/each}
+        </div>
+        {#each groups as group (group.label)}
+          <div class="group" role="rowgroup" aria-label={group.label}>
+            <div class="group-head" aria-hidden="true">{group.label}</div>
+            {#each group.rows as row (row.label)}
+              <div class="row" role="row">
+                <span class="label" role="rowheader">{row.label}</span>
+                {#each row.cells as cell, i (i)}
+                  <span
+                    class="cell"
+                    role="cell"
+                    class:best={cell.best}
+                    style:--player={playerColour(i)}
+                  >
+                    <span class="figure">
+                      <strong
+                        class:unknown={cell.value === undefined}
+                        title={cell.brief ? cell.text : undefined}
+                        >{#if cell.brief}<span class="long">{cell.text}</span
+                          ><span class="brief" aria-hidden="true"
+                            >{cell.brief}</span
+                          >{:else}{cell.text}{/if}{#if cell.of}<span class="of"
+                            >&nbsp;/ {cell.of}</span
+                          >{/if}</strong
+                      >
+                      {#if cell.note}<span class="note">{cell.note}</span>{/if}
+                    </span>
+                    {#if cell.value !== undefined}<span
+                        class="meter"
+                        aria-hidden="true"
+                        ><span style:width={cell.fill * 100 + "%"}></span></span
+                      >{/if}
+                    {#if cell.detail}<span class="detail-line"
+                        >{cell.detail}</span
+                      >{/if}
+                  </span>
+                {/each}
+              </div>
+            {/each}
+          </div>
+        {/each}
+      </div>
+    </div>
+  </GameWindow>
 {/if}
 
 <style>
@@ -349,7 +392,10 @@
   }
   .row {
     display: grid;
-    grid-template-columns: minmax(96px, 170px) repeat(var(--players), minmax(0, 1fr));
+    grid-template-columns: minmax(96px, 170px) repeat(
+        var(--players),
+        minmax(0, 1fr)
+      );
     column-gap: 12px;
     align-items: center;
     padding: 8px 0;

@@ -15,7 +15,11 @@
 </script>
 
 <div
-  class={variant === "detail" ? "detail-tabs" : variant === "page" ? "page-tabs" : "window-tabs"}
+  class={variant === "detail"
+    ? "detail-tabs"
+    : variant === "page"
+      ? "page-tabs"
+      : "window-tabs"}
   role="group"
   aria-label={label}
 >

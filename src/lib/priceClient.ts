@@ -2,7 +2,9 @@ import type { Prices } from "./bossLoot";
 import { isRecord } from "./guards";
 
 /** Live Grand Exchange prices for `names`, or undefined on any failure. */
-export async function fetchPrices(names: string[]): Promise<Prices | undefined> {
+export async function fetchPrices(
+  names: string[],
+): Promise<Prices | undefined> {
   try {
     const response = await fetch(
       `/api/prices?names=${names.map(encodeURIComponent).join("|")}`,

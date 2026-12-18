@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyLevelChanges, levelChanges, parseLevel } from "../src/lib/levelChanges.ts";
+import {
+  applyLevelChanges,
+  levelChanges,
+  parseLevel,
+} from "../src/lib/levelChanges.ts";
 import { SKILLS } from "../src/data.ts";
 
 test("level changes list edits and additions in in-game order", () => {
@@ -23,7 +27,10 @@ test("a blank level becomes unknown and is removed, never zero", () => {
 
 test("invalid and out-of-range levels are ignored, never clamped", () => {
   assert.deepEqual(levelChanges({}, { Attack: "0" }), []);
-  assert.deepEqual(levelChanges({ Attack: 4 }, { Attack: "4.5", Mining: "x" }), []);
+  assert.deepEqual(
+    levelChanges({ Attack: 4 }, { Attack: "4.5", Mining: "x" }),
+    [],
+  );
   assert.deepEqual(levelChanges({}, { Mining: "" }), []);
   const cap = SKILLS.find((s) => s.name === "Defence").maxLevel;
   assert.deepEqual(levelChanges({ Defence: cap }, { Defence: 150 }), []);

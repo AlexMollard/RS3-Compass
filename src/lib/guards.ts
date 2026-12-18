@@ -11,7 +11,9 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** A safe integer of at least `min`. */
 export function isSafeInteger(value: unknown, min = 0): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value >= min;
+  return (
+    typeof value === "number" && Number.isSafeInteger(value) && value >= min
+  );
 }
 
 /** A skill level: an integer from 1 to 120. */

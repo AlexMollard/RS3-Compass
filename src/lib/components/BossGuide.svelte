@@ -28,18 +28,32 @@
     next: BossRecord | undefined;
   } = $props();
   const compass = getCompass();
-  const STYLE_LABEL = { melee: "Melee", ranged: "Ranged", magic: "Magic" } as const;
+  const STYLE_LABEL = {
+    melee: "Melee",
+    ranged: "Ranged",
+    magic: "Magic",
+  } as const;
 
-  let iron = $derived(profile.kind === "Solo Ironman" || profile.kind === "Group Ironman");
+  let iron = $derived(
+    profile.kind === "Solo Ironman" || profile.kind === "Group Ironman",
+  );
   let task = $derived("boss-" + boss.id);
-  let packed = $derived(guide?.bring.filter((line) => profile.packed.includes(packKey(task, line))) ?? []);
+  let packed = $derived(
+    guide?.bring.filter((line) =>
+      profile.packed.includes(packKey(task, line)),
+    ) ?? [],
+  );
   // The chosen style belongs to one boss; another boss opens on its first style.
   let picked = $state<{ id: string; style: string }>();
   let setup = $derived(
-    guide?.setup.find((s) => picked?.id === boss.id && s.style === picked.style) ?? guide?.setup[0],
+    guide?.setup.find(
+      (s) => picked?.id === boss.id && s.style === picked.style,
+    ) ?? guide?.setup[0],
   );
   let members = $derived(profile.mode === "members");
-  let ironNext = $derived(guide?.ironman?.next ? bossById(guide.ironman.next) : undefined);
+  let ironNext = $derived(
+    guide?.ironman?.next ? bossById(guide.ironman.next) : undefined,
+  );
 
   function togglePacked(line: string) {
     const key = packKey(task, line);
@@ -57,7 +71,12 @@
             rel="noopener noreferrer"
             title={item.name}
             aria-label={item.name + " on RuneScape Wiki"}
-            ><FallbackArt file={item.image} size={30} icon={Package} className="gear-art" /></a
+            ><FallbackArt
+              file={item.image}
+              size={30}
+              icon={Package}
+              className="gear-art"
+            /></a
           >
         </li>{/each}
     </ul>{/if}
@@ -66,7 +85,11 @@
 {#if !guide}<section class="flat-section" aria-labelledby="guide-title">
     <header><h2 id="guide-title">Guide</h2></header>
     <p class="coming">
-      Guide coming — <a href={strategyHref} target="_blank" rel="noopener noreferrer">Wiki strategy ↗</a>
+      Guide coming — <a
+        href={strategyHref}
+        target="_blank"
+        rel="noopener noreferrer">Wiki strategy ↗</a
+      >
     </p>
   </section>{:else}
   <div class="guide-grid">
@@ -82,8 +105,11 @@
               >
             </li>{/each}
         </ol>
-        <a class="wiki-more" href={strategyHref} target="_blank" rel="noopener noreferrer"
-          >Full strategy on the Wiki ↗</a
+        <a
+          class="wiki-more"
+          href={strategyHref}
+          target="_blank"
+          rel="noopener noreferrer">Full strategy on the Wiki ↗</a
         >
       </section>
 
@@ -96,7 +122,10 @@
                   label="Combat style"
                   name="boss-setup-style"
                   value={setup.style}
-                  choices={guide.setup.map((s) => ({ value: s.style, label: STYLE_LABEL[s.style] }))}
+                  choices={guide.setup.map((s) => ({
+                    value: s.style,
+                    label: STYLE_LABEL[s.style],
+                  }))}
                   onChange={(style) => (picked = { id: boss.id, style })}
                 />
               </div>{:else}<span>{STYLE_LABEL[setup.style]}</span>{/if}
@@ -120,13 +149,24 @@
       <section class="flat-section" aria-labelledby="bring-title">
         <header>
           <h2 id="bring-title">Bring with you</h2>
-          <span class="meta">{packed.length} of {guide.bring.length} packed</span>
+          <span class="meta"
+            >{packed.length} of {guide.bring.length} packed</span
+          >
         </header>
-        <ItemList items={guide.bring} checked={packed} onToggle={togglePacked} />
-        <p class="get-there"><span class="meta">Get there</span>{guide.getThere}</p>
+        <ItemList
+          items={guide.bring}
+          checked={packed}
+          onToggle={togglePacked}
+        />
+        <p class="get-there">
+          <span class="meta">Get there</span>{guide.getThere}
+        </p>
       </section>
 
-      {#if iron && guide.ironman}<section class="flat-section" aria-labelledby="iron-title">
+      {#if iron && guide.ironman}<section
+          class="flat-section"
+          aria-labelledby="iron-title"
+        >
           <header>
             <h2 id="iron-title">Ironman</h2>
           </header>
@@ -134,7 +174,9 @@
             <div>
               <span class="eyebrow">Before this boss</span>
               <ul>
-                {#each guide.ironman.before as line (line)}<li>{line}</li>{/each}
+                {#each guide.ironman.before as line (line)}<li>
+                    {line}
+                  </li>{/each}
               </ul>
             </div>
             <div>
@@ -144,7 +186,9 @@
               </ul>
             </div>
             {#if ironNext}<p class="iron-next">
-                Next for ironmen: <a href={bossPath(ironNext.id)}>{ironNext.name} ›</a>
+                Next for ironmen: <a href={bossPath(ironNext.id)}
+                  >{ironNext.name} ›</a
+                >
               </p>{/if}
           </div>
         </section>{/if}
@@ -153,7 +197,9 @@
         <header><h2 id="leads-title">Leads to</h2></header>
         <p class="leads">
           {#if next}<a href={bossPath(next.id)}>{next.name} ›</a><span
-              >Next on the ladder: {next.tier} tier, level {next.level}{next.members ? "" : ", F2P"}.</span
+              >Next on the ladder: {next.tier} tier, level {next.level}{next.members
+                ? ""
+                : ", F2P"}.</span
             >{:else}<span>This is the last boss on your ladder.</span>{/if}
         </p>
       </section>

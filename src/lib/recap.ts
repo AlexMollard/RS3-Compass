@@ -2,7 +2,11 @@ import { parseKill } from "./activityDigest.ts";
 import { activityCategory, activitySubject } from "./activityPresentation.ts";
 import { keyOf } from "./playerName.ts";
 export { keyOf };
-import type { PlayerEvent, PlayerStatistics, PlayerQuestProgress } from "./playerTypes.ts";
+import type {
+  PlayerEvent,
+  PlayerStatistics,
+  PlayerQuestProgress,
+} from "./playerTypes.ts";
 
 /** The slice of a saved profile the recap reads. */
 export interface RecapProfile {
@@ -58,8 +62,12 @@ export function takeSnapshot(profile: RecapProfile): Snapshot | undefined {
 }
 
 /** A visit ends after VISIT_GAP of silence; the next one compares against where this one left off. */
-export function startVisit(store: RecapStore | undefined, now: number): RecapStore {
-  if (store && now - store.seenAt <= VISIT_GAP) return { ...store, seenAt: now };
+export function startVisit(
+  store: RecapStore | undefined,
+  now: number,
+): RecapStore {
+  if (store && now - store.seenAt <= VISIT_GAP)
+    return { ...store, seenAt: now };
   const players: RecapStore["players"] = {};
   for (const [key, p] of Object.entries(store?.players ?? {}))
     players[key] = { base: p.latest, latest: p.latest };
@@ -78,7 +86,10 @@ export function observe(
   return {
     ...store,
     seenAt: now,
-    players: { ...store.players, [key]: { base: previous?.base, latest: snapshot } },
+    players: {
+      ...store.players,
+      [key]: { base: previous?.base, latest: snapshot },
+    },
   };
 }
 
@@ -118,7 +129,15 @@ export function diffPlayer(
 ): PlayerRecap {
   const now = takeSnapshot(profile);
   const empty: PlayerRecap = {
-    name, first: !base, levels: [], skills: [], xp: 0, quests: [], drops: [], kills: [], changed: false,
+    name,
+    first: !base,
+    levels: [],
+    skills: [],
+    xp: 0,
+    quests: [],
+    drops: [],
+    kills: [],
+    changed: false,
   };
   if (!base || !now) return empty;
   const levels: LevelGain[] = [];
@@ -127,8 +146,11 @@ export function diffPlayer(
     if (from !== undefined && to > from) levels.push({ skill, from, to });
   }
   let xp = 0;
-  if (now.totalXp !== undefined && base.totalXp !== undefined) xp = now.totalXp - base.totalXp;
-  else for (const [skill, v] of Object.entries(now.xp)) xp += v - (base.xp[skill] ?? v);
+  if (now.totalXp !== undefined && base.totalXp !== undefined)
+    xp = now.totalXp - base.totalXp;
+  else
+    for (const [skill, v] of Object.entries(now.xp))
+      xp += v - (base.xp[skill] ?? v);
   xp = Math.max(0, xp);
   const had = new Set(base.quests);
   const quests = now.quests.filter((id) => !had.has(id));
@@ -139,7 +161,10 @@ export function diffPlayer(
     const kill = parseKill(event);
     if (kill) {
       const tally = kills.get(kill.name) ?? {
-        name: kill.name, count: 0, bossId: kill.boss?.id, image: kill.boss?.image,
+        name: kill.name,
+        count: 0,
+        bossId: kill.boss?.id,
+        image: kill.boss?.image,
       };
       tally.count += kill.count;
       kills.set(kill.name, tally);
@@ -153,21 +178,33 @@ export function diffPlayer(
   const killList = [...kills.values()].sort((a, b) => b.count - a.count);
   const skills: SkillRecap[] = [];
   for (const [skill, to] of Object.entries(now.levels)) {
-    const gained = Math.max(0, (now.xp[skill] ?? 0) - (base.xp[skill] ?? now.xp[skill] ?? 0));
+    const gained = Math.max(
+      0,
+      (now.xp[skill] ?? 0) - (base.xp[skill] ?? now.xp[skill] ?? 0),
+    );
     const from = base.levels[skill] ?? to;
-    if (gained || to > from) skills.push({ skill, xp: gained, from, to: Math.max(to, from) });
+    if (gained || to > from)
+      skills.push({ skill, xp: gained, from, to: Math.max(to, from) });
   }
   skills.sort((a, b) => b.xp - a.xp || b.to - b.from - (a.to - a.from));
   return {
     name,
     first: false,
-    levels: levels.sort((a, b) => b.to - b.from - (a.to - a.from) || b.to - a.to),
+    levels: levels.sort(
+      (a, b) => b.to - b.from - (a.to - a.from) || b.to - a.to,
+    ),
     skills,
     xp,
     quests,
     drops,
     kills: killList,
-    changed: !!(levels.length || xp || quests.length || drops.length || killList.length),
+    changed: !!(
+      levels.length ||
+      xp ||
+      quests.length ||
+      drops.length ||
+      killList.length
+    ),
   };
 }
 

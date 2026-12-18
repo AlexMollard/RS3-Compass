@@ -18,19 +18,29 @@
   let count = $derived(quests.filter((q) => completed.includes(q.id)).length);
   let track = $state<HTMLOListElement>();
 
-  function status(q: QuestRecord): { label: string; tone: "here" | "done" | "ready" | "wait" } {
+  function status(q: QuestRecord): {
+    label: string;
+    tone: "here" | "done" | "ready" | "wait";
+  } {
     if (q.id === current.id) return { label: "This quest", tone: "here" };
     if (completed.includes(q.id)) return { label: "Done", tone: "done" };
-    const left = q.questRequirements.filter((id) => !completed.includes(id)).length;
+    const left = q.questRequirements.filter(
+      (id) => !completed.includes(id),
+    ).length;
     return left
-      ? { label: `${left} earlier ${left === 1 ? "quest" : "quests"} first`, tone: "wait" }
+      ? {
+          label: `${left} earlier ${left === 1 ? "quest" : "quests"} first`,
+          tone: "wait",
+        }
       : { label: "Can start", tone: "ready" };
   }
 
   // Long storylines scroll sideways: bring this quest into view without moving the page.
   $effect(() => {
     const here = track?.querySelector<HTMLElement>("li.here");
-    if (track && here) track.scrollLeft = here.offsetLeft - (track.clientWidth - here.offsetWidth) / 2;
+    if (track && here)
+      track.scrollLeft =
+        here.offsetLeft - (track.clientWidth - here.offsetWidth) / 2;
   });
 </script>
 
@@ -38,16 +48,24 @@
   <header>
     <h2 id="quest-line-title">{name} storyline</h2>
     <span class="meta">{count} of {quests.length} done</span>
-    <span class="progress" aria-hidden="true"><i style:width="{(count / quests.length) * 100}%"></i></span>
+    <span class="progress" aria-hidden="true"
+      ><i style:width="{(count / quests.length) * 100}%"></i></span
+    >
   </header>
   <ol bind:this={track} aria-label={`${name} storyline, in order`}>
     {#each quests as q, index (q.id)}
       {@const s = status(q)}
       <li class={s.tone} class:complete={completed.includes(q.id)}>
         <span class="node" aria-hidden="true"
-          >{#if s.tone === "done"}<Check size={11} strokeWidth={3.5} />{:else}{index + 1}{/if}</span
+          >{#if s.tone === "done"}<Check
+              size={11}
+              strokeWidth={3.5}
+            />{:else}{index + 1}{/if}</span
         >
-        <a href={questPath(q.id)} aria-current={s.tone === "here" ? "page" : undefined}>
+        <a
+          href={questPath(q.id)}
+          aria-current={s.tone === "here" ? "page" : undefined}
+        >
           <span class="tile"><GameArt file={q.icon} size={24} /></span>
           <span class="text">
             <strong>{q.name}</strong>

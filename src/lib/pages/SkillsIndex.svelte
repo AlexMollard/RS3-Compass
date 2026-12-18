@@ -58,8 +58,9 @@
       : level == null
         ? "not recorded"
         : xp != null
-          ? short.format(Math.max(0, xpForLevel(level + 1) - xp)).toLowerCase() +
-            " XP"
+          ? short
+              .format(Math.max(0, xpForLevel(level + 1) - xp))
+              .toLowerCase() + " XP"
           : `${cap - level} to cap`;
     const locked = skillNeedsMembership(skill, profile);
     // The overview follows the level, not a lower stretch picked earlier on the skill page.
@@ -73,9 +74,7 @@
   let rows = $derived(SKILLS.map(row));
   let total = $derived(rows.reduce((sum, r) => sum + (r.level ?? 0), 0));
   let cappedCount = $derived(rows.filter((r) => r.capped).length);
-  let shown = $derived(
-    filter === "all" ? rows : rows.filter((r) => !r.capped),
-  );
+  let shown = $derived(filter === "all" ? rows : rows.filter((r) => !r.capped));
   let groups = $derived(
     GROUPS.map((name) => ({
       name,
@@ -126,14 +125,18 @@
       </thead>
       {#each groups as group (group.name)}
         <tbody>
-          <tr class="group"><th scope="rowgroup" colspan="4">{group.name}</th></tr>
+          <tr class="group"
+            ><th scope="rowgroup" colspan="4">{group.name}</th></tr
+          >
           {#each group.rows as r (r.skill.name)}
             <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
             <!-- The skill link in the row is the keyboard path; the row click is a mouse shortcut. -->
             <tr
               class:on={r === selected}
               onclick={() =>
-                phone() ? void goto(skillPath(r.skill.name)) : (picked = r.skill.name)}
+                phone()
+                  ? void goto(skillPath(r.skill.name))
+                  : (picked = r.skill.name)}
               ondblclick={() => void goto(skillPath(r.skill.name))}
             >
               <th scope="row">
@@ -142,12 +145,19 @@
                   href={skillPath(r.skill.name)}
                   onclick={(e) => {
                     // A plain click previews the plan here; the link still opens the skill page.
-                    if (!phone() && !e.metaKey && !e.ctrlKey && !e.shiftKey && r !== selected) {
+                    if (
+                      !phone() &&
+                      !e.metaKey &&
+                      !e.ctrlKey &&
+                      !e.shiftKey &&
+                      r !== selected
+                    ) {
                       e.preventDefault();
                       picked = r.skill.name;
                     }
                   }}
-                  ><span class="cell-art"><GameArt file={r.skill.icon} size={24} /></span
+                  ><span class="cell-art"
+                    ><GameArt file={r.skill.icon} size={24} /></span
                   >{r.skill.name}</a
                 >
               </th>
@@ -161,7 +171,8 @@
                 </span>
               </td>
               <td class="next">
-                {#if r.capped}—{:else if r.locked}Members only{:else}{r.method?.title ??
+                {#if r.capped}—{:else if r.locked}Members only{:else}{r.method
+                    ?.title ??
                     r.stage?.title ??
                     "—"}{/if}
               </td>
@@ -173,7 +184,9 @@
 
     <aside class="plan" aria-labelledby="plan-title">
       <header>
-        <span class="cell-art"><GameArt file={selected.skill.icon} size={32} /></span>
+        <span class="cell-art"
+          ><GameArt file={selected.skill.icon} size={32} /></span
+        >
         <div>
           <h2 id="plan-title">{selected.skill.name}</h2>
           <p class="meta">
@@ -203,11 +216,15 @@
         {#if supplies.length}<div>
             <p class="meta">Bring</p>
             <ul class="bring">
-              {#each supplies as item (item)}<li><GameText text={item} /></li>{/each}
+              {#each supplies as item (item)}<li>
+                  <GameText text={item} />
+                </li>{/each}
             </ul>
           </div>{/if}
       {:else if selected.locked}
-        <p class="why">Training past level {selected.skill.freeToPlayCap} needs membership.</p>
+        <p class="why">
+          Training past level {selected.skill.freeToPlayCap} needs membership.
+        </p>
       {/if}
       <a class="open" href={skillPath(selected.skill.name)}
         >Open the {selected.skill.name} plan →</a

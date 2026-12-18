@@ -19,7 +19,9 @@ test("Crafting follows the Wiki: gem cutting, the free jewellery ladder, harps a
   assert.equal(ids("Crafting", 105)[0], "adorning");
   const harps = stageAt("Crafting", 80).options.find((o) => o.id === "harps");
   assert.ok(harps.requirements.includes("75 Crafting"));
-  const iron = skillByName("Crafting").stages[0].options.find((o) => o.id === "crafting-quests");
+  const iron = skillByName("Crafting").stages[0].options.find(
+    (o) => o.id === "crafting-quests",
+  );
   assert.equal(iron.account, "ironman");
 });
 
@@ -41,7 +43,11 @@ test("Herblore uses the Wiki's potion ladder and recommends harralander tar from
   const withElder = skillByName("Herblore").stages.filter((s) =>
     s.options.some((o) => o.id === "elder-overload"),
   );
-  assert.ok(withElder.every((s) => s.options.filter((o) => o.id === "elder-overload").length === 1));
+  assert.ok(
+    withElder.every(
+      (s) => s.options.filter((o) => o.id === "elder-overload").length === 1,
+    ),
+  );
 });
 
 test("Farming leads with the manure mound to 15 and unlocks the Wiki's special trees on time", () => {
@@ -53,8 +59,14 @@ test("Farming leads with the manure mound to 15 and unlocks the Wiki's special t
   assert.equal(ids("Farming", 90)[0], "elder-tree");
   assert.equal(ids("Farming", 100)[0], "farming-crystal-tree");
   assert.equal(ids("Farming", 110)[0], "supreme-growth-fruit");
-  const dino = stageAt("Farming", 90).options.find((o) => o.id === "dinosaur-farm");
-  assert.ok(dino.requirements.some((r) => r.startsWith("98 Farming and 90 Construction")));
+  const dino = stageAt("Farming", 90).options.find(
+    (o) => o.id === "dinosaur-farm",
+  );
+  assert.ok(
+    dino.requirements.some((r) =>
+      r.startsWith("98 Farming and 90 Construction"),
+    ),
+  );
 });
 
 test("Hunter follows the Wiki ladder through Het's Oasis whirligigs and has one chinchompa option", () => {
@@ -69,8 +81,12 @@ test("Hunter follows the Wiki ladder through Het's Oasis whirligigs and has one 
   assert.equal(first(89), "charming-moths");
   assert.equal(first(92), "speedy-whirligig");
   assert.equal(first(100), "havenhythe-big-game");
-  const all = skillByName("Hunter").stages.flatMap((s) => s.options.map((o) => o.id));
+  const all = skillByName("Hunter").stages.flatMap((s) =>
+    s.options.map((o) => o.id),
+  );
   assert.equal(all.filter((id) => id === "chinchompa").length, 1);
-  const moths = stageAt("Hunter", 89).options.find((o) => o.id === "charming-moths");
+  const moths = stageAt("Hunter", 89).options.find(
+    (o) => o.id === "charming-moths",
+  );
   assert.ok(moths.requirements.includes("83 Agility"));
 });

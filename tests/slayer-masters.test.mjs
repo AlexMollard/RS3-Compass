@@ -15,21 +15,46 @@ const profile = (over = {}, mode = "members", completedQuests = []) => ({
   levels: levels(over),
 });
 // Combat 110 and 120 from the Wiki formula (asserted below), so the tests pin both levels and the formula.
-const C110 = { Attack: 90, Strength: 95, Defence: 80, Constitution: 80, Prayer: 80 };
-const C120 = { Attack: 71, Strength: 71, Defence: 99, Constitution: 99, Prayer: 99, Summoning: 99 };
+const C110 = {
+  Attack: 90,
+  Strength: 95,
+  Defence: 80,
+  Constitution: 80,
+  Prayer: 80,
+};
+const C120 = {
+  Attack: 71,
+  Strength: 71,
+  Defence: 99,
+  Constitution: 99,
+  Prayer: 99,
+  Summoning: 99,
+};
 const ids = (list) => list.map((m) => m.id);
 
 test("combatLevel matches the Wiki's worked values", () => {
   // https://runescape.wiki/w/Combat_level
   assert.equal(combatLevel(levels()), 3);
   const max = Object.fromEntries(COMBAT_LEVEL_SKILLS.map((s) => [s, 120]));
-  assert.equal(combatLevel({ ...max, Defence: 99, Constitution: 99, Prayer: 99, Summoning: 99 }), 152);
+  assert.equal(
+    combatLevel({
+      ...max,
+      Defence: 99,
+      Constitution: 99,
+      Prayer: 99,
+      Summoning: 99,
+    }),
+    152,
+  );
   assert.equal(combatLevel(levels(C110)), 110);
   assert.equal(combatLevel(levels(C120)), 120);
 });
 
 test("combatLevel takes the best of melee, Ranged, Magic and Necromancy, and rounds down", () => {
-  assert.equal(combatLevel(levels({ Necromancy: 99, Defence: 99 })), Math.floor((1.3 * 198 + 99 + 10) / 4));
+  assert.equal(
+    combatLevel(levels({ Necromancy: 99, Defence: 99 })),
+    Math.floor((1.3 * 198 + 99 + 10) / 4),
+  );
 });
 
 test("combatLevel is undefined while a skill the formula reads is unrecorded", () => {
@@ -47,7 +72,9 @@ test("combat 110 and Slayer 80 gives Kuradal, with Morvran next", () => {
 });
 
 test("combat 120, Slayer 90 and Plague's End gives Laniakea; Mandrith is never the master", () => {
-  const choice = masterFor(profile({ ...C120, Slayer: 90 }, "members", ["plagues-end"]));
+  const choice = masterFor(
+    profile({ ...C120, Slayer: 90 }, "members", ["plagues-end"]),
+  );
   assert.equal(choice.master.id, "laniakea");
   assert.equal(choice.next, undefined);
   assert.deepEqual(choice.alternatives, []);
@@ -57,11 +84,18 @@ test("quests gate a master: Morvran needs Plague's End", () => {
   const without = masterFor(profile({ ...C120, Slayer: 85 }));
   assert.equal(without.master.id, "kuradal");
   assert.equal(without.next.id, "morvran");
-  assert.equal(masterFor(profile({ ...C120, Slayer: 85 }, "members", ["plagues-end"])).master.id, "morvran");
+  assert.equal(
+    masterFor(profile({ ...C120, Slayer: 85 }, "members", ["plagues-end"]))
+      .master.id,
+    "morvran",
+  );
 });
 
 test("an unparsed text requirement does not block a master", () => {
-  assert.equal(masterFor(profile({ ...C110, Slayer: 75 })).master.id, "kuradal");
+  assert.equal(
+    masterFor(profile({ ...C110, Slayer: 75 })).master.id,
+    "kuradal",
+  );
 });
 
 test("F2P gets only free masters", () => {
@@ -79,9 +113,13 @@ test("members below Vannaka's combat level start with a free master, Vannaka nex
 });
 
 test("the Raptor and Mandrith appear only as alternatives", () => {
-  const raptor = masterFor(profile({ ...C110, Slayer: 80 }, "members", ["unwelcome-guests"]));
+  const raptor = masterFor(
+    profile({ ...C110, Slayer: 80 }, "members", ["unwelcome-guests"]),
+  );
   assert.deepEqual(ids(raptor.alternatives), ["the-raptor"]);
-  const both = masterFor(profile({ ...C120, Slayer: 99 }, "members", ["unwelcome-guests"]));
+  const both = masterFor(
+    profile({ ...C120, Slayer: 99 }, "members", ["unwelcome-guests"]),
+  );
   assert.deepEqual(ids(both.alternatives).sort(), ["mandrith", "the-raptor"]);
   for (const choice of [raptor, both]) {
     assert.ok(!["the-raptor", "mandrith"].includes(choice.master.id));
@@ -134,35 +172,76 @@ test("Kuradal's thresholds are exactly combat 110 and Slayer 75; below either gi
   const C109 = { ...C110, Attack: 90, Strength: 94 };
   assert.equal(combatLevel(levels(C109)), 109);
   const quests = ["shilo-village"]; // Duradel's quest
-  assert.equal(masterFor(profile({ ...C110, Slayer: 75 }, "members", quests)).master.id, "kuradal");
-  assert.equal(masterFor(profile({ ...C109, Slayer: 75 }, "members", quests)).master.id, "duradel");
-  assert.equal(masterFor(profile({ ...C110, Slayer: 74 }, "members", quests)).master.id, "duradel");
+  assert.equal(
+    masterFor(profile({ ...C110, Slayer: 75 }, "members", quests)).master.id,
+    "kuradal",
+  );
+  assert.equal(
+    masterFor(profile({ ...C109, Slayer: 75 }, "members", quests)).master.id,
+    "duradel",
+  );
+  assert.equal(
+    masterFor(profile({ ...C110, Slayer: 74 }, "members", quests)).master.id,
+    "duradel",
+  );
 });
 
 test("the efficient route for Attack at combat 110 and Slayer 80 is Kuradal's tasks", () => {
-  const route = efficientSlayerRoute("Attack", profile({ ...C110, Attack: 85, Strength: 100, Slayer: 80 }));
-  assert.equal(combatLevel(levels({ ...C110, Attack: 85, Strength: 100, Slayer: 80 })), 110);
+  const route = efficientSlayerRoute(
+    "Attack",
+    profile({ ...C110, Attack: 85, Strength: 100, Slayer: 80 }),
+  );
+  assert.equal(
+    combatLevel(levels({ ...C110, Attack: 85, Strength: 100, Slayer: 80 })),
+    110,
+  );
   assert.equal(route.master.id, "kuradal");
   assert.match(route.reason, /Kuradal/);
-  for (const skill of ["Attack", "Strength", "Defence", "Constitution", "Slayer", "Prayer"])
+  for (const skill of [
+    "Attack",
+    "Strength",
+    "Defence",
+    "Constitution",
+    "Slayer",
+    "Prayer",
+  ])
     assert.ok(route.feeds.includes(skill), skill);
   assert.ok(!route.feeds.includes("Mining"));
   assert.equal(route.checked, "2026-11-16");
   assert.ok(route.sources.length > 0);
   assert.equal(new Set(route.sources).size, route.sources.length);
-  for (const source of route.sources) assert.match(source, /^https:\/\/runescape\.wiki\/w\/\S+$/);
+  for (const source of route.sources)
+    assert.match(source, /^https:\/\/runescape\.wiki\/w\/\S+$/);
 });
 
 test("every combat skill gets the route, and no other skill does", () => {
   const p = profile({ ...C110, Slayer: 80 });
-  for (const skill of ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic", "Necromancy"])
+  for (const skill of [
+    "Attack",
+    "Strength",
+    "Defence",
+    "Constitution",
+    "Ranged",
+    "Magic",
+    "Necromancy",
+  ])
     assert.equal(efficientSlayerRoute(skill, p)?.master.id, "kuradal", skill);
-  for (const skill of ["Slayer", "Prayer", "Mining", "Summoning"]) assert.equal(efficientSlayerRoute(skill, p), undefined, skill);
+  for (const skill of ["Slayer", "Prayer", "Mining", "Summoning"])
+    assert.equal(efficientSlayerRoute(skill, p), undefined, skill);
 });
 
 test("F2P never gets the efficient route", () => {
-  assert.equal(efficientSlayerRoute("Attack", profile({ ...C120, Slayer: 99 }, "f2p")), undefined);
-  assert.equal(efficientSlayerRoute("Attack", profile({ ...C110, Attack: 30, Slayer: 3 }, "f2p")), undefined);
+  assert.equal(
+    efficientSlayerRoute("Attack", profile({ ...C120, Slayer: 99 }, "f2p")),
+    undefined,
+  );
+  assert.equal(
+    efficientSlayerRoute(
+      "Attack",
+      profile({ ...C110, Attack: 30, Slayer: 3 }, "f2p"),
+    ),
+    undefined,
+  );
 });
 
 test("below Vannaka, or with no master, there is no efficient route", () => {
@@ -177,5 +256,8 @@ test("below Vannaka, or with no master, there is no efficient route", () => {
 test("Vannaka is the first master that counts", () => {
   const C30 = { Attack: 30, Strength: 30, Defence: 30, Constitution: 30 };
   assert.ok(combatLevel(levels(C30)) >= 30);
-  assert.equal(efficientSlayerRoute("Ranged", profile({ ...C30, Slayer: 5 })).master.id, "vannaka");
+  assert.equal(
+    efficientSlayerRoute("Ranged", profile({ ...C30, Slayer: 5 })).master.id,
+    "vannaka",
+  );
 });

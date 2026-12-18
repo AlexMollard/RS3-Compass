@@ -249,7 +249,11 @@ export function createPlayerLookupService(
           );
           url.searchParams.set("player", name);
           const response = await sourceFetch(url, hiscoresInit());
-          return response.ok ? true : response.status === 404 ? false : undefined;
+          return response.ok
+            ? true
+            : response.status === 404
+              ? false
+              : undefined;
         } catch {
           return undefined;
         }

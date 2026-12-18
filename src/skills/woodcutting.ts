@@ -16,11 +16,21 @@ const trees = method({
   wiki: "Tree",
   image: "Dying_tree.png",
   location: "Varrock",
-  method: "Cut regular or dying trees near the Grand Exchange; claim a dwarven army axe from Major Mary Rancour.",
+  method:
+    "Cut regular or dying trees near the Grand Exchange; claim a dwarven army axe from Major Mary Rancour.",
   benefit: "About 11,000 XP an hour; levels 1 to 10 take around 10 minutes.",
   requirements: ["1 Woodcutting"],
   supplies: [bank],
-  sites: [pin("Varrock dying trees", "Dying tree", 3219, 3373, undefined, "Dying_tree.png")],
+  sites: [
+    pin(
+      "Varrock dying trees",
+      "Dying tree",
+      3219,
+      3373,
+      undefined,
+      "Dying_tree.png",
+    ),
+  ],
   pages: [P2P, F2P, IRON, "Dying tree"],
 });
 const oak = method({
@@ -29,7 +39,8 @@ const oak = method({
   wiki: "Oak",
   image: "Oak_tree.png",
   location: "Rimmington",
-  method: "Cut oaks; the Wiki also names east of Draynor Village bank and south-west of Varrock west bank.",
+  method:
+    "Cut oaks; the Wiki also names east of Draynor Village bank and south-west of Varrock west bank.",
   benefit: "About 14,000 XP an hour.",
   requirements: ["10 Woodcutting"],
   supplies: [bank],
@@ -46,7 +57,9 @@ const willow = method({
   benefit: "About 19,000 XP an hour.",
   requirements: ["20 Woodcutting"],
   supplies: [bank],
-  sites: [pin("Draynor willows", "Willow", 3082, 3238, undefined, "Willow_tree.png")],
+  sites: [
+    pin("Draynor willows", "Willow", 3082, 3238, undefined, "Willow_tree.png"),
+  ],
   pages: [P2P, F2P, "Willow"],
 });
 const teak = method({
@@ -55,11 +68,15 @@ const teak = method({
   wiki: "Teak",
   image: "Teak_tree.png",
   location: "Musa Point",
-  method: "Cut the teak trees at Musa Point on Karamja; drop the logs from the action bar to keep cutting.",
-  benefit: "About 34,000 XP an hour, and a 2% chance of special teak logs. Free to play.",
+  method:
+    "Cut the teak trees at Musa Point on Karamja; drop the logs from the action bar to keep cutting.",
+  benefit:
+    "About 34,000 XP an hour, and a 2% chance of special teak logs. Free to play.",
   requirements: ["30 Woodcutting"],
   supplies: [bank],
-  sites: [pin("Musa Point teak", "Teak", 2895, 3150, undefined, "Teak_tree.png")],
+  sites: [
+    pin("Musa Point teak", "Teak", 2895, 3150, undefined, "Teak_tree.png"),
+  ],
   pages: [P2P, F2P, IRON, "Teak"],
 });
 const maple = method({
@@ -68,11 +85,21 @@ const maple = method({
   wiki: "Maple Tree",
   image: "Maple_tree.png",
   location: "Gower farm",
-  method: "Cut the maples north of Gower farm (free to play). Members can use Seers' Village, where a Seers' headband 2 adds 10% XP.",
+  method:
+    "Cut the maples north of Gower farm (free to play). Members can use Seers' Village, where a Seers' headband 2 adds 10% XP.",
   benefit: "About 40,000 XP an hour. Maple trees are free to play.",
   requirements: ["40 Woodcutting"],
   supplies: [bank],
-  sites: [pin("Gower farm maples", "Maple Tree", 3248, 3362, undefined, "Maple_tree.png")],
+  sites: [
+    pin(
+      "Gower farm maples",
+      "Maple Tree",
+      3248,
+      3362,
+      undefined,
+      "Maple_tree.png",
+    ),
+  ],
   pages: [P2P, F2P, "Maple Tree"],
 });
 const acadia = method({
@@ -81,11 +108,21 @@ const acadia = method({
   wiki: "Acadia tree",
   image: "Acadia_tree.png",
   location: "Het's Oasis",
-  method: "Cut the acadia trees west of Het's Oasis. Members can also use Menaphos after partial The Jack of Spades.",
+  method:
+    "Cut the acadia trees west of Het's Oasis. Members can also use Menaphos after partial The Jack of Spades.",
   benefit: "60,000 to 85,000 XP an hour; free to play.",
   requirements: ["50 Woodcutting"],
   supplies: [bank],
-  sites: [pin("Acadia west of Het's Oasis", "Acadia tree", 3309, 3247, undefined, "Acadia_tree.png")],
+  sites: [
+    pin(
+      "Acadia west of Het's Oasis",
+      "Acadia tree",
+      3309,
+      3247,
+      undefined,
+      "Acadia_tree.png",
+    ),
+  ],
   pages: [P2P, F2P, IRON, "Acadia tree"],
 });
 const roots = method({
@@ -94,11 +131,13 @@ const roots = method({
   wiki: "Petrified roots",
   image: "Petrified_roots_detail.png",
   location: "Fenmoor Totems",
-  method: "Cut the patches of petrified roots on the active petrified tree after speaking to Mossteeth. Keep the swamp brazier lit for the Dry Heat buff.",
+  method:
+    "Cut the patches of petrified roots on the active petrified tree after speaking to Mossteeth. Keep the swamp brazier lit for the Dry Heat buff.",
   benefit: "About 95,000 XP an hour at 65.",
   requirements: ["65 Woodcutting", FENMOOR],
   supplies: [bank],
-  risks: "Higher intensity than ivy. World 16 is the official Fenmoor Totems world.",
+  risks:
+    "Higher intensity than ivy. World 16 is the official Fenmoor Totems world.",
   members: true,
   pages: [P2P, "Fenmoor Totems", "Petrified roots"],
 });
@@ -108,12 +147,23 @@ const ivy = method({
   wiki: "Choking ivy",
   image: "Choking_ivy.png",
   location: "Varrock Palace",
-  method: "Cut ivy on walls such as the north wall of Varrock Palace. In Prifddinas' Crwys district the Voice of Seren adds 20% base XP.",
-  benefit: "107,000 to 135,000 XP an hour; low intensity, but no logs. Up to 160,000 with the Voice of Seren.",
+  method:
+    "Cut ivy on walls such as the north wall of Varrock Palace. In Prifddinas' Crwys district the Voice of Seren adds 20% base XP.",
+  benefit:
+    "107,000 to 135,000 XP an hour; low intensity, but no logs. Up to 160,000 with the Voice of Seren.",
   requirements: ["68 Woodcutting"],
   supplies: [bank],
   members: true,
-  sites: [pin("Varrock Palace north wall ivy", "Choking ivy", 3217, 3498, "Members", "Choking_ivy.png")],
+  sites: [
+    pin(
+      "Varrock Palace north wall ivy",
+      "Choking ivy",
+      3217,
+      3498,
+      "Members",
+      "Choking_ivy.png",
+    ),
+  ],
   pages: [P2P, IRON, "Choking ivy"],
 });
 const crystallise = method({
@@ -122,9 +172,14 @@ const crystallise = method({
   wiki: "Crystallise",
   image: "Acadia_tree.png",
   location: "Het's Oasis",
-  method: "Recast Crystallise on an acadia tree every 30 seconds and cut it; Light Form raises the bonus to 40%. No logs are gained.",
+  method:
+    "Recast Crystallise on an acadia tree every 30 seconds and cut it; Light Form raises the bonus to 40%. No logs are gained.",
   benefit: "About 155,000 XP an hour.",
-  requirements: ["80 Woodcutting", "The Light Within", "88 Magic to cast Crystallise"],
+  requirements: [
+    "80 Woodcutting",
+    "The Light Within",
+    "88 Magic to cast Crystallise",
+  ],
   supplies: [bank, "Crystallise runes"],
   risks: "Keep a full backpack so the tree does not deplete.",
   members: true,
@@ -149,7 +204,8 @@ const bark = method({
   wiki: "Petrified bark (tree)",
   image: "Petrified_bark_detail.png",
   location: "Fenmoor Totems",
-  method: "Cut petrified bark on the active petrified tree. Bark cannot go in a wood box; burn it on site or carry it to the totem deposit pile.",
+  method:
+    "Cut petrified bark on the active petrified tree. Bark cannot go in a wood box; burn it on site or carry it to the totem deposit pile.",
   benefit: "220,000 to 260,000 XP an hour.",
   requirements: ["85 Woodcutting", FENMOOR],
   supplies: [bank],
@@ -163,8 +219,10 @@ const crystalTree = method({
   wiki: "Crystal tree",
   image: "Crystal_tree.png",
   location: "Crystal trees",
-  method: "Cut the active crystal tree; it moves every two hours, and a Max Guild skill portal can be attuned to it.",
-  benefit: "Low intensity; the Ironman guide lists about 210,000 base XP an hour.",
+  method:
+    "Cut the active crystal tree; it moves every two hours, and a Max Guild skill portal can be attuned to it.",
+  benefit:
+    "Low intensity; the Ironman guide lists about 210,000 base XP an hour.",
   requirements: ["94 Woodcutting"],
   supplies: [bank],
   members: true,
@@ -177,8 +235,10 @@ const bamboo = method({
   wiki: "Golden Bamboo (tree)",
   image: "Golden_bamboo_detail.png",
   location: "Uncharted Isles",
-  method: "Claim an Uncharted Isle that has golden bamboo and cut about 100 bamboo per tree a day.",
-  benefit: "About 300,000 XP an hour at 99, with no time counted for finding bamboo.",
+  method:
+    "Claim an Uncharted Isle that has golden bamboo and cut about 100 bamboo per tree a day.",
+  benefit:
+    "About 300,000 XP an hour at 99, with no time counted for finding bamboo.",
   requirements: ["96 Woodcutting", "Impressing the Locals", "Flag Fall"],
   supplies: [bank, "Supplies from Rosie for the voyage"],
   risks: "Trees are found at random and each has a daily cap.",
@@ -191,12 +251,23 @@ const eternal = method({
   wiki: "Eternal magic tree",
   image: "Eternal_magic_tree.png",
   location: "Eternal magic grove",
-  method: "Cut the eternal magic trees in the Piscatoris Hunter area. Follow the call-to-action side of the tree for the Lumberjack's Intuition buff.",
-  benefit: "About 210,000 XP an hour. The only source of eternal magic logs, which Fletching and Construction use.",
+  method:
+    "Cut the eternal magic trees in the Piscatoris Hunter area. Follow the call-to-action side of the tree for the Lumberjack's Intuition buff.",
+  benefit:
+    "About 210,000 XP an hour. The only source of eternal magic logs, which Fletching and Construction use.",
   requirements: ["100 Woodcutting"],
   supplies: [bank],
   members: true,
-  sites: [pin("Piscatoris eternal magic trees", "Eternal magic tree", 2325, 3583, "Members", "Eternal_magic_tree.png")],
+  sites: [
+    pin(
+      "Piscatoris eternal magic trees",
+      "Eternal magic tree",
+      2325,
+      3583,
+      "Members",
+      "Eternal_magic_tree.png",
+    ),
+  ],
   pages: [P2P, IRON, "Eternal magic tree"],
 });
 const wood = method({
@@ -205,7 +276,8 @@ const wood = method({
   wiki: "Petrified wood",
   image: "Petrified_logs.png",
   location: "Fenmoor Totems",
-  method: "Return to Fenmoor Totems and cut petrified wood from the active petrified tree.",
+  method:
+    "Return to Fenmoor Totems and cut petrified wood from the active petrified tree.",
   benefit: "375,000 to 430,000 XP an hour.",
   requirements: ["105 Woodcutting", FENMOOR],
   supplies: [bank],
@@ -237,8 +309,20 @@ export const WOODCUTTING: SkillRecord = {
     stage(65, 68, "Petrified roots or acadia", [roots, acadia]),
     stage(68, 80, "Choking ivy", [ivy, acadia, yew]),
     stage(80, 85, "Crystallise or ivy", [crystallise, ivy, acadia, yew]),
-    stage(85, 100, "Petrified bark or ivy", [bark, crystalTree, bamboo, ivy, acadia, yew]),
+    stage(85, 100, "Petrified bark or ivy", [
+      bark,
+      crystalTree,
+      bamboo,
+      ivy,
+      acadia,
+      yew,
+    ]),
     stage(100, 105, "Bark or eternal magic", [bark, eternal, bamboo, ivy, yew]),
-    stage(105, 110, "Petrified wood or eternal magic", [wood, eternal, bamboo, yew]),
+    stage(105, 110, "Petrified wood or eternal magic", [
+      wood,
+      eternal,
+      bamboo,
+      yew,
+    ]),
   ],
 };

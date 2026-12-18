@@ -42,11 +42,16 @@
           style:flex-grow={stage.to - stage.from}
           title={`${stage.title} · ${label(stage)}`}
           onclick={() => onSelect(stage.from)}
-          ><b>{stage.title}</b><span>{label(stage).replace(/^Levels? /, "")}</span
+          ><b>{stage.title}</b><span
+            >{label(stage).replace(/^Levels? /, "")}</span
           ></button
         >
       {:else}
-        <span class="seg" class:done class:on style:flex-grow={stage.to - stage.from}
+        <span
+          class="seg"
+          class:done
+          class:on
+          style:flex-grow={stage.to - stage.from}
         ></span>
       {/if}
     {/each}

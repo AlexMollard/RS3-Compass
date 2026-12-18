@@ -9,7 +9,13 @@ const sources = (...pages: string[]) => ({
   sources: [GUIDE, ...pages.map((page) => W + page)],
 });
 
-type Pin = [label: string, x: number, y: number, mapId?: number, plane?: 0 | 1 | 2 | 3];
+type Pin = [
+  label: string,
+  x: number,
+  y: number,
+  mapId?: number,
+  plane?: 0 | 1 | 2 | 3,
+];
 // Map positions come from each hotspot page's object map; mapId 28 is the surface.
 const pins = (...list: Pin[]): TrainingSite[] =>
   list.map(([label, x, y, mapId, plane = 0]) => ({
@@ -69,7 +75,12 @@ const kharid = dig({
     "Free to play up to level 20. Pylon batteries from the barracks give extra experience.",
   requirements: ["5 Archaeology"],
   supplies: ["Bronze mattock"],
-  pages: ["Kharid-et_Dig_Site", "Venator_remains", "Legionary_remains", "Castra_debris"],
+  pages: [
+    "Kharid-et_Dig_Site",
+    "Venator_remains",
+    "Legionary_remains",
+    "Castra_debris",
+  ],
 });
 
 const infernal = dig({
@@ -153,7 +164,8 @@ const moonrise = dig({
   pin: [["Lunar wheel debris", 4439, 3435, 28]],
   method:
     "Excavate lunar wheel debris in the temple periphery from 52. At 56 use ceramics studio debris at Everlight, at 58 carcerem debris at Kharid-et, and from 59 arbour rubble at Moonrise.",
-  benefit: "Guthixian artefacts; finishes the Saradominist I collections at 56.",
+  benefit:
+    "Guthixian artefacts; finishes the Saradominist I collections at 56.",
   requirements: ["52 Archaeology", "Secrets of Amberfell (partial)"],
   pages: ["Moonrise_Dig_Site", "Lunar_wheel_debris", "Secrets_of_Amberfell"],
 });
@@ -184,7 +196,8 @@ const stormguard = dig({
   pin: [["Ikovian memorial", 2673, 3395, 28]],
   method:
     "Excavate Ikovian memorials from 70, outside first and inside once you have restored an Ikovian gerege. Then use oikos studio debris at Everlight (72), castle hall rubble in Daemonheim (73), Kharid-et chapel debris (74) and shrine debris at Moonrise (75).",
-  benefit: "Armadylean collections and torn blueprint fragments for Ancient Invention.",
+  benefit:
+    "Armadylean collections and torn blueprint fragments for Ancient Invention.",
   requirements: ["70 Archaeology", "Assistant qualification"],
   pages: ["Stormguard_Citadel_Dig_Site", "Ikovian_memorial"],
 });
@@ -218,7 +231,11 @@ const warforge = dig({
   benefit:
     "Green Gobbo Goodies I also gives a tetracompass piece. At 89 the Big High War God shrine starts the Goodies II collection.",
   requirements: ["76 Archaeology", "Assistant qualification"],
-  pages: ["Warforge_Dig_Site", "Gladiatorial_goblin_remains", "Goblin_dorm_debris"],
+  pages: [
+    "Warforge_Dig_Site",
+    "Gladiatorial_goblin_remains",
+    "Goblin_dorm_debris",
+  ],
 });
 
 const orthen = dig({
@@ -233,7 +250,8 @@ const orthen = dig({
   ],
   method:
     "At 90 speak to Mr Mordaut, activate the teleport device and enter the Crypt of Varanus. Excavate varanusaur remains at 90 and dragonkin reliquaries at 96. Rex skeleton fragments work like pylon batteries.",
-  benefit: "Orthen is only the best hotspot at 90 and 96; other sites lead in between.",
+  benefit:
+    "Orthen is only the best hotspot at 90 and 96; other sites lead in between.",
   requirements: ["90 Archaeology", "Associate qualification"],
   pages: ["Orthen_Dig_Site", "Varanusaur_remains", "Dragonkin_reliquary"],
 });
@@ -412,7 +430,8 @@ const ladder114 = dig({
   benefit:
     "Hand in Hat Problem, Zamorakian IV, Saradominist IV, Armadylean III and Zarosian IV collections as each hotspot opens.",
   requirements: ["114 Archaeology"],
-  risks: "War table debris is the last place for the Decimation and Shadow Fall pages.",
+  risks:
+    "War table debris is the last place for the Decimation and Shadow Fall pages.",
   pages: [
     "Praetorian_remains",
     "Tsutsaroth_remains",
@@ -435,7 +454,8 @@ const ladder119 = dig({
   ],
   method:
     "At 119 excavate xolo remains at Xolo City, then makeshift pie ovens at the Warforge for the Da Boss Man sculptures (Red Rum Relics III gives 159,999.9 experience and a tetracompass piece). From 120 train at saurthen debris, the highest hotspot.",
-  benefit: "Finishes the last collections: Dragonkin IV, Bandosian III and Green Gobbo Goodies III.",
+  benefit:
+    "Finishes the last collections: Dragonkin IV, Bandosian III and Green Gobbo Goodies III.",
   requirements: ["119 Archaeology"],
   pages: ["Xolo_remains", "Makeshift_pie_oven", "Saurthen_debris"],
 });

@@ -28,17 +28,25 @@
   } = $props();
 
   const SKILL_CAP = 6;
-  const quest = new Map(QUESTS.map((q) => [q.name.replaceAll("’", "'").toLocaleLowerCase("en"), q]));
-  const questOf = (name: string) => quest.get(name.replaceAll("’", "'").toLocaleLowerCase("en"));
+  const quest = new Map(
+    QUESTS.map((q) => [q.name.replaceAll("’", "'").toLocaleLowerCase("en"), q]),
+  );
+  const questOf = (name: string) =>
+    quest.get(name.replaceAll("’", "'").toLocaleLowerCase("en"));
   const cap = (s: string) => s.charAt(0).toLocaleUpperCase("en") + s.slice(1);
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-  const levelsOf = (r: PlayerRecap) => r.skills.reduce((sum, s) => sum + (s.to - s.from), 0);
+  const plural = (n: number, word: string) =>
+    `${n} ${word}${n === 1 ? "" : "s"}`;
+  const levelsOf = (r: PlayerRecap) =>
+    r.skills.reduce((sum, s) => sum + (s.to - s.from), 0);
 
   let totals = $derived({
     xp: rows.reduce((sum, r) => sum + r.xp, 0),
     levels: rows.reduce((sum, r) => sum + levelsOf(r), 0),
     quests: rows.reduce((sum, r) => sum + r.quests.length, 0),
-    kills: rows.reduce((sum, r) => sum + r.kills.reduce((n, k) => n + k.count, 0), 0),
+    kills: rows.reduce(
+      (sum, r) => sum + r.kills.reduce((n, k) => n + k.count, 0),
+      0,
+    ),
     drops: rows.reduce((sum, r) => sum + r.drops.length, 0),
   });
   let stats = $derived(
@@ -50,7 +58,9 @@
       ["Drops", totals.drops],
     ].filter(([, v]) => v) as [string, string | number][],
   );
-  let top = $derived(Math.max(1, ...rows.flatMap((r) => r.skills.map((s) => s.xp))));
+  let top = $derived(
+    Math.max(1, ...rows.flatMap((r) => r.skills.map((s) => s.xp))),
+  );
   let more = $state<Record<string, boolean>>({});
   const EXTRAS = 3;
   const lim = <T,>(r: Row, key: string, list: T[]) =>
@@ -59,7 +69,11 @@
 
 {#snippet toggle(r: Row, key: string, count: number)}
   {#if count > EXTRAS}
-    <button class="more" aria-expanded={!!more[r.name + key]} onclick={() => (more[r.name + key] = !more[r.name + key])}>
+    <button
+      class="more"
+      aria-expanded={!!more[r.name + key]}
+      onclick={() => (more[r.name + key] = !more[r.name + key])}
+    >
       {more[r.name + key] ? "Show fewer" : `+${count - EXTRAS} more`}
     </button>
   {/if}
@@ -74,7 +88,10 @@
   {#if stats.length}
     <dl class="stats">
       {#each stats as [label, value] (label)}
-        <div><dt>{label}</dt><dd>{value}</dd></div>
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
       {/each}
     </dl>
   {/if}
@@ -84,10 +101,17 @@
     {@const shown = more[r.name] ? r.skills : r.skills.slice(0, SKILL_CAP)}
     <section class="player" aria-label={r.name}>
       <div class="who">
-        <span class="sq" style:background={playerColour(r.colour)} aria-hidden="true"></span>
+        <span
+          class="sq"
+          style:background={playerColour(r.colour)}
+          aria-hidden="true"
+        ></span>
         <h3 class:you={r.name === activeName}>{r.name}</h3>
         <span class="meta">
-          {[r.xp ? `+${shortXp(r.xp)} XP` : "", levels ? plural(levels, "level") : ""]
+          {[
+            r.xp ? `+${shortXp(r.xp)} XP` : "",
+            levels ? plural(levels, "level") : "",
+          ]
             .filter(Boolean)
             .join(" · ")}
         </span>
@@ -98,17 +122,23 @@
           {#each shown as s (s.skill)}
             {@const icon = skillByName(s.skill)?.icon}
             <li>
-              <span class="tile">{#if icon}<GameArt file={icon} size={24} />{/if}</span>
+              <span class="tile"
+                >{#if icon}<GameArt file={icon} size={24} />{/if}</span
+              >
               <div class="grow">
                 <div class="line">
                   <span>{s.skill}</span>
                   <span class="num">
-                    {#if s.to > s.from}<span class="lvl">{s.from}<span class="arrow">→</span>{s.to}</span>{:else}{s.to}{/if}
+                    {#if s.to > s.from}<span class="lvl"
+                        >{s.from}<span class="arrow">→</span>{s.to}</span
+                      >{:else}{s.to}{/if}
                   </span>
                 </div>
                 {#if s.xp}
                   <div class="line">
-                    <span class="bar"><i style:width="{(s.xp / top) * 100}%"></i></span>
+                    <span class="bar"
+                      ><i style:width="{(s.xp / top) * 100}%"></i></span
+                    >
                     <span class="meta num">+{shortXp(s.xp)}</span>
                   </div>
                 {/if}
@@ -117,8 +147,14 @@
           {/each}
         </ul>
         {#if r.skills.length > SKILL_CAP}
-          <button class="more" aria-expanded={!!more[r.name]} onclick={() => (more[r.name] = !more[r.name])}>
-            {more[r.name] ? "Show fewer" : `+${r.skills.length - SKILL_CAP} more skills`}
+          <button
+            class="more"
+            aria-expanded={!!more[r.name]}
+            onclick={() => (more[r.name] = !more[r.name])}
+          >
+            {more[r.name]
+              ? "Show fewer"
+              : `+${r.skills.length - SKILL_CAP} more skills`}
           </button>
         {/if}
       {/if}
@@ -128,8 +164,15 @@
         <ul class="extras">
           {#each lim(r, "kills", r.kills) as k (k.name)}
             <li>
-              <span class="tile">{#if k.image}<GameArt file={k.image} size={28} />{:else}<Swords size={18} />{/if}</span>
-              <span class="grow">{#if k.bossId}<a href={`/bossing/${k.bossId}`}>{k.name}</a>{:else}{k.name}{/if}</span>
+              <span class="tile"
+                >{#if k.image}<GameArt file={k.image} size={28} />{:else}<Swords
+                    size={18}
+                  />{/if}</span
+              >
+              <span class="grow"
+                >{#if k.bossId}<a href={`/bossing/${k.bossId}`}>{k.name}</a
+                  >{:else}{k.name}{/if}</span
+              >
               <span class="num">×{k.count}</span>
             </li>
           {/each}
@@ -142,8 +185,16 @@
           {#each lim(r, "quests", r.questNames) as name (name)}
             {@const q = questOf(name)}
             <li>
-              <span class="tile">{#if q?.icon}<GameArt file={q.icon} size={28} />{:else}<ScrollText size={18} />{/if}</span>
-              <span class="grow">{#if q}<a href={`/quests/${q.id}`}>{name}</a>{:else}{name}{/if}</span>
+              <span class="tile"
+                >{#if q?.icon}<GameArt
+                    file={q.icon}
+                    size={28}
+                  />{:else}<ScrollText size={18} />{/if}</span
+              >
+              <span class="grow"
+                >{#if q}<a href={`/quests/${q.id}`}>{name}</a
+                  >{:else}{name}{/if}</span
+              >
             </li>
           {/each}
         </ul>
@@ -155,7 +206,15 @@
           {#each lim(r, "drops", r.drops) as drop, i (drop + i)}
             {@const file = BOSS_ITEM_IMAGES[cap(drop)]}
             <li>
-              <span class="tile">{#if file}<img src={wikiImage(file)} alt="" width="28" height="28" loading="lazy" />{:else}<Package size={18} />{/if}</span>
+              <span class="tile"
+                >{#if file}<img
+                    src={wikiImage(file)}
+                    alt=""
+                    width="28"
+                    height="28"
+                    loading="lazy"
+                  />{:else}<Package size={18} />{/if}</span
+              >
               <span class="grow">{cap(drop)}</span>
             </li>
           {/each}
@@ -166,9 +225,13 @@
   {/each}
 
   {#if quiet.length}<p class="meta">No change: {quiet.join(", ")}</p>{/if}
-  {#if firsts.length}<p class="meta">First look recorded for {firsts.join(", ")}</p>{/if}
+  {#if firsts.length}<p class="meta">
+      First look recorded for {firsts.join(", ")}
+    </p>{/if}
 
-  <footer><button class="btn btn-primary" onclick={onclose}>Continue</button></footer>
+  <footer>
+    <button class="btn btn-primary" onclick={onclose}>Continue</button>
+  </footer>
 </div>
 
 <style>

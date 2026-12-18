@@ -39,16 +39,22 @@ const teak = burn("teak-bonfire", "Teak logs", 35, "126");
 const maple = burn("maple-bonfire", "Maple logs", 45, "140");
 const acadia = burn("acadia-bonfire", "Acadia logs", 47, "147", {
   account: "ironman",
-  benefit: "147 XP per log; the Ironman guide suggests it from 47 and disassembling the logs, which have about a 4% junk chance.",
+  benefit:
+    "147 XP per log; the Ironman guide suggests it from 47 and disassembling the logs, which have about a 4% junk chance.",
 });
 const mahogany = burn("mahogany-bonfire", "Mahogany logs", 50, "189");
-const eucalyptus = burn("eucalyptus-bonfire", "Eucalyptus logs", 58, "204.75", { members: true });
+const eucalyptus = burn("eucalyptus-bonfire", "Eucalyptus logs", 58, "204.75", {
+  members: true,
+});
 const yew = burn("yew-bonfire", "Yew logs", 60, "270.25");
 const magic = burn("magic-bonfire", "Magic logs", 75, "320", {
-  benefit: "320 XP per log on a group bonfire. Magic logs are free to play to burn, but players cannot cut magic trees without membership.",
+  benefit:
+    "320 XP per log on a group bonfire. Magic logs are free to play to burn, but players cannot cut magic trees without membership.",
 });
 const elder = burn("elder-bonfire", "Elder logs", 90, "468", { members: true });
-const eternal = burn("eternal-bonfire", "Eternal magic logs", 100, "575", { members: true });
+const eternal = burn("eternal-bonfire", "Eternal magic logs", 100, "575", {
+  members: true,
+});
 
 const vyrelords = method({
   id: "firemaking-vyrelords",
@@ -56,9 +62,16 @@ const vyrelords = method({
   wiki: "Vyrewatch/Strategies",
   image: "Vyrelord.png",
   location: "Darkmeyer",
-  method: "Kill vyrelords and vyreladies in Darkmeyer with the reforged Sunspear, which cremates them automatically.",
-  benefit: "Around 280,000 Firemaking XP an hour (150 XP a kill) with combat, Prayer and drops as well; low input.",
-  requirements: ["76 Firemaking", "The Lord of Vampyrium", "75 Attack to wield the Sunspear", "River of Blood for the reforged Sunspear"],
+  method:
+    "Kill vyrelords and vyreladies in Darkmeyer with the reforged Sunspear, which cremates them automatically.",
+  benefit:
+    "Around 280,000 Firemaking XP an hour (150 XP a kill) with combat, Prayer and drops as well; low input.",
+  requirements: [
+    "76 Firemaking",
+    "The Lord of Vampyrium",
+    "75 Attack to wield the Sunspear",
+    "River of Blood for the reforged Sunspear",
+  ],
   supplies: ["Sunspear (reforged)"],
   risks: "A real combat method; use Soul Split or Eclipsed Soul and food.",
   members: true,
@@ -70,8 +83,10 @@ const accidental = method({
   wiki: "'Accidental' Fletching and Firemaking",
   image: "'Accidental'_Fletching_and_Firemaking.png",
   location: "Anachronia",
-  method: "Zygomite Carestyling from 82, Seggregation from 87 and Eggperimentation from 95, at the Anachronia Dinosaur Farm.",
-  benefit: "No logs needed and the Ironman guide recommends it from 82; carestyling gives 249.6 XP per action, Seggregation 276.4 per egg and Eggperimentation 1,057.1 per ignition.",
+  method:
+    "Zygomite Carestyling from 82, Seggregation from 87 and Eggperimentation from 95, at the Anachronia Dinosaur Farm.",
+  benefit:
+    "No logs needed and the Ironman guide recommends it from 82; carestyling gives 249.6 XP per action, Seggregation 276.4 per egg and Eggperimentation 1,057.1 per ignition.",
   requirements: ["82 Firemaking", "Extinction"],
   members: true,
   account: "ironman",
@@ -83,8 +98,10 @@ const curly = method({
   wiki: "Curly root",
   image: "Curly_root.png",
   location: "Jadinko Lair",
-  method: "Chop curly jade roots in the Jadinko Lair and burn the roots in the nearby firepits.",
-  benefit: "378.7 XP per root and about 250,000 Firemaking XP an hour at the minimum levels with a ring of fire; free to do.",
+  method:
+    "Chop curly jade roots in the Jadinko Lair and burn the roots in the nearby firepits.",
+  benefit:
+    "378.7 XP per root and about 250,000 Firemaking XP an hour at the minimum levels with a ring of fire; free to do.",
   requirements: ["83 Firemaking", "83 Woodcutting"],
   supplies: ["Hatchet"],
   members: true,
@@ -113,8 +130,20 @@ export const FIREMAKING: SkillRecord = {
     stage(50, 58, "Mahogany logs", [mahogany, acadia]),
     stage(58, 60, "Eucalyptus or mahogany", [eucalyptus, mahogany, acadia]),
     stage(60, 75, "Yew logs", [yew, acadia]),
-    stage(75, 90, "Magic logs and alternatives", [magic, vyrelords, curly, accidental]),
+    stage(75, 90, "Magic logs and alternatives", [
+      magic,
+      vyrelords,
+      curly,
+      accidental,
+    ]),
     stage(90, 100, "Elder logs", [elder, vyrelords, curly, accidental, magic]),
-    stage(100, 110, "Eternal magic logs", [eternal, vyrelords, curly, accidental, elder, magic]),
+    stage(100, 110, "Eternal magic logs", [
+      eternal,
+      vyrelords,
+      curly,
+      accidental,
+      elder,
+      magic,
+    ]),
   ],
 };

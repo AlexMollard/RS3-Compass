@@ -70,7 +70,8 @@
     ["sample", "Sample"],
   ] as const;
   const date = (value: number) => new Date(value).toLocaleString();
-  const number = (value?: number) => (value == null ? "?" : value.toLocaleString());
+  const number = (value?: number) =>
+    value == null ? "?" : value.toLocaleString();
   function activities(profile: Player) {
     const quests = progressionQuests(profile);
     const done = quests.filter((q) => profile.completedQuests.includes(q.id));
@@ -93,7 +94,8 @@
     if (player.hiscoresImportStatus === "unranked-or-unavailable")
       return { tone: "neutral", label: "Not on Hiscores" } as const;
     const fetched = snapshotFetchedAt(player);
-    if (fetched == null) return { tone: "neutral", label: "No snapshot" } as const;
+    if (fetched == null)
+      return { tone: "neutral", label: "No snapshot" } as const;
     return {
       tone: isSnapshotStale(player, status) ? "warn" : "ok",
       label: "Updated " + relativeTime(fetched),
@@ -148,35 +150,46 @@
       {@const done = activities(player)}
       {@const menuId = "player-row-menu-" + i}
       {@const panelId = "player-row-panel-" + i}
-      <section class="player-row" class:selected class:open aria-label={player.name}>
+      <section
+        class="player-row"
+        class:selected
+        class:open
+        aria-label={player.name}
+      >
         <div class="who">
-          {#if isPublic}<PlayerPortrait name={player.name} size={36} />{:else}<GameArt
-              file={accountBadge(player.kind)}
+          {#if isPublic}<PlayerPortrait
+              name={player.name}
               size={36}
-            />{/if}
+            />{:else}<GameArt file={accountBadge(player.kind)} size={36} />{/if}
           <div>
             <h2>
-              {player.name}{#if selected}<span class="current">Current</span>{/if}
+              {player.name}{#if selected}<span class="current">Current</span
+                >{/if}
             </h2>
             <p>{player.kind} · {player.mode === "f2p" ? "F2P" : "Members"}</p>
           </div>
         </div>
         <div class="figures">
-        <div class="num-col" data-label="Total level">
-          {#if isPublic}<span class="num">{number(player.statistics?.overall.level)}</span
-            >{:else}<span class="num">{Object.keys(player.levels).length}</span><small
-              >/ {SKILLS.length} skills</small
-            >{/if}
-        </div>
-        <div class="num-col" data-label="Quest points">
-          {#if isPublic}<span class="num">{number(player.questProgress?.questPoints)}</span
-            >{:else}<span class="num">{done.done}</span><small>/ {done.of} done</small
-            >{/if}
-        </div>
+          <div class="num-col" data-label="Total level">
+            {#if isPublic}<span class="num"
+                >{number(player.statistics?.overall.level)}</span
+              >{:else}<span class="num"
+                >{Object.keys(player.levels).length}</span
+              ><small>/ {SKILLS.length} skills</small>{/if}
+          </div>
+          <div class="num-col" data-label="Quest points">
+            {#if isPublic}<span class="num"
+                >{number(player.questProgress?.questPoints)}</span
+              >{:else}<span class="num">{done.done}</span><small
+                >/ {done.of} done</small
+              >{/if}
+          </div>
         </div>
         <div class="status-col">
           <span
-            title={status?.state === "error" ? (status.message ?? undefined) : undefined}
+            title={status?.state === "error"
+              ? (status.message ?? undefined)
+              : undefined}
             ><StatusChip tone={chip.tone} label={chip.label} /></span
           >
         </div>
@@ -191,15 +204,18 @@
             id={menuId + "-btn"}
             popovertarget={menuId}
             aria-haspopup="menu"
-            aria-label={"More for " + player.name}><Ellipsis size={18} /></button
+            aria-label={"More for " + player.name}
+            ><Ellipsis size={18} /></button
           >
           <button
             type="button"
             class="icon-btn expand"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={(open ? "Hide details for " : "Show details for ") + player.name}
-            onclick={() => (expanded[player.id] = !open)}><ChevronDown size={18} /></button
+            aria-label={(open ? "Hide details for " : "Show details for ") +
+              player.name}
+            onclick={() => (expanded[player.id] = !open)}
+            ><ChevronDown size={18} /></button
           >
           <div
             class="player-menu row-menu"
@@ -215,12 +231,16 @@
                 onclick={() => {
                   closeMenu(menuId);
                   void controller.refreshPlayers([player.id]);
-                }}><RefreshCw size={15} />{busy ? "Refreshing…" : "Refresh"}</button
+                }}
+                ><RefreshCw size={15} />{busy
+                  ? "Refreshing…"
+                  : "Refresh"}</button
               ><a
                 class="menu-item"
                 role="menuitem"
                 href={"/activity?player=" + encodeURIComponent(player.id)}
-                onclick={() => closeMenu(menuId)}><Activity size={15} />Activity</a
+                onclick={() => closeMenu(menuId)}
+                ><Activity size={15} />Activity</a
               >{/if}<button
               class="menu-item danger"
               role="menuitem"
@@ -279,9 +299,11 @@
               />{:else if status?.nextRefreshAt && !busy}<p class="note">
                 Next request after {date(status.nextRefreshAt)}
               </p>{/if}
-            {#if player.questImportStatus === "private-or-unavailable"}<p class="note">
-                Quest data is private or unavailable. Existing Compass checks and
-                any previous snapshot are kept.
+            {#if player.questImportStatus === "private-or-unavailable"}<p
+                class="note"
+              >
+                Quest data is private or unavailable. Existing Compass checks
+                and any previous snapshot are kept.
               </p>{/if}
             <div class="panel-section">
               <h3>Planning settings</h3>
@@ -337,7 +359,9 @@
       </section>
     {:else}<div class="empty-state">
         <h2>
-          {search || scope !== "all" ? "No matching players" : "No saved players"}
+          {search || scope !== "all"
+            ? "No matching players"
+            : "No saved players"}
         </h2>
         <p>
           {search || scope !== "all"
@@ -371,8 +395,8 @@
       <summary>How refresh works</summary>
       <p class="note">
         Public snapshots refresh while this view is visible, when their cache
-        expires. Jagex and Compass caching can each add delay. Notes, packing and
-        planning settings stay on this device; refreshes do not switch your
+        expires. Jagex and Compass caching can each add delay. Notes, packing
+        and planning settings stay on this device; refreshes do not switch your
         character.
       </p>
     </details>

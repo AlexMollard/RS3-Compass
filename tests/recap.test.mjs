@@ -18,8 +18,17 @@ const profile = (over = {}) => ({
     skills: { Attack: { xp: 400 }, Mining: { xp: 600 } },
     activities: [],
   },
-  questProgress: { records: [{ id: "a", status: "COMPLETED" }, { id: "b", status: "STARTED" }] },
-  eventLog: { events: [ev("rs_plog_item_drop", "I found a Dragon claw.", "2026-12-01T00:00:00Z")] },
+  questProgress: {
+    records: [
+      { id: "a", status: "COMPLETED" },
+      { id: "b", status: "STARTED" },
+    ],
+  },
+  eventLog: {
+    events: [
+      ev("rs_plog_item_drop", "I found a Dragon claw.", "2026-12-01T00:00:00Z"),
+    ],
+  },
   ...over,
 });
 
@@ -34,13 +43,34 @@ test("diff reports levels, xp, quests, drops and kills since the base", () => {
   const base = takeSnapshot(profile());
   const next = profile({
     hiscoresLevels: { Attack: 52, Mining: 60 },
-    statistics: { overall: { xp: 1500 }, skills: { Attack: { xp: 900 }, Mining: { xp: 600 } }, activities: [] },
-    questProgress: { records: [{ id: "a", status: "COMPLETED" }, { id: "b", status: "COMPLETED" }] },
+    statistics: {
+      overall: { xp: 1500 },
+      skills: { Attack: { xp: 900 }, Mining: { xp: 600 } },
+      activities: [],
+    },
+    questProgress: {
+      records: [
+        { id: "a", status: "COMPLETED" },
+        { id: "b", status: "COMPLETED" },
+      ],
+    },
     eventLog: {
       events: [
-        ev("rs_plog_npc_kill_count", "I killed 3 Croesus's.", "2026-12-03T00:00:00Z"),
-        ev("rs_plog_item_drop", "I found a Dragon claw.", "2026-12-01T00:00:00Z"),
-        ev("rs_plog_item_drop", "I found a Third age wand.", "2026-12-02T00:00:00Z"),
+        ev(
+          "rs_plog_npc_kill_count",
+          "I killed 3 Croesus's.",
+          "2026-12-03T00:00:00Z",
+        ),
+        ev(
+          "rs_plog_item_drop",
+          "I found a Dragon claw.",
+          "2026-12-01T00:00:00Z",
+        ),
+        ev(
+          "rs_plog_item_drop",
+          "I found a Third age wand.",
+          "2026-12-02T00:00:00Z",
+        ),
       ],
     },
   });
@@ -64,7 +94,9 @@ test("no change and no base are distinct", () => {
 
 test("a visit keeps its base until the gap passes, then advances to the latest", () => {
   const a = takeSnapshot(profile());
-  const b = takeSnapshot(profile({ hiscoresLevels: { Attack: 51, Mining: 60 } }));
+  const b = takeSnapshot(
+    profile({ hiscoresLevels: { Attack: 51, Mining: 60 } }),
+  );
   let store = startVisit(undefined, 0);
   store = observe(store, "Zezima", a, 1);
   assert.equal(store.players.zezima.base, undefined);
@@ -81,11 +113,23 @@ test("a visit keeps its base until the gap passes, then advances to the latest",
 });
 
 test("group members come first", () => {
-  const out = orderPlayers([{ name: "A" }, { name: "B" }, { name: "C" }], ["c"]);
-  assert.deepEqual(out.map((p) => p.name), ["C", "A", "B"]);
+  const out = orderPlayers(
+    [{ name: "A" }, { name: "B" }, { name: "C" }],
+    ["c"],
+  );
+  assert.deepEqual(
+    out.map((p) => p.name),
+    ["C", "A", "B"],
+  );
 });
 
 test("a saved name Jagex would reject still orders instead of throwing", () => {
-  const out = orderPlayers([{ name: "A" }, { name: "Far Too Long A Name" }], ["far too long a name"]);
-  assert.deepEqual(out.map((p) => p.name), ["Far Too Long A Name", "A"]);
+  const out = orderPlayers(
+    [{ name: "A" }, { name: "Far Too Long A Name" }],
+    ["far too long a name"],
+  );
+  assert.deepEqual(
+    out.map((p) => p.name),
+    ["Far Too Long A Name", "A"],
+  );
 });

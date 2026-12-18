@@ -40,10 +40,7 @@ export async function fetchPlayer(
         : undefined,
     );
   }
-  if (
-    !isPlayerLookup(data) ||
-    playerKey(data.name) !== playerKey(normalized)
-  ) {
+  if (!isPlayerLookup(data) || playerKey(data.name) !== playerKey(normalized)) {
     throw new Error(
       "The player service returned invalid player data. Existing progress has not been changed.",
     );

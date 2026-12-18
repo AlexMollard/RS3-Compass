@@ -64,7 +64,12 @@
   const repeatedNote = $derived(
     new Set(
       gear.rows
-        .filter((row, i) => i > 0 && row.best && row.best.route.note === gear.rows[i - 1].best?.route.note)
+        .filter(
+          (row, i) =>
+            i > 0 &&
+            row.best &&
+            row.best.route.note === gear.rows[i - 1].best?.route.note,
+        )
         .map((row) => row.row),
     ),
   );
@@ -87,7 +92,10 @@
     </p>{/if}
 {/snippet}
 
-{#snippet itemLink(item: { name: string; wiki: string; image?: string }, hint?: string)}
+{#snippet itemLink(
+  item: { name: string; wiki: string; image?: string },
+  hint?: string,
+)}
   <a
     class="gear-item"
     title={hint}
@@ -101,16 +109,26 @@
 {/snippet}
 
 {#snippet pick(choice: GearPick, detail = false)}
-  {@const hint = [choice.route.note, ...(choice.route.unlocks?.length ? ["Needs: " + choice.route.unlocks.join(" · ")] : [])].join("\n")}
+  {@const hint = [
+    choice.route.note,
+    ...(choice.route.unlocks?.length
+      ? ["Needs: " + choice.route.unlocks.join(" · ")]
+      : []),
+  ].join("\n")}
   {@render itemLink(choice.item, detail ? undefined : hint)}
-  {#if detail}<p class="route" title={hint}><GameText text={choice.route.note} images={false} /></p>{/if}
+  {#if detail}<p class="route" title={hint}>
+      <GameText text={choice.route.note} images={false} />
+    </p>{/if}
   {@render gaps("To wear", choice.missing, choice.missingQuests)}
   {@render gaps("To get", choice.routeMissing, choice.routeMissingQuests)}
 {/snippet}
 
 {#if gear.rows.length || extras.length || gear.note}
   <section class="flat-section training-equipment" aria-label="Gear">
-    <header><h2>Gear</h2><span class="meta">{method.title}</span></header>
+    <header>
+      <h2>Gear</h2>
+      <span class="meta">{method.title}</span>
+    </header>
     <div class="gear-body">
       {#if chooseStyle}
         <ChoiceStrip
@@ -146,14 +164,19 @@
                 >{/if}
               {#each group.rows as row (row.row)}
                 <tr>
-                  <th scope="row" class="slot">{gearRowLabel(row.row, skill.name)}</th>
+                  <th scope="row" class="slot"
+                    >{gearRowLabel(row.row, skill.name)}</th
+                  >
                   {#if row.unrecorded}
                     <td class="record" colspan={columns - 1}>
                       <a href="/levels">Record your {row.unrecorded} level</a>
                     </td>
                   {:else}
                     <td data-label="Best you can have">
-                      {#if row.best}{@render pick(row.best, !repeatedNote.has(row.row))}
+                      {#if row.best}{@render pick(
+                          row.best,
+                          !repeatedNote.has(row.row),
+                        )}
                       {:else}<p class="cap">Nothing you can wear yet</p>{/if}
                       {#if row.next}<p class="next">
                           Next: <a
@@ -176,7 +199,8 @@
                     </td>
                     {#if showMinimum}<td data-label="Our pick">
                         {#if row.atLeast}{@render pick(row.atLeast)}
-                        {:else}<span class="none" aria-label="No minimum">—</span
+                        {:else}<span class="none" aria-label="No minimum"
+                            >—</span
                           >{/if}
                       </td>{/if}
                   {/if}
@@ -210,7 +234,8 @@
     {#if missing.length}<p class="gaps">
         To use: {#each missing as gap, i (gap.skill)}{#if i}{", "}{/if}<span
             class="gap"
-            class:unknown={gap.status === "unknown"}>{gap.skill} {gap.level}</span
+            class:unknown={gap.status === "unknown"}
+            >{gap.skill} {gap.level}</span
           >{/each}
       </p>{/if}
   </li>

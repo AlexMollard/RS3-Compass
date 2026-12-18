@@ -142,11 +142,7 @@ export const GROUP_SECTIONS: PlanSection[] = [
       q("the-branches-of-darkmeyer", "The Branches of Darkmeyer", "Darkmeyer"),
       q("visions-of-havenhythe", "Visions of Havenhythe", "Havenhythe"),
       q("secrets-of-amberfell", "Secrets of Amberfell", "Amberfell"),
-      q(
-        "heralds-of-crimson",
-        "Heralds of Crimson",
-        "The rest of Havenhythe",
-      ),
+      q("heralds-of-crimson", "Heralds of Crimson", "The rest of Havenhythe"),
       q(
         "lunar-diplomacy",
         "Lunar Diplomacy",
@@ -191,7 +187,11 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "The Spirit of War",
         "45,000 Necromancy XP; Hermodic plate, needed for Necromancy gear above tier 70 and Deathdealer.",
       ),
-      q("druidic-ritual", "Druidic Ritual", "The Herblore skill; 250 Herblore XP."),
+      q(
+        "druidic-ritual",
+        "Druidic Ritual",
+        "The Herblore skill; 250 Herblore XP.",
+      ),
       q(
         "wolf-whistle",
         "Wolf Whistle",

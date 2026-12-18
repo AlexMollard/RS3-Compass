@@ -1,6 +1,10 @@
 <script lang="ts">
   import { SKILLS } from "../../data";
-  import { artisanProducts, matchesQuery, productMakers } from "../artisanMakers";
+  import {
+    artisanProducts,
+    matchesQuery,
+    productMakers,
+  } from "../artisanMakers";
   import type { ComparedPlayer } from "../groupProgress";
   import { playerColour } from "../playerColours";
   import GameArt from "./GameArt.svelte";

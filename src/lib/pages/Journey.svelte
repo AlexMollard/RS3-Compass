@@ -67,7 +67,8 @@
       {@const location = LOCATIONS[start.location]}
       <NextUp
         className="home-next"
-        title={(next.id === profile.activeTask ? "Current: " : "Next: ") + next.name}
+        title={(next.id === profile.activeTask ? "Current: " : "Next: ") +
+          next.name}
       >
         {#snippet picture()}<GameArt
             file={next.artwork}
@@ -77,7 +78,8 @@
             className="next-quest-art"
           />{/snippet}
         <p class="meta">
-          {next.members ? "Members" : "Free-to-play"} · {kindOf(next)} · Route step {nextIndex + 1}
+          {next.members ? "Members" : "Free-to-play"} · {kindOf(next)} · Route step
+          {nextIndex + 1}
         </p>
         <p class="next-quest-why"><GameText text={next.why} /></p>
         <ReadinessTiles {readiness} />
@@ -114,9 +116,16 @@
       {#if profile.source === "hiscores"}
         <PlayerStatistics {profile} row />
       {:else if recorded}
-        <div class="stat-row"><GameStat label="Total level" value={totalLevel.toLocaleString()} /></div>
+        <div class="stat-row">
+          <GameStat label="Total level" value={totalLevel.toLocaleString()} />
+        </div>
       {/if}
-      <SkillGrid table skills={SKILLS} levels={profile.levels} label="Skill levels" />
+      <SkillGrid
+        table
+        skills={SKILLS}
+        levels={profile.levels}
+        label="Skill levels"
+      />
     </section>
   </div>
 
@@ -153,7 +162,12 @@
                 ? "now"
                 : "later"}
             <li class="route-{state}">
-              <GameArt file={quest.artwork} size={20} thumbnail className="route-art" />
+              <GameArt
+                file={quest.artwork}
+                size={20}
+                thumbnail
+                className="route-art"
+              />
               <span class="side-text">
                 <a href={questPath(quest.id)}>{quest.name}</a>
                 <span class="meta"
@@ -178,10 +192,12 @@
       <h2>Recent activity</h2>
       {#if profile.source !== "hiscores"}
         <p class="side-empty">
-          {profile.name} has no linked public player, so there is no
-          Adventurer's Log to show.
+          {profile.name} has no linked public player, so there is no Adventurer's
+          Log to show.
         </p>
-        <a class="btn btn-secondary home-add" href="/players">Add your own player</a>
+        <a class="btn btn-secondary home-add" href="/players"
+          >Add your own player</a
+        >
       {:else}
         <RecentActivity
           playerName={profile.name}

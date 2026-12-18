@@ -25,10 +25,26 @@ test("compare card marks the best value, lowest rank wins", () => {
 
 test("activity card gives one column per player", () => {
   const events = [
-    { type: "rs_plog_npc_kill_count", text: "I killed 3 Vorago.", details: "", date: new Date().toISOString() },
+    {
+      type: "rs_plog_npc_kill_count",
+      text: "I killed 3 Vorago.",
+      details: "",
+      date: new Date().toISOString(),
+    },
   ];
-  const rows = mergeActivity([{ playerId: "a", name: "A", events }, { playerId: "b", name: "B", events: [] }]);
-  const card = activityCard(rows, [{ id: "a", name: "A" }, { id: "b", name: "B" }], 7, Date.now());
+  const rows = mergeActivity([
+    { playerId: "a", name: "A", events },
+    { playerId: "b", name: "B", events: [] },
+  ]);
+  const card = activityCard(
+    rows,
+    [
+      { id: "a", name: "A" },
+      { id: "b", name: "B" },
+    ],
+    7,
+    Date.now(),
+  );
   const kills = card.sections[0].rows.find((r) => r.label === "Boss kills");
   assert.deepEqual(kills.cells, ["3", "0"]);
   assert.deepEqual(kills.best, [true, false]);

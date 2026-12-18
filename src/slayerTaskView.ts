@@ -9,7 +9,12 @@ import { SLAYER_TASKS } from "./slayerImported.ts";
 import type { SlayerMaster, SlayerTask } from "./slayerTypes.ts";
 
 /** `icon` is a Wiki file for the skill or quest; `wiki` is the quest's Wiki page. */
-export type RequirementChip = { label: string; status: LevelStatus; icon?: string; wiki?: string };
+export type RequirementChip = {
+  label: string;
+  status: LevelStatus;
+  icon?: string;
+  wiki?: string;
+};
 
 // The small icons the Wiki's own {{scm}} template draws: {{scm|Combat level}} → Combat_swords.png and
 // {{scm|Slayer}} → Slayer-icon.png (rendered through the Wiki's parse API, 2026-11-16).
@@ -35,7 +40,10 @@ export const ALTERNATIVE_TRADEOFFS: Readonly<Record<string, string>> = {
  */
 export function questStatus(profile: Profile, id: string): LevelStatus {
   if (profile.completedQuests.includes(id)) return "met";
-  return profile.source === "hiscores" && profile.questImportStatus !== "available" ? "unknown" : "below";
+  return profile.source === "hiscores" &&
+    profile.questImportStatus !== "available"
+    ? "unknown"
+    : "below";
 }
 
 function questChip(profile: Profile, id: string): RequirementChip {
@@ -70,7 +78,13 @@ function chips(
         ]
       : []),
     ...(req.combat
-      ? [{ label: `Combat ${req.combat}`, status: levelStatus(combat, req.combat), icon: COMBAT_ICON }]
+      ? [
+          {
+            label: `Combat ${req.combat}`,
+            status: levelStatus(combat, req.combat),
+            icon: COMBAT_ICON,
+          },
+        ]
       : []),
     ...(req.levels ?? []).map(({ skill, level }) => ({
       label: `${skill} ${level}`,
@@ -83,7 +97,8 @@ function chips(
   ];
 }
 
-export const masterRequirements = (profile: Profile, master: SlayerMaster) => chips(profile, master);
+export const masterRequirements = (profile: Profile, master: SlayerMaster) =>
+  chips(profile, master);
 
 /** The master requirements the profile hasn't met, or can't be checked: empty when the master is fully open. */
 export const masterGaps = (profile: Profile, master: SlayerMaster) =>
@@ -98,21 +113,28 @@ export type TaskCard = {
 
 /** A master's tasks in this mode. F2P profiles never see members-only tasks. */
 export const tasksFor = (profile: Profile, masterId: string) =>
-  SLAYER_TASKS.filter((t) => t.master === masterId && (profile.mode === "members" || !t.members));
+  SLAYER_TASKS.filter(
+    (t) => t.master === masterId && (profile.mode === "members" || !t.members),
+  );
 
 /** A master's task by its name, as the block, skip and prefer lists name them. */
 export const taskNamed = (masterId: string, name: string) =>
   SLAYER_TASKS.find((t) => t.master === masterId && t.name === name);
 
-const VERDICT_ORDER =["prefer", "do", "skip", "block", "none"] as const;
+const VERDICT_ORDER = ["prefer", "do", "skip", "block", "none"] as const;
 export type VerdictGroup = (typeof VERDICT_ORDER)[number];
 
 /** A master's tasks grouped by verdict, best first, with unverdicted tasks last. Empty groups are left out. */
-export function groupedTasks(profile: Profile, masterId: string): { group: VerdictGroup; tasks: SlayerTask[] }[] {
+export function groupedTasks(
+  profile: Profile,
+  masterId: string,
+): { group: VerdictGroup; tasks: SlayerTask[] }[] {
   const tasks = tasksFor(profile, masterId);
   return VERDICT_ORDER.map((group) => ({
     group,
-    tasks: tasks.filter((t) => (SLAYER_VERDICTS[t.name]?.verdict ?? "none") === group),
+    tasks: tasks.filter(
+      (t) => (SLAYER_VERDICTS[t.name]?.verdict ?? "none") === group,
+    ),
   })).filter((entry) => entry.tasks.length);
 }
 
@@ -120,7 +142,11 @@ export function groupedTasks(profile: Profile, masterId: string): { group: Verdi
  * The card for one picked task, or undefined when the save is stale (the master or task no longer exists, or this
  * mode can't see it). `master` is a master or its id.
  */
-export function slayerTaskCard(profile: Profile, master: SlayerMaster | string, taskId: string): TaskCard | undefined {
+export function slayerTaskCard(
+  profile: Profile,
+  master: SlayerMaster | string,
+  taskId: string,
+): TaskCard | undefined {
   const masterId = typeof master === "string" ? master : master.id;
   const task = tasksFor(profile, masterId).find((t) => t.id === taskId);
   if (!task) return undefined;

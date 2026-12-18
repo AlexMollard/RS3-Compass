@@ -29,14 +29,25 @@
   >
     {#if row}
       <div class="stat-row">
-        <GameStat label="Total level" value={number(profile.statistics?.overall.level)} />
-        <GameStat label="Total XP" value={number(profile.statistics?.overall.xp)} />
         <GameStat
-          label={profile.questProgress && profile.questImportStatus !== "available"
+          label="Total level"
+          value={number(profile.statistics?.overall.level)}
+        />
+        <GameStat
+          label="Total XP"
+          value={number(profile.statistics?.overall.xp)}
+        />
+        <GameStat
+          label={profile.questProgress &&
+          profile.questImportStatus !== "available"
             ? "Quest points · last available"
             : "Quest points"}
-          value={profile.questProgress ? number(profile.questProgress.questPoints) : "Unavailable"}
-          detail={profile.questProgress ? "of " + number(profile.questProgress.maxQuestPoints) : undefined}
+          value={profile.questProgress
+            ? number(profile.questProgress.questPoints)
+            : "Unavailable"}
+          detail={profile.questProgress
+            ? "of " + number(profile.questProgress.maxQuestPoints)
+            : undefined}
         />
         <GameStat
           label="Overall rank"
@@ -48,63 +59,63 @@
         />
       </div>
     {:else}
-    <dl class="statistics-grid">
-      {#if skill}
-        <div>
-          <dt>Hiscores XP</dt>
-          <dd>{number(stats?.xp)}</dd>
-        </div>
-        <div>
-          <dt title="Main RS3 Hiscores, including all account types">
-            RS3 rank
-          </dt>
-          <dd>
-            {stats
-              ? stats.rank == null
-                ? "Unranked"
-                : number(stats.rank)
-              : "Unavailable"}
-          </dd>
-        </div>
-      {:else}
-        <div>
-          <dt>Total level</dt>
-          <dd>{number(profile.statistics?.overall.level)}</dd>
-        </div>
-        <div>
-          <dt>Total XP</dt>
-          <dd>{number(profile.statistics?.overall.xp)}</dd>
-        </div>
-        <div
-          class:stale={profile.questProgress &&
-            profile.questImportStatus !== "available"}
-        >
-          <dt>
-            Quest points{#if profile.questProgress && profile.questImportStatus !== "available"}
-              · last available{/if}
-          </dt>
-          <dd>
-            {#if profile.questProgress}{number(
-                profile.questProgress.questPoints,
-              )}
-              <span>/ {number(profile.questProgress.maxQuestPoints)}</span
-              >{:else}Unavailable{/if}
-          </dd>
-        </div>
-        <div>
-          <dt title="Main RS3 Hiscores, including all account types">
-            RS3 overall rank
-          </dt>
-          <dd>
-            {profile.statistics
-              ? profile.statistics.overall.rank == null
-                ? "Unranked"
-                : number(profile.statistics.overall.rank)
-              : "Unavailable"}
-          </dd>
-        </div>
-      {/if}
-    </dl>
+      <dl class="statistics-grid">
+        {#if skill}
+          <div>
+            <dt>Hiscores XP</dt>
+            <dd>{number(stats?.xp)}</dd>
+          </div>
+          <div>
+            <dt title="Main RS3 Hiscores, including all account types">
+              RS3 rank
+            </dt>
+            <dd>
+              {stats
+                ? stats.rank == null
+                  ? "Unranked"
+                  : number(stats.rank)
+                : "Unavailable"}
+            </dd>
+          </div>
+        {:else}
+          <div>
+            <dt>Total level</dt>
+            <dd>{number(profile.statistics?.overall.level)}</dd>
+          </div>
+          <div>
+            <dt>Total XP</dt>
+            <dd>{number(profile.statistics?.overall.xp)}</dd>
+          </div>
+          <div
+            class:stale={profile.questProgress &&
+              profile.questImportStatus !== "available"}
+          >
+            <dt>
+              Quest points{#if profile.questProgress && profile.questImportStatus !== "available"}
+                · last available{/if}
+            </dt>
+            <dd>
+              {#if profile.questProgress}{number(
+                  profile.questProgress.questPoints,
+                )}
+                <span>/ {number(profile.questProgress.maxQuestPoints)}</span
+                >{:else}Unavailable{/if}
+            </dd>
+          </div>
+          <div>
+            <dt title="Main RS3 Hiscores, including all account types">
+              RS3 overall rank
+            </dt>
+            <dd>
+              {profile.statistics
+                ? profile.statistics.overall.rank == null
+                  ? "Unranked"
+                  : number(profile.statistics.overall.rank)
+                : "Unavailable"}
+            </dd>
+          </div>
+        {/if}
+      </dl>
     {/if}
     {#if profile.statistics && !(row && (!profile.hiscoresImportStatus || profile.hiscoresImportStatus === "available"))}
       <p class="statistics-source">

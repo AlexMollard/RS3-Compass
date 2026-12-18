@@ -93,7 +93,10 @@ export function questsTogether(
           quest,
           short: {
             name: members[stuck[0]].name,
-            need: blockerText(state).replace(/^Jagex says .*/, "its requirements"),
+            need: blockerText(state).replace(
+              /^Jagex says .*/,
+              "its requirements",
+            ),
           },
         });
     }

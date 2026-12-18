@@ -1,31 +1,44 @@
 // Hand-checked judgement on top of src/equipmentImported.ts. Routes are derived from Wiki facts by
 // scripts/import-equipment.mjs; this file only covers what that derivation can't, each with a Wiki source.
-import type { GearCuration, GearRoute, GearRouteKind, ImportedItem } from "./equipmentTypes.ts";
+import type {
+  GearCuration,
+  GearRoute,
+  GearRouteKind,
+  ImportedItem,
+} from "./equipmentTypes.ts";
 
 const checked = "2026-11-16";
 /** The date and Wiki pages a hand-checked entry rests on. */
 const wiki = (...pages: string[]) => ({
   checked,
-  sources: pages.map((p) => `https://runescape.wiki/w/${p.replaceAll(" ", "_")}`),
+  sources: pages.map(
+    (p) => `https://runescape.wiki/w/${p.replaceAll(" ", "_")}`,
+  ),
 });
 
 export const EQUIPMENT_CURATION: GearCuration = {
   checked,
   excludeCategories: {
-    "Dyed equipment": "Cosmetic recolours of an item that is imported under its base name.",
+    "Dyed equipment":
+      "Cosmetic recolours of an item that is imported under its base name.",
     "Forsaken equipment":
       "Formerly lucky equipment: a forsaken dye kit copy with the stats of an item imported under its base name (checked 2026-12-11).",
-    "Equipment applied cosmetic changes": "Cosmetic kits applied to an item that is imported under its base name.",
-    "Ornamental armour": "Trimmed, gilded and ornament kits of armour imported under its base name.",
-    "Heraldic armour": "Heraldic designs of armour imported under its base name.",
+    "Equipment applied cosmetic changes":
+      "Cosmetic kits applied to an item that is imported under its base name.",
+    "Ornamental armour":
+      "Trimmed, gilded and ornament kits of armour imported under its base name.",
+    "Heraldic armour":
+      "Heraldic designs of armour imported under its base name.",
     "Heraldic POH items": "Player-owned house banners and heraldic shields.",
     "Augmented items": "Augmented items count as their base item.",
     "Dungeoneering items": "Only usable inside Daemonheim.",
-    "Location restricted equipment": "Only usable in one place (minigames, quests, Dimension of Disaster).",
+    "Location restricted equipment":
+      "Only usable in one place (minigames, quests, Dimension of Disaster).",
     "Stealing Creation": "Only usable inside the Stealing Creation minigame.",
     "Removed content": "No longer in the game.",
     "Holiday items": "Holiday event items.",
-    "Fun weapons": "Novelty weapons (rubber chicken, mouse toy, flowers) with tier-1 stats, not training gear.",
+    "Fun weapons":
+      "Novelty weapons (rubber chicken, mouse toy, flowers) with tier-1 stats, not training gear.",
   },
   exclude: [
     // Their Infobox Bonuses has no tier (checked 2026-11-16), so they can't sit on a tier ladder.
@@ -318,11 +331,14 @@ export const EQUIPMENT_CURATION: GearCuration = {
     "Penance master trident": {
       kind: "reward",
       note: "Upgrade a Penance trident for 220 Honour Points in each Barbarian Assault role.",
-      unlocks: ["A Penance trident", "220 Honour Points in each Barbarian Assault role"],
+      unlocks: [
+        "A Penance trident",
+        "220 Honour Points in each Barbarian Assault role",
+      ],
       members: true,
       ...wiki("Penance master trident"),
     },
-    "Sunspear": {
+    Sunspear: {
       kind: "quest",
       note: "Reward for The Lord of Vampyrium.",
       quests: ["the-lord-of-vampyrium"],
@@ -379,7 +395,12 @@ export const EQUIPMENT_CURATION: GearCuration = {
         note: "Reward for the Koschei's Troubles miniquest (a coloured jewel handed to Kharshai).",
         quests: ["koscheis-troubles-miniquest"],
         members: true,
-        ...wiki("Cobalt Balmung", "Viridian Balmung", "Crimson Balmung", "Achromatic Balmung"),
+        ...wiki(
+          "Cobalt Balmung",
+          "Viridian Balmung",
+          "Crimson Balmung",
+          "Achromatic Balmung",
+        ),
       },
     },
     {
@@ -399,7 +420,11 @@ export const EQUIPMENT_CURATION: GearCuration = {
         note: "A kyzaj from The Mighty Fall with a Bandos hilt, a rare drop of General Graardor (1/512).",
         quests: ["the-mighty-fall"],
         members: true,
-        ...wiki("Superior bloodied kyzaj", "Superior honourable kyzaj", "Bandos hilt"),
+        ...wiki(
+          "Superior bloodied kyzaj",
+          "Superior honourable kyzaj",
+          "Bandos hilt",
+        ),
       },
     },
     {
@@ -408,7 +433,10 @@ export const EQUIPMENT_CURATION: GearCuration = {
         kind: "rare-drop",
         note: "Custom-fitted at the Master Crafter from masterwork armour, which needs Croesus flakes or Undead dragonhide (boss drops).",
         members: true,
-        ...wiki("Custom-fit masterwork magic hat", "Custom-fit masterwork ranged body"),
+        ...wiki(
+          "Custom-fit masterwork magic hat",
+          "Custom-fit masterwork ranged body",
+        ),
       },
     },
     {
@@ -417,7 +445,12 @@ export const EQUIPMENT_CURATION: GearCuration = {
         kind: "rare-drop",
         note: "Robin Hood armour (a hard clue reward) upgraded with a golden thread, a master clue reward casket drop (1/1,176).",
         members: true,
-        ...wiki("Elite Robin Hood hat", "Elite ranger boots", "Golden thread", "Robin Hood hat"),
+        ...wiki(
+          "Elite Robin Hood hat",
+          "Elite ranger boots",
+          "Golden thread",
+          "Robin Hood hat",
+        ),
       },
     },
     {
@@ -425,9 +458,16 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Reward for the Wilderness achievements (easy to elite), from Mr Ex, Mandrith, Quercus or Kolodion.",
-        unlocks: ["Wilderness achievements: easy for sword 1, up to elite for sword 4"],
+        unlocks: [
+          "Wilderness achievements: easy for sword 1, up to elite for sword 4",
+        ],
         members: true,
-        ...wiki("Wilderness sword 1", "Wilderness sword 2", "Wilderness sword 3", "Wilderness sword 4"),
+        ...wiki(
+          "Wilderness sword 1",
+          "Wilderness sword 2",
+          "Wilderness sword 3",
+          "Wilderness sword 4",
+        ),
       },
     },
     // Dominion Tower gloves: each page lists the Tower bosses to beat (named by quest) and the skill levels those
@@ -437,7 +477,14 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Dominion Tower reward from the Strange face; the Goliath gloves page lists the Tower bosses to beat.",
-        quests: ["nomads-requiem", "do-no-evil", "blood-runs-deep", "dream-mentor", "while-guthix-sleeps", "the-temple-at-senntisten"],
+        quests: [
+          "nomads-requiem",
+          "do-no-evil",
+          "blood-runs-deep",
+          "dream-mentor",
+          "while-guthix-sleeps",
+          "the-temple-at-senntisten",
+        ],
         levels: [
           { skill: "Agility", level: 61 },
           { skill: "Attack", level: 75 },
@@ -463,7 +510,10 @@ export const EQUIPMENT_CURATION: GearCuration = {
           { skill: "Thieving", level: 70 },
           { skill: "Woodcutting", level: 56 },
         ],
-        unlocks: ["Defeat 500 bosses in Dominion Tower Climber or Endurance matches", "Beat the listed Tower bosses once"],
+        unlocks: [
+          "Defeat 500 bosses in Dominion Tower Climber or Endurance matches",
+          "Beat the listed Tower bosses once",
+        ],
         members: true,
         ...wiki("Goliath gloves", "Goliath gloves (black)"),
       },
@@ -473,7 +523,14 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Dominion Tower reward from the Strange face; the page lists the Tower bosses to beat.",
-        quests: ["nomads-requiem", "blood-runs-deep", "dream-mentor", "legends-quest", "the-curse-of-arrav", "my-arms-big-adventure"],
+        quests: [
+          "nomads-requiem",
+          "blood-runs-deep",
+          "dream-mentor",
+          "legends-quest",
+          "the-curse-of-arrav",
+          "my-arms-big-adventure",
+        ],
         levels: [
           { skill: "Attack", level: 75 },
           { skill: "Mining", level: 66 },
@@ -499,7 +556,10 @@ export const EQUIPMENT_CURATION: GearCuration = {
           { skill: "Hunter", level: 65 },
           { skill: "Summoning", level: 41 },
         ],
-        unlocks: ["Defeat 500 bosses in Dominion Tower Climber or Endurance matches", "Beat the listed Tower bosses once"],
+        unlocks: [
+          "Defeat 500 bosses in Dominion Tower Climber or Endurance matches",
+          "Beat the listed Tower bosses once",
+        ],
         members: true,
         ...wiki("Spellcaster gloves"),
       },
@@ -509,7 +569,14 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Dominion Tower reward from the Strange face; the page lists the Tower bosses to beat.",
-        quests: ["the-void-stares-back", "love-story", "desert-treasure", "recipe-for-disaster", "monkey-madness", "dream-mentor"],
+        quests: [
+          "the-void-stares-back",
+          "love-story",
+          "desert-treasure",
+          "recipe-for-disaster",
+          "monkey-madness",
+          "dream-mentor",
+        ],
         levels: [
           { skill: "Attack", level: 78 },
           { skill: "Mining", level: 60 },
@@ -534,7 +601,10 @@ export const EQUIPMENT_CURATION: GearCuration = {
           { skill: "Hunter", level: 46 },
           { skill: "Summoning", level: 55 },
         ],
-        unlocks: ["Defeat 500 bosses in Dominion Tower Climber or Endurance matches", "Beat the listed Tower bosses once"],
+        unlocks: [
+          "Defeat 500 bosses in Dominion Tower Climber or Endurance matches",
+          "Beat the listed Tower bosses once",
+        ],
         members: true,
         ...wiki("Swift gloves"),
       },
@@ -544,9 +614,15 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Barbarian Assault: Penance armour for Honour Points, upgraded with a patch from Commander Connad.",
-        unlocks: ["150 Honour Points in each Barbarian Assault role for Penance gloves; 100 Honour Points for each upgrade patch"],
+        unlocks: [
+          "150 Honour Points in each Barbarian Assault role for Penance gloves; 100 Honour Points for each upgrade patch",
+        ],
         members: true,
-        ...wiki("Penance gloves", "Hardened penance gloves", "Barbarian assault armour patch"),
+        ...wiki(
+          "Penance gloves",
+          "Hardened penance gloves",
+          "Barbarian assault armour patch",
+        ),
       },
     },
     {
@@ -554,7 +630,10 @@ export const EQUIPMENT_CURATION: GearCuration = {
       route: {
         kind: "reward",
         note: "Pest Control: use a Void knight armour patch (200 commendation points) on the matching void knight helm.",
-        unlocks: ["A void knight helm", "A Void knight armour patch (200 Void Knight commendation points)"],
+        unlocks: [
+          "A void knight helm",
+          "A Void knight armour patch (200 Void Knight commendation points)",
+        ],
         members: true,
         ...wiki(
           "Superior void knight melee helm",
@@ -601,7 +680,11 @@ export const EQUIPMENT_CURATION: GearCuration = {
         note: "Made at the player-owned port workshop from lacquer, a port resource, once its scroll is unlocked.",
         levels: [{ skill: "Crafting", level: 90 }],
         members: true,
-        ...wiki("Death Lotus chaps", "Death Lotus chestplate", "Death Lotus hood"),
+        ...wiki(
+          "Death Lotus chaps",
+          "Death Lotus chestplate",
+          "Death Lotus hood",
+        ),
       },
     },
     {
@@ -621,7 +704,11 @@ export const EQUIPMENT_CURATION: GearCuration = {
         note: "Made at the player-owned port workshop from chi, a port resource, once its scroll is unlocked.",
         levels: [{ skill: "Runecrafting", level: 90 }],
         members: true,
-        ...wiki("Seasinger's hood", "Seasinger's robe bottom", "Seasinger's robe top"),
+        ...wiki(
+          "Seasinger's hood",
+          "Seasinger's robe bottom",
+          "Seasinger's robe top",
+        ),
       },
     },
     {
@@ -636,8 +723,14 @@ export const EQUIPMENT_CURATION: GearCuration = {
     },
   ],
   wearQuests: {
-    "Helm of Neitiznot": { quests: ["the-fremennik-isles"], ...wiki("Helm of Neitiznot") },
-    "Ancient mace": { quests: ["another-slice-of-ham"], ...wiki("Ancient mace") },
+    "Helm of Neitiznot": {
+      quests: ["the-fremennik-isles"],
+      ...wiki("Helm of Neitiznot"),
+    },
+    "Ancient mace": {
+      quests: ["another-slice-of-ham"],
+      ...wiki("Ancient mace"),
+    },
   },
   // Tool infoboxes list only the level to wield (Attack for hatchets); the level to chop or mine is in the
   // Hatchets table ("Woodcutting level" column) and the Inferno adze's own page ("{{Infobox pickaxe|level = 50}}":
@@ -656,10 +749,23 @@ export const EQUIPMENT_CURATION: GearCuration = {
         ["^Necronium hatchet$", 70],
         ["^(Bane|Imcando) hatchet$", 80],
         ["^(Elder rune hatchet|Hatchet of ember and glade)$", 90],
-        ["^(Primal hatchet|Hatchet of bloom and blight|Hawthorn's hatchet)$", 100],
+        [
+          "^(Primal hatchet|Hatchet of bloom and blight|Hawthorn's hatchet)$",
+          100,
+        ],
       ] as const
-    ).map(([match, level]) => ({ match, skill: "Woodcutting" as const, level, ...wiki("Hatchets") })),
-    { match: "^Inferno adze$", skill: "Mining", level: 50, ...wiki("Inferno adze") },
+    ).map(([match, level]) => ({
+      match,
+      skill: "Woodcutting" as const,
+      level,
+      ...wiki("Hatchets"),
+    })),
+    {
+      match: "^Inferno adze$",
+      skill: "Mining",
+      level: 50,
+      ...wiki("Inferno adze"),
+    },
   ],
   // Each page's Infobox Bonuses says "requirements = None" (checked 2026-11-16); an empty `wear` here is a fact.
   noWearRequirement: {
@@ -672,15 +778,26 @@ export const EQUIPMENT_CURATION: GearCuration = {
 };
 
 /** Easy routes, most ordinary first: at equal tier, Easier and Wear at least take the earlier kind. */
-export const EASY_KINDS: GearRouteKind[] = ["smith", "craft", "shop", "common-drop", "quest", "reward"];
+export const EASY_KINDS: GearRouteKind[] = [
+  "smith",
+  "craft",
+  "shop",
+  "common-drop",
+  "quest",
+  "reward",
+];
 
-const UNKNOWN: GearRoute = { kind: "unknown", note: "See the Wiki for how to get it." };
+const UNKNOWN: GearRoute = {
+  kind: "unknown",
+  note: "See the Wiki for how to get it.",
+};
 
 /** How to get an item: a curated route, then a curated family, then the route derived from Wiki data. */
 export function routeFor(item: ImportedItem): GearRoute {
   return (
     EQUIPMENT_CURATION.routes[item.name] ??
-    EQUIPMENT_CURATION.families.find((f) => new RegExp(f.match).test(item.name))?.route ??
+    EQUIPMENT_CURATION.families.find((f) => new RegExp(f.match).test(item.name))
+      ?.route ??
     item.route ??
     UNKNOWN
   );

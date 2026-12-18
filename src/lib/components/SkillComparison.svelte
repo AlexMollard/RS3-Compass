@@ -86,8 +86,7 @@
   );
   // A sort for a player who has since left the comparison falls back to game order.
   let activeSort = $derived<SkillSort>(
-    sort.includes(":") &&
-      !ranked.some((p) => sort.endsWith(`:${p.index}`))
+    sort.includes(":") && !ranked.some((p) => sort.endsWith(`:${p.index}`))
       ? "game"
       : sort,
   );
@@ -144,40 +143,47 @@
 
 <GameWindow title="Skill comparison" icon="Mining.png">
   <div class="comparisons">
-    <div class="comparison-toolbar" role="group" aria-label="Sort and filter skills">
+    <div
+      class="comparison-toolbar"
+      role="group"
+      aria-label="Sort and filter skills"
+    >
       <div class="field">
         <label for={id + "-sort"}>Sort</label>
         <div class="joined">
-        <select id={id + "-sort"} bind:value={() => activeSort, (v) => (sort = v)}>
-          <option value="game">Game order</option>
-          <option value="gap">Widest XP gap</option>
-          <option value="level-gap">Widest level gap</option>
-          {#if ranked.length}
-            <optgroup label="Where a player trails">
-              {#each ranked as p (p.index)}
-                <option value={`trails:${p.index}`}>{p.name} trails</option>
-              {/each}
-            </optgroup>
-            <optgroup label="Where a player leads">
-              {#each ranked as p (p.index)}
-                <option value={`leads:${p.index}`}>{p.name} leads</option>
-              {/each}
-            </optgroup>
-          {/if}
-        </select>
-        <button
-          type="button"
-          class="direction"
-          aria-pressed={reversed}
-          aria-label={"Reverse order, now " + directionLabel.toLowerCase()}
-          title={directionLabel}
-          onclick={() => (reversed = !reversed)}
-        >
-          {#if reversed}<ArrowUpNarrowWide size={18} aria-hidden="true" />{:else}<ArrowDownWideNarrow
-              size={18}
-              aria-hidden="true"
-            />{/if}
-        </button>
+          <select
+            id={id + "-sort"}
+            bind:value={() => activeSort, (v) => (sort = v)}
+          >
+            <option value="game">Game order</option>
+            <option value="gap">Widest XP gap</option>
+            <option value="level-gap">Widest level gap</option>
+            {#if ranked.length}
+              <optgroup label="Where a player trails">
+                {#each ranked as p (p.index)}
+                  <option value={`trails:${p.index}`}>{p.name} trails</option>
+                {/each}
+              </optgroup>
+              <optgroup label="Where a player leads">
+                {#each ranked as p (p.index)}
+                  <option value={`leads:${p.index}`}>{p.name} leads</option>
+                {/each}
+              </optgroup>
+            {/if}
+          </select>
+          <button
+            type="button"
+            class="direction"
+            aria-pressed={reversed}
+            aria-label={"Reverse order, now " + directionLabel.toLowerCase()}
+            title={directionLabel}
+            onclick={() => (reversed = !reversed)}
+          >
+            {#if reversed}<ArrowUpNarrowWide
+                size={18}
+                aria-hidden="true"
+              />{:else}<ArrowDownWideNarrow size={18} aria-hidden="true" />{/if}
+          </button>
         </div>
       </div>
       <div class="field">
@@ -193,10 +199,16 @@
       <div class="field">
         <span class="field-label" id={id + "-view"}>View</span>
         <div class="joined view" role="group" aria-labelledby={id + "-view"}>
-          <button type="button" aria-pressed={view === "table"} onclick={() => chooseView("table")}
+          <button
+            type="button"
+            aria-pressed={view === "table"}
+            onclick={() => chooseView("table")}
             ><Table2 size={16} aria-hidden="true" />Table</button
           >
-          <button type="button" aria-pressed={view === "cards"} onclick={() => chooseView("cards")}
+          <button
+            type="button"
+            aria-pressed={view === "cards"}
+            onclick={() => chooseView("cards")}
             ><LayoutGrid size={16} aria-hidden="true" />Cards</button
           >
         </div>
@@ -205,7 +217,9 @@
         <strong>{skills.length}</strong> of {ALL.length} skills
       </p>
     </div>
-    <p class="caption hint">Each level opens that skill's guide as that player.</p>
+    <p class="caption hint">
+      Each level opens that skill's guide as that player.
+    </p>
     {#if !skills.length}<p class="caption empty">
         No skills match these filters.
       </p>{/if}
@@ -216,8 +230,13 @@
             <tr>
               <th scope="col" class="skill-col">Skill</th>
               {#each players as player, index (player.member.name)}
-                <th scope="col" class="player-col" style:--player={playerColour(index)}
-                  ><i class="player-key" aria-hidden="true"></i><span class="long-name">{player.member.name}</span><span class="short-name" aria-hidden="true"
+                <th
+                  scope="col"
+                  class="player-col"
+                  style:--player={playerColour(index)}
+                  ><i class="player-key" aria-hidden="true"></i><span
+                    class="long-name">{player.member.name}</span
+                  ><span class="short-name" aria-hidden="true"
                     >{labels[index]}</span
                   ></th
                 >
@@ -229,7 +248,9 @@
             {#each skills as skill (skill.name)}
               {@const standings = skillStandings(players, skill.name)}
               {@const xp = xpView(skill.name)}
-              {@const behinds = standings.flatMap((s) => (s.behind === undefined ? [] : [s.behind]))}
+              {@const behinds = standings.flatMap((s) =>
+                s.behind === undefined ? [] : [s.behind],
+              )}
               {@const levelGap = behinds.length ? Math.max(...behinds) : 0}
               <tr>
                 <th scope="row" class="skill-col">
@@ -240,7 +261,10 @@
                     rel="noopener noreferrer"
                   >
                     <GameArt file={skill.icon} size={22} />
-                    <span>{skill.name}</span><span class="wiki-arrow" aria-hidden="true">↗</span>
+                    <span>{skill.name}</span><span
+                      class="wiki-arrow"
+                      aria-hidden="true">↗</span
+                    >
                   </a>
                 </th>
                 {#each players as player, index (player.member.name)}
@@ -259,26 +283,37 @@
                         onclick={() => openTraining(player, skill.name)}
                       >
                         <span class="cell-line" aria-hidden="true"
-                          ><strong>{level}</strong><span class="xp">{mine ? compact(mine.xp) : ""}</span></span
+                          ><strong>{level}</strong><span class="xp"
+                            >{mine ? compact(mine.xp) : ""}</span
+                          ></span
                         >
                         <span class="xp-bar" aria-hidden="true"
-                          >{#if mine}<span style:width="{mine.share}%"></span>{/if}</span
+                          >{#if mine}<span style:width="{mine.share}%"
+                            ></span>{/if}</span
                         >
                       </button>
                     {:else}
                       <span class="cell unk" title="Not recorded"
-                        ><span class="cell-line"><strong>?</strong></span
-                        ><span class="sr-only">{player.member.name}: not recorded</span></span
+                        ><span class="cell-line"><strong>?</strong></span><span
+                          class="sr-only"
+                          >{player.member.name}: not recorded</span
+                        ></span
                       >
                     {/if}
                   </td>
                 {/each}
                 <td
                   class="gap-cell"
-                  title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
+                  title={xp.gap
+                    ? fullFormat.format(xp.gap) +
+                      " XP between highest and lowest"
+                    : undefined}
                 >
-                  {#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
-                    >{#if xp.gap}<span class="xp-gap-line">{compact(xp.gap)} XP</span>{/if}
+                  {#if levelGap}<strong
+                      >{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
+                    >{#if xp.gap}<span class="xp-gap-line"
+                        >{compact(xp.gap)} XP</span
+                      >{/if}
                   {:else if xp.gap}<strong>{compact(xp.gap)} XP</strong>
                   {:else}<span class="even">Even</span>{/if}
                 </td>
@@ -289,87 +324,101 @@
       </div>
     {/if}
     {#if view === "cards"}<div class="skill-comparisons">
-      {#each skills as skill (skill.name)}
-        {@const standings = skillStandings(players, skill.name)}
-        {@const xp = xpView(skill.name)}
-        {@const behinds = standings.flatMap((s) => (s.behind === undefined ? [] : [s.behind]))}
-        {@const levelGap = behinds.length ? Math.max(...behinds) : 0}
-        <section
-          class="comparison-card"
-          aria-label={skill.name + " comparison"}
-        >
-          <div class="skill-head">
-            <a
-              class="skill-title"
-              href={wikiHref(skill.wiki)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GameArt file={skill.icon} size={22} />
-              <span>{skill.name}</span><span
-                class="wiki-arrow"
-                aria-hidden="true">↗</span
+        {#each skills as skill (skill.name)}
+          {@const standings = skillStandings(players, skill.name)}
+          {@const xp = xpView(skill.name)}
+          {@const behinds = standings.flatMap((s) =>
+            s.behind === undefined ? [] : [s.behind],
+          )}
+          {@const levelGap = behinds.length ? Math.max(...behinds) : 0}
+          <section
+            class="comparison-card"
+            aria-label={skill.name + " comparison"}
+          >
+            <div class="skill-head">
+              <a
+                class="skill-title"
+                href={wikiHref(skill.wiki)}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-            </a>
-            <span
-              class="xp-gap"
-              title={xp.gap ? fullFormat.format(xp.gap) + " XP between highest and lowest" : undefined}
-              >{#if levelGap}<strong>{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
-                >{:else if xp.gap}<strong>{compact(xp.gap)} XP</strong>{:else}Even{/if}</span
-            >
-          </div>
-          <div class="member-levels">
-            {#each players as player, index (player.member.name)}
-              {@const { level, top, behind } = standings[index]}
-              {@const mine = xp.players[index]}
-              {#if level !== undefined}
-                <button
-                  class="lv"
-                  class:top
-                  style:--player={playerColour(index)}
-                  title={mine
-                    ? `${player.member.name}: ${fullFormat.format(mine.xp)} XP`
-                    : undefined}
-                  aria-label={`${player.member.name}: ${skill.name} ${level}${mine ? `, ${fullFormat.format(mine.xp)} XP` : ""}. ${top ? highestLabel + ". " : behind ? behind + " behind the leader. " : ""}Open training as this player`}
-                  onclick={() => openTraining(player, skill.name)}
+                <GameArt file={skill.icon} size={22} />
+                <span>{skill.name}</span><span
+                  class="wiki-arrow"
+                  aria-hidden="true">↗</span
                 >
-                  <span class="lv-line" aria-hidden="true"
-                    ><i class="player-key"></i><small>{player.member.name}</small><strong>{level}</strong><span
-                      class="xp">{mine ? compact(mine.xp) : ""}</span
-                    ></span
+              </a>
+              <span
+                class="xp-gap"
+                title={xp.gap
+                  ? fullFormat.format(xp.gap) + " XP between highest and lowest"
+                  : undefined}
+                >{#if levelGap}<strong
+                    >{levelGap} {levelGap === 1 ? "level" : "levels"}</strong
+                  >{:else if xp.gap}<strong>{compact(xp.gap)} XP</strong
+                  >{:else}Even{/if}</span
+              >
+            </div>
+            <div class="member-levels">
+              {#each players as player, index (player.member.name)}
+                {@const { level, top, behind } = standings[index]}
+                {@const mine = xp.players[index]}
+                {#if level !== undefined}
+                  <button
+                    class="lv"
+                    class:top
+                    style:--player={playerColour(index)}
+                    title={mine
+                      ? `${player.member.name}: ${fullFormat.format(mine.xp)} XP`
+                      : undefined}
+                    aria-label={`${player.member.name}: ${skill.name} ${level}${mine ? `, ${fullFormat.format(mine.xp)} XP` : ""}. ${top ? highestLabel + ". " : behind ? behind + " behind the leader. " : ""}Open training as this player`}
+                    onclick={() => openTraining(player, skill.name)}
                   >
-                  <span class="xp-bar" aria-hidden="true"
-                    >{#if mine}<span style:width="{mine.share}%"></span>{/if}</span
+                    <span class="lv-line" aria-hidden="true"
+                      ><i class="player-key"></i><small
+                        >{player.member.name}</small
+                      ><strong>{level}</strong><span class="xp"
+                        >{mine ? compact(mine.xp) : ""}</span
+                      ></span
+                    >
+                    <span class="xp-bar" aria-hidden="true"
+                      >{#if mine}<span style:width="{mine.share}%"
+                        ></span>{/if}</span
+                    >
+                  </button>
+                {:else}
+                  <div
+                    class="lv unk"
+                    style:--player={playerColour(index)}
+                    role="img"
+                    aria-label={player.member.name +
+                      ": " +
+                      skill.name +
+                      " unrecorded"}
                   >
-                </button>
-              {:else}
-                <div
-                  class="lv unk"
-                  style:--player={playerColour(index)}
-                  role="img"
-                  aria-label={player.member.name + ": " + skill.name + " unrecorded"}
-                >
-                  <span class="lv-line" aria-hidden="true"
-                    ><i class="player-key"></i><small>{player.member.name}</small><strong>?</strong></span
-                  >
-                </div>
-              {/if}
-            {/each}
-          </div>
-        </section>
-      {/each}
-    </div>{/if}
+                    <span class="lv-line" aria-hidden="true"
+                      ><i class="player-key"></i><small
+                        >{player.member.name}</small
+                      ><strong>?</strong></span
+                    >
+                  </div>
+                {/if}
+              {/each}
+            </div>
+          </section>
+        {/each}
+      </div>{/if}
     <details class="comparison-help">
       <summary>About these levels</summary>
       <p>
         Published Hiscores levels only; manual Compass edits are excluded. Gold
         marks the highest published level, then the most XP at that level,
         shared only on an exact tie; not item ownership or every required
-        unlock. Gap is the widest level difference, with the XP difference
-        under it, or the XP difference alone when levels match. The figure beside each level is that player's XP
-        in the skill (hover for the exact number), and the bar under it fills to
-        their share of the highest XP. Each character still needs
-        their own use levels and quest requirements. {sourceNote}
+        unlock. Gap is the widest level difference, with the XP difference under
+        it, or the XP difference alone when levels match. The figure beside each
+        level is that player's XP in the skill (hover for the exact number), and
+        the bar under it fills to their share of the highest XP. Each character
+        still needs their own use levels and quest requirements. {sourceNote}
       </p>
     </details>
   </div>

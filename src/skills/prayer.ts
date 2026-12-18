@@ -120,8 +120,14 @@ const chaosAltar: TrainingOption = {
     "Offer bones or ashes on the altar. Un-note them with Harrison next to it, or bank with Simon. Opt out of PvP before you go.",
   benefit:
     "Every altar gives 50% more XP. Members add 50% for each set of Wilderness achievements, up to 350% with the elite set, which is about 478,800 XP an hour with dragon bones.",
-  risks: "It is in the Wilderness; player killers can attack you if you are skulled.",
-  ...checked(P2P_PRAYER, F2P_PRAYER, IRON_PRAYER, W + "Chaos_altar_(Wilderness)"),
+  risks:
+    "It is in the Wilderness; player killers can attack you if you are skulled.",
+  ...checked(
+    P2P_PRAYER,
+    F2P_PRAYER,
+    IRON_PRAYER,
+    W + "Chaos_altar_(Wilderness)",
+  ),
 };
 const gildedAltar: TrainingOption = {
   id: "gilded-altar",
@@ -338,7 +344,8 @@ export const PRAYER: SkillRecord = {
       from: 1,
       to: 9,
       title: "The Restless Ghost",
-      method: "Complete The Restless Ghost, then bury bones until you leave this range.",
+      method:
+        "Complete The Restless Ghost, then bury bones until you leave this range.",
       supplies: ["Bones"],
       options: [restlessGhost, bury],
     },
@@ -346,7 +353,8 @@ export const PRAYER: SkillRecord = {
       from: 9,
       to: 18,
       title: "Ghosts Ahoy",
-      method: "Members: Ghosts Ahoy gives 2,400 XP. Free players keep burying bones.",
+      method:
+        "Members: Ghosts Ahoy gives 2,400 XP. Free players keep burying bones.",
       supplies: ["Bones"],
       options: [ghostsAhoy, bury],
     },
@@ -357,7 +365,15 @@ export const PRAYER: SkillRecord = {
       method:
         "Offer or cremate remains; the same methods work from level 1 because only your supply of remains limits you.",
       supplies: ["Bones or ashes"],
-      options: [ectofuntus, chapel, dragonBones, chaosAltar, cremation, bigBones, ashes],
+      options: [
+        ectofuntus,
+        chapel,
+        dragonBones,
+        chaosAltar,
+        cremation,
+        bigBones,
+        ashes,
+      ],
     },
     {
       from: 40,

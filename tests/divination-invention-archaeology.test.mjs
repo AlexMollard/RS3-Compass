@@ -9,12 +9,17 @@ const stageAt = (name, level) =>
 const firstId = (name, level, mode = "members", kind) =>
   availableTrainingOptions(stageAt(name, level), mode, kind)[0].id;
 const ids = (name, level, kind) =>
-  availableTrainingOptions(stageAt(name, level), "members", kind).map((o) => o.id);
+  availableTrainingOptions(stageAt(name, level), "members", kind).map(
+    (o) => o.id,
+  );
 
 test("Divination follows the Wiki ladder: Senntisten at 65, Hall of Memories at 70, Colossi at 77", () => {
   assert.equal(firstId("Divination", 66), "senntisten-crystals");
   assert.equal(firstId("Divination", 72), "hall-of-memories");
-  const colossi = availableTrainingOptions(stageAt("Divination", 80), "members")[0];
+  const colossi = availableTrainingOptions(
+    stageAt("Divination", 80),
+    "members",
+  )[0];
   assert.equal(colossi.id, "colossi-divination");
   assert.ok(colossi.requirements.includes("Heralds of Crimson (partial)"));
   assert.equal(firstId("Divination", 3, "f2p"), "pale-wisps");
@@ -31,7 +36,9 @@ test("Divination wisp colonies sit where their Wiki pages say, including Elder a
 
 test("Invention siphons from 27, adds the mechanised siphon at 77 and ancient gizmos at 85", () => {
   assert.equal(firstId("Invention", 30), "augment-siphon");
-  const mech = skill("Invention").stages.flatMap((s) => s.options).find((o) => o.id === "mechanised-siphon");
+  const mech = skill("Invention")
+    .stages.flatMap((s) => s.options)
+    .find((o) => o.id === "mechanised-siphon");
   assert.ok(mech.requirements.includes("77 Invention"));
   assert.ok(ids("Invention", 70).includes("mechanised-siphon"));
   assert.ok(ids("Invention", 90).includes("ancient-gizmos"));
@@ -39,14 +46,22 @@ test("Invention siphons from 27, adds the mechanised siphon at 77 and ancient gi
 });
 
 test("Invention starts with Tears of Guthix only for Ironmen", () => {
-  assert.ok(ids("Invention", 10, "Solo Ironman").includes("invention-tears-of-guthix"));
-  assert.ok(!ids("Invention", 10, "Regular account").includes("invention-tears-of-guthix"));
+  assert.ok(
+    ids("Invention", 10, "Solo Ironman").includes("invention-tears-of-guthix"),
+  );
+  assert.ok(
+    !ids("Invention", 10, "Regular account").includes(
+      "invention-tears-of-guthix",
+    ),
+  );
 });
 
 test("Archaeology has Moonrise at 52 and Senntisten at 60, and Orthen needs the Associate qualification", () => {
   assert.equal(firstId("Archaeology", 55), "moonrise");
   assert.equal(firstId("Archaeology", 65), "senntisten");
-  const orthen = skill("Archaeology").stages.flatMap((s) => s.options).find((o) => o.id === "orthen");
+  const orthen = skill("Archaeology")
+    .stages.flatMap((s) => s.options)
+    .find((o) => o.id === "orthen");
   assert.ok(orthen.requirements.includes("Associate qualification"));
   assert.ok(!orthen.requirements.some((r) => /professor/i.test(r)));
 });
@@ -63,6 +78,14 @@ test("Archaeology puts the dragonkin coffins at 99 only and the Praetorium at 10
 
 test("Archaeology keeps a free route to 20 and tags the Ironman materials method", () => {
   assert.equal(firstId("Archaeology", 10, "f2p"), "kharid-et");
-  assert.ok(ids("Archaeology", 60, "Solo Ironman").includes("archaeology-ironman-materials"));
-  assert.ok(!ids("Archaeology", 60, "Regular account").includes("archaeology-ironman-materials"));
+  assert.ok(
+    ids("Archaeology", 60, "Solo Ironman").includes(
+      "archaeology-ironman-materials",
+    ),
+  );
+  assert.ok(
+    !ids("Archaeology", 60, "Regular account").includes(
+      "archaeology-ironman-materials",
+    ),
+  );
 });

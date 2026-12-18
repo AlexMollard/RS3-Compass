@@ -131,7 +131,10 @@ test("independent Platform refresh failures preserve last good snapshots and loc
     "mode",
   ])
     assert.deepEqual(after[field], before[field], field);
-  assert.deepEqual(after.slayerTask, { master: "kuradal", task: "abyssal-demons" });
+  assert.deepEqual(after.slayerTask, {
+    master: "kuradal",
+    task: "abyssal-demons",
+  });
   assert.deepEqual(
     get(controller.state).profiles.filter((p) => p.id !== before.id),
     others,
@@ -222,7 +225,9 @@ test("Jagex titles match Wiki-named catalogue quests and series parts", () => {
     "Recipe for Disaster: Defeating the Culinaromancer",
   ];
   const profile = { questProgress: availableQuests(titles) };
-  const matched = QUESTS.filter((q) => findPlayerQuest(profile, q)).map((q) => q.id);
+  const matched = QUESTS.filter((q) => findPlayerQuest(profile, q)).map(
+    (q) => q.id,
+  );
   for (const id of [
     "raksha-the-shadow-colossus-quest",
     "tears-of-guthix-quest",

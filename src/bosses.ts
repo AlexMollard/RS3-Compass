@@ -5,16 +5,20 @@ import { BOSS_ITEM_IMAGES, IMPORTED_BOSSES } from "./bossesImported.ts";
 export const BOSSES: readonly BossRecord[] = IMPORTED_BOSSES;
 
 /** The Wiki sprite file for a drop or collection log item. */
-export const itemImage = (item: string): string => BOSS_ITEM_IMAGES[item] ?? `${item}.png`;
+export const itemImage = (item: string): string =>
+  BOSS_ITEM_IMAGES[item] ?? `${item}.png`;
 
 const bossesById = new Map(BOSSES.map((boss) => [boss.id, boss]));
 
-export const bossById = (id: string): BossRecord | undefined => bossesById.get(id);
+export const bossById = (id: string): BossRecord | undefined =>
+  bossesById.get(id);
 
 /** The bosses whose requirements include this quest. */
 export const bossesUnlockedBy = (questId: string): BossRecord[] =>
   BOSSES.filter((boss) =>
-    boss.requirements.some((req) => req.kind === "quest" && req.quest === questId),
+    boss.requirements.some(
+      (req) => req.kind === "quest" && req.quest === questId,
+    ),
   );
 
 const GENERIC_UNIQUES = [
@@ -33,7 +37,9 @@ const GENERIC_UNIQUES = [
 
 /** Drops generic items (clue scrolls, potions, charms…) that the import's rarity heuristic picks up. */
 export const filterUniques = (uniques: readonly string[]): string[] =>
-  uniques.filter((item) => !GENERIC_UNIQUES.some((pattern) => pattern.test(item)));
+  uniques.filter(
+    (item) => !GENERIC_UNIQUES.some((pattern) => pattern.test(item)),
+  );
 
 /** Applies a guide's hand-checked corrections: removes first, then adds anything not already listed. */
 export function applyUniqueOverrides(

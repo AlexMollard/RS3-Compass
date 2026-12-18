@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseGlyphs, parseRituals, parseUpgrades, upgradePic, upgradeTable } from "../scripts/necromancyWikitext.mjs";
+import {
+  parseGlyphs,
+  parseRituals,
+  parseUpgrades,
+  upgradePic,
+  upgradeTable,
+} from "../scripts/necromancyWikitext.mjs";
 
 // Trimmed from Module:Necromancy/rituals/data (https://runescape.wiki/w/Module:Necromancy/rituals/data, fetched 2026-11-16).
 const lua = `return {
@@ -51,7 +57,9 @@ const lua = `return {
 }`;
 
 test("lesser communion is level 5, tier 1, 200 XP, with a ritual per recipe", () => {
-  const rituals = parseRituals(lua).filter((r) => r.name === "Lesser communion");
+  const rituals = parseRituals(lua).filter(
+    (r) => r.name === "Lesser communion",
+  );
   assert.equal(rituals.length, 2);
   const [bones, big] = rituals;
   assert.equal(bones.level, 5);
@@ -60,45 +68,101 @@ test("lesser communion is level 5, tier 1, 200 XP, with a ritual per recipe", ()
   assert.equal(bones.ticks, 33);
   assert.equal(bones.members, false);
   assert.deepEqual(bones.inputs, [{ item: "Bones", qty: 1 }]);
-  assert.deepEqual(big.outputs, [{ item: "Soul", qty: 2 }, { item: "Ectoplasm", qty: 3 }]);
+  assert.deepEqual(big.outputs, [
+    { item: "Soul", qty: 2 },
+    { item: "Ectoplasm", qty: 3 },
+  ]);
   assert.notEqual(bones.id, big.id);
 });
 
 test("greater necroplasm takes 200 lesser for 100 greater and 1,480 XP, and is members-only above level 20", () => {
   const ritual = parseRituals(lua).find((r) => r.name === "Greater necroplasm");
   assert.deepEqual(ritual.inputs, [{ item: "Lesser necroplasm", qty: 200 }]);
-  assert.deepEqual(ritual.outputs, [{ item: "Greater necroplasm", qty: 100 }, { item: "Ectoplasm", qty: 7 }]);
+  assert.deepEqual(ritual.outputs, [
+    { item: "Greater necroplasm", qty: 100 },
+    { item: "Ectoplasm", qty: 7 },
+  ]);
   assert.equal(ritual.xp, 1480);
   assert.equal(ritual.members, true);
   assert.equal(ritual.id, "greater-necroplasm");
 });
 
 test("a Wiki members flag makes a low-level ritual members-only", () => {
-  const flagged = lua.replace('["lvl"] = 5,', '["lvl"] = 5, ["members"] = true,');
-  assert.equal(parseRituals(flagged).find((r) => r.name === "Lesser communion").members, true);
+  const flagged = lua.replace(
+    '["lvl"] = 5,',
+    '["lvl"] = 5, ["members"] = true,',
+  );
+  assert.equal(
+    parseRituals(flagged).find((r) => r.name === "Lesser communion").members,
+    true,
+  );
 });
 
 test("glyphs keep their tier, kind and highest ink", () => {
   const [elemental, multiply] = parseGlyphs(lua);
-  assert.deepEqual(elemental, { id: "elemental-i", name: "Elemental I", level: 1, tier: 1, alteration: false, ink: "Basic ghostly ink" });
+  assert.deepEqual(elemental, {
+    id: "elemental-i",
+    name: "Elemental I",
+    level: 1,
+    tier: 1,
+    alteration: false,
+    ink: "Basic ghostly ink",
+  });
   assert.equal(multiply.alteration, true);
   assert.equal(multiply.ink, "Regular ghostly ink");
 });
 
 test("only top-level glyphs and rituals tables count, not a nested key of the same name that comes first", () => {
-  const decoy = lua.replace("return {", 'return {\n\t["other"] = { ["glyphs"] = { ["Bogus"] = 5 }, ["rituals"] = { ["Bogus"] = 5 } },');
+  const decoy = lua.replace(
+    "return {",
+    'return {\n\t["other"] = { ["glyphs"] = { ["Bogus"] = 5 }, ["rituals"] = { ["Bogus"] = 5 } },',
+  );
   assert.deepEqual(parseGlyphs(decoy), parseGlyphs(lua));
   assert.deepEqual(parseRituals(decoy), parseRituals(lua));
-  assert.throws(() => parseGlyphs('return { ["other"] = { ["glyphs"] = {} } }'), /no top-level "glyphs" table/);
+  assert.throws(
+    () => parseGlyphs('return { ["other"] = { ["glyphs"] = {} } }'),
+    /no top-level "glyphs" table/,
+  );
 });
 
 test("a ritual row with an unknown field or shape throws", () => {
-  assert.throws(() => parseRituals(lua.replace('["xp"] = 1480', '["xp"] = 1480, ["bonus"] = 2')), /unknown fields: bonus/);
-  assert.throws(() => parseRituals(lua.replace('["xp"] = 1480', '["xp"] = "lots"')), /XP/);
-  assert.throws(() => parseRituals(lua.replace('["Lesser necroplasm"] = 200', '["Lesser necroplasm"] = { 200 }')), /inputs/);
-  assert.throws(() => parseRituals(lua.replace('["lvl"] = 60', '["lvl"] = 60, ["tier"] = 4')), /tier is not 1-3/);
-  assert.throws(() => parseGlyphs(lua.replace('["Basic ghostly ink"] = 3', '["Murky ink"] = 3')), /unknown ink/);
-  assert.throws(() => parseRituals("return { glyphs = {} }"), /no top-level "rituals" table/);
+  assert.throws(
+    () =>
+      parseRituals(
+        lua.replace('["xp"] = 1480', '["xp"] = 1480, ["bonus"] = 2'),
+      ),
+    /unknown fields: bonus/,
+  );
+  assert.throws(
+    () => parseRituals(lua.replace('["xp"] = 1480', '["xp"] = "lots"')),
+    /XP/,
+  );
+  assert.throws(
+    () =>
+      parseRituals(
+        lua.replace(
+          '["Lesser necroplasm"] = 200',
+          '["Lesser necroplasm"] = { 200 }',
+        ),
+      ),
+    /inputs/,
+  );
+  assert.throws(
+    () =>
+      parseRituals(lua.replace('["lvl"] = 60', '["lvl"] = 60, ["tier"] = 4')),
+    /tier is not 1-3/,
+  );
+  assert.throws(
+    () =>
+      parseGlyphs(
+        lua.replace('["Basic ghostly ink"] = 3', '["Murky ink"] = 3'),
+      ),
+    /unknown ink/,
+  );
+  assert.throws(
+    () => parseRituals("return { glyphs = {} }"),
+    /no top-level "rituals" table/,
+  );
 });
 
 // Trimmed from Template:Death Skull upgrades (https://runescape.wiki/w/Template:Death_Skull_upgrades, fetched 2026-11-16).
@@ -156,14 +220,21 @@ const weapons = `{| class="wikitable lighttable sticky-header text-align-center 
 
 test("weapon tier 70 is 4 ensouled bars and 50 bone runes per weapon", () => {
   const steps = parseUpgrades(weapons);
-  assert.deepEqual(steps.map((s) => s.tier), [50, 60, 70]);
+  assert.deepEqual(
+    steps.map((s) => s.tier),
+    [50, 60, 70],
+  );
   const t70 = steps.find((s) => s.tier === 70);
   assert.equal(t70.line, "weapon");
   assert.deepEqual(t70.materials, [
     { item: "Ensouled bar", qty: 4, per: "weapon" },
     { item: "Bone rune", qty: 50, per: "weapon" },
   ]);
-  assert.deepEqual(steps.find((s) => s.tier === 60).materials[1], { item: "Bone rune", qty: 25, per: "weapon" });
+  assert.deepEqual(steps.find((s) => s.tier === 60).materials[1], {
+    item: "Bone rune",
+    qty: 25,
+    per: "weapon",
+  });
   assert.equal(upgradePic(weapons), "Death guard (tier 90)");
 });
 
@@ -203,7 +274,10 @@ const robes = `{| class="wikitable"
 
 test("robe tiers cost per set, skipping the tier range row", () => {
   const steps = parseUpgrades(robes, "deathdealer");
-  assert.deepEqual(steps.map((s) => s.tier), [70]);
+  assert.deepEqual(
+    steps.map((s) => s.tier),
+    [70],
+  );
   assert.deepEqual(steps[0].materials, [
     { item: "Hermodic plate", qty: 5, per: "set" },
     { item: "Ensouled cloth", qty: 12, per: "set" },
@@ -212,10 +286,31 @@ test("robe tiers cost per set, skipping the tier range row", () => {
 });
 
 test("upgrade rows that do not add up, or have an unknown shape, throw", () => {
-  assert.throws(() => parseUpgrades(weapons.replace("| 6\n|-\n! colspan=\"6\" |\n|-\n! rowspan=\"2\" | 60", "| 7\n|-\n! colspan=\"6\" |\n|-\n! rowspan=\"2\" | 60")), /is not 7/);
-  assert.throws(() => parseUpgrades(weapons.replace("! 50", "! fifty")), /unknown upgrade tier label/);
-  assert.throws(() => parseUpgrades(weapons.replace("| 50\n| 50\n| 100", "| 50\n| 100")), /quantities/);
-  assert.throws(() => parseUpgrades(weapons.replace("{{plinkt|Bone rune}}\n| 25", "Bone rune\n| 25")), /material/);
+  assert.throws(
+    () =>
+      parseUpgrades(
+        weapons.replace(
+          '| 6\n|-\n! colspan="6" |\n|-\n! rowspan="2" | 60',
+          '| 7\n|-\n! colspan="6" |\n|-\n! rowspan="2" | 60',
+        ),
+      ),
+    /is not 7/,
+  );
+  assert.throws(
+    () => parseUpgrades(weapons.replace("! 50", "! fifty")),
+    /unknown upgrade tier label/,
+  );
+  assert.throws(
+    () => parseUpgrades(weapons.replace("| 50\n| 50\n| 100", "| 50\n| 100")),
+    /quantities/,
+  );
+  assert.throws(
+    () =>
+      parseUpgrades(
+        weapons.replace("{{plinkt|Bone rune}}\n| 25", "Bone rune\n| 25"),
+      ),
+    /material/,
+  );
   assert.throws(() => parseUpgrades("{|\n|}"), /no tiers/);
   assert.throws(() => parseUpgrades(robes, "weapon"), /quantities/);
 });

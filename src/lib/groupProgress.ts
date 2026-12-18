@@ -80,7 +80,11 @@ export function statStandings(
   return values.map((v) =>
     v === undefined
       ? { best: false, tied: false, behind: undefined }
-      : { best: v === best, tied: v === best && tied, behind: Math.abs(v - best) },
+      : {
+          best: v === best,
+          tied: v === best && tied,
+          behind: Math.abs(v - best),
+        },
   );
 }
 
@@ -110,7 +114,9 @@ export function skillSpread(
       SPREAD_THRESHOLDS.map((t) => [t, sorted.filter((l) => l >= t).length]),
     ),
     median:
-      sorted.length % 2 ? sorted[mid] : Math.floor((sorted[mid - 1] + sorted[mid]) / 2),
+      sorted.length % 2
+        ? sorted[mid]
+        : Math.floor((sorted[mid - 1] + sorted[mid]) / 2),
     lowest: {
       level: lowest,
       skills: pool.filter(([, l]) => l === lowest).map(([skill]) => skill),
@@ -118,7 +124,13 @@ export function skillSpread(
   };
 }
 
-export const CLUE_TIERS = ["Easy", "Medium", "Hard", "Elite", "Master"] as const;
+export const CLUE_TIERS = [
+  "Easy",
+  "Medium",
+  "Hard",
+  "Elite",
+  "Master",
+] as const;
 
 /**
  * What a player's public data says about achievements: Jagex publishes only the RuneScore
@@ -132,7 +144,8 @@ export function achievementSummary(p: Profile) {
   const clues = CLUE_TIERS.map((tier) => ({
     tier,
     count:
-      activities.find((a) => a.name === `Clue Scrolls (${tier.toLowerCase()})`)?.score ?? 0,
+      activities.find((a) => a.name === `Clue Scrolls (${tier.toLowerCase()})`)
+        ?.score ?? 0,
   }));
   return {
     score: score?.score,
@@ -140,8 +153,9 @@ export function achievementSummary(p: Profile) {
     skills: levels.length,
     at99: levels.filter((l) => l >= 99).length,
     at120: levels.filter((l) => l >= 120).length,
-    at200m: Object.values(p.statistics?.skills ?? {}).filter((s) => (s.xp ?? 0) >= 200_000_000)
-      .length,
+    at200m: Object.values(p.statistics?.skills ?? {}).filter(
+      (s) => (s.xp ?? 0) >= 200_000_000,
+    ).length,
     clues,
     clueTotal: clues.reduce((sum, c) => sum + c.count, 0),
   };
@@ -160,7 +174,8 @@ export function topSkillShare(
 }
 
 /** Hiscore activities that are not minigames, for counting minigames played. */
-const NOT_MINIGAMES = /^(RuneScore|Clue Scrolls|Leagues|Cow tips|Rats Slaughtered)/;
+const NOT_MINIGAMES =
+  /^(RuneScore|Clue Scrolls|Leagues|Cow tips|Rats Slaughtered)/;
 const activity = (p: Profile, test: (name: string) => boolean) => {
   const found = p.statistics?.activities.filter((a) => test(a.name));
   return found?.length ? found : undefined;
@@ -173,8 +188,17 @@ const TITLES: {
   value: (p: Profile) => number | undefined;
   lowerIsBetter?: boolean;
 }[] = [
-  { title: "Best overall", reason: "Best overall rank", value: (p) => p.statistics?.overall.rank, lowerIsBetter: true },
-  { title: "Best quester", reason: "Most quest points", value: (p) => p.questProgress?.questPoints },
+  {
+    title: "Best overall",
+    reason: "Best overall rank",
+    value: (p) => p.statistics?.overall.rank,
+    lowerIsBetter: true,
+  },
+  {
+    title: "Best quester",
+    reason: "Most quest points",
+    value: (p) => p.questProgress?.questPoints,
+  },
   {
     title: "Achievement hunter",
     reason: "Highest RuneScore",
@@ -185,33 +209,98 @@ const TITLES: {
     reason: "Highest median skill level",
     value: (p) => skillSpread(p.hiscoresLevels)?.median,
   },
-  { title: "XP grinder", reason: "Most total XP", value: (p) => p.statistics?.overall.xp },
+  {
+    title: "XP grinder",
+    reason: "Most total XP",
+    value: (p) => p.statistics?.overall.xp,
+  },
   {
     title: "Clue chaser",
     reason: "Most clue scrolls",
     value: (p) =>
-      activity(p, (n) => n.startsWith("Clue Scrolls"))?.reduce((s, a) => s + (a.score ?? 0), 0),
+      activity(p, (n) => n.startsWith("Clue Scrolls"))?.reduce(
+        (s, a) => s + (a.score ?? 0),
+        0,
+      ),
   },
   {
     title: "The social gamer",
     reason: "Played the most minigames",
     value: (p) =>
-      activity(p, (n) => !NOT_MINIGAMES.test(n))?.filter((a) => (a.score ?? 0) > 0).length,
+      activity(p, (n) => !NOT_MINIGAMES.test(n))?.filter(
+        (a) => (a.score ?? 0) > 0,
+      ).length,
   },
-  { title: "No weak links", reason: "Highest lowest skill", value: (p) => lowestLevel(p) },
-  { title: "Cape collector", reason: "Most skills at 99+", value: (p) => levelCount(p, 99) },
-  { title: "True master", reason: "Most skills at 120", value: (p) => levelCount(p, 120) },
-  { title: "200m club", reason: "Most skills at 200m XP", value: (p) => achievementSummary(p)?.at200m },
-  { title: "Battle-hardened", reason: "Most combat XP", value: (p) => categoryXp(p, "Combat") },
-  { title: "Master gatherer", reason: "Most gathering XP", value: (p) => categoryXp(p, "Gathering") },
-  { title: "Master artisan", reason: "Most artisan XP", value: (p) => categoryXp(p, "Artisan") },
-  { title: "Jack of all trades", reason: "Most support XP", value: (p) => categoryXp(p, "Support") },
-  { title: "Elite skiller", reason: "Most elite skill XP", value: (p) => categoryXp(p, "Elite") },
-  { title: "Slayer master", reason: "Most Slayer XP", value: (p) => skillXp(p, "Slayer") },
-  { title: "Necromancer", reason: "Most Necromancy XP", value: (p) => skillXp(p, "Necromancy") },
-  { title: "Archaeologist", reason: "Most Archaeology XP", value: (p) => skillXp(p, "Archaeology") },
-  { title: "Inventor", reason: "Most Invention XP", value: (p) => skillXp(p, "Invention") },
-  { title: "Dungeon delver", reason: "Most Dungeoneering XP", value: (p) => skillXp(p, "Dungeoneering") },
+  {
+    title: "No weak links",
+    reason: "Highest lowest skill",
+    value: (p) => lowestLevel(p),
+  },
+  {
+    title: "Cape collector",
+    reason: "Most skills at 99+",
+    value: (p) => levelCount(p, 99),
+  },
+  {
+    title: "True master",
+    reason: "Most skills at 120",
+    value: (p) => levelCount(p, 120),
+  },
+  {
+    title: "200m club",
+    reason: "Most skills at 200m XP",
+    value: (p) => achievementSummary(p)?.at200m,
+  },
+  {
+    title: "Battle-hardened",
+    reason: "Most combat XP",
+    value: (p) => categoryXp(p, "Combat"),
+  },
+  {
+    title: "Master gatherer",
+    reason: "Most gathering XP",
+    value: (p) => categoryXp(p, "Gathering"),
+  },
+  {
+    title: "Master artisan",
+    reason: "Most artisan XP",
+    value: (p) => categoryXp(p, "Artisan"),
+  },
+  {
+    title: "Jack of all trades",
+    reason: "Most support XP",
+    value: (p) => categoryXp(p, "Support"),
+  },
+  {
+    title: "Elite skiller",
+    reason: "Most elite skill XP",
+    value: (p) => categoryXp(p, "Elite"),
+  },
+  {
+    title: "Slayer master",
+    reason: "Most Slayer XP",
+    value: (p) => skillXp(p, "Slayer"),
+  },
+  {
+    title: "Necromancer",
+    reason: "Most Necromancy XP",
+    value: (p) => skillXp(p, "Necromancy"),
+  },
+  {
+    title: "Archaeologist",
+    reason: "Most Archaeology XP",
+    value: (p) => skillXp(p, "Archaeology"),
+  },
+  {
+    title: "Inventor",
+    reason: "Most Invention XP",
+    value: (p) => skillXp(p, "Invention"),
+  },
+  {
+    title: "Dungeon delver",
+    reason: "Most Dungeoneering XP",
+    value: (p) => skillXp(p, "Dungeoneering"),
+  },
   {
     title: "Treasure hunter",
     reason: "Most elite and master clues",
@@ -224,7 +313,8 @@ const TITLES: {
   {
     title: "Quest juggler",
     reason: "Most quests in progress",
-    value: (p) => p.questProgress?.records.filter((r) => r.status === "STARTED").length,
+    value: (p) =>
+      p.questProgress?.records.filter((r) => r.status === "STARTED").length,
   },
 ];
 
@@ -255,7 +345,11 @@ const TITLES_SHOWN = 2;
  */
 export function playerTitles(
   profiles: readonly Profile[],
-): { title: string; reason: string; titles: { title: string; reason: string }[] }[] {
+): {
+  title: string;
+  reason: string;
+  titles: { title: string; reason: string }[];
+}[] {
   const won = profiles.map(() => [] as { title: string; reason: string }[]);
   for (const t of TITLES) {
     const s = statStandings(profiles.map(t.value), t.lowerIsBetter);
@@ -291,7 +385,9 @@ export function readyQuestCount(
 ): number | undefined {
   if (!profile?.questProgress) return undefined;
   return quests.filter(
-    (q) => memberQuestState({ title: q.name }, q, profile, questsById).kind === "ready",
+    (q) =>
+      memberQuestState({ title: q.name }, q, profile, questsById).kind ===
+      "ready",
   ).length;
 }
 
@@ -337,7 +433,9 @@ export function questGaps(
       else if (r.status === "STARTED") gap.startedBy.push(i);
     }
   });
-  const all = [...byKey.values()].sort((x, y) => x.title.localeCompare(y.title, "en"));
+  const all = [...byKey.values()].sort((x, y) =>
+    x.title.localeCompare(y.title, "en"),
+  );
   return logs.map(
     (records, i) =>
       records && all.filter((g) => g.doneBy.length && !g.doneBy.includes(i)),
@@ -428,7 +526,9 @@ export function groupSkillSummary(
     } else if (level === highest) top.push(player);
   }
   // At the same level, more XP leads.
-  const leaders = mostXp(top, (p) => skillXp(p.profile, skill)).map((p) => p.member.name);
+  const leaders = mostXp(top, (p) => skillXp(p.profile, skill)).map(
+    (p) => p.member.name,
+  );
   return { highest, known, leaders };
 }
 
@@ -490,11 +590,7 @@ export function xpBySkill(
  * player's deepest deficits first; `leads:<index>` for their widest leads first.
  */
 export type SkillSort =
-  | "game"
-  | "gap"
-  | "level-gap"
-  | `trails:${number}`
-  | `leads:${number}`;
+  "game" | "gap" | "level-gap" | `trails:${number}` | `leads:${number}`;
 
 /**
  * Skill names in the chosen order. Gaps and margins count in XP when every
@@ -569,8 +665,7 @@ export function widestGaps(
   // Array.sort is stable, so equal gaps keep the in-game order.
   return gaps
     .sort(
-      (a, b) =>
-        (b.xpGap ?? -1) - (a.xpGap ?? -1) || b.levelGap - a.levelGap,
+      (a, b) => (b.xpGap ?? -1) - (a.xpGap ?? -1) || b.levelGap - a.levelGap,
     )
     .slice(0, limit);
 }

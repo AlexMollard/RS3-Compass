@@ -5,7 +5,10 @@ const GUIDE = W + "Construction_training";
 const IRON = W + "Ironman_Mode/Guide/Construction";
 const FORT = W + "Fort_Forinthry";
 type Opt = Partial<TrainingOption> &
-  Pick<TrainingOption, "id" | "title" | "wiki" | "image" | "method" | "benefit">;
+  Pick<
+    TrainingOption,
+    "id" | "title" | "wiki" | "image" | "method" | "benefit"
+  >;
 // Every option here was checked against the Construction training guide and the building's or item's own Wiki page.
 const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   members: true,
@@ -31,9 +34,12 @@ const workbench: TrainingSite[] = [
   },
 ];
 // Centre of the building's Area map on its Wiki page.
-const fortPin = (label: string, wiki: string, x: number, y: number): TrainingSite[] => [
-  { label, wiki, map: { x, y, plane: 0 } },
-];
+const fortPin = (
+  label: string,
+  wiki: string,
+  x: number,
+  y: number,
+): TrainingSite[] => [{ label, wiki, map: { x, y, plane: 0 } }];
 const BUILD =
   "Start the blueprint at the Fort Forinthry blueprints table in the Workshop and build the optimal hotspots. Frames come from the Workshop: four planks make a refined plank at the sawmill and three refined planks make a frame at the woodworking bench.";
 const PREVIOUS = "Every earlier tier of the building must already be built.";
@@ -79,7 +85,10 @@ const oak = option("Oak_larder", [W + "Wooden_long_table"], {
   image: "Oak_larder.png",
   locations: ["Rimmington"],
   sites: workbench,
-  requirements: ["16 Construction for wooden long tables", "33 Construction for oak larders"],
+  requirements: [
+    "16 Construction for wooden long tables",
+    "33 Construction for oak larders",
+  ],
   method:
     "Make wooden long tables (8 planks and 8 steel nails each) up to level 33, then oak larders (8 oak planks each).",
   benefit:
@@ -317,19 +326,65 @@ export const CONSTRUCTION: SkillRecord = {
   trainingWiki: "Construction_training",
   membersNote: "Free training is a level 20 trial.",
   stages: [
-    stage(1, 20, "New Foundations and early furniture", [newFoundations, wooden], false),
+    stage(
+      1,
+      20,
+      "New Foundations and early furniture",
+      [newFoundations, wooden],
+      false,
+    ),
     stage(20, 41, "New Foundations and cheap furniture", [newFoundations, oak]),
-    stage(41, 50, "Guardhouse tier 1", [fortBuildings, guardhouse1, contracts, oak]),
-    stage(50, 56, "Ranger's Workroom tier 1", [fortBuildings, ranger1, contracts, oak]),
+    stage(41, 50, "Guardhouse tier 1", [
+      fortBuildings,
+      guardhouse1,
+      contracts,
+      oak,
+    ]),
+    stage(50, 56, "Ranger's Workroom tier 1", [
+      fortBuildings,
+      ranger1,
+      contracts,
+      oak,
+    ]),
     stage(56, 60, "Teak long tables", [fortBuildings, teak, contracts]),
     stage(60, 70, "Grove tier 3", [fortBuildings, grove3, contracts, teak]),
-    stage(70, 75, "Command Centre tier 2", [mahoganyContracts, command2, contracts, mahoganyFurniture]),
-    stage(75, 80, "Workshop tier 3", [mahoganyContracts, workshop3, contracts, mahoganyFurniture]),
-    stage(80, 90, "Basic potion cauldrons", [mahoganyContracts, cauldron, contracts]),
+    stage(70, 75, "Command Centre tier 2", [
+      mahoganyContracts,
+      command2,
+      contracts,
+      mahoganyFurniture,
+    ]),
+    stage(75, 80, "Workshop tier 3", [
+      mahoganyContracts,
+      workshop3,
+      contracts,
+      mahoganyFurniture,
+    ]),
+    stage(80, 90, "Basic potion cauldrons", [
+      mahoganyContracts,
+      cauldron,
+      contracts,
+    ]),
     stage(90, 95, "Chapel tier 3", [mahoganyContracts, chapel3, contracts]),
-    stage(95, 100, "Guardhouse tier 3", [mahoganyContracts, guardhouse3, contracts]),
-    stage(100, 105, "Guardhouse tier 3 or eternal contracts", [eternalContracts, guardhouse3, contracts]),
-    stage(105, 110, "Eternal reinforcement", [eternalContracts, reinforcement, contracts]),
-    stage(110, 120, "Eternal long tables", [eternalContracts, eternalTables, contracts]),
+    stage(95, 100, "Guardhouse tier 3", [
+      mahoganyContracts,
+      guardhouse3,
+      contracts,
+    ]),
+    stage(100, 105, "Guardhouse tier 3 or eternal contracts", [
+      eternalContracts,
+      guardhouse3,
+      contracts,
+    ]),
+    stage(105, 110, "Eternal reinforcement", [
+      eternalContracts,
+      reinforcement,
+      contracts,
+    ]),
+    stage(110, 120, "Eternal long tables", [
+      eternalContracts,
+      eternalTables,
+      contracts,
+    ]),
   ],
 };

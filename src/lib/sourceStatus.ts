@@ -1,12 +1,7 @@
 import type { Profile } from "../data.ts";
 
 export type SourceTone =
-  | "stale"
-  | "failed"
-  | "notFound"
-  | "slowed"
-  | "private"
-  | "info";
+  "stale" | "failed" | "notFound" | "slowed" | "private" | "info";
 
 export interface SourceNotice {
   tone: SourceTone;
@@ -123,7 +118,9 @@ export function profileSourceNotice(
       title: "Quest data unavailable",
       message:
         message +
-        (profile.questProgress ? " The last successful snapshot is stale." : ""),
+        (profile.questProgress
+          ? " The last successful snapshot is stale."
+          : ""),
       retry: true,
     };
   }

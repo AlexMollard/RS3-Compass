@@ -250,9 +250,19 @@ test("Full free-play skills remain usable at high levels rather than becoming fa
   }
 });
 
-const COMBAT = ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic", "Necromancy"];
+const COMBAT = [
+  "Attack",
+  "Strength",
+  "Defence",
+  "Constitution",
+  "Ranged",
+  "Magic",
+  "Necromancy",
+];
 const combatStages = () =>
-  COMBAT.flatMap((name) => skillByName(name).stages.map((stage) => ({ skill: name, stage })));
+  COMBAT.flatMap((name) =>
+    skillByName(name).stages.map((stage) => ({ skill: name, stage })),
+  );
 
 test("Every combat method says when it was checked and which Wiki guide it follows", () => {
   for (const { skill, stage } of combatStages())
@@ -260,8 +270,13 @@ test("Every combat method says when it was checked and which Wiki guide it follo
       const context = `${skill} ${stage.from} ${option.id}`;
       assert.match(option.checked, /^2026-1[12]-\d\d$/, context);
       assert.ok(option.sources?.length, context + " has no source");
-      assert.equal(new Set(option.sources).size, option.sources.length, context + " repeats a source");
-      for (const source of option.sources) assert.match(source, /^https:\/\/runescape\.wiki\/w\/\S+$/, context);
+      assert.equal(
+        new Set(option.sources).size,
+        option.sources.length,
+        context + " repeats a source",
+      );
+      for (const source of option.sources)
+        assert.match(source, /^https:\/\/runescape\.wiki\/w\/\S+$/, context);
     }
 });
 
@@ -271,9 +286,15 @@ test("Members see members methods first; F2P keeps the free order and sees none"
     const members = availableTrainingOptions(stage, "members");
     const firstFree = members.findIndex((option) => !option.members);
     if (firstFree >= 0)
-      assert.ok(members.slice(firstFree).every((option) => !option.members), context + " has a members method after a free one");
+      assert.ok(
+        members.slice(firstFree).every((option) => !option.members),
+        context + " has a members method after a free one",
+      );
     const free = availableTrainingOptions(stage, "f2p");
-    assert.ok(free.every((option) => !option.members), context);
+    assert.ok(
+      free.every((option) => !option.members),
+      context,
+    );
     assert.deepEqual(
       free.map((option) => option.id),
       members.filter((option) => !option.members).map((option) => option.id),
@@ -286,39 +307,77 @@ test("Combat minimums stay valid item tiers", () => {
   for (const { skill, stage } of combatStages())
     for (const option of stage.options)
       if (option.gear)
-        assert.ok(Number.isInteger(option.gear.minTier) && option.gear.minTier >= 1 && option.gear.minTier <= 99, `${skill} ${option.id}`);
+        assert.ok(
+          Number.isInteger(option.gear.minTier) &&
+            option.gear.minTier >= 1 &&
+            option.gear.minTier <= 99,
+          `${skill} ${option.id}`,
+        );
 });
 
 test("The level 1 range leads with a quest for members and troll chuckers for free melee", () => {
   const attack = skillByName("Attack").stages[0];
-  assert.equal(availableTrainingOptions(attack, "members")[0].id, "waterfall-quest");
+  assert.equal(
+    availableTrainingOptions(attack, "members")[0].id,
+    "waterfall-quest",
+  );
   assert.equal(availableTrainingOptions(attack, "f2p")[0].id, "troll-chuckers");
   // A saved method the refresh removed falls back to the range's first method.
-  const p = { ...profile("Attack", 60), trainingMethods: { Attack: "cockroach-soldiers" } };
+  const p = {
+    ...profile("Attack", 60),
+    trainingMethods: { Attack: "cockroach-soldiers" },
+  };
   assert.equal(trainingMethod(skillByName("Attack"), p).id, "abyss-creatures");
-  assert.equal(trainingMethod(skillByName("Attack"), { ...p, mode: "f2p" }).id, "ankou");
+  assert.equal(
+    trainingMethod(skillByName("Attack"), { ...p, mode: "f2p" }).id,
+    "ankou",
+  );
 });
 
 test("Magic 50-60 opens on the Magic guide's bloodvelds, which lists neither ogres nor gargoyles", () => {
   const magic = skillByName("Magic").stages.find((stage) => stage.from === 50);
-  const ids = availableTrainingOptions(magic, "members").map((option) => option.id);
+  const ids = availableTrainingOptions(magic, "members").map(
+    (option) => option.id,
+  );
   assert.equal(ids[0], "bloodvelds");
-  for (const id of ["ankou", "ivar-king-of-bones", "bandit-camp"]) assert.ok(ids.includes(id), id);
-  const all = skillByName("Magic").stages.flatMap((stage) => stage.options.map((option) => option.id));
+  for (const id of ["ankou", "ivar-king-of-bones", "bandit-camp"])
+    assert.ok(ids.includes(id), id);
+  const all = skillByName("Magic").stages.flatMap((stage) =>
+    stage.options.map((option) => option.id),
+  );
   assert.ok(!all.includes("ogres") && !all.includes("gargoyles"));
 });
 
 const idsAt = (name, level, mode = "members") =>
-  availableTrainingOptions(trainingStage(skillByName(name), profile(name, level)), mode).map((option) => option.id);
+  availableTrainingOptions(
+    trainingStage(skillByName(name), profile(name, level)),
+    mode,
+  ).map((option) => option.id);
 
 test("Melee, Ranged and Magic add sanguine bogolins from 70 and the AFK ghouls and vyrelords from 80", () => {
-  for (const name of ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic"]) {
+  for (const name of [
+    "Attack",
+    "Strength",
+    "Defence",
+    "Constitution",
+    "Ranged",
+    "Magic",
+  ]) {
     assert.equal(idsAt(name, 75)[0], "sanguine-bogolins", name);
     const late = idsAt(name, 85);
-    for (const id of ["sanguine-bogolins", "combat-ravenous-ghouls", "vyrelords"]) assert.ok(late.includes(id), name + " " + id);
+    for (const id of [
+      "sanguine-bogolins",
+      "combat-ravenous-ghouls",
+      "vyrelords",
+    ])
+      assert.ok(late.includes(id), name + " " + id);
     assert.ok(!idsAt(name, 75, "f2p").includes("sanguine-bogolins"), name);
   }
-  assert.ok(skillByName("Attack").stages.some((stage) => stage.from === 70 && stage.to === 80));
+  assert.ok(
+    skillByName("Attack").stages.some(
+      (stage) => stage.from === 70 && stage.to === 80,
+    ),
+  );
 });
 
 test("Magic opens on the circus and ends on abyssal beasts, with Superglass Make and Sift Soil", () => {
@@ -334,10 +393,16 @@ test("Ranged trains at the Bandit Camp and with waterfiends; Defence and Constit
   assert.ok(idsAt("Ranged", 55).includes("bandit-camp"));
   assert.ok(idsAt("Ranged", 90).includes("waterfiends"));
   assert.equal(skillByName("Defence").trainingWiki, "Defence_training");
-  assert.equal(skillByName("Constitution").trainingWiki, "Pay-to-play_Constitution_training");
+  assert.equal(
+    skillByName("Constitution").trainingWiki,
+    "Pay-to-play_Constitution_training",
+  );
   assert.equal(idsAt("Defence", 5)[0], "holy-grail-xp");
   assert.equal(idsAt("Constitution", 5, "f2p")[0], "witchs-house-xp");
-  assert.ok(idsAt("Constitution", 30).includes("soul-wars") && idsAt("Constitution", 30).includes("pest-control"));
+  assert.ok(
+    idsAt("Constitution", 30).includes("soul-wars") &&
+      idsAt("Constitution", 30).includes("pest-control"),
+  );
   assert.ok(idsAt("Attack", 5, "f2p").includes("catacomb-cockroaches"));
 });
 
@@ -356,21 +421,41 @@ test("Runecrafting ranges follow the members guide and keep a free route", () =>
   assert.ok(!rc.membersNote.includes("Free players can train to 110"));
   assert.deepEqual(
     rc.stages.map((stage) => [stage.from, stage.to]),
-    [[1, 33], [33, 66], [66, 90], [90, 105], [105, 110]],
+    [
+      [1, 33],
+      [33, 66],
+      [66, 90],
+      [90, 105],
+      [105, 110],
+    ],
   );
   for (const stage of rc.stages) {
     const context = "Runecrafting " + stage.from;
     const members = availableTrainingOptions(stage, "members");
-    assert.ok(members.some((o) => o.wiki === "Runespan" || o.wiki === "Fleshy growth"), context + " has no Runespan");
-    assert.ok(members.some((o) => /altar|abyss/i.test(o.wiki)), context + " has no altar");
-    assert.ok(availableTrainingOptions(stage, "f2p").length > 0, context + " has no free route");
+    assert.ok(
+      members.some((o) => o.wiki === "Runespan" || o.wiki === "Fleshy growth"),
+      context + " has no Runespan",
+    );
+    assert.ok(
+      members.some((o) => /altar|abyss/i.test(o.wiki)),
+      context + " has no altar",
+    );
+    assert.ok(
+      availableTrainingOptions(stage, "f2p").length > 0,
+      context + " has no free route",
+    );
   }
   for (const stage of rc.stages.filter((s) => s.from >= 90)) {
     const soul = stage.options.find((o) => o.id === "soul-altar");
-    assert.ok(soul?.requirements.some((r) => r.includes("'Phite Club")), "Soul altar needs 'Phite Club");
+    assert.ok(
+      soul?.requirements.some((r) => r.includes("'Phite Club")),
+      "Soul altar needs 'Phite Club",
+    );
   }
   assert.ok(rc.stages.at(-1).options.some((o) => o.id === "runic-attuner"));
-  for (const o of rc.stages.at(-1).options.filter((o) => o.id === "soul-altar" || o.id === "runic-attuner"))
+  for (const o of rc.stages
+    .at(-1)
+    .options.filter((o) => o.id === "soul-altar" || o.id === "runic-attuner"))
     assert.deepEqual(o.locations, [], o.id + " has no fixed location");
 });
 

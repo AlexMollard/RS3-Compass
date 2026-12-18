@@ -57,9 +57,14 @@ test("account-tagged methods show only for their kind of account", () => {
   const stage = {
     members: false,
     supplies: [],
-    options: [{ id: "both" }, { id: "iron", account: "ironman" }, { id: "main", account: "regular" }],
+    options: [
+      { id: "both" },
+      { id: "iron", account: "ironman" },
+      { id: "main", account: "regular" },
+    ],
   };
-  const ids = (kind) => availableTrainingOptions(stage, "members", kind).map((o) => o.id);
+  const ids = (kind) =>
+    availableTrainingOptions(stage, "members", kind).map((o) => o.id);
   assert.deepEqual(ids("Regular account"), ["both", "main"]);
   assert.deepEqual(ids("Solo Ironman"), ["both", "iron"]);
   assert.deepEqual(ids("Group Ironman"), ["both", "iron"]);
@@ -71,10 +76,16 @@ test("every visible stage keeps a method for every account kind in both modes", 
   for (const skill of SKILLS)
     for (const stage of skill.stages)
       for (const mode of ["members", "f2p"]) {
-        if (mode === "f2p" && (stage.members || (skill.freeToPlayCap ?? Infinity) <= stage.from)) continue;
+        if (
+          mode === "f2p" &&
+          (stage.members || (skill.freeToPlayCap ?? Infinity) <= stage.from)
+        )
+          continue;
         for (const kind of ["Regular account", "Solo Ironman"])
           if (!availableTrainingOptions(stage, mode, kind).length)
-            gaps.push(`${skill.name} ${stage.from}-${stage.to} ${mode} ${kind}`);
+            gaps.push(
+              `${skill.name} ${stage.from}-${stage.to} ${mode} ${kind}`,
+            );
       }
   assert.deepEqual(gaps, []);
 });

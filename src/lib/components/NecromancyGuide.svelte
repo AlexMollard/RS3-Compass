@@ -45,8 +45,18 @@
   const necromancy = skillByName("Necromancy");
   const FREE_CAP = necromancy?.freeToPlayCap ?? 20;
 
-  const TONE = { met: "ok", below: "bad", unknown: "warn", check: "neutral" } as const;
-  const SUFFIX = { met: "met", below: "not met", unknown: "unknown", check: "check in game" } as const;
+  const TONE = {
+    met: "ok",
+    below: "bad",
+    unknown: "warn",
+    check: "neutral",
+  } as const;
+  const SUFFIX = {
+    met: "met",
+    below: "not met",
+    unknown: "unknown",
+    check: "check in game",
+  } as const;
   const STATE = {
     done: { tone: "ok", label: "Done" },
     next: { tone: "info", label: "Next" },
@@ -59,7 +69,11 @@
     deathdealer: "Deathdealer robe armour",
   };
   /** Each Dungeoneering weapon set's Wiki page (also the first source of its entry). */
-  const DUNGEONEERING_PAGE = { Gravite: "Gravite weaponry", Chaotic: "Chaotic equipment", Ruinous: "Ruinous weapons" };
+  const DUNGEONEERING_PAGE = {
+    Gravite: "Gravite weaponry",
+    Chaotic: "Chaotic equipment",
+    Ruinous: "Ruinous weapons",
+  };
   // shortcut: training locations are display strings; most are Wiki titles, and these two (checked 2026-11-17) aren't.
   // Move a `wiki` field onto locations if more of them stop matching a page.
   const LOCATION_PAGE: Record<string, string> = {
@@ -76,7 +90,9 @@
   const bosses = $derived(tier95(profile));
   const story = $derived(storyProgress(profile));
   const souls = $derived(soulStatus(profile));
-  const soulGate = $derived(SOUL_GATES.find((g) => g.souls === souls?.next?.souls));
+  const soulGate = $derived(
+    SOUL_GATES.find((g) => g.souls === souls?.next?.souls),
+  );
   const weapon = $derived(gearPath(profile, "weapon"));
   const robe = $derived(gearPath(profile, "robe"));
   const kill = $derived(killNext(profile));
@@ -95,14 +111,18 @@
   const seconds = (ticks: number) => `${Math.round(ticks * 6) / 10} s`;
   /** A gear tier's Wiki page: its image file names the item ("Death_guard_(tier_20).png"). */
   const tierPage = (step: UpgradeStep) =>
-    step.image ? step.image.replace(/\.(png|gif)$/, "").replaceAll("_", " ") : LINE_PAGE[step.line];
+    step.image
+      ? step.image.replace(/\.(png|gif)$/, "").replaceAll("_", " ")
+      : LINE_PAGE[step.line];
   /** A ghostly ink's Wiki file (each checked on the Wiki on 2026-11-16; the import gives inks no image). */
   const inkFile = (ink: string) => `${ink}.png`;
-  const stepTarget = (step: UpgradeStep) => PROGRESS_TARGETS[progressKey(step.line, step.tier)];
+  const stepTarget = (step: UpgradeStep) =>
+    PROGRESS_TARGETS[progressKey(step.line, step.tier)];
 
   function byName(list: Ritual[]): Ritual[][] {
     const groups = new Map<string, Ritual[]>();
-    for (const r of list) groups.set(r.name, [...(groups.get(r.name) ?? []), r]);
+    for (const r of list)
+      groups.set(r.name, [...(groups.get(r.name) ?? []), r]);
     return [...groups.values()];
   }
 
@@ -111,21 +131,37 @@
     const target = kill.progress?.target;
     if (!target) return [];
     const quest = questByName.get(target);
-    if (quest) return [{ name: quest.name, wiki: quest.wiki, image: quest.icon, detail: "" }];
+    if (quest)
+      return [
+        { name: quest.name, wiki: quest.wiki, image: quest.icon, detail: "" },
+      ];
     const ritual = ritualByName.get(target);
-    if (ritual) return [{ name: ritual.name, wiki: ritual.name, image: ritual.image, detail: "" }];
+    if (ritual)
+      return [
+        {
+          name: ritual.name,
+          wiki: ritual.name,
+          image: ritual.image,
+          detail: "",
+        },
+      ];
     if (weapon.next) {
       const step = stepTarget(weapon.next.step);
       if (step?.task === target) return step.targets;
       if (step?.drop?.from.wiki === target) return [step.drop.from];
     }
     const boss = weapon.endgame?.target;
-    if (boss?.wiki === target) return [{ name: boss.boss, wiki: boss.wiki, image: boss.image, detail: "" }];
+    if (boss?.wiki === target)
+      return [
+        { name: boss.boss, wiki: boss.wiki, image: boss.image, detail: "" },
+      ];
     return [];
   });
   // The progress row cites the storyline quest it names, else the step or boss it comes from.
   const progressSource = $derived(
-    story.find((r) => questsById.get(r.quest.quest)?.name === kill.progress?.target)?.quest ??
+    story.find(
+      (r) => questsById.get(r.quest.quest)?.name === kill.progress?.target,
+    )?.quest ??
       (weapon.next ? stepTarget(weapon.next.step) : weapon.endgame?.target),
   );
   // The Kili task the progress row names, for what it needs beyond the step's own chips.
@@ -176,7 +212,11 @@
   }
 
   const tierChoices = (path: GearPath) => [
-    { value: NOT_RECORDED, label: "Not recorded", description: "Not recorded: assume from my levels" },
+    {
+      value: NOT_RECORDED,
+      label: "Not recorded",
+      description: "Not recorded: assume from my levels",
+    },
     ...path.steps.map((s) => ({
       value: String(s.tier),
       label: `T${s.tier}`,
@@ -184,10 +224,13 @@
       description: `Tier ${s.tier}`,
     })),
   ];
-  const tierValue = (path: GearPath) => (path.assumed ? NOT_RECORDED : String(path.current));
+  const tierValue = (path: GearPath) =>
+    path.assumed ? NOT_RECORDED : String(path.current);
   function pickTier(line: GearLine, value: string) {
     const tier = value === NOT_RECORDED ? undefined : Number(value);
-    compass.setNecromancy(line === "weapon" ? { weaponTier: tier } : { robeTier: tier });
+    compass.setNecromancy(
+      line === "weapon" ? { weaponTier: tier } : { robeTier: tier },
+    );
   }
   function pickRobeLine(value: string) {
     compass.setNecromancy({ robeLine: value as RobeLine });
@@ -199,7 +242,10 @@
     <ul class="chips">
       {#each reqs as req, i (i)}
         <li>
-          <StatusChip tone={TONE[req.status]} label={`${req.label} · ${SUFFIX[req.status]}`} />
+          <StatusChip
+            tone={TONE[req.status]}
+            label={`${req.label} · ${SUFFIX[req.status]}`}
+          />
         </li>
       {/each}
     </ul>
@@ -215,13 +261,22 @@
 {/snippet}
 
 {#snippet itemPill(item: RitualItem)}
-  <a class="pill" href={wikiHref(item.item)} target="_blank" rel="noopener noreferrer">
+  <a
+    class="pill"
+    href={wikiHref(item.item)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
     {#if item.image}<GameArt file={item.image} size={24} />{/if}
-    <span>{count(item.qty)} × {item.item}</span><span class="sr-only"> (opens a new tab)</span>
+    <span>{count(item.qty)} × {item.item}</span><span class="sr-only">
+      (opens a new tab)</span
+    >
   </a>
 {/snippet}
 
-{#snippet icons(list: { name: string; page: string; image?: string; qty?: number }[])}
+{#snippet icons(
+  list: { name: string; page: string; image?: string; qty?: number }[],
+)}
   {#if list.some((i) => i.image)}
     <ul class="icons">
       {#each list as entry (entry.name)}
@@ -231,10 +286,18 @@
               href={wikiHref(entry.page)}
               target="_blank"
               rel="noopener noreferrer"
-              title={entry.qty ? `${count(entry.qty)} × ${entry.name}` : entry.name}
-              ><GameArt file={entry.image} size={32} alt={entry.name} />{#if entry.qty}<small
-                  >{count(entry.qty)}</small
-                >{/if}<span class="sr-only"> (opens a new tab)</span></a
+              title={entry.qty
+                ? `${count(entry.qty)} × ${entry.name}`
+                : entry.name}
+              ><GameArt
+                file={entry.image}
+                size={32}
+                alt={entry.name}
+              />{#if entry.qty}<small>{count(entry.qty)}</small>{/if}<span
+                class="sr-only"
+              >
+                (opens a new tab)</span
+              ></a
             >
           </li>
         {/if}
@@ -250,7 +313,8 @@
         {#if t.image}<GameArt file={t.image} size={40} />{/if}
         <span class="target-copy">
           <b>{@render wikiLink(t.wiki, t.name)}</b>
-          {#if t.detail}<span class="cap"><GameText text={t.detail} /></span>{/if}
+          {#if t.detail}<span class="cap"><GameText text={t.detail} /></span
+            >{/if}
         </span>
       </li>
     {/each}
@@ -267,9 +331,9 @@
       <span class="target-copy">
         <b>{@render wikiLink(r.name, r.name)}</b>
         <span class="cap"
-          >Level {r.level} · tier {r.tier} · {count(r.xp)} XP · {seconds(r.ticks)}{r.members
-            ? " · members"
-            : ""}</span
+          >Level {r.level} · tier {r.tier} · {count(r.xp)} XP · {seconds(
+            r.ticks,
+          )}{r.members ? " · members" : ""}</span
         >
       </span>
       {#if marked}<StatusChip tone="info" label="For your next upgrade" />{/if}
@@ -277,19 +341,27 @@
     {#snippet recipe(x: Ritual)}
       <li class="recipe">
         {#each x.inputs as item (item.item)}{@render itemPill(item)}{/each}
-        <span class="arrow" aria-hidden="true">→</span><span class="sr-only">makes</span>
+        <span class="arrow" aria-hidden="true">→</span><span class="sr-only"
+          >makes</span
+        >
         {#each x.outputs as item (item.item)}{@render itemPill(item)}{/each}
       </li>
     {/snippet}
     {#if marked || rest.length <= 2}
       <ul class="recipes">
         {#if marked}{@render recipe(marked)}{/if}
-        {#if rest.length <= 2}{#each rest as x (x.id)}{@render recipe(x)}{/each}{/if}
+        {#if rest.length <= 2}{#each rest as x (x.id)}{@render recipe(
+              x,
+            )}{/each}{/if}
       </ul>
     {/if}
     {#if rest.length > 2}
       <details class="more">
-        <summary>{marked ? `${rest.length} other recipes` : `${rest.length} recipes`}</summary>
+        <summary
+          >{marked
+            ? `${rest.length} other recipes`
+            : `${rest.length} recipes`}</summary
+        >
         <ul class="recipes">
           {#each rest as x (x.id)}{@render recipe(x)}{/each}
         </ul>
@@ -302,22 +374,39 @@
   {#if path.next}
     {@const step = path.next.step}
     {@const target = stepTarget(step)}
-    <section class="next-step" id={`necro-next-${line}`} aria-label={`Next ${line} step`}>
+    <section
+      class="next-step"
+      id={`necro-next-${line}`}
+      aria-label={`Next ${line} step`}
+    >
       <header>
         {#if step.image}<GameArt file={step.image} size={40} />{/if}
         <span class="target-copy">
           <span class="label">Next step</span>
-          <b>{@render wikiLink(tierPage(step), `Tier ${step.tier} ${step.line === "weapon" ? "weapons" : step.line === "deathdealer" ? "Deathdealer robes" : "Deathwarden robes"}`)}</b>
+          <b
+            >{@render wikiLink(
+              tierPage(step),
+              `Tier ${step.tier} ${step.line === "weapon" ? "weapons" : step.line === "deathdealer" ? "Deathdealer robes" : "Deathwarden robes"}`,
+            )}</b
+          >
         </span>
       </header>
       {@render icons(
-        step.materials.map((m) => ({ name: m.item, page: m.item, image: m.image, qty: m.qty })),
+        step.materials.map((m) => ({
+          name: m.item,
+          page: m.item,
+          image: m.image,
+          qty: m.qty,
+        })),
       )}
       {@render chipRow(path.next.reqs)}
       {#if target}
         <h4>{@render wikiLink(target.task, target.task)}</h4>
         {@render targets(target.targets)}
-        {#if target.requires}<p class="cap"><b>Also needs:</b> <GameText text={target.requires} /></p>{/if}
+        {#if target.requires}<p class="cap">
+            <b>Also needs:</b>
+            <GameText text={target.requires} />
+          </p>{/if}
         {#if target.drop}
           {@const drop = target.drop}
           <p class="drop">
@@ -332,18 +421,29 @@
         {/if}
         {#if target.note}<p class="cap"><GameText text={target.note} /></p>{/if}
         {#if regular && target.mainNote}
-          <p class="main-note"><b>On a regular account:</b> <GameText text={target.mainNote} /></p>
+          <p class="main-note">
+            <b>On a regular account:</b>
+            <GameText text={target.mainNote} />
+          </p>
         {/if}
-        <p class="cap"><CheckedSources checked={target.checked} sources={target.sources} /></p>
+        <p class="cap">
+          <CheckedSources checked={target.checked} sources={target.sources} />
+        </p>
       {/if}
     </section>
   {/if}
 {/snippet}
 
 {#snippet ladder(line: GearLine, path: GearPath)}
-  <ol class="ladder" aria-label={line === "weapon" ? "Weapon tiers" : "Robe tiers"}>
+  <ol
+    class="ladder"
+    aria-label={line === "weapon" ? "Weapon tiers" : "Robe tiers"}
+  >
     {#each path.steps as step (`${step.line}-${step.tier}`)}
-      <li class:current={step.tier === path.current} class:reached={step.tier < path.current}>
+      <li
+        class:current={step.tier === path.current}
+        class:reached={step.tier < path.current}
+      >
         <a
           href={wikiHref(tierPage(step))}
           target="_blank"
@@ -351,8 +451,14 @@
           title={tierPage(step)}
           aria-current={step.tier === path.current ? "step" : undefined}
         >
-          {#if step.image}<GameArt file={step.image} size={32} alt={tierPage(step)} />{/if}
-          <span>T{step.tier}</span><span class="sr-only"> (opens a new tab)</span>
+          {#if step.image}<GameArt
+              file={step.image}
+              size={32}
+              alt={tierPage(step)}
+            />{/if}
+          <span>T{step.tier}</span><span class="sr-only">
+            (opens a new tab)</span
+          >
         </a>
       </li>
     {/each}
@@ -360,25 +466,38 @@
       {@const end = path.endgame}
       <li class="destination">
         <a href="#necro-tier-95" title="Tier 95: the end of the path">
-          {#if end.target.image}<GameArt file={end.target.image} size={32} alt="" />{/if}
-          <span>T95</span><span class="sr-only">: the tier 95 bosses, below</span>
+          {#if end.target.image}<GameArt
+              file={end.target.image}
+              size={32}
+              alt=""
+            />{/if}
+          <span>T95</span><span class="sr-only"
+            >: the tier 95 bosses, below</span
+          >
         </a>
       </li>
     {/if}
   </ol>
   <p class="cap">
-    Current: tier {path.current}{path.assumed ? ", assumed from your levels" : ", recorded"}.
+    Current: tier {path.current}{path.assumed
+      ? ", assumed from your levels"
+      : ", recorded"}.
   </p>
 {/snippet}
 
 <div class="necro-guide">
   {#if free}
     <p class="prompt" role="note">
-      Free-to-play Necromancy training stops at level {FREE_CAP}. This guide shows what you can do up to there.
+      Free-to-play Necromancy training stops at level {FREE_CAP}. This guide
+      shows what you can do up to there.
     </p>
   {/if}
 
-  <GameWindow title="Your progress" icon={necromancy?.icon} trailing={free ? "F2P" : "Members"}>
+  <GameWindow
+    title="Your progress"
+    icon={necromancy?.icon}
+    trailing={free ? "F2P" : "Members"}
+  >
     <div class="body">
       <h4>Storyline</h4>
       <ol class="story">
@@ -393,19 +512,33 @@
                   quest?.name ?? row.quest.quest,
                 )}</b
               >
-              <StatusChip tone={STATE[row.state].tone} label={STATE[row.state].label} />
+              <StatusChip
+                tone={STATE[row.state].tone}
+                label={STATE[row.state].label}
+              />
               {#if row.quest.optional}<span class="cap">Optional</span>{/if}
             </div>
             <p class="cap">
               <GameText
-                text={row.quest.unlocks + (!free && row.quest.membersNote ? ` ${row.quest.membersNote}` : "")}
+                text={row.quest.unlocks +
+                  (!free && row.quest.membersNote
+                    ? ` ${row.quest.membersNote}`
+                    : "")}
               />
             </p>
             {#if row.state !== "done"}{@render chipRow(row.reqs)}{/if}
             {#if regular && row.quest.mainNote}
-              <p class="main-note"><b>On a regular account:</b> <GameText text={row.quest.mainNote} /></p>
+              <p class="main-note">
+                <b>On a regular account:</b>
+                <GameText text={row.quest.mainNote} />
+              </p>
             {/if}
-            <p class="cap"><CheckedSources checked={row.quest.checked} sources={row.quest.sources} /></p>
+            <p class="cap">
+              <CheckedSources
+                checked={row.quest.checked}
+                sources={row.quest.sources}
+              />
+            </p>
           </li>
         {/each}
       </ol>
@@ -413,14 +546,24 @@
       {#if souls}
         <h4>Souls</h4>
         <div class="souls">
-          <a href={wikiHref("Well of Souls")} target="_blank" rel="noopener noreferrer"
-            ><GameArt file="Soul.png" size={32} alt="Souls" /><span class="sr-only">
+          <a
+            href={wikiHref("Well of Souls")}
+            target="_blank"
+            rel="noopener noreferrer"
+            ><GameArt file="Soul.png" size={32} alt="Souls" /><span
+              class="sr-only"
+            >
               (Well of Souls, opens a new tab)</span
             ></a
           >
           <p>
-            {souls.souls === undefined ? "Souls not recorded" : `${count(souls.souls)} souls recorded`} in the
-            {@render wikiLink("Well of Souls", "Well of Souls")}{#if souls.next}. {souls.next.status === "met"
+            {souls.souls === undefined
+              ? "Souls not recorded"
+              : `${count(souls.souls)} souls recorded`} in the
+            {@render wikiLink(
+              "Well of Souls",
+              "Well of Souls",
+            )}{#if souls.next}. {souls.next.status === "met"
                 ? "Gate"
                 : "Next gate"}: {count(souls.next.souls)}.{:else}.{/if}
           </p>
@@ -431,7 +574,12 @@
             label={`${count(souls.next.souls)} souls · ${SUFFIX[souls.next.status]}`}
           />
           <p class="cap"><GameText text={souls.next.unlocks} /></p>
-          {#if soulGate}<p class="cap"><CheckedSources checked={soulGate.checked} sources={soulGate.sources} /></p>{/if}
+          {#if soulGate}<p class="cap">
+              <CheckedSources
+                checked={soulGate.checked}
+                sources={soulGate.sources}
+              />
+            </p>{/if}
         {:else}
           <p class="cap">Every soul gate is behind you.</p>
         {/if}
@@ -448,7 +596,8 @@
           ><Button type="submit">Save souls</Button>
         </form>
         <p class="cap" role="status">
-          {soulsMessage || "Jagex doesn't publish souls. Leave it blank if you don't know."}
+          {soulsMessage ||
+            "Jagex doesn't publish souls. Leave it blank if you don't know."}
         </p>
       {/if}
     </div>
@@ -460,7 +609,12 @@
     trailing={`Weapon T${weapon.current}${weapon.assumed ? " (assumed)" : ""} · Robes T${robe.current}${robe.assumed ? " (assumed)" : ""}`}
   >
     <div class="body">
-      <h4>Weapons: {@render wikiLink(LINE_PAGE.weapon, "death guard and skull lantern")}</h4>
+      <h4>
+        Weapons: {@render wikiLink(
+          LINE_PAGE.weapon,
+          "death guard and skull lantern",
+        )}
+      </h4>
       {@render ladder("weapon", weapon)}
       <ChoiceStrip
         label="Your weapon tier"
@@ -477,19 +631,34 @@
           <ul class="targets">
             {#each DUNGEONEERING_WEAPONS as w (w.name)}
               <li>
-                {#if w.purchases[0]?.image}<GameArt file={w.purchases[0].image} size={36} />{/if}
+                {#if w.purchases[0]?.image}<GameArt
+                    file={w.purchases[0].image}
+                    size={36}
+                  />{/if}
                 <span class="target-copy">
                   <b
-                    >{@render wikiLink(DUNGEONEERING_PAGE[w.name], w.name)}: Necromancy {w.level}, Dungeoneering {w.dungeoneering}</b
+                    >{@render wikiLink(DUNGEONEERING_PAGE[w.name], w.name)}:
+                    Necromancy {w.level}, Dungeoneering {w.dungeoneering}</b
                   >
                   <span class="cap"
-                    >{#each w.purchases as p, i (p.items.join())}{i ? "; " : ""}{#each p.items as item, j (item)}{j
+                    >{#each w.purchases as p, i (p.items.join())}{i
+                        ? "; "
+                        : ""}{#each p.items as item, j (item)}{j
                           ? " and "
-                          : ""}{@render wikiLink(item, item)}{/each}{" "}{count(p.tokens)} tokens{p.plus ? ` plus ${p.plus}` : ""}{/each}.
+                          : ""}{@render wikiLink(item, item)}{/each}{" "}{count(
+                        p.tokens,
+                      )} tokens{p.plus ? ` plus ${p.plus}` : ""}{/each}.
                     <GameText text={w.note} /></span
                   >
-                  {#if w.unverified}<span class="cap warn">Unverified: {w.unverified}</span>{/if}
-                  <span class="cap"><CheckedSources checked={w.checked} sources={w.sources} /></span>
+                  {#if w.unverified}<span class="cap warn"
+                      >Unverified: {w.unverified}</span
+                    >{/if}
+                  <span class="cap"
+                    ><CheckedSources
+                      checked={w.checked}
+                      sources={w.sources}
+                    /></span
+                  >
                 </span>
               </li>
             {/each}
@@ -505,8 +674,10 @@
       </h4>
       {#if !free}
         <p class="cap">
-          {@render wikiLink(LINE_PAGE.deathdealer, "Deathdealer")} robes branch from tier 60
-          {@render wikiLink(LINE_PAGE.deathwarden, "Deathwarden")} at tier 70. Pick your line and the ladder follows it.
+          {@render wikiLink(LINE_PAGE.deathdealer, "Deathdealer")} robes branch from
+          tier 60
+          {@render wikiLink(LINE_PAGE.deathwarden, "Deathwarden")} at tier 70. Pick
+          your line and the ladder follows it.
         </p>
       {/if}
       {@render ladder("robe", robe)}
@@ -516,12 +687,18 @@
           name="necro-robe-line"
           value={robe.robeLine}
           choices={[
-            { value: "deathwarden", label: "Deathwarden", image: robe.steps[0]?.image },
+            {
+              value: "deathwarden",
+              label: "Deathwarden",
+              image: robe.steps[0]?.image,
+            },
             {
               value: "deathdealer",
               label: "Deathdealer",
-              image: NECRO_UPGRADES.find((s) => s.line === "deathdealer")?.image,
-              description: "Deathdealer: branches from tier 60 Deathwarden robes",
+              image: NECRO_UPGRADES.find((s) => s.line === "deathdealer")
+                ?.image,
+              description:
+                "Deathdealer: branches from tier 60 Deathwarden robes",
             },
           ]}
           onChange={pickRobeLine}
@@ -536,16 +713,25 @@
       />
       {@render nextStep("robe", robe)}
       {#if bosses.length}
-        <section class="next-step endgame" id="necro-tier-95" aria-label="Tier 95">
+        <section
+          class="next-step endgame"
+          id="necro-tier-95"
+          aria-label="Tier 95"
+        >
           <span class="label">Tier 95: the end of the path</span>
           {#each bosses as end (end.boss)}
             <article class="boss">
               <header>
-                {#if end.target.image}<GameArt file={end.target.image} size={56} />{/if}
+                {#if end.target.image}<GameArt
+                    file={end.target.image}
+                    size={56}
+                  />{/if}
                 <span class="target-copy">
                   <b>{@render wikiLink(end.target.wiki, end.boss)}</b>
                   <span class="cap"
-                    >Drops tier 95 {end.target.lines.includes("robe") ? "weapons and robes" : "weapons"}</span
+                    >Drops tier 95 {end.target.lines.includes("robe")
+                      ? "weapons and robes"
+                      : "weapons"}</span
                   >
                 </span>
               </header>
@@ -554,14 +740,21 @@
                   <li>
                     {#if d.image}<GameArt file={d.image} size={32} />{/if}
                     <span class="target-copy"
-                      ><b>{@render wikiLink(d.item, d.item)}</b><span class="cap">{d.rate}</span></span
+                      ><b>{@render wikiLink(d.item, d.item)}</b><span
+                        class="cap">{d.rate}</span
+                      ></span
                     >
                   </li>
                 {/each}
               </ul>
               {@render chipRow(end.reqs)}
               <p class="cap"><GameText text={end.target.note} /></p>
-              <p class="cap"><CheckedSources checked={end.target.checked} sources={end.target.sources} /></p>
+              <p class="cap">
+                <CheckedSources
+                  checked={end.target.checked}
+                  sources={end.target.sources}
+                />
+              </p>
             </article>
           {/each}
         </section>
@@ -575,7 +768,11 @@
     </div>
   </GameWindow>
 
-  <GameWindow title="Kill next" icon={kill.xp?.option.image} trailing={kill.xp ? `Levels ${kill.xp.range}` : undefined}>
+  <GameWindow
+    title="Kill next"
+    icon={kill.xp?.option.image}
+    trailing={kill.xp ? `Levels ${kill.xp.range}` : undefined}
+  >
     <div class="body">
       {#if kill.xp}
         {@const xp = kill.xp}
@@ -586,7 +783,9 @@
             <span class="target-copy">
               <b>{@render wikiLink(xp.option.wiki, xp.option.title)}</b>
               <span class="cap"
-                >{#each xp.option.locations as place, i (place)}{i ? ", " : ""}{@render wikiLink(
+                >{#each xp.option.locations as place, i (place)}{i
+                    ? ", "
+                    : ""}{@render wikiLink(
                     LOCATION_PAGE[place] ?? place,
                     place,
                   )}{/each}</span
@@ -595,7 +794,10 @@
           </div>
           <p><GameText text={xp.target.note} /></p>
           {#if regular && xp.target.mainNote}
-            <p class="main-note"><b>On a regular account:</b> <GameText text={xp.target.mainNote} /></p>
+            <p class="main-note">
+              <b>On a regular account:</b>
+              <GameText text={xp.target.mainNote} />
+            </p>
           {/if}
           {#if xp.alt}
             <div class="kill-head">
@@ -609,7 +811,12 @@
           {#if xp.option.sites.length}
             <div class="map"><TrainingMap method={xp.option} {profile} /></div>
           {/if}
-          <p class="cap"><CheckedSources checked={xp.target.checked} sources={xp.target.sources} /></p>
+          <p class="cap">
+            <CheckedSources
+              checked={xp.target.checked}
+              sources={xp.target.sources}
+            />
+          </p>
         </section>
       {/if}
 
@@ -618,43 +825,70 @@
         <section class="kill-row" aria-label="For progress">
           <span class="label">For progress</span>
           <p class="progress-text">
-            <b>{#if progress.target}{@render wikiLink(progress.target, progress.text)}{:else}{progress.text}{/if}</b>
+            <b
+              >{#if progress.target}{@render wikiLink(
+                  progress.target,
+                  progress.text,
+                )}{:else}{progress.text}{/if}</b
+            >
           </p>
           {#if progressArt.length}{@render targets(progressArt)}{/if}
           {@render chipRow(progress.reqs)}
           {#if progressTask?.requires}
-            <p class="cap"><b>Also needs:</b> <GameText text={progressTask.requires} /></p>
+            <p class="cap">
+              <b>Also needs:</b>
+              <GameText text={progressTask.requires} />
+            </p>
           {/if}
           {#if weapon.next && weaponBlockers.length}
             <p class="cap">
-              <a href="#necro-next-weapon">The tier {weapon.next.step.tier} weapon step</a> also needs:
+              <a href="#necro-next-weapon"
+                >The tier {weapon.next.step.tier} weapon step</a
+              > also needs:
             </p>
             {@render chipRow(weaponBlockers)}
           {/if}
           {#if progressSource}
-            <p class="cap"><CheckedSources checked={progressSource.checked} sources={progressSource.sources} /></p>
+            <p class="cap">
+              <CheckedSources
+                checked={progressSource.checked}
+                sources={progressSource.sources}
+              />
+            </p>
           {/if}
         </section>
       {/if}
     </div>
   </GameWindow>
 
-  <GameWindow title="Rituals" icon={groups[0]?.[0]?.image} trailing={`${groups.length} ready`}>
+  <GameWindow
+    title="Rituals"
+    icon={groups[0]?.[0]?.image}
+    trailing={`${groups.length} ready`}
+  >
     <div class="body">
       <p>
-        Your {@render wikiLink("Ritual site", "ritual site")}: tier {rituals.siteTier} (opens at Necromancy {RITUAL_SITE
-          .levels[rituals.siteTier]}).
-        <span class="cap"><CheckedSources checked={RITUAL_SITE.checked} sources={RITUAL_SITE.sources} /></span>
+        Your {@render wikiLink("Ritual site", "ritual site")}: tier {rituals.siteTier}
+        (opens at Necromancy {RITUAL_SITE.levels[rituals.siteTier]}).
+        <span class="cap"
+          ><CheckedSources
+            checked={RITUAL_SITE.checked}
+            sources={RITUAL_SITE.sources}
+          /></span
+        >
       </p>
       {#if rituals.inks.length}
         <h4>Glyph inks you need</h4>
         <ul class="recipe">
           {#each rituals.inks as ink (ink)}
             <li>
-              <a class="pill" href={wikiHref(ink)} target="_blank" rel="noopener noreferrer"
-                ><GameArt file={inkFile(ink)} size={24} /><span>{ink}</span><span class="sr-only">
-                  (opens a new tab)</span
-                ></a
+              <a
+                class="pill"
+                href={wikiHref(ink)}
+                target="_blank"
+                rel="noopener noreferrer"
+                ><GameArt file={inkFile(ink)} size={24} /><span>{ink}</span
+                ><span class="sr-only"> (opens a new tab)</span></a
               >
             </li>
           {/each}
@@ -664,11 +898,14 @@
       <h4>Run now</h4>
       {#if groups.length}
         <div class="rituals">
-          {#each groups as recipes (recipes[0].name)}{@render ritualCard(recipes)}{/each}
+          {#each groups as recipes (recipes[0].name)}{@render ritualCard(
+              recipes,
+            )}{/each}
         </div>
       {:else}
         <p class="cap">
-          No rituals yet{#if rituals.next}: the first opens at Necromancy {rituals.next.level}{/if}.
+          No rituals yet{#if rituals.next}: the first opens at Necromancy {rituals
+              .next.level}{/if}.
         </p>
       {/if}
 
@@ -681,15 +918,27 @@
               questsById.get(gate.quest)?.wiki ?? gate.quest,
               questsById.get(gate.quest)?.name ?? gate.quest,
             )}.
-            <CheckedSources checked={gate.checked} sources={gate.sources} />{:else}.{/if}
+            <CheckedSources
+              checked={gate.checked}
+              sources={gate.sources}
+            />{:else}.{/if}
         </p>
       {/snippet}
-      {#if rituals.next}{@render lockedRitual("Next to unlock", rituals.next)}{/if}
-      {#if upgradeLater}{@render lockedRitual("Later, for your next upgrade", upgradeLater)}{/if}
+      {#if rituals.next}{@render lockedRitual(
+          "Next to unlock",
+          rituals.next,
+        )}{/if}
+      {#if upgradeLater}{@render lockedRitual(
+          "Later, for your next upgrade",
+          upgradeLater,
+        )}{/if}
 
       <p class="cap disturbances">
         <GameText text={DISTURBANCES.note} />
-        <CheckedSources checked={DISTURBANCES.checked} sources={DISTURBANCES.sources} />
+        <CheckedSources
+          checked={DISTURBANCES.checked}
+          sources={DISTURBANCES.sources}
+        />
       </p>
       <p class="cap">
         Rituals, recipes, XP and glyph inks: <CheckedSources

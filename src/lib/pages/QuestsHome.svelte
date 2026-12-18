@@ -24,7 +24,12 @@
 
   const saved = getCompass().state;
   // Big storyline finales offered as one-click goals.
-  const SUGGESTED = ["plagues-end", "recipe-for-disaster", "desert-treasure", "sliskes-endgame"];
+  const SUGGESTED = [
+    "plagues-end",
+    "recipe-for-disaster",
+    "desert-treasure",
+    "sliskes-endgame",
+  ];
 
   let profile = $derived(activeProfile($saved));
   let route = $derived(progressionQuests(profile));
@@ -56,7 +61,9 @@
   let urlGoal = $derived(page.url.searchParams.get("goal") ?? undefined);
   let goalId = $derived([urlGoal, stored].find((id) => id && routeIds.has(id)));
   let goal = $derived(goalId ? QUESTS.find((q) => q.id === goalId) : undefined);
-  let view = $derived(goal && page.url.searchParams.get("view") === "path" ? "path" : "map");
+  let view = $derived(
+    goal && page.url.searchParams.get("view") === "path" ? "path" : "map",
+  );
 
   let path = $derived.by(() => {
     if (!goalId) return new Set<string>();
@@ -65,22 +72,28 @@
     return set;
   });
   let earlierCount = $derived(Math.max(0, path.size - 1));
-  let earlierDone = $derived([...path].filter((id) => id !== goalId && completed.has(id)).length);
+  let earlierDone = $derived(
+    [...path].filter((id) => id !== goalId && completed.has(id)).length,
+  );
   let columns = $derived(goalId ? pathColumns(goalId, route) : []);
 
   let selectedId = $state<string | undefined>();
   let selected = $derived(
     route.find((q) => q.id === (selectedId ?? goalId)) ?? undefined,
   );
-  let selectedEarlier = $derived(selected ? earlierQuests(selected.id, route) : new Set<string>());
-  let selectedEarlierDone = $derived([...selectedEarlier].filter((id) => completed.has(id)).length);
+  let selectedEarlier = $derived(
+    selected ? earlierQuests(selected.id, route) : new Set<string>(),
+  );
+  let selectedEarlierDone = $derived(
+    [...selectedEarlier].filter((id) => completed.has(id)).length,
+  );
 
   let focus = $derived(nextQuest(profile)?.id);
   let ready = $derived(route.filter((q) => status.get(q.id) === "ready"));
   let suggestions = $derived(
-    SUGGESTED.filter((id) => routeIds.has(id) && id !== goalId && !completed.has(id)).map(
-      (id) => route.find((q) => q.id === id)!,
-    ),
+    SUGGESTED.filter(
+      (id) => routeIds.has(id) && id !== goalId && !completed.has(id),
+    ).map((id) => route.find((q) => q.id === id)!),
   );
   let finder = $state<QuestFinder>();
 
@@ -100,7 +113,10 @@
     }
     stored = id;
     selectedId = undefined;
-    setUrl({ goal: id, view: id ? page.url.searchParams.get("view") ?? undefined : undefined });
+    setUrl({
+      goal: id,
+      view: id ? (page.url.searchParams.get("view") ?? undefined) : undefined,
+    });
   }
 </script>
 
@@ -123,32 +139,50 @@
           { value: "map", label: "Map" },
           { value: "path", label: "Path" },
         ]}
-        onChange={(v) => (goal ? setUrl({ view: v === "path" ? "path" : undefined }) : finder?.open())}
+        onChange={(v) =>
+          goal
+            ? setUrl({ view: v === "path" ? "path" : undefined })
+            : finder?.open()}
       />
     {/snippet}
   </PageHeading>
 
   <div class="goal-row">
-    {#if goal}<span class="meta">Goal</span
-      ><button type="button" class="goal-button" aria-haspopup="dialog" onclick={() => finder?.open()}
+    {#if goal}<span class="meta">Goal</span><button
+        type="button"
+        class="goal-button"
+        aria-haspopup="dialog"
+        onclick={() => finder?.open()}
         ><GameArt file={goal.icon} size={24} /><span class="goal-text"
           ><strong>{goal.name}</strong><small
             >{earlierCount
               ? `${earlierCount} earlier quests · ${earlierDone} done`
               : "No earlier quests needed"}</small
           ></span
-        ><span class="goal-change">Change<ChevronDown size={14} aria-hidden="true" /></span></button
-      ><button type="button" class="goal-clear" aria-label="Clear goal" title="Clear goal" onclick={() => chooseGoal(undefined)}
-        ><X size={16} /></button
+        ><span class="goal-change"
+          >Change<ChevronDown size={14} aria-hidden="true" /></span
+        ></button
+      ><button
+        type="button"
+        class="goal-clear"
+        aria-label="Clear goal"
+        title="Clear goal"
+        onclick={() => chooseGoal(undefined)}><X size={16} /></button
       >{/if}
-    {#if suggestions.length}<span class="or-try">{goal ? "Or try" : "Goals to try"}</span>
-      {#each suggestions as q (q.id)}<button type="button" class="suggestion" onclick={() => chooseGoal(q.id)}
-          >{q.name}</button
+    {#if suggestions.length}<span class="or-try"
+        >{goal ? "Or try" : "Goals to try"}</span
+      >
+      {#each suggestions as q (q.id)}<button
+          type="button"
+          class="suggestion"
+          onclick={() => chooseGoal(q.id)}>{q.name}</button
         >{/each}{/if}
     <span class="legend" aria-hidden="true"
-      ><span><i class="key done"></i>Done</span><span><i class="key ready"></i>Can start</span><span
-        ><i class="key levels"></i>Needs levels</span
-      ><span><i class="key locked"></i>Needs quests</span></span
+      ><span><i class="key done"></i>Done</span><span
+        ><i class="key ready"></i>Can start</span
+      ><span><i class="key levels"></i>Needs levels</span><span
+        ><i class="key locked"></i>Needs quests</span
+      ></span
     >
   </div>
 
@@ -165,19 +199,30 @@
   <div class="quests-body">
     {#if view === "path" && goal}<GameWindow
         title={"Path to " + goal.name}
-        trailing={earlierCount ? `${earlierDone} of ${earlierCount} done` : undefined}
+        trailing={earlierCount
+          ? `${earlierDone} of ${earlierCount} done`
+          : undefined}
         className="path-window"
       >
-        {#if earlierCount}<QuestPathView {columns} quests={route} {status} />{:else}<p class="empty">
-            {goal.name} needs no earlier quests. You can <a href={questPath(goal.id)}>start it now</a>.
+        {#if earlierCount}<QuestPathView
+            {columns}
+            quests={route}
+            {status}
+          />{:else}<p class="empty">
+            {goal.name} needs no earlier quests. You can
+            <a href={questPath(goal.id)}>start it now</a>.
           </p>{/if}
-      </GameWindow>{:else}<GameWindow title="Quest map" trailing="{route.length} quests" className="map-window">
+      </GameWindow>{:else}<GameWindow
+        title="Quest map"
+        trailing="{route.length} quests"
+        className="map-window"
+      >
         <details class="map-intro">
           <summary>How to read it</summary>
           <p>
-            Columns count the earlier quests that stand before each quest, and lines join a quest to
-            the quests it needs. The coloured edge is difficulty. Zoom out and the names fold into
-            dots.
+            Columns count the earlier quests that stand before each quest, and
+            lines join a quest to the quests it needs. The coloured edge is
+            difficulty. Zoom out and the names fold into dots.
           </p>
         </details>
         <QuestMap
@@ -193,14 +238,21 @@
       </GameWindow>{/if}
 
     <aside class="quests-side">
-      {#if selected}<GameWindow title={selected.id === goalId ? "Goal" : "Selected"}>
+      {#if selected}<GameWindow
+          title={selected.id === goalId ? "Goal" : "Selected"}
+        >
           <div class="selected-head">
             <GameArt file={selected.icon} size={48} />
             <div>
               <strong>{selected.name}</strong>
               <small
-                ><i class="diff" style:background={difficultyColor(selected.difficulty)}></i>{selected.difficulty} ·
-                {selected.length} · {selected.members ? "Members" : "Free"}</small
+                ><i
+                  class="diff"
+                  style:background={difficultyColor(selected.difficulty)}
+                ></i>{selected.difficulty} ·
+                {selected.length} · {selected.members
+                  ? "Members"
+                  : "Free"}</small
               >
               <small class="state {status.get(selected.id)}"
                 >{status.get(selected.id) === "done"
@@ -214,19 +266,30 @@
             </div>
           </div>
           {#if selectedEarlier.size}<div class="progress">
-              <span>Earlier quests done <strong>{selectedEarlierDone} of {selectedEarlier.size}</strong></span>
+              <span
+                >Earlier quests done <strong
+                  >{selectedEarlierDone} of {selectedEarlier.size}</strong
+                ></span
+              >
               <span class="bar"
-                ><span style:width="{(selectedEarlierDone / selectedEarlier.size) * 100}%"></span></span
+                ><span
+                  style:width="{(selectedEarlierDone / selectedEarlier.size) *
+                    100}%"
+                ></span></span
               >
             </div>{/if}
           <div class="side-actions">
             {#if selected.id === goalId}{#if earlierCount && view !== "path"}<Button
                   variant="primary"
                   onclick={() => setUrl({ view: "path" })}>Show its path</Button
-                >{/if}{:else}<Button variant="primary" onclick={() => chooseGoal(selected!.id)}
+                >{/if}{:else}<Button
+                variant="primary"
+                onclick={() => chooseGoal(selected!.id)}
                 >Make this the goal</Button
               >{/if}
-            <a class="btn btn-secondary" href={questPath(selected.id)}>Open quest</a>
+            <a class="btn btn-secondary" href={questPath(selected.id)}
+              >Open quest</a
+            >
           </div>
         </GameWindow>{/if}
 
@@ -236,7 +299,10 @@
                 <a href={questPath(q.id)}
                   ><GameArt file={q.icon} size={26} /><span
                     ><strong>{q.name}</strong><small
-                      ><i class="diff" style:background={difficultyColor(q.difficulty)}></i>{q.difficulty} ·
+                      ><i
+                        class="diff"
+                        style:background={difficultyColor(q.difficulty)}
+                      ></i>{q.difficulty} ·
                       {q.length}</small
                     ></span
                   ></a
@@ -246,7 +312,8 @@
           {#if ready.length > 6}<p class="more">
               and {ready.length - 6} more, marked on the map
             </p>{/if}{:else}<p class="empty">
-            The rest of your route is done or waiting on levels and earlier quests.
+            The rest of your route is done or waiting on levels and earlier
+            quests.
           </p>{/if}
       </GameWindow>
     </aside>

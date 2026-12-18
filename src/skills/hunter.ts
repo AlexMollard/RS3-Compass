@@ -145,7 +145,8 @@ const speedy = whirligig(
   "The Wiki's level 90-96 method, 224,000 to 272,000 experience an hour; intense clicking can reach about 670,000.",
 );
 
-const skillchompaNote = "Chinchompas and skillchompas are stackable once caught.";
+const skillchompaNote =
+  "Chinchompas and skillchompas are stackable once caught.";
 const cobalt = option({
   id: "cobalt-skillchompa",
   title: "Cobalt skillchompas",
@@ -446,7 +447,8 @@ export const HUNTER_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Rellekka Hunter area",
     image: "Rellekka_Hunter_area.png",
     members: true,
-    summary: "Hunting grounds near Rellekka with cerulean twitches on the south-eastern shore.",
+    summary:
+      "Hunting grounds near Rellekka with cerulean twitches on the south-eastern shore.",
     access: "Fairy ring DKS.",
   },
   "Port Phasmatys Hunter area": {
@@ -454,7 +456,8 @@ export const HUNTER_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Port Phasmatys Hunter area",
     image: "Port_Phasmatys_Hunter_area.png",
     members: true,
-    summary: "The Hunter area south of Port Phasmatys, with viridian skillchompas.",
+    summary:
+      "The Hunter area south of Port Phasmatys, with viridian skillchompas.",
   },
   "Piscatoris Hunter area": {
     name: "Piscatoris Hunter area",
@@ -468,14 +471,16 @@ export const HUNTER_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Tree Gnome Stronghold Hunter area",
     image: "Tree_Gnome_Stronghold_hunter_area.png",
     members: true,
-    summary: "The Hunter area near the Tree Gnome Stronghold, with cobalt skillchompas.",
+    summary:
+      "The Hunter area near the Tree Gnome Stronghold, with cobalt skillchompas.",
   },
   "Ourania Hunter area": {
     name: "Ourania Hunter area",
     wiki: "Ourania Hunter area",
     image: "Ourania_Hunter_area.png",
     members: true,
-    summary: "Red salamander grounds west of the spirit tree near the Battlefield of Khazard.",
+    summary:
+      "Red salamander grounds west of the spirit tree near the Battlefield of Khazard.",
     access:
       "Use the Ourania Teleport spell, the spirit trees, or the Castle Wars teleport and walk north.",
   },
@@ -492,6 +497,7 @@ export const HUNTER_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Havenhythe",
     image: "Havenhythe.png",
     members: true,
-    summary: "A continent with jackalopes, birdhouses and the Havenhythe Big Game Hunter at Hollow Hill.",
+    summary:
+      "A continent with jackalopes, birdhouses and the Havenhythe Big Game Hunter at Hollow Hill.",
   },
 };

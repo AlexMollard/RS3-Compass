@@ -69,7 +69,8 @@ test("requests without a client share one upstream budget", async () => {
   for (let i = 1; i < 60; i++) await service.prices([`Item ${i}`]);
   await assert.rejects(
     service.prices(["Item 60"]),
-    (e) => e instanceof PriceLookupError && e.status === 429 && e.retryAfter >= 1,
+    (e) =>
+      e instanceof PriceLookupError && e.status === 429 && e.retryAfter >= 1,
   );
   assert.equal(urls.length, 60);
   assert.deepEqual(await service.prices(["Cached"]), { Cached: 1 });
@@ -83,7 +84,10 @@ test("101 names are trimmed to 100 in the upstream URL", async () => {
   const sent = new URL(urls[0]).searchParams.get("name").split("|");
   assert.equal(sent.length, 100);
   assert.ok(!sent.includes("Item 100"));
-  assert.match(urls[0], /^https:\/\/api\.weirdgloop\.org\/exchange\/history\/rs\/latest\?name=/);
+  assert.match(
+    urls[0],
+    /^https:\/\/api\.weirdgloop\.org\/exchange\/history\/rs\/latest\?name=/,
+  );
 });
 
 test("an empty list makes no upstream call", async () => {
@@ -97,7 +101,8 @@ test("a client over its share is throttled with retryAfter", async () => {
   for (let i = 0; i < 30; i++) await service.prices(["A"], "1.2.3.4");
   await assert.rejects(
     service.prices(["A"], "1.2.3.4"),
-    (e) => e instanceof PriceLookupError && e.status === 429 && e.retryAfter >= 1,
+    (e) =>
+      e instanceof PriceLookupError && e.status === 429 && e.retryAfter >= 1,
   );
   await service.prices(["A"], "5.6.7.8");
 });

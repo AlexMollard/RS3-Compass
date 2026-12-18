@@ -80,7 +80,9 @@
                   ><GameArt file={skill.icon} size={20} />{skill.name}</a
                 ></td
               >
-              <td class="num" title={level === undefined ? "Not recorded" : undefined}
+              <td
+                class="num"
+                title={level === undefined ? "Not recorded" : undefined}
                 >{level ?? "?"}</td
               >
               <td><LevelBar value={level ?? 0} /></td>
@@ -91,27 +93,30 @@
     {/each}
   </nav>
 {:else}
-<nav class="skill-grid" class:compact aria-label={label}>
-  {#each visibleSkills as skill (skill.name)}
-    <a
-      class="skill-tile"
-      class:selected={selected === skill.name}
-      href={skillPath(skill.name)}
-      aria-label={"Open training for " + skill.name + "; " + description(skill)}
-      aria-current={selected === skill.name ? "page" : undefined}
-      title={description(skill)}
-    >
-      <GameArt file={skill.icon} size={compact ? 24 : 22} />
-      <span class="skill-name">{skill.name}</span>
-      <strong
-        class="skill-level"
-        class:unrecorded={levels[skill.name] === undefined}
-        title={levels[skill.name] === undefined ? "Not recorded" : undefined}
-        >{levels[skill.name] ?? "?"}</strong
+  <nav class="skill-grid" class:compact aria-label={label}>
+    {#each visibleSkills as skill (skill.name)}
+      <a
+        class="skill-tile"
+        class:selected={selected === skill.name}
+        href={skillPath(skill.name)}
+        aria-label={"Open training for " +
+          skill.name +
+          "; " +
+          description(skill)}
+        aria-current={selected === skill.name ? "page" : undefined}
+        title={description(skill)}
       >
-    </a>
-  {:else}<p class="empty-state">No skills match.</p>{/each}
-</nav>
+        <GameArt file={skill.icon} size={compact ? 24 : 22} />
+        <span class="skill-name">{skill.name}</span>
+        <strong
+          class="skill-level"
+          class:unrecorded={levels[skill.name] === undefined}
+          title={levels[skill.name] === undefined ? "Not recorded" : undefined}
+          >{levels[skill.name] ?? "?"}</strong
+        >
+      </a>
+    {:else}<p class="empty-state">No skills match.</p>{/each}
+  </nav>
 {/if}
 
 <style>

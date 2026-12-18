@@ -47,38 +47,117 @@ const pale = wisp(
   { requirements: [], risks: "Free players stop at level 5." },
   false,
 );
-const flickering = wisp("flickering", 10, "8,000", "north of Falador, east of the Falador lodestone", { x: 2998, y: 3408, plane: 0 });
-const bright = wisp("bright", 20, "12,000", "west of the Varrock Dig Site", { x: 3308, y: 3397, plane: 0 });
-const glowing = wisp("glowing", 30, "17,000", "south-east of Seers' Village, by the Sorcerer's Tower", { x: 2726, y: 3427, plane: 0 });
-const sparkling = wisp("sparkling", 40, "23,000", "next to the golden tree in the Fremennik Province (fairy ring AJR)", { x: 2770, y: 3588, plane: 0 });
-const gleaming = wisp("gleaming", 50, "27,000", "in the Karamja jungle, north-east of Shilo Village", { x: 2876, y: 3040, plane: 0 }, {
-  risks: "Aggressive wandering warriors in the western part of the colony.",
+const flickering = wisp(
+  "flickering",
+  10,
+  "8,000",
+  "north of Falador, east of the Falador lodestone",
+  { x: 2998, y: 3408, plane: 0 },
+);
+const bright = wisp("bright", 20, "12,000", "west of the Varrock Dig Site", {
+  x: 3308,
+  y: 3397,
+  plane: 0,
 });
-const vibrant = wisp("vibrant", 60, "35,000", "in South Feldip Hills, west of the Oo'glog lodestone", { x: 2411, y: 2860, plane: 0 }, {
-  benefit: "About 35,000 experience an hour without buying energy. Vibrant energy also makes sign of the porter IV.",
-  sources: [GUIDE, W + "Vibrant_wisp", IRON],
-});
-const lustrous = wisp("lustrous", 70, "43,000", "east of the Slayer Tower (Canifis lodestone or fairy ring CKS)", { x: 3462, y: 3537, plane: 0 }, {
-  risks: "Aggressive ghouls just east of the colony.",
-});
-const elder = wisp("elder", 75, "54,000", "in the Elder Halls on Freneskae", { x: 4282, y: 6311, plane: 0, mapId: 663 }, {
-  requirements: ["75 Divination", "Fate of the Gods"],
-  locationNote: "Reach the World Gate, then teleport to the Elder Hall on Freneskae.",
-});
-const brilliant = wisp("brilliant", 80, "60,000", "east of the Mage Training Arena (fairy ring BIP)", { x: 3396, y: 3304, plane: 0 });
-const radiant = wisp("radiant", 85, "65,000", "on Dragontooth Island", { x: 3808, y: 3559, plane: 0 }, {
-  requirements: ["85 Divination", "Ghostspeak amulet or cramulet"],
-  locationNote:
-    "Take the free boat from the ghost captain at the Port Phasmatys docks; it needs a ghostspeak amulet or cramulet.",
-});
-const luminous = wisp("luminous", 90, "71,000", "in southern Sophanem", { x: 3304, y: 2660, plane: 0 }, {
-  requirements: ["90 Divination", "Icthlarin's Little Helper (partial)"],
-});
-const incandescent = wisp("incandescent", 95, "82,000", "south of the Poison Waste (fairy ring BJS or BKP)", { x: 2296, y: 3055, plane: 0 }, {
-  benefit:
-    "About 82,000 experience an hour without buying energy, and over 30,000 incandescent energy an hour for boons and engrams.",
-  sources: [GUIDE, W + "Incandescent_wisp", IRON],
-});
+const glowing = wisp(
+  "glowing",
+  30,
+  "17,000",
+  "south-east of Seers' Village, by the Sorcerer's Tower",
+  { x: 2726, y: 3427, plane: 0 },
+);
+const sparkling = wisp(
+  "sparkling",
+  40,
+  "23,000",
+  "next to the golden tree in the Fremennik Province (fairy ring AJR)",
+  { x: 2770, y: 3588, plane: 0 },
+);
+const gleaming = wisp(
+  "gleaming",
+  50,
+  "27,000",
+  "in the Karamja jungle, north-east of Shilo Village",
+  { x: 2876, y: 3040, plane: 0 },
+  {
+    risks: "Aggressive wandering warriors in the western part of the colony.",
+  },
+);
+const vibrant = wisp(
+  "vibrant",
+  60,
+  "35,000",
+  "in South Feldip Hills, west of the Oo'glog lodestone",
+  { x: 2411, y: 2860, plane: 0 },
+  {
+    benefit:
+      "About 35,000 experience an hour without buying energy. Vibrant energy also makes sign of the porter IV.",
+    sources: [GUIDE, W + "Vibrant_wisp", IRON],
+  },
+);
+const lustrous = wisp(
+  "lustrous",
+  70,
+  "43,000",
+  "east of the Slayer Tower (Canifis lodestone or fairy ring CKS)",
+  { x: 3462, y: 3537, plane: 0 },
+  {
+    risks: "Aggressive ghouls just east of the colony.",
+  },
+);
+const elder = wisp(
+  "elder",
+  75,
+  "54,000",
+  "in the Elder Halls on Freneskae",
+  { x: 4282, y: 6311, plane: 0, mapId: 663 },
+  {
+    requirements: ["75 Divination", "Fate of the Gods"],
+    locationNote:
+      "Reach the World Gate, then teleport to the Elder Hall on Freneskae.",
+  },
+);
+const brilliant = wisp(
+  "brilliant",
+  80,
+  "60,000",
+  "east of the Mage Training Arena (fairy ring BIP)",
+  { x: 3396, y: 3304, plane: 0 },
+);
+const radiant = wisp(
+  "radiant",
+  85,
+  "65,000",
+  "on Dragontooth Island",
+  { x: 3808, y: 3559, plane: 0 },
+  {
+    requirements: ["85 Divination", "Ghostspeak amulet or cramulet"],
+    locationNote:
+      "Take the free boat from the ghost captain at the Port Phasmatys docks; it needs a ghostspeak amulet or cramulet.",
+  },
+);
+const luminous = wisp(
+  "luminous",
+  90,
+  "71,000",
+  "in southern Sophanem",
+  { x: 3304, y: 2660, plane: 0 },
+  {
+    requirements: ["90 Divination", "Icthlarin's Little Helper (partial)"],
+  },
+);
+const incandescent = wisp(
+  "incandescent",
+  95,
+  "82,000",
+  "south of the Poison Waste (fairy ring BJS or BKP)",
+  { x: 2296, y: 3055, plane: 0 },
+  {
+    benefit:
+      "About 82,000 experience an hour without buying energy, and over 30,000 incandescent energy an hour for boons and engrams.",
+    sources: [GUIDE, W + "Incandescent_wisp", IRON],
+  },
+);
 
 const senntisten: TrainingOption = {
   id: "senntisten-crystals",
@@ -167,7 +246,8 @@ const daemonheim: TrainingOption = {
   benefit:
     "350,000 to 500,000 experience an hour solo with the boosts, and Dungeoneering experience as well. Memories stack in the inventory.",
   requirements: ["10 Divination"],
-  risks: "Boons do not apply inside Daemonheim. Memories and energy cannot be traded or kept.",
+  risks:
+    "Boons do not apply inside Daemonheim. Memories and energy cannot be traded or kept.",
   checked: "2026-12-15",
   sources: [GUIDE, IRON, W + "Dungeoneering/Divination"],
 };
@@ -260,7 +340,14 @@ export const DIVINATION: SkillRecord = {
       77,
       99,
       "Colossi Divination",
-      withExtras(77, [colossi, hall, brilliant, radiant, luminous, incandescent]),
+      withExtras(77, [
+        colossi,
+        hall,
+        brilliant,
+        radiant,
+        luminous,
+        incandescent,
+      ]),
     ),
   ],
 };

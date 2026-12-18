@@ -78,10 +78,8 @@
           ><GameArt file={accountBadge(sample.kind)} size={36} /><span
             class="first-visit-sample-text"
             ><b>{sample.name}</b><span class="cap"
-              >Fictional · {sample.mode === "f2p"
-                ? "free-to-play"
-                : "members"} planning · {Object.keys(sample.levels).length} levels
-              recorded</span
+              >Fictional · {sample.mode === "f2p" ? "free-to-play" : "members"} planning
+              · {Object.keys(sample.levels).length} levels recorded</span
             ></span
           ><ChevronRight size={16} aria-hidden="true" /></button
         >

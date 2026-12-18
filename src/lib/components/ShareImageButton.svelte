@@ -3,7 +3,8 @@
   import { deliverCard, renderCard, type CardModel } from "../shareImage";
   import Button from "./Button.svelte";
 
-  let { card, filename }: { card: () => CardModel; filename: string } = $props();
+  let { card, filename }: { card: () => CardModel; filename: string } =
+    $props();
   const controller = getCompass();
   let busy = $state(false);
 

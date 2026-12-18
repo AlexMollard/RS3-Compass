@@ -5,7 +5,11 @@
 export interface BossGuide {
   why: string;
   mechanics: { title: string; detail: string }[];
-  setup: { style: "melee" | "ranged" | "magic"; minimum: string; comfortable: string }[];
+  setup: {
+    style: "melee" | "ranged" | "magic";
+    minimum: string;
+    comfortable: string;
+  }[];
   bring: string[];
   getThere: string;
   ironman?: { before: string[]; gives: string[]; next?: string };
@@ -36,13 +40,14 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
           "The bar over his head fills with his auto-attacks. After four, he uses one of his three special attacks at random, each with its own chat line.",
       },
       {
-        title: "Bone Bludgeon (\"MRGH!\")",
+        title: 'Bone Bludgeon ("MRGH!")',
         detail:
           "A 3x3 area is marked, then he swings his club. Step out of it, or use Protect from Melee to cut the damage and avoid the knock-back and disabled protection prayers.",
       },
       {
-        title: "Skeletal Shrapnel (\"RAARRRGGHH!\")",
-        detail: "A 3x3 area is marked, then he throws a bone. Step out of it, or use Protect from Ranged.",
+        title: 'Skeletal Shrapnel ("RAARRRGGHH!")',
+        detail:
+          "A 3x3 area is marked, then he throws a bone. Step out of it, or use Protect from Ranged.",
       },
       {
         title: "Conk Blast",
@@ -53,7 +58,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "magic",
-        minimum: "Tier 50+ weapon and armour, 50+ Magic and Defence. Ivar is weak to air spells.",
+        minimum:
+          "Tier 50+ weapon and armour, 50+ Magic and Defence. Ivar is weak to air spells.",
         comfortable:
           "The same gear, but switch protection prayers to each special instead of stepping out, so you keep attacking.",
       },
@@ -62,7 +68,11 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     getThere:
       "Hollow Hill in north-east Havenhythe, after Visions of Havenhythe. The War's Retreat boss portals also lead to him, on free-to-play worlds too.",
     ironman: {
-      before: ["Complete Visions of Havenhythe", "Tier 50 weapon and armour", "Protection prayers"],
+      before: [
+        "Complete Visions of Havenhythe",
+        "Tier 50 weapon and armour",
+        "Protection prayers",
+      ],
       gives: [
         "Colossal bone every kill (large Prayer XP)",
         "Bonecrusher maul (crushes bones automatically)",
@@ -75,7 +85,12 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       next: "giant-mole",
     },
     uniques: {
-      remove: ["Giant Champion's scroll", "Long bone", "Curved bone", "Ivar's head"],
+      remove: [
+        "Giant Champion's scroll",
+        "Long bone",
+        "Curved bone",
+        "Ivar's head",
+      ],
       add: ["Ivarsson"],
     },
     checked: "2026-11",
@@ -102,7 +117,7 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       {
         title: "Rockfall (south-east)",
         detail:
-          "After \"You hear a crumbling noise above\", rocks fall on you while you are stunned and bound (trapped in mud in hard mode). In normal mode use Freedom, or Anticipation beforehand. It only happens in melee range.",
+          'After "You hear a crumbling noise above", rocks fall on you while you are stunned and bound (trapped in mud in hard mode). In normal mode use Freedom, or Anticipation beforehand. It only happens in melee range.',
       },
       {
         title: "Rubble! (south-west)",
@@ -113,14 +128,17 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "melee",
-        minimum: "Tier 50+ weapon and armour, 65+ Attack and 55+ Defence (normal mode).",
+        minimum:
+          "Tier 50+ weapon and armour, 65+ Attack and 55+ Defence (normal mode).",
         comfortable:
           "A two-handed weapon for area abilities on the mini-moles; tier 60+ gear and 75+ Attack for hard mode.",
       },
       {
         style: "magic",
-        minimum: "Tier 50+ weapon and armour, 60+ Magic and 55+ Defence (normal mode).",
-        comfortable: "70+ Magic for hard mode, for a 100% hit chance. Chain and Dragon Breath clear mini-moles.",
+        minimum:
+          "Tier 50+ weapon and armour, 60+ Magic and 55+ Defence (normal mode).",
+        comfortable:
+          "70+ Magic for hard mode, for a 100% hit chance. Chain and Dragon Breath clear mini-moles.",
       },
     ],
     bring: ["Food", "Two-handed weapon or a magic weapon for area abilities"],
@@ -143,7 +161,13 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       next: "king-black-dragon",
     },
     uniques: {
-      remove: ["Mole skin", "Mole claw", "Long bone", "Curved bone", "Giant mole's head"],
+      remove: [
+        "Mole skin",
+        "Mole claw",
+        "Long bone",
+        "Curved bone",
+        "Giant mole's head",
+      ],
       add: ["Molly"],
     },
     checked: "2026-11",
@@ -159,7 +183,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       },
       {
         title: "Freezing dragonfire",
-        detail: "Binds you in place for several seconds. Special dragonfire still hits up to 1,000 through a shield or prayer.",
+        detail:
+          "Binds you in place for several seconds. Special dragonfire still hits up to 1,000 through a shield or prayer.",
       },
       {
         title: "Shocking dragonfire",
@@ -179,7 +204,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "melee",
-        minimum: "Tier 70+ weapon, tier 65+ armour, 65+ Attack, Strength and Defence.",
+        minimum:
+          "Tier 70+ weapon, tier 65+ armour, 65+ Attack, Strength and Defence.",
         comfortable:
           "In free-to-play, Gud raider or corrupt dragon gear (corrupt dragon crumbles after about 30 minutes of use), dual-wielded with Protect from Magic; about 100 combat kills him reliably.",
       },
@@ -190,7 +216,12 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
           "In free-to-play, a gravite wand with battle robes and Protect from Magic; about 100 combat kills him reliably.",
       },
     ],
-    bring: ["Prayer potions", "High-healing food", "Stat-boosting potions", "Super antifire (members)"],
+    bring: [
+      "Prayer potions",
+      "High-healing food",
+      "Stat-boosting potions",
+      "Super antifire (members)",
+    ],
     getThere:
       "Use an artefact into the King Black Dragon's Lair: the safe one north-west of the Edgeville lodestone, or the one in level 42 Wilderness, which gives a 10% damage boost. After one kill, a War's Retreat boss portal can be attuned to the Edgeville artefact.",
     ironman: {
@@ -245,8 +276,10 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "ranged",
-        minimum: "Blue or green dragonhide with rune or adamant crossbows (free-to-play), 70+ Ranged and Defence.",
-        comfortable: "Royal or black dragonhide with a black salamander and harralander tar (members).",
+        minimum:
+          "Blue or green dragonhide with rune or adamant crossbows (free-to-play), 70+ Ranged and Defence.",
+        comfortable:
+          "Royal or black dragonhide with a black salamander and harralander tar (members).",
       },
     ],
     bring: [
@@ -330,8 +363,10 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "magic",
-        minimum: "Tier 70+ magic weapon, 65+ Magic and Defence, for the melee brothers.",
-        comfortable: "Staff of light (75 Magic) in Warpriest hybrid armour, as in the Wiki's low-level preset.",
+        minimum:
+          "Tier 70+ magic weapon, 65+ Magic and Defence, for the melee brothers.",
+        comfortable:
+          "Staff of light (75 Magic) in Warpriest hybrid armour, as in the Wiki's low-level preset.",
       },
       {
         style: "ranged",
@@ -428,13 +463,16 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "melee",
-        minimum: "Tier 50+ halberd and armour, 50+ Attack, Strength and Defence. She is weak to stab.",
-        comfortable: "A halberd with Soul Split, which the Wiki's AFK melee setup uses.",
+        minimum:
+          "Tier 50+ halberd and armour, 50+ Attack, Strength and Defence. She is weak to stab.",
+        comfortable:
+          "A halberd with Soul Split, which the Wiki's AFK melee setup uses.",
       },
       {
         style: "magic",
         minimum: "Tier 50+ weapon and armour, 50+ Magic and Defence.",
-        comfortable: "Higher Magic reaches a 100% hit chance without approaching her.",
+        comfortable:
+          "Higher Magic reaches a 100% hit chance without approaching her.",
       },
     ],
     bring: ["Food", "Your best combat potions"],
@@ -467,14 +505,17 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       },
       {
         title: "Spinolyps",
-        detail: "Spinolyps by the water attack with weak magic and poisoned ranged attacks.",
+        detail:
+          "Spinolyps by the water attack with weak magic and poisoned ranged attacks.",
       },
     ],
     setup: [
       {
         style: "melee",
-        minimum: "Tier 70+ weapon, 65+ Attack, Strength and Defence, for Supreme.",
-        comfortable: "Zamorakian spear (75 Attack) with Warpriest hybrid armour, as in the Wiki's tribrid preset.",
+        minimum:
+          "Tier 70+ weapon, 65+ Attack, Strength and Defence, for Supreme.",
+        comfortable:
+          "Zamorakian spear (75 Attack) with Warpriest hybrid armour, as in the Wiki's tribrid preset.",
       },
       {
         style: "ranged",
@@ -518,7 +559,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       },
       {
         title: "Lightning",
-        detail: "A magic attack that always hits and bounces between nearby players.",
+        detail:
+          "A magic attack that always hits and bounces between nearby players.",
       },
       {
         title: "Kalphite workers",
@@ -529,8 +571,10 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "melee",
-        minimum: "Tier 70+ weapon, 75+ Attack, Strength and Defence, for the first form.",
-        comfortable: "Bandos godsword (75 Attack) in Warpriest hybrid armour, as in the Wiki's preset.",
+        minimum:
+          "Tier 70+ weapon, 75+ Attack, Strength and Defence, for the first form.",
+        comfortable:
+          "Bandos godsword (75 Attack) in Warpriest hybrid armour, as in the Wiki's preset.",
       },
       {
         style: "ranged",
@@ -581,15 +625,21 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     setup: [
       {
         style: "ranged",
-        minimum: "Tier 50+ weapon and armour, 50+ Ranged and Defence. It is weak to ranged.",
-        comfortable: "Ruinous weapons deal extra damage to it; Bombardment clears the flesh sacs.",
+        minimum:
+          "Tier 50+ weapon and armour, 50+ Ranged and Defence. It is weak to ranged.",
+        comfortable:
+          "Ruinous weapons deal extra damage to it; Bombardment clears the flesh sacs.",
       },
     ],
     bring: ["Food", "Your best combat potions"],
     getThere:
       "A mysterious entrance in eastern level 30 Wilderness, west of the charming moths; needs 40 Dungeoneering. Opt out of PvP with Vala in Edgeville first. Walk north from the Fort Forinthry lodestone, or south-west from Daemonheim with a ring of kinship. The dungeon itself isn't Wilderness.",
     uniques: {
-      remove: ["Seeker's charm", "Hexhunter bow", "Flesh-hatcher Mhekarnahz's eye"],
+      remove: [
+        "Seeker's charm",
+        "Hexhunter bow",
+        "Flesh-hatcher Mhekarnahz's eye",
+      ],
     },
     checked: "2026-11",
   },
@@ -599,7 +649,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
     mechanics: [
       {
         title: "No melee",
-        detail: "His wings push melee attackers back. Use ranged, magic or Necromancy.",
+        detail:
+          "His wings push melee attackers back. Use ranged, magic or Necromancy.",
       },
       {
         title: "Gale and tornado",
@@ -614,19 +665,23 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       {
         title: "Hard mode whirlwinds",
         detail:
-          "Ranged and magic whirlwinds roam the room for 2,100-3,400 typeless damage. On \"Storms, align to me!\" he becomes invulnerable, gathers them, then fires them outward. Avoid them; prayers don't help.",
+          'Ranged and magic whirlwinds roam the room for 2,100-3,400 typeless damage. On "Storms, align to me!" he becomes invulnerable, gathers them, then fires them outward. Avoid them; prayers don\'t help.',
       },
     ],
     setup: [
       {
         style: "ranged",
-        minimum: "Tier 70+ weapon and armour, 75+ Ranged and Defence (70 Ranged to enter).",
-        comfortable: "The same tier 70 gear and 90+ combat stats for hard mode.",
+        minimum:
+          "Tier 70+ weapon and armour, 75+ Ranged and Defence (70 Ranged to enter).",
+        comfortable:
+          "The same tier 70 gear and 90+ combat stats for hard mode.",
       },
       {
         style: "magic",
-        minimum: "Tier 70+ weapon and armour, 75+ Magic and Defence (70 Ranged to enter).",
-        comfortable: "The same tier 70 gear and 90+ combat stats for hard mode.",
+        minimum:
+          "Tier 70+ weapon and armour, 75+ Magic and Defence (70 Ranged to enter).",
+        comfortable:
+          "The same tier 70 gear and 90+ combat stats for hard mode.",
       },
     ],
     bring: ["God-aligned item or Shard of Zaros", "Super potions", "Food"],
@@ -674,13 +729,18 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       {
         style: "magic",
         minimum: "Tier 70+ weapon and armour, 75+ Magic and Defence.",
-        comfortable: "Tier 80+ gear and 90+ Magic for hard mode, where the Wiki recommends Magic.",
+        comfortable:
+          "Tier 80+ gear and 90+ Magic for hard mode, where the Wiki recommends Magic.",
       },
     ],
     bring: ["God-aligned item or Shard of Zaros", "Super potions", "Food"],
     getThere: `The back room of Saradomin's Encampment in ${GWD_ENTRY} Reaching her needs 70 Agility (unboostable).`,
     uniques: {
-      remove: ["Warpriest of Saradomin armour", "Saradomin godsword", "Zilyana's wings"],
+      remove: [
+        "Warpriest of Saradomin armour",
+        "Saradomin godsword",
+        "Zilyana's wings",
+      ],
       add: [...warpriest("Saradomin"), "Zilyana's Notes", "Commander Miniana"],
     },
     checked: "2026-11",
@@ -696,7 +756,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       },
       {
         title: "Shockwave",
-        detail: "A ranged ground slam hits every player in the chamber for up to 1,676.",
+        detail:
+          "A ranged ground slam hits every player in the chamber for up to 1,676.",
       },
       {
         title: "Bodyguards",
@@ -706,17 +767,23 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       {
         title: "Hard mode specials",
         detail:
-          "100,000 life points. \"Graardor smash!\" drops rocks; move away. \"Graardor protect.\" reflects damage, so stop attacking. \"Graardor mad!\" pummels the tiles in front of him; get out of range. Kiting him round the room stops his specials.",
+          '100,000 life points. "Graardor smash!" drops rocks; move away. "Graardor protect." reflects damage, so stop attacking. "Graardor mad!" pummels the tiles in front of him; get out of range. Kiting him round the room stops his specials.',
       },
     ],
     setup: [
       {
         style: "melee",
-        minimum: "Tier 70+ weapon and armour, 75+ Attack, Strength and Defence. He is almost fully immune to ranged in normal mode.",
+        minimum:
+          "Tier 70+ weapon and armour, 75+ Attack, Strength and Defence. He is almost fully immune to ranged in normal mode.",
         comfortable: "Tier 80+ gear and 90+ combat stats for hard mode.",
       },
     ],
-    bring: ["God-aligned item or Shard of Zaros", "Super potions", "Prayer renewal potions", "Food"],
+    bring: [
+      "God-aligned item or Shard of Zaros",
+      "Super potions",
+      "Prayer renewal potions",
+      "Food",
+    ],
     getThere: `Bandos's Stronghold in the north-west of ${GWD_ENTRY} Entering the stronghold needs 70 Strength (unboostable); goblins and spiritual rangers are the quickest killcount.`,
     uniques: {
       remove: [
@@ -725,7 +792,11 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
         "Bandos godsword",
         "General Graardor's head",
       ],
-      add: [...warpriest("Bandos"), "The Glory of General Graardor", "General Awwdor"],
+      add: [
+        ...warpriest("Bandos"),
+        "The Glory of General Graardor",
+        "General Awwdor",
+      ],
     },
     checked: "2026-11",
   },

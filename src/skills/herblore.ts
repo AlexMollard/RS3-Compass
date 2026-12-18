@@ -50,7 +50,12 @@ const quests = option({
   image: "Quest_points.png",
   how: "Complete Druidic Ritual, Jungle Potion, Recruitment Drive and The Dig Site for Herblore experience.",
   why: "The Wiki's way from level 1 to 19. Without The Dig Site's requirements, make attack potions from 9 to 12 instead.",
-  needs: ["Druidic Ritual", "Jungle Potion", "Recruitment Drive", "The Dig Site"],
+  needs: [
+    "Druidic Ritual",
+    "Jungle Potion",
+    "Recruitment Drive",
+    "The Dig Site",
+  ],
   src: [TRAINING],
 });
 const herbs = option({
@@ -204,7 +209,13 @@ const poisonBomb = potion(
   99,
   "Combine Primal extract, Clean irit, 2 Poison slime and Weapon poison++ (4) in a Bomb vial.",
   "The Wiki's level 99-101 method: 950 experience each, 3,005 bombs to reach 101.",
-  ["Bomb vial", "Primal extract", "Clean irit", "Poison slime", "Weapon poison++ (4)"],
+  [
+    "Bomb vial",
+    "Primal extract",
+    "Clean irit",
+    "Poison slime",
+    "Weapon poison++ (4)",
+  ],
 );
 const stickyBomb = potion(
   "sticky-bomb",
@@ -214,7 +225,13 @@ const stickyBomb = potion(
   101,
   "Combine Primal extract, 2 Beak snot, 2 Dinosaur claws and Clean cadantine in a Bomb vial; one of each from level 105.",
   "The Wiki's level 101-107 method: 1,000 experience each.",
-  ["Bomb vial", "Primal extract", "Beak snot", "Dinosaur claws", "Clean cadantine"],
+  [
+    "Bomb vial",
+    "Primal extract",
+    "Beak snot",
+    "Dinosaur claws",
+    "Clean cadantine",
+  ],
 );
 const vulnerability = option({
   id: "vulnerability-bomb",
@@ -335,7 +352,12 @@ export const HERBLORE: SkillRecord = {
     members(88, 96, "Extreme potions", [extremes, primal, tar]),
     members(96, 99, "Overloads", [overload, supreme, primal, tar]),
     members(99, 101, "Poison bombs", [poisonBomb, overload, primal]),
-    members(101, 107, "Sticky bombs", [stickyBomb, vulnerability, elder, primal]),
+    members(101, 107, "Sticky bombs", [
+      stickyBomb,
+      vulnerability,
+      elder,
+      primal,
+    ]),
     members(107, 118, "Vulnerability bombs", [
       vulnerability,
       elder,

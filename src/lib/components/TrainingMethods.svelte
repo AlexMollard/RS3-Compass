@@ -26,7 +26,9 @@
     selectedId?: string;
     onSelect: (id: string) => void;
   } = $props();
-  const options = $derived(availableTrainingOptions(stage, profile.mode, profile.kind));
+  const options = $derived(
+    availableTrainingOptions(stage, profile.mode, profile.kind),
+  );
   const selected = $derived(trainingMethod(skill, profile, stage, selectedId));
   const rangeLabel = $derived(trainingRangeLabel(skill, stage, profile.mode));
   // Computed from the profile's levels, not the range: it shows once the player can use Vannaka or above.
@@ -65,7 +67,9 @@
                       if (option.id !== selected.id) onSelect(option.id);
                     }}
                   />
-                  <span class="cell-art"><GameArt file={option.image} size={32} /></span>
+                  <span class="cell-art"
+                    ><GameArt file={option.image} size={32} /></span
+                  >
                   <span class="method-copy">
                     <b>{option.title}</b>
                   </span>
@@ -100,7 +104,9 @@
                   </span>
                 </a>
               </td>
-              <td colspan="2" class="needs">Also trains {route.feeds.join(", ")}</td>
+              <td colspan="2" class="needs"
+                >Also trains {route.feeds.join(", ")}</td
+              >
             </tr>
           {/if}
         </tbody>
@@ -114,10 +120,14 @@
           <strong>Take care:</strong>
           <GameText text={selected.risks} />
         </p>{/if}
-      {#if stage.method}<p class="note"><GameText text={stage.method} /></p>{/if}
+      {#if stage.method}<p class="note">
+          <GameText text={stage.method} />
+        </p>{/if}
       <p class="links meta">
-        <a href={wikiHref(selected.wiki)} target="_blank" rel="noopener noreferrer"
-          >{selected.title} on the Wiki ↗</a
+        <a
+          href={wikiHref(selected.wiki)}
+          target="_blank"
+          rel="noopener noreferrer">{selected.title} on the Wiki ↗</a
         >
         {#if selected.checked && selected.sources?.length}<CheckedSources
             checked={selected.checked}

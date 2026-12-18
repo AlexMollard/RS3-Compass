@@ -2,16 +2,8 @@
   import { onMount, untrack } from "svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import {
-    Award,
-    Crown,
-    Gem,
-    TrendingUp,
-  } from "@lucide/svelte";
-  import {
-    accountBadge,
-    type Profile,
-  } from "../../data";
+  import { Award, Crown, Gem, TrendingUp } from "@lucide/svelte";
+  import { accountBadge, type Profile } from "../../data";
   import { getCompass } from "../compassContext";
   import { fetchPlayer } from "../playerClient";
   import {
@@ -23,10 +15,7 @@
   } from "../groupProgress";
   import { publicProfileId } from "../playerName";
   import { relativeTime } from "../relativeTime";
-  import {
-    isSnapshotStale,
-    isSyncBusy,
-  } from "../sourceStatus";
+  import { isSnapshotStale, isSyncBusy } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
   import PageHeading from "../components/PageHeading.svelte";
   import GameArt from "../components/GameArt.svelte";
@@ -52,7 +41,8 @@
   type Tab = (typeof TABS)[number]["id"];
   /** The open tab lives in ?tab= so a link can open straight to it. */
   let tab = $derived<Tab>(
-    TABS.find((t) => t.id === page.url.searchParams.get("tab"))?.id ?? "overview",
+    TABS.find((t) => t.id === page.url.searchParams.get("tab"))?.id ??
+      "overview",
   );
   function selectTab(id: Tab) {
     const url = new URL(page.url.href);
@@ -105,10 +95,25 @@
         standing: standings[i],
         share: top && s?.score ? s.score / top : 0,
         badges: s && [
-          { icon: Crown, value: s.at99 === s.skills ? "Yes" : "No", label: "Every skill 99", on: s.at99 === s.skills },
+          {
+            icon: Crown,
+            value: s.at99 === s.skills ? "Yes" : "No",
+            label: "Every skill 99",
+            on: s.at99 === s.skills,
+          },
           { icon: Award, value: s.at99, label: "Skills at 99", on: s.at99 > 0 },
-          { icon: Gem, value: s.at120, label: "Skills at 120", on: s.at120 > 0 },
-          { icon: TrendingUp, value: s.at200m, label: "Skills at 200m XP", on: s.at200m > 0 },
+          {
+            icon: Gem,
+            value: s.at120,
+            label: "Skills at 120",
+            on: s.at120 > 0,
+          },
+          {
+            icon: TrendingUp,
+            value: s.at200m,
+            label: "Skills at 200m XP",
+            on: s.at200m > 0,
+          },
         ],
         log: (profile.eventLog?.events ?? []).slice(0, 3),
       };
@@ -152,7 +157,9 @@
     } catch (error) {
       if (!current.signal.aborted && request === current)
         lookupError =
-          error instanceof Error ? error.message : "Player lookup is unavailable.";
+          error instanceof Error
+            ? error.message
+            : "Player lookup is unavailable.";
     } finally {
       if (request === current) {
         request = undefined;
@@ -192,7 +199,12 @@
   let pinned = $state(false);
   $effect(() => {
     if (!banner) return;
-    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-height")) || 57;
+    const bar =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--topbar-height",
+        ),
+      ) || 57;
     const watch = new IntersectionObserver(
       ([entry]) => {
         pinned = !entry.isIntersecting && entry.boundingClientRect.bottom < bar;
@@ -209,17 +221,25 @@
   function align() {
     if (!strip || !pinned) return;
     const bar = strip.getBoundingClientRect();
-    const section = [...document.querySelectorAll<HTMLElement>("#compare-panel [data-player-cols]")].find(
-      (el) => {
-        const box = el.getBoundingClientRect();
-        return box.top <= bar.bottom && box.bottom >= bar.bottom;
-      },
-    );
+    const section = [
+      ...document.querySelectorAll<HTMLElement>(
+        "#compare-panel [data-player-cols]",
+      ),
+    ].find((el) => {
+      const box = el.getBoundingClientRect();
+      return box.top <= bar.bottom && box.bottom >= bar.bottom;
+    });
     const cols = compared.map((_, i) =>
-      section?.querySelector<HTMLElement>(`[data-player-col="${i}"]`)?.getBoundingClientRect(),
+      section
+        ?.querySelector<HTMLElement>(`[data-player-col="${i}"]`)
+        ?.getBoundingClientRect(),
     );
-    const sideBySide = cols.every((box, i) => box && (i === 0 || box.left >= cols[i - 1]!.right - 1));
-    spots = sideBySide ? cols.map((box) => ({ left: box!.left - bar.left, width: box!.width })) : undefined;
+    const sideBySide = cols.every(
+      (box, i) => box && (i === 0 || box.left >= cols[i - 1]!.right - 1),
+    );
+    spots = sideBySide
+      ? cols.map((box) => ({ left: box!.left - bar.left, width: box!.width }))
+      : undefined;
   }
   $effect(() => {
     if (!pinned) return;
@@ -230,7 +250,10 @@
     };
     align();
     // Capture: the desktop content scrolls in its own element, whose scroll events don't bubble.
-    document.addEventListener("scroll", queue, { capture: true, passive: true });
+    document.addEventListener("scroll", queue, {
+      capture: true,
+      passive: true,
+    });
     window.addEventListener("resize", queue);
     return () => {
       cancelAnimationFrame(frame);
@@ -244,14 +267,20 @@
   {#if compared.length >= 2}
     <!-- A visual repeat of the Head to head names, so screen readers skip it. -->
     <div class="pin" class:shown={pinned} aria-hidden="true">
-      <div class="pin-bar" class:placed={!!spots} style:--players={compared.length} bind:this={strip}>
+      <div
+        class="pin-bar"
+        class:placed={!!spots}
+        style:--players={compared.length}
+        bind:this={strip}
+      >
         {#each compared as profile, i (profile.id)}
           <span
             class="pin-player"
             style:--player={playerColour(i)}
             style:left={spots ? spots[i].left + "px" : undefined}
             style:width={spots ? spots[i].width + "px" : undefined}
-            ><PlayerPortrait name={profile.name} size={24} /><span class="pin-name"
+            ><PlayerPortrait name={profile.name} size={24} /><span
+              class="pin-name"
               >{spots && spots[i].width < 120 ? labels[i] : profile.name}</span
             ></span
           >
@@ -315,34 +344,34 @@
       title="Add a player to compare"
       icon="Friends_List_icon.png"
     >
-    <form class="lookup-form" onsubmit={(event) => void add(event)}>
-      <label class="lookup-name"
-        >Player name<input
-          required
-          maxlength="12"
-          autocomplete="off"
-          bind:value={name}
-          disabled={loading}
-        /></label
-      >
-      <div class="actions">
-        <Button type="submit" variant="primary" disabled={loading}
-          >{loading ? "Looking up…" : "Look up and compare"}</Button
-        >{#if loading}<Button onclick={cancelLookup}>Cancel</Button>{/if}
-      </div>
-      <p class="caption">Public profiles only</p>
-      {#if lookupError}<div class="form-notice">
-          <SourceBanner
-            notice={{
-              tone: "failed",
-              title: "Player lookup failed",
-              message: lookupError,
-              retry: false,
-            }}
-          />
-        </div>{/if}
-    </form>
-  </GameWindow>{/snippet}
+      <form class="lookup-form" onsubmit={(event) => void add(event)}>
+        <label class="lookup-name"
+          >Player name<input
+            required
+            maxlength="12"
+            autocomplete="off"
+            bind:value={name}
+            disabled={loading}
+          /></label
+        >
+        <div class="actions">
+          <Button type="submit" variant="primary" disabled={loading}
+            >{loading ? "Looking up…" : "Look up and compare"}</Button
+          >{#if loading}<Button onclick={cancelLookup}>Cancel</Button>{/if}
+        </div>
+        <p class="caption">Public profiles only</p>
+        {#if lookupError}<div class="form-notice">
+            <SourceBanner
+              notice={{
+                tone: "failed",
+                title: "Player lookup failed",
+                message: lookupError,
+                retry: false,
+              }}
+            />
+          </div>{/if}
+      </form>
+    </GameWindow>{/snippet}
   <!-- With a pair on screen, the lookup moves below the results. -->
   {#if !(a && b)}{@render lookupWindow()}{/if}
   {#if a && b}
@@ -371,96 +400,114 @@
     </div>
     {@render pageTabs()}
     <div id="compare-panel" class="compare-panel">
-    {#if tab === "overview"}
-    <HeadToHead part="detail" profiles={compared} status={freshness} />
-    {:else if tab === "skills"}
-    <XpBreakdown {players} />
-    <SkillComparison
-      {players}
-      id="compare"
-      highestLabel={compared.length > 2
-        ? "Highest published level"
-        : "Higher published level"}
-      sourceNote="Each player's last check is shown under their name in Head to head."
-    />
-    {:else}
-    <QuestComparison profiles={compared} {labels} />
-    {/if}
-    {#if tab === "overview"}
-    <GameWindow
-      title="Achievements"
-      icon="RuneScore.png"
-    >
-      <div class="trophy-columns" data-player-cols>
-        {#each trophyColumns as c (c.profile.id)}
-          <section
-            class="trophies"
-            data-player-col={compared.indexOf(c.profile)}
-            style:--player={c.colour}
-            aria-label={"Achievements of " + c.profile.name}
-          >
-            <div class="catch-up-head">
-              <h3>{c.profile.name}</h3>
-              {#if c.s?.rank}<span class="caption">#{c.s.rank.toLocaleString("en")} in RuneScore</span
-                >{/if}
-            </div>
-            {#if c.s}
-              <div class="trophy-block">
-                <h4>Achievement score</h4>
-                <p class="score" class:best={c.standing.best}>
-                  <b>{c.s.score?.toLocaleString("en") ?? "Unranked"}</b>
-                  {#if c.standing.tied}<span>Tied</span>
-                  {:else if c.standing.best}<span>Leads</span>
-                  {:else if c.standing.behind}<span>−{c.standing.behind.toLocaleString("en")}</span>{/if}
-                </p>
-                <span class="meter"><i style:width={c.share * 100 + "%"}></i></span>
-              </div>
-              <div class="trophy-block">
-                <h4>Milestones</h4>
-                <ul class="badges">
-                  {#each c.badges ?? [] as b (b.label)}
-                    <li class:on={b.on}>
-                      <span class="badge-icon"><b.icon size={14} aria-hidden="true" /></span>
-                      <span><b>{b.value}</b><span class="caption">{b.label}</span></span>
-                    </li>
-                  {/each}
-                </ul>
-              </div>
-              <div class="trophy-block">
-                <h4>
-                  Clue scrolls <b>{c.s.clueTotal.toLocaleString("en")} opened</b>
-                </h4>
-                <span class="clue-bar" aria-hidden="true">
-                  {#each c.s.clues as clue (clue.tier)}<i
-                      class={"tier-" + clue.tier.toLowerCase()}
-                      style:flex-grow={clue.count}
-                    ></i>{/each}
-                </span>
-                <ul class="clue-key">
-                  {#each c.s.clues as clue (clue.tier)}
-                    <li><i class={"tier-" + clue.tier.toLowerCase()}></i>{clue.tier} {clue.count}</li>
-                  {/each}
-                </ul>
-              </div>
-            {:else}<p class="caption">No published Hiscores.</p>{/if}
-            <div class="trophy-block">
-              <h4>Latest from their log</h4>
-              {#if c.log.length}
-                <ul class="log">
-                  {#each c.log as e, k (k)}
-                    <li>
-                      <span class="caption">{relativeTime(Date.parse(e.date))}</span>
-                      <span>{e.text}</span>
-                    </li>
-                  {/each}
-                </ul>
-              {:else}<p class="caption">No public Adventurer's Log entries.</p>{/if}
-            </div>
-          </section>
-        {/each}
-      </div>
-    </GameWindow>
-    {/if}
+      {#if tab === "overview"}
+        <HeadToHead part="detail" profiles={compared} status={freshness} />
+      {:else if tab === "skills"}
+        <XpBreakdown {players} />
+        <SkillComparison
+          {players}
+          id="compare"
+          highestLabel={compared.length > 2
+            ? "Highest published level"
+            : "Higher published level"}
+          sourceNote="Each player's last check is shown under their name in Head to head."
+        />
+      {:else}
+        <QuestComparison profiles={compared} {labels} />
+      {/if}
+      {#if tab === "overview"}
+        <GameWindow title="Achievements" icon="RuneScore.png">
+          <div class="trophy-columns" data-player-cols>
+            {#each trophyColumns as c (c.profile.id)}
+              <section
+                class="trophies"
+                data-player-col={compared.indexOf(c.profile)}
+                style:--player={c.colour}
+                aria-label={"Achievements of " + c.profile.name}
+              >
+                <div class="catch-up-head">
+                  <h3>{c.profile.name}</h3>
+                  {#if c.s?.rank}<span class="caption"
+                      >#{c.s.rank.toLocaleString("en")} in RuneScore</span
+                    >{/if}
+                </div>
+                {#if c.s}
+                  <div class="trophy-block">
+                    <h4>Achievement score</h4>
+                    <p class="score" class:best={c.standing.best}>
+                      <b>{c.s.score?.toLocaleString("en") ?? "Unranked"}</b>
+                      {#if c.standing.tied}<span>Tied</span>
+                      {:else if c.standing.best}<span>Leads</span>
+                      {:else if c.standing.behind}<span
+                          >−{c.standing.behind.toLocaleString("en")}</span
+                        >{/if}
+                    </p>
+                    <span class="meter"
+                      ><i style:width={c.share * 100 + "%"}></i></span
+                    >
+                  </div>
+                  <div class="trophy-block">
+                    <h4>Milestones</h4>
+                    <ul class="badges">
+                      {#each c.badges ?? [] as b (b.label)}
+                        <li class:on={b.on}>
+                          <span class="badge-icon"
+                            ><b.icon size={14} aria-hidden="true" /></span
+                          >
+                          <span
+                            ><b>{b.value}</b><span class="caption"
+                              >{b.label}</span
+                            ></span
+                          >
+                        </li>
+                      {/each}
+                    </ul>
+                  </div>
+                  <div class="trophy-block">
+                    <h4>
+                      Clue scrolls <b
+                        >{c.s.clueTotal.toLocaleString("en")} opened</b
+                      >
+                    </h4>
+                    <span class="clue-bar" aria-hidden="true">
+                      {#each c.s.clues as clue (clue.tier)}<i
+                          class={"tier-" + clue.tier.toLowerCase()}
+                          style:flex-grow={clue.count}
+                        ></i>{/each}
+                    </span>
+                    <ul class="clue-key">
+                      {#each c.s.clues as clue (clue.tier)}
+                        <li>
+                          <i class={"tier-" + clue.tier.toLowerCase()}
+                          ></i>{clue.tier}
+                          {clue.count}
+                        </li>
+                      {/each}
+                    </ul>
+                  </div>
+                {:else}<p class="caption">No published Hiscores.</p>{/if}
+                <div class="trophy-block">
+                  <h4>Latest from their log</h4>
+                  {#if c.log.length}
+                    <ul class="log">
+                      {#each c.log as e, k (k)}
+                        <li>
+                          <span class="caption"
+                            >{relativeTime(Date.parse(e.date))}</span
+                          >
+                          <span>{e.text}</span>
+                        </li>
+                      {/each}
+                    </ul>
+                  {:else}<p class="caption">
+                      No public Adventurer's Log entries.
+                    </p>{/if}
+                </div>
+              </section>
+            {/each}
+          </div>
+        </GameWindow>
+      {/if}
     </div>
     {@render lookupWindow()}
   {:else}

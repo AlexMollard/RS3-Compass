@@ -135,7 +135,11 @@ function rows({ body, tags }: { body: string; tags: Tag[] }): string[][] {
         const row: string[] = [];
         result.push(row);
         open.push({ cells: row, tag: tag.name });
-      } else if (role === "cell" && parent?.cells && parent.cell === undefined) {
+      } else if (
+        role === "cell" &&
+        parent?.cells &&
+        parent.cell === undefined
+      ) {
         parent.cells.push("");
         const cell = { cells: parent.cells, cell: parent.cells.length - 1 };
         cells.push({ depth: open.length, ...cell });
@@ -392,7 +396,10 @@ export function createGroupLookupService(
           "page",
           String(Math.floor((page.rank - 1) / SCORES_PAGE)),
         );
-        scoresUrl.searchParams.set("isCompetitive", String(query.isCompetitive));
+        scoresUrl.searchParams.set(
+          "isCompetitive",
+          String(query.isCompetitive),
+        );
         const listing = parseGroupScores(
           await request(scoresUrl, "application/json"),
           name,

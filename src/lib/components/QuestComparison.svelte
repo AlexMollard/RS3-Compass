@@ -1,11 +1,27 @@
 <script lang="ts">
-  import { Clock, Hourglass, Play, TriangleAlert, Users, X } from "@lucide/svelte";
-  import { QUESTS, skillByName, type Profile, type QuestRecord } from "../../data";
+  import {
+    Clock,
+    Hourglass,
+    Play,
+    TriangleAlert,
+    Users,
+    X,
+  } from "@lucide/svelte";
+  import {
+    QUESTS,
+    skillByName,
+    type Profile,
+    type QuestRecord,
+  } from "../../data";
   import { QUICK_GUIDES } from "../../questsImported";
   import { wikiHref } from "../../wiki";
   import { questTitleKey } from "../playerProgress";
   import { questGaps, type QuestGap } from "../groupProgress";
-  import { memberQuestState, type Blockers, type MemberQuestState } from "../questPlanStatus";
+  import {
+    memberQuestState,
+    type Blockers,
+    type MemberQuestState,
+  } from "../questPlanStatus";
   import {
     DIFFICULTIES,
     bestNextStep,
@@ -30,7 +46,8 @@
   import GameWindow from "./GameWindow.svelte";
   import SearchField from "./SearchField.svelte";
 
-  let { profiles, labels }: { profiles: Profile[]; labels: string[] } = $props();
+  let { profiles, labels }: { profiles: Profile[]; labels: string[] } =
+    $props();
   const uid = $props.id();
 
   /** Quests shown per status group until a column is expanded. */
@@ -39,48 +56,78 @@
   const TOGETHER_LIMIT = 3;
   const GUIDE_LIMIT = 6;
   const TABLE_LIMIT = 40;
-  const QUEST_PAGES = new Map(QUESTS.map((q) => [questTitleKey(q.name), q.wiki]));
+  const QUEST_PAGES = new Map(
+    QUESTS.map((q) => [questTitleKey(q.name), q.wiki]),
+  );
   /** A Hiscores quest title's Wiki quick guide, or its Wiki page when it has none. */
   function questGuide(title: string) {
     const page = QUEST_PAGES.get(questTitleKey(title)) ?? title;
-    return wikiHref(QUICK_GUIDES.has(page.replaceAll(" ", "_")) ? page + "/Quick guide" : page);
+    return wikiHref(
+      QUICK_GUIDES.has(page.replaceAll(" ", "_"))
+        ? page + "/Quick guide"
+        : page,
+    );
   }
   const CATALOGUE = new Map(QUESTS.map((q) => [questTitleKey(q.name), q]));
   const BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
   const catalogued = (title: string) => CATALOGUE.get(questTitleKey(title));
-  const skillIcon = (skill: string) => skillByName(skill)?.icon ?? `${skill}.png`;
+  const skillIcon = (skill: string) =>
+    skillByName(skill)?.icon ?? `${skill}.png`;
   /** Status groups in a player's column, in reading order; the icons match Group quests. */
   const QUEST_GROUPS = [
     { kind: "ready", label: "Ready now", icon: Play },
     { kind: "started", label: "Started", icon: Hourglass },
     { kind: "blocked", label: "Needs requirements", icon: TriangleAlert },
   ] as const;
-  type QuestRow = { gap: QuestGap; quest?: QuestRecord; state: MemberQuestState };
+  type QuestRow = {
+    gap: QuestGap;
+    quest?: QuestRecord;
+    state: MemberQuestState;
+  };
   /** Not-started quests that are neither ready nor blocked (no catalogue entry) sit with blocked. */
-  const groupOf = (s: MemberQuestState) => (s.kind === "ready" || s.kind === "started" ? s.kind : "blocked");
-  const qpTotal = (rows: QuestRow[]) => rows.reduce((sum, { gap }) => sum + gap.questPoints, 0);
+  const groupOf = (s: MemberQuestState) =>
+    s.kind === "ready" || s.kind === "started" ? s.kind : "blocked";
+  const qpTotal = (rows: QuestRow[]) =>
+    rows.reduce((sum, { gap }) => sum + gap.questPoints, 0);
   const OVERLAP: { set: OverlapSet; label: string }[] = [
     { set: "all", label: "Done by all" },
     { set: "some", label: "Some of you" },
     { set: "none", label: "Nobody" },
   ];
-  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-  const names = (indexes: number[]) => indexes.map((i) => profiles[i].name).join(", ");
-  const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+  const compact = new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
+  const names = (indexes: number[]) =>
+    indexes.map((i) => profiles[i].name).join(", ");
+  const plural = (n: number, one: string, many = one + "s") =>
+    `${n} ${n === 1 ? one : many}`;
 
-  let withData = $derived(profiles.flatMap((p, i) => (p.questProgress?.records ? [i] : [])));
+  let withData = $derived(
+    profiles.flatMap((p, i) => (p.questProgress?.records ? [i] : [])),
+  );
   let lines = $derived(questLines(profiles));
   let gaps = $derived(questGaps(profiles));
   const stateOf = (title: string, profile: Profile) =>
     memberQuestState({ title }, catalogued(title), profile, BY_ID);
   /** states[q][i]: player i's standing on lines[q]; undefined for players without quest data. */
   let states = $derived(
-    lines?.map((line) => profiles.map((p, i) => (withData.includes(i) ? stateOf(line.title, p) : undefined))) ?? [],
+    lines?.map((line) =>
+      profiles.map((p, i) =>
+        withData.includes(i) ? stateOf(line.title, p) : undefined,
+      ),
+    ) ?? [],
   );
   let overlap = $derived(lines ? overlapCounts(lines, withData) : undefined);
-  let together = $derived(lines ? togetherQuests(lines, states, withData) : undefined);
+  let together = $derived(
+    lines ? togetherQuests(lines, states, withData) : undefined,
+  );
   let guides = $derived(lines ? guideQuests(lines, states, withData) : []);
-  let withoutQuests = $derived(lines ? profiles.filter((_, i) => !withData.includes(i)).map((p) => p.name) : []);
+  let withoutQuests = $derived(
+    lines
+      ? profiles.filter((_, i) => !withData.includes(i)).map((p) => p.name)
+      : [],
+  );
 
   let cards = $derived.by(() => {
     const points = withData.map((i) => profiles[i].questProgress!.questPoints);
@@ -101,7 +148,12 @@
     });
   });
 
-  let filters = $state<QuestFilters>({ search: "", members: "all", difficulty: "", sort: "qp" });
+  let filters = $state<QuestFilters>({
+    search: "",
+    members: "all",
+    difficulty: "",
+    sort: "qp",
+  });
   let view = $state<"player" | "all">("player");
   let overlapSet = $state<OverlapSet>();
   let expanded = $state<Record<string, boolean>>({});
@@ -122,17 +174,33 @@
       if (!list) return [];
       const rows: QuestRow[] = list.map((gap) => {
         const quest = catalogued(gap.title);
-        return { gap, quest, state: memberQuestState({ title: gap.title }, quest, profile, BY_ID) };
+        return {
+          gap,
+          quest,
+          state: memberQuestState({ title: gap.title }, quest, profile, BY_ID),
+        };
       });
       const shown = filterQuests(
         rows,
-        (r) => ({ title: r.gap.title, questPoints: r.gap.questPoints, members: r.gap.members, difficulty: r.quest?.difficulty }),
+        (r) => ({
+          title: r.gap.title,
+          questPoints: r.gap.questPoints,
+          members: r.gap.members,
+          difficulty: r.quest?.difficulty,
+        }),
         filters,
       );
-      const groups = QUEST_GROUPS.map((g) => ({ ...g, rows: shown.filter((r) => groupOf(r.state) === g.kind) })).filter(
-        (g) => g.rows.length,
+      const groups = QUEST_GROUPS.map((g) => ({
+        ...g,
+        rows: shown.filter((r) => groupOf(r.state) === g.kind),
+      })).filter((g) => g.rows.length);
+      const step = bestNextStep(
+        rows.map((r) => ({
+          title: r.gap.title,
+          questPoints: r.gap.questPoints,
+          state: r.state,
+        })),
       );
-      const step = bestNextStep(rows.map((r) => ({ title: r.gap.title, questPoints: r.gap.questPoints, state: r.state })));
       return [{ profile, i, rows, shown, groups, step }];
     }),
   );
@@ -140,8 +208,16 @@
   let tableRows = $derived(
     lines
       ? filterQuests(
-          lines.map((line, q) => ({ line, q })).filter(({ line }) => !overlapSet || overlapOf(line, withData) === overlapSet),
-          ({ line }) => ({ ...line, difficulty: catalogued(line.title)?.difficulty }),
+          lines
+            .map((line, q) => ({ line, q }))
+            .filter(
+              ({ line }) =>
+                !overlapSet || overlapOf(line, withData) === overlapSet,
+            ),
+          ({ line }) => ({
+            ...line,
+            difficulty: catalogued(line.title)?.difficulty,
+          }),
           filters,
         )
       : [],
@@ -151,35 +227,57 @@
   function stepCost(profile: Profile, step: NextStep) {
     if (step.kind === "quest") {
       const kind = stateOf(step.name, profile).kind;
-      return kind === "started" ? "Started" : kind === "ready" ? "Ready now" : "";
+      return kind === "started"
+        ? "Started"
+        : kind === "ready"
+          ? "Ready now"
+          : "";
     }
     const xp = profile.statistics?.skills?.[step.skill]?.xp;
     if (xp === undefined) return plural(step.to - step.from, "level");
-    return compact.format(Math.max(0, xpForLevel(step.to) - xp)).toLowerCase() + " XP";
+    return (
+      compact.format(Math.max(0, xpForLevel(step.to) - xp)).toLowerCase() +
+      " XP"
+    );
   }
 </script>
 
-{#snippet questLink(title: string)}<a href={questGuide(title)} target="_blank" rel="noopener noreferrer">{title}</a>{/snippet}
+{#snippet questLink(title: string)}<a
+    href={questGuide(title)}
+    target="_blank"
+    rel="noopener noreferrer">{title}</a
+  >{/snippet}
 
 {#snippet blockers(state: Blockers)}
   <span class="reqs">
     {#each state.levels as level (level.skill)}
       <span class="req" title={`${level.skill}: ${level.have} of ${level.need}`}
-        ><GameArt file={skillIcon(level.skill)} size={14} /><span><span class="have">{level.have}</span>/{level.need}</span></span
+        ><GameArt file={skillIcon(level.skill)} size={14} /><span
+          ><span class="have">{level.have}</span>/{level.need}</span
+        ></span
       >
     {/each}
-    {#each state.quests.slice(0, 2) as name (name)}<span class="req" title={"Finish " + name}>{name}</span>{/each}
-    {#if state.quests.length > 2}<span class="req" title={state.quests.slice(2).join(", ")}
+    {#each state.quests.slice(0, 2) as name (name)}<span
+        class="req"
+        title={"Finish " + name}>{name}</span
+      >{/each}
+    {#if state.quests.length > 2}<span
+        class="req"
+        title={state.quests.slice(2).join(", ")}
         >+{plural(state.quests.length - 2, "quest")}</span
       >{/if}
-    {#if !state.levels.length && !state.quests.length}<span class="req">Jagex says requirements not met</span>{/if}
+    {#if !state.levels.length && !state.quests.length}<span class="req"
+        >Jagex says requirements not met</span
+      >{/if}
   </span>
 {/snippet}
 
 {#snippet doneBy(indexes: number[])}
   {#if profiles.length > 2}
     <span class="done-by" title={"Done by " + names(indexes)}
-      >{#each indexes as j (j)}<span style:--player={playerColour(j)}>{labels[j]}</span>{/each}</span
+      >{#each indexes as j (j)}<span style:--player={playerColour(j)}
+          >{labels[j]}</span
+        >{/each}</span
     >
   {:else}<span></span>{/if}
 {/snippet}
@@ -190,24 +288,39 @@
       class="show-all"
       aria-expanded={!!expanded[key]}
       aria-controls={controls}
-      onclick={() => toggle(key)}>{expanded[key] ? "Show fewer" : `Show all ${total}`}</button
+      onclick={() => toggle(key)}
+      >{expanded[key] ? "Show fewer" : `Show all ${total}`}</button
     >{/if}
 {/snippet}
 
 {#if lines && overlap && together}
-  <GameWindow title="Quests at a glance" trailing={plural(lines.length, "quest") + " across your logs"}>
+  <GameWindow
+    title="Quests at a glance"
+    trailing={plural(lines.length, "quest") + " across your logs"}
+  >
     <div class="glance">
       <div class="cards" data-player-cols>
         {#each cards as card (card.profile.id)}
-          <div class="card" data-player-col={card.i} style:--player={playerColour(card.i)}>
+          <div
+            class="card"
+            data-player-col={card.i}
+            style:--player={playerColour(card.i)}
+          >
             <div class="card-head">
               <strong>{card.profile.name}</strong>
-              <span class="points">{card.points.toLocaleString("en")}</span><span class="caption">QP</span>
+              <span class="points">{card.points.toLocaleString("en")}</span
+              ><span class="caption">QP</span>
             </div>
-            <div class="meter" aria-hidden="true"><i style:width={card.share * 100 + "%"}></i></div>
+            <div class="meter" aria-hidden="true">
+              <i style:width={card.share * 100 + "%"}></i>
+            </div>
             <div class="card-foot">
-              <span class="caption">{card.done} done · {card.started} started</span>
-              {#if card.leads}<span class="leads">Leads</span>{:else if card.behind}<span class="behind">−{card.behind}</span>{/if}
+              <span class="caption"
+                >{card.done} done · {card.started} started</span
+              >
+              {#if card.leads}<span class="leads">Leads</span
+                >{:else if card.behind}<span class="behind">−{card.behind}</span
+                >{/if}
             </div>
           </div>
         {/each}
@@ -215,17 +328,29 @@
       <div class="overlap">
         <div class="overlap-bar" aria-hidden="true">
           {#each OVERLAP as o (o.set)}
-            {#if overlap[o.set]}<i class="seg-{o.set}" class:picked={overlapSet === o.set} style:flex={overlap[o.set]}></i>{/if}
+            {#if overlap[o.set]}<i
+                class="seg-{o.set}"
+                class:picked={overlapSet === o.set}
+                style:flex={overlap[o.set]}
+              ></i>{/if}
           {/each}
         </div>
-        <div class="overlap-key" role="group" aria-label="Show quests in the table by who has done them">
+        <div
+          class="overlap-key"
+          role="group"
+          aria-label="Show quests in the table by who has done them"
+        >
           {#each OVERLAP as o (o.set)}
             <button
               type="button"
               class="key"
               aria-label={`${o.label}: ${plural(overlap[o.set], "quest")}`}
-              aria-pressed={overlapSet === o.set} disabled={!overlap[o.set]} onclick={() => pickOverlap(o.set)}
-              ><i class="seg-{o.set}" aria-hidden="true"></i>{o.label}<b>{overlap[o.set]}</b></button
+              aria-pressed={overlapSet === o.set}
+              disabled={!overlap[o.set]}
+              onclick={() => pickOverlap(o.set)}
+              ><i class="seg-{o.set}" aria-hidden="true"></i>{o.label}<b
+                >{overlap[o.set]}</b
+              ></button
             >
           {/each}
         </div>
@@ -233,33 +358,73 @@
     </div>
   </GameWindow>
 
-  <GameWindow title="Do together next" trailing="Quests none of you have finished">
+  <GameWindow
+    title="Do together next"
+    trailing="Quests none of you have finished"
+  >
     <div class="together">
       {#if together.ready.length || together.waiting.length}
         <div class="together-lists">
           {#if together.ready.length}<div>
-              <h3 class="group-head tone-ready"><Play size={12} aria-hidden="true" /><span>Everyone can start now</span><span class="count">{together.ready.length} · {together.ready.reduce((s, l) => s + l.questPoints, 0)} QP</span></h3>
+              <h3 class="group-head tone-ready">
+                <Play size={12} aria-hidden="true" /><span
+                  >Everyone can start now</span
+                ><span class="count"
+                  >{together.ready.length} · {together.ready.reduce(
+                    (s, l) => s + l.questPoints,
+                    0,
+                  )} QP</span
+                >
+              </h3>
               <ul id={uid + "-ready"} class="rows">
                 {#each expanded.ready ? together.ready : together.ready.slice(0, TOGETHER_LIMIT) as line (line.title)}
                   <li class="row">
-                    <GameArt file={catalogued(line.title)?.icon ?? "Quest.png"} size={24} />
-                    <span class="quest-main">{@render questLink(line.title)}</span>
-                    <span class="caption">{catalogued(line.title)?.difficulty ?? ""}</span>
+                    <GameArt
+                      file={catalogued(line.title)?.icon ?? "Quest.png"}
+                      size={24}
+                    />
+                    <span class="quest-main"
+                      >{@render questLink(line.title)}</span
+                    >
+                    <span class="caption"
+                      >{catalogued(line.title)?.difficulty ?? ""}</span
+                    >
                     <span class="qp">{line.questPoints} QP</span>
                   </li>
                 {/each}
               </ul>
-              {@render more("ready", together.ready.length, TOGETHER_LIMIT, uid + "-ready")}
+              {@render more(
+                "ready",
+                together.ready.length,
+                TOGETHER_LIMIT,
+                uid + "-ready",
+              )}
             </div>{/if}
           {#if together.waiting.length}<div>
-              <h3 class="group-head tone-started"><Clock size={12} aria-hidden="true" /><span>Waiting on one of you</span><span class="count">{together.waiting.length} · {together.waiting.reduce((s, w) => s + w.line.questPoints, 0)} QP</span></h3>
+              <h3 class="group-head tone-started">
+                <Clock size={12} aria-hidden="true" /><span
+                  >Waiting on one of you</span
+                ><span class="count"
+                  >{together.waiting.length} · {together.waiting.reduce(
+                    (s, w) => s + w.line.questPoints,
+                    0,
+                  )} QP</span
+                >
+              </h3>
               <ul id={uid + "-waiting"} class="rows">
                 {#each expanded.waiting ? together.waiting : together.waiting.slice(0, TOGETHER_LIMIT) as w (w.line.title)}
                   <li class="row">
-                    <GameArt file={catalogued(w.line.title)?.icon ?? "Quest.png"} size={24} />
+                    <GameArt
+                      file={catalogued(w.line.title)?.icon ?? "Quest.png"}
+                      size={24}
+                    />
                     <span class="quest-main"
                       >{@render questLink(w.line.title)}<span class="who"
-                        ><span class="who-name" style:--player={playerColour(w.player)}>{profiles[w.player].name}</span>{@render blockers(w.state)}</span
+                        ><span
+                          class="who-name"
+                          style:--player={playerColour(w.player)}
+                          >{profiles[w.player].name}</span
+                        >{@render blockers(w.state)}</span
                       ></span
                     >
                     <span></span>
@@ -267,21 +432,42 @@
                   </li>
                 {/each}
               </ul>
-              {@render more("waiting", together.waiting.length, TOGETHER_LIMIT, uid + "-waiting")}
+              {@render more(
+                "waiting",
+                together.waiting.length,
+                TOGETHER_LIMIT,
+                uid + "-waiting",
+              )}
             </div>{/if}
         </div>
-      {:else}<p class="caption">No quest that none of you have done is open to all of you, or to all but one.</p>{/if}
+      {:else}<p class="caption">
+          No quest that none of you have done is open to all of you, or to all
+          but one.
+        </p>{/if}
       {#if guides.length}<div class="guides">
-          <span class="guides-label"><Users size={12} aria-hidden="true" />Can guide</span>
+          <span class="guides-label"
+            ><Users size={12} aria-hidden="true" />Can guide</span
+          >
           {#each expanded.guides ? guides : guides.slice(0, GUIDE_LIMIT) as g (g.line.title)}
             <span class="guide">
-              <GameArt file={catalogued(g.line.title)?.icon ?? "Quest.png"} size={18} />{@render questLink(g.line.title)}<span class="caption"
-                >{#each g.doers as d, k (d)}{#if k}{", "}{/if}<span style:color={playerColour(d)}>{profiles[d].name}</span>{/each} → {names(g.ready)}</span
+              <GameArt
+                file={catalogued(g.line.title)?.icon ?? "Quest.png"}
+                size={18}
+              />{@render questLink(g.line.title)}<span class="caption"
+                >{#each g.doers as d, k (d)}{#if k}{", "}{/if}<span
+                    style:color={playerColour(d)}>{profiles[d].name}</span
+                  >{/each} → {names(g.ready)}</span
               >
             </span>
           {/each}
-          {#if guides.length > GUIDE_LIMIT}<button type="button" class="show-all" aria-expanded={!!expanded.guides} onclick={() => toggle("guides")}
-              >{expanded.guides ? "Show fewer" : `Show all ${guides.length}`}</button
+          {#if guides.length > GUIDE_LIMIT}<button
+              type="button"
+              class="show-all"
+              aria-expanded={!!expanded.guides}
+              onclick={() => toggle("guides")}
+              >{expanded.guides
+                ? "Show fewer"
+                : `Show all ${guides.length}`}</button
             >{/if}
         </div>{/if}
     </div>
@@ -291,7 +477,12 @@
 <GameWindow title="Quests to catch up on" icon="Quest.png">
   {#if lines}
     <div class="toolbar">
-      <SearchField label="Search quests" placeholder="Search quests" value={filters.search} onChange={(v) => (filters.search = v)} />
+      <SearchField
+        label="Search quests"
+        placeholder="Search quests"
+        value={filters.search}
+        onChange={(v) => (filters.search = v)}
+      />
       <FilterSelect
         label="Type"
         value={filters.members}
@@ -305,7 +496,10 @@
       <FilterSelect
         label="Difficulty"
         value={filters.difficulty}
-        options={[{ value: "", label: "Any" }, ...DIFFICULTIES.map((d) => ({ value: d, label: d }))]}
+        options={[
+          { value: "", label: "Any" },
+          ...DIFFICULTIES.map((d) => ({ value: d, label: d })),
+        ]}
         onChange={(v) => (filters.difficulty = v)}
       />
       <FilterSelect
@@ -319,8 +513,14 @@
         ]}
         onChange={(v) => (filters.sort = v as QuestSort)}
       />
-      {#if overlapSet}<button type="button" class="overlap-chip" onclick={() => (overlapSet = undefined)}
-          >{OVERLAP.find((o) => o.set === overlapSet)?.label}<X size={14} aria-label="Clear" /></button
+      {#if overlapSet}<button
+          type="button"
+          class="overlap-chip"
+          onclick={() => (overlapSet = undefined)}
+          >{OVERLAP.find((o) => o.set === overlapSet)?.label}<X
+            size={14}
+            aria-label="Clear"
+          /></button
         >{/if}
       <div class="view-switch">
         <ChoiceStrip
@@ -342,7 +542,9 @@
       <div class="quest-columns" data-player-cols>
         {#each columns as column (column.profile.id)}
           {@const all = expanded[column.profile.id]}
-          {@const hidden = column.groups.some((g) => g.rows.length > GROUP_LIMIT)}
+          {@const hidden = column.groups.some(
+            (g) => g.rows.length > GROUP_LIMIT,
+          )}
           <section
             class="catch-up"
             data-player-col={column.i}
@@ -351,21 +553,40 @@
           >
             <div class="catch-up-head">
               <h3>{column.profile.name}</h3>
-              <span class="caption">Missing {column.rows.length} · {qpTotal(column.rows)} QP</span>
+              <span class="caption"
+                >Missing {column.rows.length} · {qpTotal(column.rows)} QP</span
+              >
             </div>
             {#if column.step}
               {@const step = column.step}
               {@const cost = stepCost(column.profile, step)}
               <div class="step">
-                <div class="step-head"><span class="caption">Best next step</span><span class="opens">Opens {step.opens.length} · {step.questPoints} QP</span></div>
+                <div class="step-head">
+                  <span class="caption">Best next step</span><span class="opens"
+                    >Opens {step.opens.length} · {step.questPoints} QP</span
+                  >
+                </div>
                 <div class="step-what">
                   {#if step.kind === "skill"}
                     <GameArt file={skillIcon(step.skill)} size={18} />
-                    {#if skillByName(step.skill)}<a class="step-name" href={skillPath(step.skill)}>{step.skill} {step.from} → {step.to}</a
-                      >{:else}<strong>{step.skill} {step.from} → {step.to}</strong>{/if}
+                    {#if skillByName(step.skill)}<a
+                        class="step-name"
+                        href={skillPath(step.skill)}
+                        >{step.skill} {step.from} → {step.to}</a
+                      >{:else}<strong
+                        >{step.skill} {step.from} → {step.to}</strong
+                      >{/if}
                   {:else}
-                    <GameArt file={catalogued(step.name)?.icon ?? "Quest.png"} size={18} />
-                    <a class="step-name" href={questGuide(step.name)} target="_blank" rel="noopener noreferrer">Finish {step.name}</a>
+                    <GameArt
+                      file={catalogued(step.name)?.icon ?? "Quest.png"}
+                      size={18}
+                    />
+                    <a
+                      class="step-name"
+                      href={questGuide(step.name)}
+                      target="_blank"
+                      rel="noopener noreferrer">Finish {step.name}</a
+                    >
                   {/if}
                   {#if cost}<span class="qp step-cost">{cost}</span>{/if}
                 </div>
@@ -374,10 +595,16 @@
                       href={questGuide(title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={title}
-                      aria-label={title}><GameArt file={catalogued(title)?.icon ?? "Quest.png"} size={24} /></a
+                      {title}
+                      aria-label={title}
+                      ><GameArt
+                        file={catalogued(title)?.icon ?? "Quest.png"}
+                        size={24}
+                      /></a
                     >{/each}
-                  {#if step.opens.length > 4}<span class="caption">+{step.opens.length - 4}</span>{/if}
+                  {#if step.opens.length > 4}<span class="caption"
+                      >+{step.opens.length - 4}</span
+                    >{/if}
                 </div>
               </div>
             {/if}
@@ -386,15 +613,27 @@
                 <div id={"quests-" + column.profile.id} class="status-groups">
                   {#each column.groups as g (g.kind)}
                     <div class="status-group">
-                      <h4 class="group-head tone-{g.kind}"><g.icon size={12} aria-hidden="true" /><span>{g.label}</span><span class="count">{g.rows.length}</span></h4>
+                      <h4 class="group-head tone-{g.kind}">
+                        <g.icon size={12} aria-hidden="true" /><span
+                          >{g.label}</span
+                        ><span class="count">{g.rows.length}</span>
+                      </h4>
                       <ul class="rows">
                         {#each all ? g.rows : g.rows.slice(0, GROUP_LIMIT) as r (r.gap.title)}
                           <li class="row">
-                            <GameArt file={r.quest?.icon ?? "Quest.png"} size={24} />
+                            <GameArt
+                              file={r.quest?.icon ?? "Quest.png"}
+                              size={24}
+                            />
                             <span class="quest-main">
                               {@render questLink(r.gap.title)}
-                              {#if r.state.kind === "blocked"}{@render blockers(r.state)}
-                              {:else if r.state.kind === "unknown"}<span class="reqs"><span class="req">Not checked</span></span>{/if}
+                              {#if r.state.kind === "blocked"}{@render blockers(
+                                  r.state,
+                                )}
+                              {:else if r.state.kind === "unknown"}<span
+                                  class="reqs"
+                                  ><span class="req">Not checked</span></span
+                                >{/if}
                             </span>
                             {@render doneBy(r.gap.doneBy)}
                             <span class="qp">{r.gap.questPoints} QP</span>
@@ -410,9 +649,13 @@
                     aria-expanded={!!all}
                     aria-controls={"quests-" + column.profile.id}
                     onclick={() => toggle(column.profile.id)}
-                    >{all ? "Show fewer" : `Show all ${column.shown.length}`}</button
+                    >{all
+                      ? "Show fewer"
+                      : `Show all ${column.shown.length}`}</button
                   >{/if}
-              {:else}<p class="caption">No quests match the search or filters.</p>{/if}
+              {:else}<p class="caption">
+                  No quests match the search or filters.
+                </p>{/if}
             {:else}<p class="caption">
                 {profiles.length > 2
                   ? "Nothing the other players have done that they haven't."
@@ -427,7 +670,10 @@
           <thead>
             <tr>
               <th scope="col">Quest</th>
-              {#each profiles as profile, i (profile.id)}<th scope="col" style:color={playerColour(i)}>{profile.name}</th>{/each}
+              {#each profiles as profile, i (profile.id)}<th
+                  scope="col"
+                  style:color={playerColour(i)}>{profile.name}</th
+                >{/each}
               <th scope="col" class="num">QP</th>
             </tr>
           </thead>
@@ -437,9 +683,14 @@
               <tr>
                 <th scope="row">
                   <span class="table-quest"
-                    ><GameArt file={quest?.icon ?? "Quest.png"} size={24} /><span class="quest-main"
+                    ><GameArt
+                      file={quest?.icon ?? "Quest.png"}
+                      size={24}
+                    /><span class="quest-main"
                       >{@render questLink(line.title)}<small class="caption"
-                        >{[quest?.difficulty, line.members ? "Members" : "Free"].filter(Boolean).join(" · ")}</small
+                        >{[quest?.difficulty, line.members ? "Members" : "Free"]
+                          .filter(Boolean)
+                          .join(" · ")}</small
                       ></span
                     ></span
                   >
@@ -448,9 +699,15 @@
                   {@const s = states[q][i]}
                   <td>
                     {#if !s}<span class="caption">No data</span>
-                    {:else if s.kind === "done"}<span class="tone-done">Done</span>
-                    {:else if s.kind === "started"}<span class="tone-started">Started</span>
-                    {:else if s.kind === "ready"}<span class="tone-ready">Ready</span>
+                    {:else if s.kind === "done"}<span class="tone-done"
+                        >Done</span
+                      >
+                    {:else if s.kind === "started"}<span class="tone-started"
+                        >Started</span
+                      >
+                    {:else if s.kind === "ready"}<span class="tone-ready"
+                        >Ready</span
+                      >
                     {:else if s.kind === "blocked"}{@render blockers(s)}
                     {:else}<span class="caption">Not checked</span>{/if}
                   </td>
@@ -458,21 +715,29 @@
                 <td class="num qp">{line.questPoints}</td>
               </tr>
             {:else}
-              <tr><td colspan={profiles.length + 2} class="caption">No quests match the search or filters.</td></tr>
+              <tr
+                ><td colspan={profiles.length + 2} class="caption"
+                  >No quests match the search or filters.</td
+                ></tr
+              >
             {/each}
           </tbody>
         </table>
       </div>
-      <div class="table-foot">{@render more("table", tableRows.length, TABLE_LIMIT, uid + "-table")}</div>
+      <div class="table-foot">
+        {@render more("table", tableRows.length, TABLE_LIMIT, uid + "-table")}
+      </div>
     {/if}
     {#if withoutQuests.length}<p class="side-copy">
         {withoutQuests.join(", ")}
         {withoutQuests.length === 1 ? "has" : "have"} no public quest data, so
-        {withoutQuests.length === 1 ? "they are" : "they are all"} left out of quest differences.
+        {withoutQuests.length === 1 ? "they are" : "they are all"} left out of quest
+        differences.
       </p>{/if}
   {:else}
     <p class="side-copy">
-      Quest differences need public quest data from at least two players. A private Adventurer's Log hides it.
+      Quest differences need public quest data from at least two players. A
+      private Adventurer's Log hides it.
     </p>
   {/if}
 </GameWindow>

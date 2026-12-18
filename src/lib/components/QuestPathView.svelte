@@ -29,13 +29,16 @@
     columns.forEach((column, i) => {
       // Centre each column against the tallest, so short columns sit mid-height.
       const offset = ((tallest - column.length) * PITCH) / 2;
-      column.forEach((id, j) => at.set(id, { x: PAD + i * (W + GAP), y: PAD + offset + j * PITCH }));
+      column.forEach((id, j) =>
+        at.set(id, { x: PAD + i * (W + GAP), y: PAD + offset + j * PITCH }),
+      );
     });
     return at;
   });
   let size = $derived({
     width: PAD * 2 + columns.length * W + (columns.length - 1) * GAP,
-    height: PAD * 2 + Math.max(...columns.map((c) => c.length)) * PITCH - (PITCH - H),
+    height:
+      PAD * 2 + Math.max(...columns.map((c) => c.length)) * PITCH - (PITCH - H),
   });
   let lines = $derived(
     [...spots].flatMap(([id, b]) =>
@@ -47,23 +50,40 @@
         const x2 = b.x;
         const y2 = b.y + H / 2;
         const mx = (x1 + x2) / 2;
-        return [{ d: `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`, done: status.get(r) === "done" }];
+        return [
+          {
+            d: `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`,
+            done: status.get(r) === "done",
+          },
+        ];
       }),
     ),
   );
   const heading = (i: number) =>
-    i === columns.length - 1 ? "Goal" : i === 0 ? "No earlier quests" : `${i} ${i === 1 ? "step" : "steps"} in`;
+    i === columns.length - 1
+      ? "Goal"
+      : i === 0
+        ? "No earlier quests"
+        : `${i} ${i === 1 ? "step" : "steps"} in`;
 </script>
 
 <div class="path-scroll">
   <div class="path-heads" style:width="{size.width}px">
-    {#each columns as _, i (i)}<span style:left="{PAD + i * (W + GAP)}px" style:width="{W}px"
-        >{heading(i)}</span
+    {#each columns as _, i (i)}<span
+        style:left="{PAD + i * (W + GAP)}px"
+        style:width="{W}px">{heading(i)}</span
       >{/each}
   </div>
-  <div class="path-board" style:width="{size.width}px" style:height="{size.height}px">
+  <div
+    class="path-board"
+    style:width="{size.width}px"
+    style:height="{size.height}px"
+  >
     <svg width={size.width} height={size.height} aria-hidden="true">
-      {#each lines as line, i (i)}<path class:done={line.done} d={line.d} />{/each}
+      {#each lines as line, i (i)}<path
+          class:done={line.done}
+          d={line.d}
+        />{/each}
     </svg>
     <ol class="path-cards">
       {#each columns.flat() as id (id)}
@@ -86,7 +106,11 @@
                         ? "Needs higher levels"
                         : q.difficulty + " · " + q.length}</small
                 ></span
-              >{#if s === "done"}<Check size={16} class="state" aria-label="Completed" />{:else if s === "locked"}<Lock
+              >{#if s === "done"}<Check
+                  size={16}
+                  class="state"
+                  aria-label="Completed"
+                />{:else if s === "locked"}<Lock
                   size={14}
                   class="state"
                   aria-label="Needs earlier quests"

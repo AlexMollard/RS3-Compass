@@ -259,7 +259,8 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "The_Empty_Throne_Room",
     image: "The_Empty_Throne_Room.png",
     members: true,
-    summary: "The excavated throne room of Zaros, east of the Varrock Dig Site.",
+    summary:
+      "The excavated throne room of Zaros, east of the Varrock Dig Site.",
     access:
       "Full use needs 65 Agility and Divination and The Dig Site; either skill alone opens its own activity.",
   },
@@ -268,7 +269,8 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Divine_Fall",
     image: "Divine_Fall.png",
     members: true,
-    summary: "The Colossi Divination area on Havenhythe, where Aurriel hands out memory stones.",
+    summary:
+      "The Colossi Divination area on Havenhythe, where Aurriel hands out memory stones.",
     access: "Requires partial completion of Heralds of Crimson.",
   },
   "Guthixian Cache": {
@@ -287,7 +289,8 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
     image: "Moonrise_Dig_Site.png",
     members: true,
     summary: "A Guthixian excavation in the north of Amberfell.",
-    access: "Requires 52 Archaeology and partial completion of Secrets of Amberfell.",
+    access:
+      "Requires 52 Archaeology and partial completion of Secrets of Amberfell.",
   },
   "Senntisten Dig Site": {
     name: "Senntisten Dig Site",
@@ -311,7 +314,8 @@ export const SUPPORT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Shattered_Worlds",
     image: "Shattered_Worlds.png",
     members: true,
-    summary: "A solo combat minigame run by the Abyssal Knights in the Void Knights' Outpost.",
+    summary:
+      "A solo combat minigame run by the Abyssal Knights in the Void Knights' Outpost.",
     access: "A combat level of 40 is recommended.",
   },
   "Tears of Guthix": {
@@ -922,7 +926,10 @@ const attuner: Option = {
     "Use the attuner at any altar it picks. Rates are provisional until the Wiki updates them, around 900k-1.1m XP an hour.",
     "The fastest route to 110, but you need the item first.",
     true,
-    ["80 Runecrafting to use", "Runic attuner (rare drop from The Gate of Elidinis)"],
+    [
+      "80 Runecrafting to use",
+      "Runic attuner (rare drop from The Gate of Elidinis)",
+    ],
     "The attuner is a rare drop, so it is not a plan for most players.",
     ["Pure essence"],
   ),

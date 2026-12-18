@@ -1,13 +1,31 @@
 import type { Profile } from "./data.ts";
-import { EASY_KINDS, EQUIPMENT_CURATION, routeFor } from "./equipmentCuration.ts";
+import {
+  EASY_KINDS,
+  EQUIPMENT_CURATION,
+  routeFor,
+} from "./equipmentCuration.ts";
 import { EQUIPMENT_IMPORTED } from "./equipmentImported.ts";
-import type { GearRoute, GearSlot, GearTool, ImportedItem } from "./equipmentTypes.ts";
+import type {
+  GearRoute,
+  GearSlot,
+  GearTool,
+  ImportedItem,
+} from "./equipmentTypes.ts";
 import { levelStatus } from "./lib/levelStatus.ts";
 import type { SkillName } from "./skillNames.ts";
 
 /** The style a gear table is picked for: a combat class, or a skilling tool. */
 export type GearStyle = "melee" | "ranged" | "magic" | "necromancy" | "tool";
-export type GearRowName = "2h" | "main hand" | "off hand" | "head" | "body" | "legs" | "hands" | "feet" | "tool";
+export type GearRowName =
+  | "2h"
+  | "main hand"
+  | "off hand"
+  | "head"
+  | "body"
+  | "legs"
+  | "hands"
+  | "feet"
+  | "tool";
 export type LevelGap = { skill: SkillName; level: number; recorded?: number };
 
 export interface GearPick {
@@ -54,9 +72,23 @@ const ROW_OF: Partial<Record<GearSlot, GearRowName>> = {
   hands: "hands",
   feet: "feet",
 };
-const ROW_ORDER: GearRowName[] = ["2h", "main hand", "off hand", "head", "body", "legs", "hands", "feet", "tool"];
+const ROW_ORDER: GearRowName[] = [
+  "2h",
+  "main hand",
+  "off hand",
+  "head",
+  "body",
+  "legs",
+  "hands",
+  "feet",
+  "tool",
+];
 // The gathering skill a tool's strength follows; other wear skills (Firemaking on an adze) are extra gates.
-const TOOL_SKILL: Record<GearTool, SkillName> = { pickaxe: "Mining", hatchet: "Woodcutting", mattock: "Archaeology" };
+const TOOL_SKILL: Record<GearTool, SkillName> = {
+  pickaxe: "Mining",
+  hatchet: "Woodcutting",
+  mattock: "Archaeology",
+};
 // The skill a weapon row's items are worn with; armour rows use Defence.
 const WEAPON_SKILL: Record<Exclude<GearStyle, "tool">, SkillName> = {
   melee: "Attack",
@@ -66,15 +98,22 @@ const WEAPON_SKILL: Record<Exclude<GearStyle, "tool">, SkillName> = {
 };
 const WEAPON_ROWS: GearRowName[] = ["2h", "main hand", "off hand"];
 
-const TOOL_LEVELS = EQUIPMENT_CURATION.toolLevels.map((t) => ({ ...t, re: new RegExp(t.match) }));
+const TOOL_LEVELS = EQUIPMENT_CURATION.toolLevels.map((t) => ({
+  ...t,
+  re: new RegExp(t.match),
+}));
 /** A tool's use levels: its imported wear without Attack, plus a curated gathering level the infobox lacks. */
 function toolWear(item: ImportedItem) {
   // Tools ignore Attack: it's the requirement to wield them as a weapon, not to use them.
   const wear = item.wear.filter((w) => w.skill !== "Attack");
   const skill = TOOL_SKILL[item.tool!];
   if (wear.some((w) => w.skill === skill)) return wear;
-  const curated = TOOL_LEVELS.find((t) => t.skill === skill && t.re.test(item.name));
-  return curated ? [...wear, { skill: curated.skill, level: curated.level }] : wear;
+  const curated = TOOL_LEVELS.find(
+    (t) => t.skill === skill && t.re.test(item.name),
+  );
+  return curated
+    ? [...wear, { skill: curated.skill, level: curated.level }]
+    : wear;
 }
 
 // routeFor tests every curated family RegExp; cache it per item since selection runs on each render.
@@ -104,7 +143,11 @@ const ease = (c: Candidate) => {
  * item easier; then the easy routes in EASY_KINDS order; an unknown route last, so a known item wins the tie.
  */
 const routeOrder = (c: Candidate) =>
-  c.route.kind === "unknown" ? EASY_KINDS.length + 1 : EASY_KINDS.includes(c.route.kind) ? 1 + ease(c) : 0;
+  c.route.kind === "unknown"
+    ? EASY_KINDS.length + 1
+    : EASY_KINDS.includes(c.route.kind)
+      ? 1 + ease(c)
+      : 0;
 // Easier and Wear at least break a tier tie on the more ordinary route first, so a smithed tank piece beats
 // a minigame power piece (Penance gloves) of the same tier.
 const minimumFirst = (a: Candidate, b: Candidate) =>
@@ -136,7 +179,12 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
   // One pass over the catalogue: filter by style, membership and tier, and bucket by row.
   const buckets = new Map<GearRowName, Candidate[]>();
   for (const item of options.items ?? EQUIPMENT_IMPORTED) {
-    if (tools ? item.tool !== options.toolSlot : item.tool || item.class !== options.class) continue;
+    if (
+      tools
+        ? item.tool !== options.toolSlot
+        : item.tool || item.class !== options.class
+    )
+      continue;
     if (item.armourType === "hybrid") continue;
     const row = tools ? "tool" : ROW_OF[item.slot];
     if (!row) continue;
@@ -144,7 +192,9 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
     if (!members && (item.members || route.members)) continue;
     const wear = tools ? toolWear(item) : item.wear;
     // A tool without a gathering level, imported or curated (toolLevels), can't be ranked.
-    const rank = tools ? wear.find((w) => w.skill === TOOL_SKILL[item.tool!])?.level : item.tier;
+    const rank = tools
+      ? wear.find((w) => w.skill === TOOL_SKILL[item.tool!])?.level
+      : item.tier;
     if (rank === undefined) continue;
     if (maxTier !== undefined && rank > maxTier) continue;
     const quests = EQUIPMENT_CURATION.wearQuests[item.name]?.quests ?? [];
@@ -153,10 +203,16 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
     bucket.push({ item, route, rank, wear, quests });
   }
 
-  const gaps = (levels: { skill: SkillName; level: number }[] = []): LevelGap[] =>
+  const gaps = (
+    levels: { skill: SkillName; level: number }[] = [],
+  ): LevelGap[] =>
     levels
       .filter((l) => levelStatus(profile.levels[l.skill], l.level) !== "met")
-      .map((l) => (profile.levels[l.skill] == null ? { ...l } : { ...l, recorded: profile.levels[l.skill] }));
+      .map((l) =>
+        profile.levels[l.skill] == null
+          ? { ...l }
+          : { ...l, recorded: profile.levels[l.skill] },
+      );
   const pick = (c: Candidate): GearPick => ({
     item: c.item,
     route: c.route,
@@ -165,12 +221,20 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
     routeMissing: gaps(c.route.levels),
     routeMissingQuests: (c.route.quests ?? []).filter((q) => !completed.has(q)),
   });
-  const easy = (c: Candidate) => EASY_KINDS.includes(c.route.kind) || (regular && c.item.tradeable);
+  const easy = (c: Candidate) =>
+    EASY_KINDS.includes(c.route.kind) || (regular && c.item.tradeable);
   const wearable = (c: Candidate) =>
-    c.wear.every((w) => levelStatus(profile.levels[w.skill], w.level) === "met") && c.quests.every((q) => completed.has(q));
+    c.wear.every(
+      (w) => levelStatus(profile.levels[w.skill], w.level) === "met",
+    ) && c.quests.every((q) => completed.has(q));
   // The highest wear level the player hasn't met (an unrecorded skill counts as unmet), or 0 when only a quest gates it.
   const highestUnmet = (c: Candidate) =>
-    Math.max(0, ...c.wear.filter((w) => levelStatus(profile.levels[w.skill], w.level) !== "met").map((w) => w.level));
+    Math.max(
+      0,
+      ...c.wear
+        .filter((w) => levelStatus(profile.levels[w.skill], w.level) !== "met")
+        .map((w) => w.level),
+    );
   // Strongest first: rank, tier, power before tank, then the route order (a known hard route, then easy routes,
   // then unknown), then name. Tradeability never breaks the tie.
   const strongestFirst = (a: Candidate, b: Candidate) =>
@@ -192,7 +256,11 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
   // skill for a tool. With that unrecorded the row asks for it instead of guessing; any other unrecorded skill
   // only keeps the items that need it out of Best.
   const primarySkill = (row: GearRowName): SkillName =>
-    tools ? TOOL_SKILL[options.toolSlot as GearTool] : WEAPON_ROWS.includes(row) ? WEAPON_SKILL[options.class as Exclude<GearStyle, "tool">] : "Defence";
+    tools
+      ? TOOL_SKILL[options.toolSlot as GearTool]
+      : WEAPON_ROWS.includes(row)
+        ? WEAPON_SKILL[options.class as Exclude<GearStyle, "tool">]
+        : "Defence";
 
   const rows: GearRow[] = [];
   for (const name of ROW_ORDER) {
@@ -204,10 +272,14 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
     if (profile.levels[primary] == null) row.unrecorded = primary;
     else {
       const best = candidates.find(wearable);
-      const above = best ? candidates.filter((c) => c.rank > best.rank) : candidates;
+      const above = best
+        ? candidates.filter((c) => c.rank > best.rank)
+        : candidates;
       const next = [...above].sort(closestFirst)[0];
       if (best) row.best = pick(best);
-      const easier = candidates.filter((c) => easy(c) && wearable(c)).sort(easiestStrongest)[0];
+      const easier = candidates
+        .filter((c) => easy(c) && wearable(c))
+        .sort(easiestStrongest)[0];
       if (easier && easier !== best) row.easier = pick(easier);
       if (next) row.next = pick(next);
     }
@@ -216,7 +288,8 @@ export function selectGear(options: SelectGearOptions): GearRow[] {
       const eligible = candidates.filter((c) => c.rank >= minTier);
       const preferred = eligible.some(easy) ? eligible.filter(easy) : eligible;
       const atLeast = preferred.sort(minimumFirst)[0];
-      if (atLeast) row.atLeast = { ...pick(atLeast), reason: options.minReason ?? "" };
+      if (atLeast)
+        row.atLeast = { ...pick(atLeast), reason: options.minReason ?? "" };
     }
     rows.push(row);
   }

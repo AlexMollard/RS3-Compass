@@ -320,10 +320,7 @@
         </div>
       </div>
       <div class="stat-row">
-        <GameStat
-          label="Group total level"
-          value={number(group.totalLevel)}
-        />
+        <GameStat label="Group total level" value={number(group.totalLevel)} />
         <GameStat label="Group XP" value={number(group.totalXp)} />
         <GameStat
           label="Group rank"
@@ -456,24 +453,27 @@
       onChange={(value) => (view = value)}
     />
     {#if view === "together"}<GroupTogether
-        members={members.map((m) => ({ name: m.member.name, profile: m.profile }))}
-      />{:else if view === "makers"}<WhoCanMake
-        players={members}
-      />{:else}<div class="two">
-      <SkillComparison
-        players={members}
-        id="group"
-        highestLabel="Highest published in the group"
-        sourceNote="Individual source times are shown under each member."
-      />
-      <aside class="side-panels">
-        <GameWindow title="Latest from the group">
-          <a class="side-link" href={"/activity?group=" + group.id}
-            >Open the group feed</a
-          >
-        </GameWindow>
-      </aside>
-    </div>{/if}
+        members={members.map((m) => ({
+          name: m.member.name,
+          profile: m.profile,
+        }))}
+      />{:else if view === "makers"}<WhoCanMake players={members} />{:else}<div
+        class="two"
+      >
+        <SkillComparison
+          players={members}
+          id="group"
+          highestLabel="Highest published in the group"
+          sourceNote="Individual source times are shown under each member."
+        />
+        <aside class="side-panels">
+          <GameWindow title="Latest from the group">
+            <a class="side-link" href={"/activity?group=" + group.id}
+              >Open the group feed</a
+            >
+          </GameWindow>
+        </aside>
+      </div>{/if}
     <div class="remove-group">
       {#if removing === group.id}<p role="alert">
           Remove this cached group? Individual players and their local plans

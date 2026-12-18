@@ -1,6 +1,10 @@
 <script lang="ts">
   import { Check, Info, Search, X } from "@lucide/svelte";
-  import { progressionQuests, type Profile, type QuestRecord } from "../../data";
+  import {
+    progressionQuests,
+    type Profile,
+    type QuestRecord,
+  } from "../../data";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import GameArt from "./GameArt.svelte";
   import IconButton from "./IconButton.svelte";
@@ -30,7 +34,8 @@
   let progress = $state<"todo" | "done" | "any">("todo");
   let active = $state(0);
 
-  const isMini = (q: QuestRecord) => q.kind === "miniquest" || q.kind === "saga";
+  const isMini = (q: QuestRecord) =>
+    q.kind === "miniquest" || q.kind === "saga";
   const done = (q: QuestRecord) => profile.completedQuests.includes(q.id);
   // The route the planner follows, matching the sidebar count: members quests join it
   // only in Members planning, and seasonal and tutorial quests stay out (search still finds them).
@@ -86,7 +91,7 @@
     }
   }
   $effect(() => {
-    void needle, type, progress;
+    (void needle, type, progress);
     active = 0;
   });
 </script>
@@ -124,7 +129,11 @@
             ? " · open now"
             : ""}</small
         ></span
-      >{#if done(q)}<Check class="finder-done" size={16} aria-label="Completed" />{/if}</button
+      >{#if done(q)}<Check
+          class="finder-done"
+          size={16}
+          aria-label="Completed"
+        />{/if}</button
     >
   </li>
 {/snippet}
@@ -200,15 +209,17 @@
     {#each matches as q, i (q.id)}{@render row(q, upNext.length + i)}{/each}
     {#if !matches.length}<li class="finder-empty" role="presentation">
         No quests match.{#if progress !== "any"}
-          <button type="button" class="text-link" onclick={() => (progress = "any")}
-            >Show all progress</button
+          <button
+            type="button"
+            class="text-link"
+            onclick={() => (progress = "any")}>Show all progress</button
           >{/if}
       </li>{/if}
   </ul>
   {#if hiddenMembers}<p class="finder-note">
       <Info size={16} aria-hidden="true" />You are planning in F2P. Members
-      quests show in search with the shield; switch to Members planning to
-      play them.
+      quests show in search with the shield; switch to Members planning to play
+      them.
     </p>{/if}
   <div class="finder-foot" aria-hidden="true">
     <span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span
@@ -282,7 +293,9 @@
     border: 0;
     outline: none;
     color: var(--text);
-    font: 16px/22px "IBM Plex Sans", sans-serif;
+    font:
+      16px/22px "IBM Plex Sans",
+      sans-serif;
   }
   kbd {
     font: 400 var(--font-caption) var(--font-mono);

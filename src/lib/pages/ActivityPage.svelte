@@ -108,7 +108,8 @@
   type Tab = "summary" | "calendar" | "progress" | "log" | "attention";
   // Every saved player is recorded, whatever the group or player filter shows.
   $effect(() => {
-    if (mounted) recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
+    if (mounted)
+      recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
   });
   let tab = $state<Tab>("summary");
   let tabs = $derived([
@@ -129,12 +130,16 @@
         : "log",
   );
   /** Mirrors chipFor's order so the chip and the sentence agree. */
-  function attentionCopy(profile: Profile): { message: string; retry: boolean } {
+  function attentionCopy(profile: Profile): {
+    message: string;
+    retry: boolean;
+  } {
     const syncState = $sync[profile.id];
     const status = profile.eventImportStatus;
     if (syncState?.state === "error")
       return {
-        message: `${syncState.message ?? ""} Any previous snapshot is kept.`.trim(),
+        message:
+          `${syncState.message ?? ""} Any previous snapshot is kept.`.trim(),
         retry: true,
       };
     if (quiet(status))
@@ -276,7 +281,9 @@
       value={shownTab}
       onChange={(value) => (tab = value as Tab)}
     />{/snippet}
-  {#if selectedGroup && profiles.length < selectedGroup.members.length}<p class="source">
+  {#if selectedGroup && profiles.length < selectedGroup.members.length}<p
+      class="source"
+    >
       {profiles.length} of {selectedGroup.members.length} members loaded.
       <a href="/groups">Load the rest</a>.
     </p>{/if}
@@ -289,7 +296,9 @@
         players={lanePlayers}
         {now}
         span={Math.max(7, days)}
-        onPlayer={lanePlayers.length > 1 ? (id) => (playerFilter = id) : undefined}
+        onPlayer={lanePlayers.length > 1
+          ? (id) => (playerFilter = id)
+          : undefined}
       />{/if}
     {#if shownTab === "progress"}<ActivityProgress
         players={watched.map((p) => ({ id: p.id, name: p.name }))}
@@ -304,7 +313,10 @@
         playerId={selectedPlayer}
       />{/if}
     <div class="side">
-        {#if shownTab === "attention" && attention.length}<div id="needs-attention"><GameWindow title="Needs attention">
+      {#if shownTab === "attention" && attention.length}<div
+          id="needs-attention"
+        >
+          <GameWindow title="Needs attention">
             <ul class="people">
               {#each attention as profile (profile.id)}
                 {@const chip = chipFor(profile)}
@@ -343,7 +355,8 @@
                 retroactive, and kills and level-ups can be batched.
               </p>
             </details>
-          </GameWindow></div>{/if}
+          </GameWindow>
+        </div>{/if}
     </div>
   {/if}
 </div>

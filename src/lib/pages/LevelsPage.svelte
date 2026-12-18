@@ -39,7 +39,8 @@
   function note(name: string, cap: number) {
     if (invalid(name, cap)) return `Enter a level from 1 to ${cap}`;
     const change = changed.get(name);
-    if (change) return change.from === null ? "Was unknown" : `Was ${change.from}`;
+    if (change)
+      return change.from === null ? "Was unknown" : `Was ${change.from}`;
     return profile.levels[name] === undefined ? "Unknown" : "Recorded";
   }
   function describe(change: (typeof changes)[number]) {
@@ -139,8 +140,10 @@
         >{/if}</span
     >
     <button type="button" class="btn btn-quiet" onclick={leave}>Cancel</button>
-    <button type="submit" class="btn btn-primary" disabled={!changes.length || anyInvalid}
-      >Save levels</button
+    <button
+      type="submit"
+      class="btn btn-primary"
+      disabled={!changes.length || anyInvalid}>Save levels</button
     >
   </div>
 </form>

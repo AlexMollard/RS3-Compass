@@ -1,7 +1,12 @@
 import type { Profile, TrainingOption } from "./data.ts";
 import type { EquipmentRecommendation, GearTool } from "./equipmentTypes.ts";
 import { EQUIPMENT_EXTRAS } from "./equipmentExtras.ts";
-import { selectGear, type GearRow, type GearRowName, type GearStyle } from "./gearSelection.ts";
+import {
+  selectGear,
+  type GearRow,
+  type GearRowName,
+  type GearStyle,
+} from "./gearSelection.ts";
 import { levelStatus } from "./lib/levelStatus.ts";
 import type { SkillName } from "./skillNames.ts";
 
@@ -33,10 +38,19 @@ const DRAGONS = ["blue-dragons"];
  * The Slayer skill's master options, lowest master first. Their ids are master ids, and each carries a "wear at
  * least" tier that a Slayer task card borrows (see slayerGear.ts).
  */
-export const SLAYER_MASTER_OPTIONS = ["jacquelyn", "vannaka", "sumona", "kuradal", "laniakea"];
+export const SLAYER_MASTER_OPTIONS = [
+  "jacquelyn",
+  "vannaka",
+  "sumona",
+  "kuradal",
+  "laniakea",
+];
 
 /** The gear class a skill page shows; `style` applies to Defence, Constitution and Slayer. */
-export function gearClass(skill: SkillName, style: CombatClass = "melee"): GearStyle | undefined {
+export function gearClass(
+  skill: SkillName,
+  style: CombatClass = "melee",
+): GearStyle | undefined {
   if (STYLE_SKILLS.includes(skill)) return style;
   return OWN_CLASS[skill] ?? (TOOLS[skill] ? "tool" : undefined);
 }
@@ -59,19 +73,28 @@ export function gearRowLabel(row: GearRowName, skill: SkillName): string {
 }
 
 const usable = (item: EquipmentRecommendation, profile: Profile) =>
-  (!item.planningSkill || levelStatus(profile.levels[item.planningSkill], item.from) === "met") &&
-  (item.levels ?? []).every(({ skill, level }) => levelStatus(profile.levels[skill], level) === "met");
+  (!item.planningSkill ||
+    levelStatus(profile.levels[item.planningSkill], item.from) === "met") &&
+  (item.levels ?? []).every(
+    ({ skill, level }) => levelStatus(profile.levels[skill], level) === "met",
+  );
 
 /**
  * A guide's items for the method: per slot (or condition), the furthest step the recorded levels reach,
  * or the first step when none is reached; then optional items. A ladder planned on an unrecorded skill
  * (ore boxes on Mining) is left out rather than shown at its first step.
  */
-function pickExtras(items: EquipmentRecommendation[], methodId: string, profile: Profile) {
+function pickExtras(
+  items: EquipmentRecommendation[],
+  methodId: string,
+  profile: Profile,
+) {
   const available = items.filter(
     (item) =>
       (profile.mode === "members" || !item.members) &&
-      item.acquisition.some((route) => profile.mode === "members" || !route.members) &&
+      item.acquisition.some(
+        (route) => profile.mode === "members" || !route.members,
+      ) &&
       (!item.methods || item.methods.includes(methodId)),
   );
   const slots = new Map<string, EquipmentRecommendation[]>();
@@ -81,8 +104,17 @@ function pickExtras(items: EquipmentRecommendation[], methodId: string, profile:
   }
   const picked = [...slots.values()].flatMap((group) => {
     const reached = group.filter((item) => usable(item, profile));
-    if (reached.length) return [reached.reduce((best, item) => (item.from > best.from ? item : best))];
-    if (group.some((item) => item.planningSkill && profile.levels[item.planningSkill] == null)) return [];
+    if (reached.length)
+      return [
+        reached.reduce((best, item) => (item.from > best.from ? item : best)),
+      ];
+    if (
+      group.some(
+        (item) =>
+          item.planningSkill && profile.levels[item.planningSkill] == null,
+      )
+    )
+      return [];
     return [group.reduce((low, item) => (item.from < low.from ? item : low))];
   });
   return [...picked, ...available.filter((item) => item.optional)];
@@ -105,7 +137,12 @@ export function trainingGear(
     gearStyle === "tool"
       ? selectGear({ class: "tool", toolSlot: TOOLS[skill], profile })
       : gearStyle && method.gear
-        ? selectGear({ class: gearStyle, profile, minTier: method.gear.minTier, minReason: method.gear.reason })
+        ? selectGear({
+            class: gearStyle,
+            profile,
+            minTier: method.gear.minTier,
+            minReason: method.gear.reason,
+          })
         : [];
   // Style extras are keyed by the combat pages' method ids: Necromancy has its own, and a Slayer master's
   // assignment counts as the combat pages' "slayer-assignment" (so ranged gets its ammunition).
@@ -120,15 +157,24 @@ export function trainingGear(
   const sources: [EquipmentRecommendation[], string][] = chooseStyle
     ? [
         [EQUIPMENT_EXTRAS[STYLE_EXTRAS[style]]?.items ?? [], styleMethod],
-        [skill === "Slayer" ? (EQUIPMENT_EXTRAS.Slayer?.items ?? []) : [], method.id],
+        [
+          skill === "Slayer" ? (EQUIPMENT_EXTRAS.Slayer?.items ?? []) : [],
+          method.id,
+        ],
       ]
     : [[EQUIPMENT_EXTRAS[skill]?.items ?? [], method.id]];
   const extras = [
     ...new Map(
-      sources.flatMap(([items, id]) => pickExtras(items, id, profile)).map((item) => [item.name, item] as const),
+      sources
+        .flatMap(([items, id]) => pickExtras(items, id, profile))
+        .map((item) => [item.name, item] as const),
     ).values(),
   ];
-  return { rows, extras, note: chooseStyle ? undefined : EQUIPMENT_EXTRAS[skill]?.note };
+  return {
+    rows,
+    extras,
+    note: chooseStyle ? undefined : EQUIPMENT_EXTRAS[skill]?.note,
+  };
 }
 
 export function equipmentLevels(

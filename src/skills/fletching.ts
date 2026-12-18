@@ -48,22 +48,128 @@ const shafts = method({
   pages: [F2P, IRON, "Shaft"],
 });
 const longbow = bow("longbow", "Longbows", "Longbow.png", "Logs", 5, "7.5");
-const oakShort = bow("oak-shortbow", "Oak shortbows", "Oak_shortbow.png", "Oak logs", 10, "10");
-const oakLong = bow("oak-longbow", "Oak longbows", "Oak_longbow.png", "Oak logs", 15, "14.7");
-const willowShort = bow("willow-shortbow", "Willow shortbows", "Willow_shortbow.png", "Willow logs", 20, "16.5");
-const willowLong = bow("willow-longbow", "Willow longbows", "Willow_longbow.png", "Willow logs", 25, "25");
-const mapleShort = bow("maple-shortbow", "Maple shortbows", "Maple_shortbow.png", "Maple logs", 40, "41.5");
-const mapleLong = bow("maple-longbow", "Maple longbows", "Maple_longbow.png", "Maple logs", 45, "46");
-const acadiaShort = bow("acadia-shortbow", "Acadia shortbows", "Acadia_shortbow.png", "Acadia logs", 50, "50");
-const acadiaLong = bow("acadia-longbow", "Acadia longbows", "Acadia_longbow.png", "Acadia logs", 55, "58.3", {
-  benefit: "58.3 XP per cut or strung bow; the free-to-play route from 55 to 99.",
-});
-const yewShort = bow("yew-shortbow", "Yew shortbows", "Yew_shortbow.png", "Yew logs", 70, "75", { members: true });
-const yewLong = bow("yew-longbow", "Yew longbows", "Yew_longbow.png", "Yew logs", 75, "80", { members: true });
-const magicShort = bow("magic-shortbow", "Magic shortbows", "Magic_shortbow.png", "Magic logs", 80, "83.3", { members: true });
-const magicLong = bow("magic-longbow", "Magic longbows", "Magic_longbow.png", "Magic logs", 85, "91.5", { members: true });
-const elderShort = bow("elder-shortbow", "Elder shortbows", "Elder_shortbow.png", "Elder logs", 90, "101.2", { members: true });
-const elderLong = bow("elder-longbow", "Elder longbows", "Elder_longbow.png", "Elder logs", 95, "116.4", { members: true });
+const oakShort = bow(
+  "oak-shortbow",
+  "Oak shortbows",
+  "Oak_shortbow.png",
+  "Oak logs",
+  10,
+  "10",
+);
+const oakLong = bow(
+  "oak-longbow",
+  "Oak longbows",
+  "Oak_longbow.png",
+  "Oak logs",
+  15,
+  "14.7",
+);
+const willowShort = bow(
+  "willow-shortbow",
+  "Willow shortbows",
+  "Willow_shortbow.png",
+  "Willow logs",
+  20,
+  "16.5",
+);
+const willowLong = bow(
+  "willow-longbow",
+  "Willow longbows",
+  "Willow_longbow.png",
+  "Willow logs",
+  25,
+  "25",
+);
+const mapleShort = bow(
+  "maple-shortbow",
+  "Maple shortbows",
+  "Maple_shortbow.png",
+  "Maple logs",
+  40,
+  "41.5",
+);
+const mapleLong = bow(
+  "maple-longbow",
+  "Maple longbows",
+  "Maple_longbow.png",
+  "Maple logs",
+  45,
+  "46",
+);
+const acadiaShort = bow(
+  "acadia-shortbow",
+  "Acadia shortbows",
+  "Acadia_shortbow.png",
+  "Acadia logs",
+  50,
+  "50",
+);
+const acadiaLong = bow(
+  "acadia-longbow",
+  "Acadia longbows",
+  "Acadia_longbow.png",
+  "Acadia logs",
+  55,
+  "58.3",
+  {
+    benefit:
+      "58.3 XP per cut or strung bow; the free-to-play route from 55 to 99.",
+  },
+);
+const yewShort = bow(
+  "yew-shortbow",
+  "Yew shortbows",
+  "Yew_shortbow.png",
+  "Yew logs",
+  70,
+  "75",
+  { members: true },
+);
+const yewLong = bow(
+  "yew-longbow",
+  "Yew longbows",
+  "Yew_longbow.png",
+  "Yew logs",
+  75,
+  "80",
+  { members: true },
+);
+const magicShort = bow(
+  "magic-shortbow",
+  "Magic shortbows",
+  "Magic_shortbow.png",
+  "Magic logs",
+  80,
+  "83.3",
+  { members: true },
+);
+const magicLong = bow(
+  "magic-longbow",
+  "Magic longbows",
+  "Magic_longbow.png",
+  "Magic logs",
+  85,
+  "91.5",
+  { members: true },
+);
+const elderShort = bow(
+  "elder-shortbow",
+  "Elder shortbows",
+  "Elder_shortbow.png",
+  "Elder logs",
+  90,
+  "101.2",
+  { members: true },
+);
+const elderLong = bow(
+  "elder-longbow",
+  "Elder longbows",
+  "Elder_longbow.png",
+  "Elder logs",
+  95,
+  "116.4",
+  { members: true },
+);
 
 const runeArrows = method({
   id: "rune-arrows",
@@ -71,8 +177,10 @@ const runeArrows = method({
   wiki: "Rune arrow",
   image: "Rune_arrow_5.png",
   location: "Lumbridge Castle",
-  method: "Tip headless arrows with rune arrowheads, up to 20 sets of 15 at once.",
-  benefit: "12.5 XP per arrow (187.5 a set), faster than bows but it costs coins. Free to play.",
+  method:
+    "Tip headless arrows with rune arrowheads, up to 20 sets of 15 at once.",
+  benefit:
+    "12.5 XP per arrow (187.5 a set), faster than bows but it costs coins. Free to play.",
   requirements: ["50 Fletching"],
   supplies: ["Rune arrowheads", "Headless arrows"],
   account: "regular",
@@ -99,8 +207,10 @@ const runeDarts = method({
   wiki: "Rune dart",
   image: "Rune_dart.png",
   location: "Lumbridge Castle",
-  method: "Add Feathers to rune dart tips, in sets of 10, up to 20 sets at once.",
-  benefit: "18.8 XP per dart, about 1 million XP an hour with full attention; the fastest free-to-play method and the most expensive.",
+  method:
+    "Add Feathers to rune dart tips, in sets of 10, up to 20 sets at once.",
+  benefit:
+    "18.8 XP per dart, about 1 million XP an hour with full attention; the fastest free-to-play method and the most expensive.",
   requirements: ["81 Fletching"],
   supplies: ["Rune dart tips", "Feather"],
   account: "regular",
@@ -114,13 +224,15 @@ const broadArrows = method({
   image: "Broad_arrow_5.png",
   location: "Lumbridge Castle",
   method: "Tip headless arrows with broad arrowheads bought from Slayer shops.",
-  benefit: "15 XP per arrow (225 a set). The Ironman guide's pick from 52; the arrowhead stock restocks weekly.",
+  benefit:
+    "15 XP per arrow (225 a set). The Ironman guide's pick from 52; the arrowhead stock restocks weekly.",
   requirements: ["52 Fletching", "Broad arrowheads"],
   supplies: ["Broad arrowheads", "Headless arrows"],
   members: true,
   account: "ironman",
   locationNote: ANYWHERE,
-  risks: "About 21,000 arrowheads a week from one shop, so it is slow in real time.",
+  risks:
+    "About 21,000 arrowheads a week from one shop, so it is slow in real time.",
   pages: [IRON, P2P, "Broad arrow"],
 });
 const fenmoor = method({
@@ -129,9 +241,15 @@ const fenmoor = method({
   wiki: "Fenmoor Totems",
   image: "Fenmoor_Totems.png",
   location: "Fenmoor Totems",
-  method: "Carve totems from petrified roots, bark and wood cut in the activity, after speaking to Mossteeth.",
-  benefit: "Trains Woodcutting and Fletching together; up to about 400,000 Fletching XP an hour at 105.",
-  requirements: ["65 Fletching", "65 Woodcutting", "Heralds of Crimson (partial)"],
+  method:
+    "Carve totems from petrified roots, bark and wood cut in the activity, after speaking to Mossteeth.",
+  benefit:
+    "Trains Woodcutting and Fletching together; up to about 400,000 Fletching XP an hour at 105.",
+  requirements: [
+    "65 Fletching",
+    "65 Woodcutting",
+    "Heralds of Crimson (partial)",
+  ],
   supplies: ["Hatchet"],
   risks: "High intensity. Cutting the wood takes much of the time.",
   members: true,
@@ -143,9 +261,15 @@ const iaia = method({
   wiki: "Dream of Iaia",
   image: "Dream_of_Iaia.png",
   location: "Anachronia",
-  method: "Build the fletcher's hut in the Dream of Iaia and work at it, restocking it with Anachronia base camp wood.",
-  benefit: "350,000 base Fletching XP an hour, up to the 350,000 XP the station stores.",
-  requirements: ["75 Fletching", "Extinction", "50,000 of each Anachronia base camp resource to build"],
+  method:
+    "Build the fletcher's hut in the Dream of Iaia and work at it, restocking it with Anachronia base camp wood.",
+  benefit:
+    "350,000 base Fletching XP an hour, up to the 350,000 XP the station stores.",
+  requirements: [
+    "75 Fletching",
+    "Extinction",
+    "50,000 of each Anachronia base camp resource to build",
+  ],
   supplies: ["Wood from the Anachronia base camp"],
   members: true,
   pages: [P2P, "Dream of Iaia"],
@@ -156,8 +280,10 @@ const zygomite = method({
   wiki: "'Accidental' Fletching and Firemaking",
   image: "'Accidental'_Fletching_and_Firemaking.png",
   location: "Anachronia",
-  method: "Style scruffy zygomites' cuticles at the Anachronia Dinosaur Farm. A crystal knife gives a 5% chance of double shafts and XP.",
-  benefit: "About 200,000 Fletching XP an hour, semi-AFK and free; the tempered fungal shafts can be sold.",
+  method:
+    "Style scruffy zygomites' cuticles at the Anachronia Dinosaur Farm. A crystal knife gives a 5% chance of double shafts and XP.",
+  benefit:
+    "About 200,000 Fletching XP an hour, semi-AFK and free; the tempered fungal shafts can be sold.",
   requirements: ["82 Fletching", "Extinction"],
   supplies: ["Crystal knife (optional)"],
   members: true,
@@ -169,8 +295,10 @@ const ascension = method({
   wiki: "Ascension bolts",
   image: "Ascension_bolts_4.png",
   location: "Lumbridge Castle",
-  method: "Fletch ascension shards into bolts, up to 60 sets of 10 at once. Shards come from the Grand Exchange or Monastery of Ascension drops.",
-  benefit: "20 XP per bolt (200 a set). The Grand Exchange buy limit caps how many shards you can buy.",
+  method:
+    "Fletch ascension shards into bolts, up to 60 sets of 10 at once. Shards come from the Grand Exchange or Monastery of Ascension drops.",
+  benefit:
+    "20 XP per bolt (200 a set). The Grand Exchange buy limit caps how many shards you can buy.",
   requirements: ["90 Fletching"],
   supplies: ["Ascension shard"],
   members: true,
@@ -196,7 +324,8 @@ const eternalShort = method({
   wiki: "Eternal magic shortbow",
   image: "Eternal_magic_shortbow.png",
   location: "Eternal magic grove",
-  method: "Make eternal magic shortbows, then upgrade them to Mk. 5 at a fletching workbench (32 sets of eternal magic logs, kept in an eternal magic wood box). Selling or sacrificing the Mk. 5 bow gives more XP.",
+  method:
+    "Make eternal magic shortbows, then upgrade them to Mk. 5 at a fletching workbench (32 sets of eternal magic logs, kept in an eternal magic wood box). Selling or sacrificing the Mk. 5 bow gives more XP.",
   benefit: "The Wiki guide's pick for 100 to 103.",
   requirements: ["100 Fletching"],
   supplies: ["Eternal magic logs", "Bowstring", "Eternal magic wood box"],
@@ -209,7 +338,8 @@ const primal = method({
   wiki: "Primal crossbow",
   image: "Primal_crossbow.png",
   location: "Eternal magic grove",
-  method: "Make primal crossbows and upgrade them to Mk. 5 at a fletching workbench with 32 sets of eternal magic logs each.",
+  method:
+    "Make primal crossbows and upgrade them to Mk. 5 at a fletching workbench with 32 sets of eternal magic logs each.",
   benefit: "The Wiki guide's pick for 103 to 110.",
   requirements: ["103 Fletching"],
   supplies: ["Eternal magic logs", "Crossbow string", "Eternal magic wood box"],
@@ -223,7 +353,12 @@ const eternalLong = bow(
   "Eternal magic logs",
   105,
   "106 cut",
-  { members: true, location: "Eternal magic grove", benefit: "106 XP to cut and 58.5 to string, per bow.", pages: ["Eternal magic longbow", "Eternal magic longbow (unstrung)"] },
+  {
+    members: true,
+    location: "Eternal magic grove",
+    benefit: "106 XP to cut and 58.5 to string, per bow.",
+    pages: ["Eternal magic longbow", "Eternal magic longbow (unstrung)"],
+  },
 );
 
 const f2pAmmo = [runeArrows, runeBolts];
@@ -252,9 +387,48 @@ export const FLETCHING: SkillRecord = {
     stage(45, 50, "Maple longbows", [mapleLong]),
     stage(50, 55, "Acadia shortbows", [acadiaShort, broadArrows, runeArrows]),
     stage(55, 65, "Acadia longbows", [acadiaLong, broadArrows, ...f2pAmmo]),
-    stage(65, 80, "Yew bows and activities", [fenmoor, iaia, yewLong, yewShort, acadiaLong, broadArrows, ...f2pAmmo]),
-    stage(80, 90, "Magic bows and zygomites", [fenmoor, zygomite, iaia, magicLong, magicShort, acadiaLong, broadArrows, runeDarts, ...f2pAmmo]),
-    stage(90, 100, "Elder bows and ascension bolts", [fenmoor, zygomite, iaia, ascension, elderLong, elderShort, bamboo, acadiaLong, broadArrows, runeDarts]),
-    stage(100, 110, "Eternal magic and primal bows", [fenmoor, zygomite, iaia, primal, eternalLong, eternalShort, bamboo, runeDarts, acadiaLong]),
+    stage(65, 80, "Yew bows and activities", [
+      fenmoor,
+      iaia,
+      yewLong,
+      yewShort,
+      acadiaLong,
+      broadArrows,
+      ...f2pAmmo,
+    ]),
+    stage(80, 90, "Magic bows and zygomites", [
+      fenmoor,
+      zygomite,
+      iaia,
+      magicLong,
+      magicShort,
+      acadiaLong,
+      broadArrows,
+      runeDarts,
+      ...f2pAmmo,
+    ]),
+    stage(90, 100, "Elder bows and ascension bolts", [
+      fenmoor,
+      zygomite,
+      iaia,
+      ascension,
+      elderLong,
+      elderShort,
+      bamboo,
+      acadiaLong,
+      broadArrows,
+      runeDarts,
+    ]),
+    stage(100, 110, "Eternal magic and primal bows", [
+      fenmoor,
+      zygomite,
+      iaia,
+      primal,
+      eternalLong,
+      eternalShort,
+      bamboo,
+      runeDarts,
+      acadiaLong,
+    ]),
   ],
 };

@@ -97,10 +97,15 @@ function readPalette(): Palette {
   };
 }
 
-function fit(ctx: CanvasRenderingContext2D, text: string, width: number): string {
+function fit(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  width: number,
+): string {
   if (ctx.measureText(text).width <= width) return text;
   let end = text.length;
-  while (end > 1 && ctx.measureText(text.slice(0, end) + "…").width > width) end--;
+  while (end > 1 && ctx.measureText(text.slice(0, end) + "…").width > width)
+    end--;
   return text.slice(0, end).trimEnd() + "…";
 }
 
@@ -138,14 +143,34 @@ function paint(
   };
   const icon = (file: string, x: number, y: number, size: number) => {
     const img = art.get(file);
-    if (draw && img) ctx.drawImage(img, x, y, size, size * (img.naturalHeight / img.naturalWidth));
+    if (draw && img)
+      ctx.drawImage(
+        img,
+        x,
+        y,
+        size,
+        size * (img.naturalHeight / img.naturalWidth),
+      );
   };
   /** Row label; a small icon sits before it when the row has one. */
   const label = (row: CardRow, base: number) => {
     if (row.icon && art.has(row.icon)) icon(row.icon, PAD, base - 16, 20);
-    text(row.label, PAD + (row.icon ? 28 : 0), base, `400 13px ${p.sans}`, p.muted, LABEL_W - 40);
+    text(
+      row.label,
+      PAD + (row.icon ? 28 : 0),
+      base,
+      `400 13px ${p.sans}`,
+      p.muted,
+      LABEL_W - 40,
+    );
   };
-  const bar = (x: number, y: number, w: number, fraction: number, lead: boolean) => {
+  const bar = (
+    x: number,
+    y: number,
+    w: number,
+    fraction: number,
+    lead: boolean,
+  ) => {
     if (!draw) return;
     ctx.fillStyle = p.track;
     ctx.beginPath();
@@ -165,7 +190,15 @@ function paint(
   }
   let y = PAD + 18;
   text(model.title, PAD, y, `600 20px ${p.sans}`, p.text);
-  text(model.subtitle, W - PAD, y, `400 12px ${p.sans}`, p.muted, W / 2 - PAD, "right");
+  text(
+    model.subtitle,
+    W - PAD,
+    y,
+    `400 12px ${p.sans}`,
+    p.muted,
+    W / 2 - PAD,
+    "right",
+  );
   y += 30;
 
   // Player header: an 8px square by each name, on a raised strip.
@@ -180,7 +213,14 @@ function paint(
       ctx.fillStyle = players[i];
       ctx.fillRect(colX(i), y - 1, 8, 8);
     }
-    text(player.name, colX(i) + 14, y + 7, `600 14px ${p.sans}`, p.text, COL_W - 30);
+    text(
+      player.name,
+      colX(i) + 14,
+      y + 7,
+      `600 14px ${p.sans}`,
+      p.text,
+      COL_W - 30,
+    );
   });
   y += 20;
 
@@ -194,19 +234,43 @@ function paint(
       let height: number;
       if (section.wrap) {
         const per = Math.floor((COL_W - 20) / (ICON + 4));
-        const rows = Math.max(0, ...(row.icons ?? []).map((l) => Math.ceil(Math.min(l.length, per * 2) / per)));
+        const rows = Math.max(
+          0,
+          ...(row.icons ?? []).map((l) =>
+            Math.ceil(Math.min(l.length, per * 2) / per),
+          ),
+        );
         const top = y + 14;
         label(row, top + 17);
         row.cells.forEach((_, i) => {
-          text(row.heads?.[i] ?? "–", colX(i), top + 19, `500 19px ${p.mono}`, row.best?.[i] ? p.acc : p.text);
+          text(
+            row.heads?.[i] ?? "–",
+            colX(i),
+            top + 19,
+            `500 19px ${p.mono}`,
+            row.best?.[i] ? p.acc : p.text,
+          );
           const list = row.icons?.[i] ?? [];
           // Two lines of icons at most; the last slot says how many more.
           const shown = list.length > per * 2 ? per * 2 - 1 : list.length;
-          list.slice(0, shown).forEach((file, n) =>
-            icon(file, colX(i) + (n % per) * (ICON + 4), top + 32 + Math.floor(n / per) * (ICON + 4), ICON),
-          );
+          list
+            .slice(0, shown)
+            .forEach((file, n) =>
+              icon(
+                file,
+                colX(i) + (n % per) * (ICON + 4),
+                top + 32 + Math.floor(n / per) * (ICON + 4),
+                ICON,
+              ),
+            );
           if (shown < list.length)
-            text(`+${list.length - shown}`, colX(i) + ((per * 2 - 1) % per) * (ICON + 4), top + 32 + (ICON + 4) + 15, `400 12px ${p.mono}`, p.faint);
+            text(
+              `+${list.length - shown}`,
+              colX(i) + ((per * 2 - 1) % per) * (ICON + 4),
+              top + 32 + (ICON + 4) + 15,
+              `400 12px ${p.mono}`,
+              p.faint,
+            );
         });
         height = 14 + 28 + (rows ? 8 + rows * (ICON + 4) : 0) + 10;
       } else {
@@ -215,39 +279,67 @@ function paint(
         label(row, base);
         row.cells.forEach((cell, i) => {
           const lead = !!row.best?.[i];
-          text(cell, colX(i), base, valueFont, lead ? p.acc : p.text, COL_W - 28);
-          if (row.bars) bar(colX(i), base + 9, COL_W - 28, row.bars[i] ?? 0, lead);
+          text(
+            cell,
+            colX(i),
+            base,
+            valueFont,
+            lead ? p.acc : p.text,
+            COL_W - 28,
+          );
+          if (row.bars)
+            bar(colX(i), base + 9, COL_W - 28, row.bars[i] ?? 0, lead);
         });
         if (row.note)
-          text(row.note, W - PAD, base, `400 12px ${p.mono}`, p.faint, NOTE_W - 4, "right");
+          text(
+            row.note,
+            W - PAD,
+            base,
+            `400 12px ${p.mono}`,
+            p.faint,
+            NOTE_W - 4,
+            "right",
+          );
       }
       y += height;
       rule(y, p.line);
     }
   }
   y += 22;
-  text("RS3 Compass", W - PAD, y, `400 11px ${p.sans}`, p.faint, undefined, "right");
+  text(
+    "RS3 Compass",
+    W - PAD,
+    y,
+    `400 11px ${p.sans}`,
+    p.faint,
+    undefined,
+    "right",
+  );
   return y + PAD - 6;
 }
 
 /** Wiki art by file name; the wiki sends CORS headers, so the canvas stays exportable. Missing files are skipped. */
 async function loadArt(model: CardModel) {
   const files = new Set(
-    model.sections.flatMap((s) => s.rows.flatMap((r) => [r.icon, ...(r.icons ?? []).flat()])),
+    model.sections.flatMap((s) =>
+      s.rows.flatMap((r) => [r.icon, ...(r.icons ?? []).flat()]),
+    ),
   );
   const art = new Map<string, HTMLImageElement>();
   await Promise.all(
-    [...files].filter((f): f is string => !!f).map(
-      (file) =>
-        new Promise<void>((done) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => (art.set(file, img), done());
-          img.onerror = () => done();
-          setTimeout(done, 6000);
-          img.src = wikiImage(file);
-        }),
-    ),
+    [...files]
+      .filter((f): f is string => !!f)
+      .map(
+        (file) =>
+          new Promise<void>((done) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => (art.set(file, img), done());
+            img.onerror = () => done();
+            setTimeout(done, 6000);
+            img.src = wikiImage(file);
+          }),
+      ),
   );
   return art;
 }
@@ -257,14 +349,21 @@ export async function renderCard(model: CardModel): Promise<HTMLCanvasElement> {
   const palette = readPalette();
   // Webfonts must be loaded before canvas can use them.
   await Promise.all(
-    [`600 14px ${palette.sans}`, `400 13px ${palette.sans}`, `500 14px ${palette.mono}`].map(
-      (f) => document.fonts.load(f).catch(() => []),
-    ),
+    [
+      `600 14px ${palette.sans}`,
+      `400 13px ${palette.sans}`,
+      `500 14px ${palette.mono}`,
+    ].map((f) => document.fonts.load(f).catch(() => [])),
   );
   const art = await loadArt(model);
   const players = model.players.map((player) => resolveColour(player.colour));
-  const note = model.sections.some((s) => s.rows.some((r) => r.note)) ? NOTE_W : 0;
-  const W = Math.max(MIN_W, PAD * 2 + LABEL_W + model.players.length * COL_W + note);
+  const note = model.sections.some((s) => s.rows.some((r) => r.note))
+    ? NOTE_W
+    : 0;
+  const W = Math.max(
+    MIN_W,
+    PAD * 2 + LABEL_W + model.players.length * COL_W + note,
+  );
   const canvas = document.createElement("canvas");
   canvas.width = W * SCALE;
   const ctx = canvas.getContext("2d")!;
@@ -279,7 +378,10 @@ export async function renderCard(model: CardModel): Promise<HTMLCanvasElement> {
 
 const toBlob = (canvas: HTMLCanvasElement) =>
   new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("No image"))), "image/png"),
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(new Error("No image"))),
+      "image/png",
+    ),
   );
 
 /** Copies the card as a PNG, or downloads it when the browser can't write images to the clipboard. */
@@ -290,7 +392,9 @@ export async function deliverCard(
   const blob = await toBlob(canvas);
   if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
     try {
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob }),
+      ]);
       return "copied";
     } catch {
       // Denied or unsupported: fall through to the download.

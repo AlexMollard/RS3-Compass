@@ -77,7 +77,10 @@ test("lootSummary keeps only the 3 biggest", () => {
     rarity: "Always",
   }));
   const s = lootSummary(lootRows(many, { a: 1, b: 4, c: 3, d: 2 }));
-  assert.deepEqual(s.top.map((r) => r.item), ["b", "c", "d"]);
+  assert.deepEqual(
+    s.top.map((r) => r.item),
+    ["b", "c", "d"],
+  );
 });
 
 test("no prices: only Coins is priced", () => {
@@ -101,7 +104,9 @@ test("empty input", () => {
 
 test("a priced row without an exact rate is unrated, not unpriced", () => {
   const s = lootSummary(
-    lootRows([{ item: "Bones", quantity: "1", rarity: "Common" }], { Bones: 50 }),
+    lootRows([{ item: "Bones", quantity: "1", rarity: "Common" }], {
+      Bones: 50,
+    }),
   );
   assert.equal(s.unrated, 1);
   assert.equal(s.unpriced, 0);

@@ -60,10 +60,7 @@ test("Non-item events never match, even with matching text", () => {
 
 test("A shared unique matches every boss once, however often it drops", () => {
   assert.deepEqual(
-    autoMatches(
-      [event("I found a Pet."), event("I found a pet")],
-      [mole, kbd],
-    ),
+    autoMatches([event("I found a Pet."), event("I found a pet")], [mole, kbd]),
     ["boss:giant-mole:Pet", "boss:king-black-dragon:Pet"],
   );
 });

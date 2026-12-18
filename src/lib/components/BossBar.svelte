@@ -8,7 +8,8 @@
   import BossFinder from "./BossFinder.svelte";
   import FallbackArt from "./FallbackArt.svelte";
 
-  let { profile, selectedId }: { profile: Profile; selectedId: string } = $props();
+  let { profile, selectedId }: { profile: Profile; selectedId: string } =
+    $props();
   let boss = $derived(bossById(selectedId));
   let position = $derived(ladderPosition(profile, BOSSES, selectedId));
   let previous = $derived(position.previous);
@@ -16,9 +17,19 @@
 </script>
 
 <div class="boss-bar">
-  <a class="ladder-link" href="/bossing"><Swords size={16} aria-hidden="true" />Boss ladder</a>
-  <BossFinder bosses={BOSSES} {profile} current={boss} onOpen={(id) => void goto(bossPath(id))} />
-  {#if previous || next}<nav class="boss-step" aria-label="Previous and next boss">
+  <a class="ladder-link" href="/bossing"
+    ><Swords size={16} aria-hidden="true" />Boss ladder</a
+  >
+  <BossFinder
+    bosses={BOSSES}
+    {profile}
+    current={boss}
+    onOpen={(id) => void goto(bossPath(id))}
+  />
+  {#if previous || next}<nav
+      class="boss-step"
+      aria-label="Previous and next boss"
+    >
       {#if previous}<a
           href={bossPath(previous.id)}
           class="step-link"
@@ -28,13 +39,17 @@
             file={previous.image}
             size={22}
             className="step-art"
-          /><span class="step-text"><small>Previous</small><span>{previous.name}</span></span></a
+          /><span class="step-text"
+            ><small>Previous</small><span>{previous.name}</span></span
+          ></a
         >{/if}{#if next}<a
           href={bossPath(next.id)}
           class="step-link step-next"
           aria-label={"Next boss: " + next.name}
           title={next.name}
-          ><span class="step-text"><small>Next</small><span>{next.name}</span></span><FallbackArt
+          ><span class="step-text"
+            ><small>Next</small><span>{next.name}</span></span
+          ><FallbackArt
             file={next.image}
             size={22}
             className="step-art"

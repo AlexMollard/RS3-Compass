@@ -3,7 +3,8 @@ import { QUEST_SERIES } from "../questsImported.ts";
 
 type Series = Readonly<Record<string, { name: string; order: number }>>;
 
-const wikiKey = (quest: Pick<QuestRecord, "wiki">) => quest.wiki.replaceAll(" ", "_");
+const wikiKey = (quest: Pick<QuestRecord, "wiki">) =>
+  quest.wiki.replaceAll(" ", "_");
 
 /** The storyline a quest belongs to, in Wiki series order, or undefined when it has none. */
 export function questLine<Q extends Pick<QuestRecord, "id" | "wiki">>(

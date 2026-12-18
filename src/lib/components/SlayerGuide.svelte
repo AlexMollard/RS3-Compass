@@ -53,7 +53,11 @@
     necromancy: "Necromancy",
     any: "Any style",
   } as const;
-  const SUFFIX = { met: "", below: " · not met", unknown: " · unknown" } as const;
+  const SUFFIX = {
+    met: "",
+    below: " · not met",
+    unknown: " · unknown",
+  } as const;
 
   const choice = $derived(masterFor(profile));
   const masters = $derived(mastersFor(profile));
@@ -96,16 +100,23 @@
   );
   // Reading a master that isn't the player's own: what they still lack for it.
   const viewedGaps = $derived(
-    viewed && viewed.id !== choice.master?.id ? masterGaps(profile, viewed) : [],
+    viewed && viewed.id !== choice.master?.id
+      ? masterGaps(profile, viewed)
+      : [],
   );
-  const extras = $derived(card ? (SLAYER_TASK_EXTRAS[card.task.name] ?? []) : []);
+  const extras = $derived(
+    card ? (SLAYER_TASK_EXTRAS[card.task.name] ?? []) : [],
+  );
 
   // Task table: filter by verdict, and this master's own block / skip / prefer reasons over the general verdict.
   let filter = $state<VerdictGroup | "all">("all");
   const listReason = $derived(
     new Map(
       lists
-        ? [...lists.prefer, ...lists.block, ...lists.skip].map((e) => [e.task, e.reason])
+        ? [...lists.prefer, ...lists.block, ...lists.skip].map((e) => [
+            e.task,
+            e.reason,
+          ])
         : [],
     ),
   );
@@ -120,12 +131,19 @@
       .sort((a, b) => (xpOf(b.task) ?? -1) - (xpOf(a.task) ?? -1)),
   );
   const xpOf = (task: SlayerTask) => SLAYER_VERDICTS[task.name]?.xpHour;
-  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const compact = new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
   const reasonFor = (task: SlayerTask) =>
     listReason.get(task.name) ?? SLAYER_VERDICTS[task.name]?.reason ?? "";
 
   const req = (m: SlayerMaster) =>
-    m.slayer > 1 ? `Slayer ${m.slayer}` : m.combat > 0 ? `Combat ${m.combat}` : "Start";
+    m.slayer > 1
+      ? `Slayer ${m.slayer}`
+      : m.combat > 0
+        ? `Combat ${m.combat}`
+        : "Start";
   const gapText = (chips: RequirementChip[]) =>
     chips.map((c) => c.label + SUFFIX[c.status]).join(", ");
 
@@ -153,7 +171,9 @@
       : [],
   );
   function shownAll() {
-    return groups.flatMap((g) => g.tasks.map((task) => ({ task, group: g.group })));
+    return groups.flatMap((g) =>
+      g.tasks.map((task) => ({ task, group: g.group })),
+    );
   }
   function choose(taskId: string, input?: HTMLInputElement) {
     setTask(taskId);
@@ -188,9 +208,12 @@
 {/snippet}
 
 {#snippet chips(list: RequirementChip[])}
-  {#each list as chip, i (chip.label)}{#if i}{", "}{/if}<span class="req s-{chip.status}"
-      >{#if chip.wiki}<a href={wikiHref(chip.wiki)} target="_blank" rel="noopener noreferrer"
-          >{chip.label}</a
+  {#each list as chip, i (chip.label)}{#if i}{", "}{/if}<span
+      class="req s-{chip.status}"
+      >{#if chip.wiki}<a
+          href={wikiHref(chip.wiki)}
+          target="_blank"
+          rel="noopener noreferrer">{chip.label}</a
         >{:else}{chip.label}{/if}{SUFFIX[chip.status]}</span
     >{/each}
 {/snippet}
@@ -203,14 +226,16 @@
         <span class="meta">
           {#if choice.master}yours: {choice.master.name}{/if}
           {#if choice.next}
-            · next: {choice.next.name}{#if nextMissing.length}, needs {gapText(nextMissing)}{/if}
+            · next: {choice.next.name}{#if nextMissing.length}, needs {gapText(
+                nextMissing,
+              )}{/if}
           {/if}
         </span>
       </header>
       {#if choice.unrecorded}
         <p class="prompt" role="status">
-          <a href="/levels">Record your {choice.unrecorded.join(", ")} level</a> to see your
-          real master.
+          <a href="/levels">Record your {choice.unrecorded.join(", ")} level</a> to
+          see your real master.
         </p>
       {/if}
       <div class="path" role="radiogroup" aria-label="Master to read">
@@ -257,8 +282,12 @@
             spellcheck="false"
             aria-expanded={open && matches.length > 0}
             aria-controls="{id}-matches"
-            aria-activedescendant={open && matches.length ? `${id}-m-${active}` : undefined}
-            placeholder={card ? `Change from ${card.task.name}` : "Type your current task"}
+            aria-activedescendant={open && matches.length
+              ? `${id}-m-${active}`
+              : undefined}
+            placeholder={card
+              ? `Change from ${card.task.name}`
+              : "Type your current task"}
             bind:value={query}
             oninput={() => {
               open = true;
@@ -270,7 +299,12 @@
           />
         </label>
         {#if open && needle}
-          <ul class="matches" id="{id}-matches" role="listbox" aria-label="Matching tasks">
+          <ul
+            class="matches"
+            id="{id}-matches"
+            role="listbox"
+            aria-label="Matching tasks"
+          >
             {#each matches as { task, group }, i (task.id)}
               {@const xp = xpOf(task)}
               <!-- svelte-ignore a11y_click_events_have_key_events (the combobox input handles the keys) -->
@@ -283,13 +317,19 @@
                 onclick={() => choose(task.id)}
                 onmousemove={() => (active = i)}
               >
-                <span class="cell-art"><FallbackArt file={task.image} size={24} thumbnail /></span>
+                <span class="cell-art"
+                  ><FallbackArt file={task.image} size={24} thumbnail /></span
+                >
                 <span class="m-name">{task.name}</span>
                 {@render verdictBadge(group)}
-                <span class="meta m-xp">{xp ? compact.format(xp) + "/hr" : ""}</span>
+                <span class="meta m-xp"
+                  >{xp ? compact.format(xp) + "/hr" : ""}</span
+                >
               </li>
             {:else}
-              <li class="m-empty" role="presentation">No {viewed.name} task matches “{query.trim()}”.</li>
+              <li class="m-empty" role="presentation">
+                No {viewed.name} task matches “{query.trim()}”.
+              </li>
             {/each}
           </ul>
         {/if}
@@ -299,23 +339,51 @@
         {@const { task, verdict } = card}
         <article class="card" aria-label={task.name}>
           <header>
-            <FallbackArt file={task.image} size={56} thumbnail className="monster" />
+            <FallbackArt
+              file={task.image}
+              size={56}
+              thumbnail
+              className="monster"
+            />
             <div>
               <h3>
-                <a href={wikiHref(task.wiki)} target="_blank" rel="noopener noreferrer"
-                  >{task.name}</a
+                <a
+                  href={wikiHref(task.wiki)}
+                  target="_blank"
+                  rel="noopener noreferrer">{task.name}</a
                 >
                 {@render verdictBadge(verdict?.verdict ?? "none")}
               </h3>
-              {#if verdict}<p class="reason"><GameText text={reasonFor(task)} /></p>{/if}
+              {#if verdict}<p class="reason">
+                  <GameText text={reasonFor(task)} />
+                </p>{/if}
             </div>
           </header>
           <dl class="facts">
-            {#if verdict?.xpHour}<div><dt>XP/hr</dt><dd>{compact.format(verdict.xpHour)}</dd></div>{/if}
-            <div><dt>Amount</dt><dd>{task.amount[0]}–{task.amount[1]}</dd></div>
-            <div><dt>Slayer</dt><dd>{task.slayer}</dd></div>
-            {#if verdict}<div><dt>Style</dt><dd>{STYLE_LABEL[verdict.fastest.style]}{verdict.fastest.aoe ? " · area" : ""}</dd></div>
-              <div class="wide"><dt>Best at</dt><dd>{verdict.fastest.where}</dd></div>{/if}
+            {#if verdict?.xpHour}<div>
+                <dt>XP/hr</dt>
+                <dd>{compact.format(verdict.xpHour)}</dd>
+              </div>{/if}
+            <div>
+              <dt>Amount</dt>
+              <dd>{task.amount[0]}–{task.amount[1]}</dd>
+            </div>
+            <div>
+              <dt>Slayer</dt>
+              <dd>{task.slayer}</dd>
+            </div>
+            {#if verdict}<div>
+                <dt>Style</dt>
+                <dd>
+                  {STYLE_LABEL[verdict.fastest.style]}{verdict.fastest.aoe
+                    ? " · area"
+                    : ""}
+                </dd>
+              </div>
+              <div class="wide">
+                <dt>Best at</dt>
+                <dd>{verdict.fastest.where}</dd>
+              </div>{/if}
           </dl>
           {#if card.requirements.length}<p class="needs">
               Needs {@render chips(card.requirements)}
@@ -332,10 +400,15 @@
                   >{/each}.
               </p>{/if}
             {#if card.showMainNote && verdict.mainNote}
-              <p class="note"><b>On a regular account:</b> <GameText text={verdict.mainNote} /></p>
+              <p class="note">
+                <b>On a regular account:</b>
+                <GameText text={verdict.mainNote} />
+              </p>
             {/if}
             {#if gearMethod?.sites.length}
-              <div class="map"><TrainingMap method={gearMethod} {profile} /></div>
+              <div class="map">
+                <TrainingMap method={gearMethod} {profile} />
+              </div>
             {/if}
           </section>
         {:else}
@@ -348,14 +421,19 @@
             <ul class="bring">
               {#each extras as extra (extra.item)}
                 <li>
-                  <span class="cell-art"><GameArt file={extra.image} size={28} /></span>
+                  <span class="cell-art"
+                    ><GameArt file={extra.image} size={28} /></span
+                  >
                   <span
-                    ><a href={wikiHref(extra.item)} target="_blank" rel="noopener noreferrer"
-                      >{extra.item}</a
+                    ><a
+                      href={wikiHref(extra.item)}
+                      target="_blank"
+                      rel="noopener noreferrer">{extra.item}</a
                     >
                     <span class="note"
                       >{extra.why}{#if extra.helmet}
-                        <GameArt file={SLAYER_HELMET_IMAGE} size={14} /> A Slayer helmet covers it.{/if}</span
+                        <GameArt file={SLAYER_HELMET_IMAGE} size={14} /> A Slayer
+                        helmet covers it.{/if}</span
                     ></span
                   >
                 </li>
@@ -365,10 +443,16 @@
         {/if}
 
         <p class="links meta">
-          <a href={wikiHref(task.wiki)} target="_blank" rel="noopener noreferrer"
+          <a
+            href={wikiHref(task.wiki)}
+            target="_blank"
+            rel="noopener noreferrer"
             >{task.name} on the Wiki {@render newTab()}</a
           >
-          {#if verdict}<CheckedSources checked={verdict.checked} sources={verdict.sources} />{/if}
+          {#if verdict}<CheckedSources
+              checked={verdict.checked}
+              sources={verdict.sources}
+            />{/if}
         </p>
 
         {#if verdict && gearMethod && slayer}
@@ -418,31 +502,34 @@
         </thead>
         <tbody>
           {#each shownTasks as { task, group } (task.id)}
-              {@const mine = task.id === saved}
-              {@const xp = xpOf(task)}
-              <tr class:mine>
-                <th scope="row">
-                  <button
-                    type="button"
-                    class="task"
-                    aria-pressed={mine}
-                    title={mine ? "Your current task" : "Set as your task"}
-                    onclick={() => setTask(task.id)}
-                    ><span class="cell-art"
-                      ><FallbackArt file={task.image} size={28} thumbnail /></span
-                    ><span>{task.name}</span>{#if mine}<span class="meta">your task</span
-                      >{/if}</button
-                  >
-                </th>
-                <td>
-                  {@render verdictBadge(group)}{#if preferRank.get(task.name)}<span
-                      class="meta rank">#{preferRank.get(task.name)}</span
-                    >{/if}
-                </td>
-                <td class="num">{xp ? compact.format(xp) : "–"}</td>
-                <td class="num">{task.slayer}</td>
-                <td class="why"><GameText text={reasonFor(task)} /></td>
-              </tr>
+            {@const mine = task.id === saved}
+            {@const xp = xpOf(task)}
+            <tr class:mine>
+              <th scope="row">
+                <button
+                  type="button"
+                  class="task"
+                  aria-pressed={mine}
+                  title={mine ? "Your current task" : "Set as your task"}
+                  onclick={() => setTask(task.id)}
+                  ><span class="cell-art"
+                    ><FallbackArt file={task.image} size={28} thumbnail /></span
+                  ><span>{task.name}</span>{#if mine}<span class="meta"
+                      >your task</span
+                    >{/if}</button
+                >
+              </th>
+              <td>
+                {@render verdictBadge(
+                  group,
+                )}{#if preferRank.get(task.name)}<span class="meta rank"
+                    >#{preferRank.get(task.name)}</span
+                  >{/if}
+              </td>
+              <td class="num">{xp ? compact.format(xp) : "–"}</td>
+              <td class="num">{task.slayer}</td>
+              <td class="why"><GameText text={reasonFor(task)} /></td>
+            </tr>
           {/each}
         </tbody>
       </table>

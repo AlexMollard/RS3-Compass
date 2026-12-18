@@ -39,7 +39,9 @@ export function isFetchedAt(value: unknown): value is number {
 export function isPlayerQuestStatus(
   value: unknown,
 ): value is PlayerQuest["status"] {
-  return value === "NOT_STARTED" || value === "STARTED" || value === "COMPLETED";
+  return (
+    value === "NOT_STARTED" || value === "STARTED" || value === "COMPLETED"
+  );
 }
 
 /** One Adventurer's Log entry: named type and text, details, and an ISO timestamp. */

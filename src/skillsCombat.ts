@@ -177,16 +177,20 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Stronghold_of_Security",
     image: "Vault_of_War.png",
     members: false,
-    summary: "A four-level dungeon under Barbarian Village: Flesh Crawlers on the second level, catablepons on the third.",
-    access: "The entrance is in the middle of Barbarian Village; its doors ask security questions.",
+    summary:
+      "A four-level dungeon under Barbarian Village: Flesh Crawlers on the second level, catablepons on the third.",
+    access:
+      "The entrance is in the middle of Barbarian Village; its doors ask security questions.",
   },
   Abyss: {
     name: "Abyss",
     wiki: "Abyss",
     image: "The_Abyss.png",
     members: true,
-    summary: "Aggressive abyssal creatures gather in the south-west and south-east corners.",
-    access: "Complete Enter the Abyss, then use the Mage of Zamorak in the Wilderness north of Edgeville.",
+    summary:
+      "Aggressive abyssal creatures gather in the south-west and south-east corners.",
+    access:
+      "Complete Enter the Abyss, then use the Mage of Zamorak in the Wilderness north of Edgeville.",
   },
   "Karamja Volcano": {
     name: "Karamja Volcano",
@@ -201,15 +205,18 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Exiled_Kalphite_Hive",
     image: "Exiled_Kalphite_Hive.png",
     members: true,
-    summary: "High-level kalphites, including the aggressive marauders, in the Kharidian Desert.",
-    access: "The Kalphite entrance is south of the Jaldraocht Pyramid and north of Menaphos.",
+    summary:
+      "High-level kalphites, including the aggressive marauders, in the Kharidian Desert.",
+    access:
+      "The Kalphite entrance is south of the Jaldraocht Pyramid and north of Menaphos.",
   },
   "Taverley Dungeon": {
     name: "Taverley Dungeon",
     wiki: "Taverley_Dungeon",
     image: "Inside_Taverley_Dungeon.png",
     members: true,
-    summary: "A members' dungeon with chaos druids near the entrance and dragons deeper in.",
+    summary:
+      "A members' dungeon with chaos druids near the entrance and dragons deeper in.",
     access: "The entrance is south of Taverley, west of Falador.",
   },
   "Chaos Temple Dungeon": {
@@ -218,7 +225,8 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     image: "Zemouregal's_Base.png",
     members: true,
     summary: "Dense, aggressive armoured zombies.",
-    access: "Partial completion of Defender of Varrock; Hartwin in Varrock Palace teleports you in.",
+    access:
+      "Partial completion of Defender of Varrock; Hartwin in Varrock Palace teleports you in.",
   },
   "Slayer Tower Mausoleum": {
     name: "Slayer Tower Mausoleum",
@@ -226,7 +234,8 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     image: "Morytania_Slayer_Tower_Mausoleum.png",
     members: true,
     summary: "The crypt under the Slayer Tower, home to ravenous ghouls.",
-    access: "Enter through the trapdoor in the Slayer Tower's south-east corner.",
+    access:
+      "Enter through the trapdoor in the Slayer Tower's south-east corner.",
   },
   // Cards for the combat methods added on 2026-12-15; each names the page its LocLine came from.
   "Globin Village": {
@@ -237,13 +246,15 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     summary: "The village in Havenhythe where the sanguine bogolins live.",
     access: "Needs partial completion of Heralds of Crimson.",
   },
-  "Darkmeyer": {
+  Darkmeyer: {
     name: "Darkmeyer",
     wiki: "Darkmeyer",
     image: "Darkmeyer_NXT.png",
     members: true,
-    summary: "The vampyre city in Morytania; vyrelords and vyreladies patrol its upper tier.",
-    access: "The Wiki's guides ask for River of Blood; the vyrelord page lists partial completion of The Branches of Darkmeyer.",
+    summary:
+      "The vampyre city in Morytania; vyrelords and vyreladies patrol its upper tier.",
+    access:
+      "The Wiki's guides ask for River of Blood; the vyrelord page lists partial completion of The Branches of Darkmeyer.",
   },
   "Kharidian Desert Bandit Camp": {
     name: "Kharidian Desert Bandit Camp",
@@ -251,7 +262,8 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     image: "Bandit_Camp_(desert).png",
     members: true,
     summary: "Zarosian bandits in the Kharidian Desert, west of Pollnivneach.",
-    access: "Wear a Saradominist or Zamorakian item, such as a ring of devotion, to make the bandits aggressive.",
+    access:
+      "Wear a Saradominist or Zamorakian item, such as a ring of devotion, to make the bandits aggressive.",
   },
   "Ancient Cavern": {
     name: "Ancient Cavern",
@@ -259,14 +271,16 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     image: "Ancient_cavern_hd.png",
     members: true,
     summary: "A cavern in Kandarin where waterfiends live.",
-    access: "The waterfiends here need partial completion of the Barbarian Firemaking achievement.",
+    access:
+      "The waterfiends here need partial completion of the Barbarian Firemaking achievement.",
   },
   "Graveyard of Shadows": {
     name: "Graveyard of Shadows",
     wiki: "Graveyard_of_Shadows",
     image: "Graveyard_of_Shadows.png",
     members: false,
-    summary: "Low-level zombies in the Wilderness, close to the Wilderness Crater lodestone.",
+    summary:
+      "Low-level zombies in the Wilderness, close to the Wilderness Crater lodestone.",
     access: "In the Wilderness: players can attack you here.",
   },
   "Wilderness crypt": {
@@ -290,15 +304,18 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Flesh-hatcher_Mhekarnahz_resource_dungeon",
     image: "Flesh-hatcher_Mhekarnahz_resource_dungeon.png",
     members: true,
-    summary: "A resource dungeon in the eastern Wilderness where Flesh-hatcher Mhekarnahz is fought.",
-    access: "Needs 40 Dungeoneering; the mysterious entrance is in level 30 Wilderness.",
+    summary:
+      "A resource dungeon in the eastern Wilderness where Flesh-hatcher Mhekarnahz is fought.",
+    access:
+      "Needs 40 Dungeoneering; the mysterious entrance is in level 30 Wilderness.",
   },
   "Havenhythe Hollow Hill": {
     name: "Havenhythe Hollow Hill",
     wiki: "Havenhythe",
     image: "Havenhythe.png",
     members: false,
-    summary: "Ivar, King of Bones is fought in an instance at Hollow Hill, north-east of Havenhythe.",
+    summary:
+      "Ivar, King of Bones is fought in an instance at Hollow Hill, north-east of Havenhythe.",
     access: "Complete Visions of Havenhythe first.",
   },
   "Wilderness abyssal beasts": {
@@ -314,15 +331,18 @@ export const COMBAT_LOCATIONS: Record<string, LocationRecord> = {
     wiki: "Slayer_Tower",
     image: "Slayer_tower_building.png",
     members: true,
-    summary: "Bloodvelds live on the second floor of the Slayer Tower in Morytania.",
-    access: "Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul.",
+    summary:
+      "Bloodvelds live on the second floor of the Slayer Tower in Morytania.",
+    access:
+      "Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul.",
   },
   "Freneskae Cradle": {
     name: "Freneskae Cradle",
     wiki: "Freneskae",
     image: "Freneskae.png",
     members: true,
-    summary: "Muspah respawn in the Cradle on Freneskae after Fate of the Gods.",
+    summary:
+      "Muspah respawn in the Cradle on Freneskae after Fate of the Gods.",
     access: "Needs Fate of the Gods and 76 Slayer to harm the muspah.",
   },
 };
@@ -611,7 +631,10 @@ const chicken: TrainingOption = {
     "Fight chickens at the farm north-east of Lumbridge and collect their drops.",
   benefit:
     "Feathers support Fishing; raw chicken and bones support Cooking and Prayer. Easy kills trade combat experience for useful supplies.",
-  gear: gear(1, "Level 1 chickens never attack first and hit at most 15, so any gear will do."),
+  gear: gear(
+    1,
+    "Level 1 chickens never attack first and hit at most 15, so any gear will do.",
+  ),
   ...checked(F2P_MELEE, F2P_RANGED),
 };
 const cows: TrainingOption = {
@@ -631,7 +654,10 @@ const cows: TrainingOption = {
     "Fight cows in the pen east of the River Lum and bank or tan their hides.",
   benefit:
     "Cowhide supplies Crafting, raw beef supplies Cooking, and bones supply Prayer; banking slows combat training.",
-  gear: gear(1, "Level 2 cows never attack first and hit at most 20, so any gear will do."),
+  gear: gear(
+    1,
+    "Level 2 cows never attack first and hit at most 20, so any gear will do.",
+  ),
   ...checked(F2P_MELEE, F2P_RANGED),
 };
 const trolls: TrainingOption = {
@@ -652,7 +678,10 @@ const trolls: TrainingOption = {
   benefit:
     "The fastest free start: the Wiki's melee guide puts them at around 35,000 XP an hour, and they die in a hit or two. Drops are worth less than chickens' or cows'.",
   risks: "Leave if trolls overwhelm your food supply.",
-  gear: gear(1, "Level 7 troll chuckers don't attack first; their thrown ranged attacks hit at most 100."),
+  gear: gear(
+    1,
+    "Level 7 troll chuckers don't attack first; their thrown ranged attacks hit at most 100.",
+  ),
   ...checked(F2P_MELEE, F2P_RANGED, P2P_MELEE),
 };
 const giants: TrainingOption = {
@@ -671,7 +700,10 @@ const giants: TrainingOption = {
   ],
   risks:
     "Giants hit hard for an unprepared player; bring food and an escape, and move back to cows if needed.",
-  gear: gear(20, "Level 26 hill giants attack on sight and hit up to 450 in melee."),
+  gear: gear(
+    20,
+    "Level 26 hill giants attack on sight and hit up to 450 in melee.",
+  ),
   ...checked(F2P_MELEE, P2P_MELEE, F2P_MAGIC, P2P_RANGED),
 };
 const iceGiants: TrainingOption = {
@@ -693,7 +725,10 @@ const iceGiants: TrainingOption = {
     "They're aggressive, so it's semi-AFK: the Wiki's melee guide puts it at up to about 135,000 XP an hour, with big bones for Prayer.",
   risks:
     "Nearby ice warriors can attack; bring food and a teleport, and leave if you cannot sustain the damage.",
-  gear: gear(40, "Level 47 ice giants attack on sight and hit up to 750 in melee."),
+  gear: gear(
+    40,
+    "Level 47 ice giants attack on sight and hit up to 750 in melee.",
+  ),
   ...checked(F2P_MELEE, F2P_MAGIC),
 };
 const blueDragonReason =
@@ -740,7 +775,10 @@ const moss: TrainingOption = {
   benefit:
     "Big bones support Prayer and runes support Magic; the trip and banking slow combat training.",
   risks: "Their melee attacks can overwhelm low-level players; bring food.",
-  gear: gear(30, "Level 40 moss giants attack on sight and hit up to 625 in melee."),
+  gear: gear(
+    30,
+    "Level 40 moss giants attack on sight and hit up to 625 in melee.",
+  ),
   ...checked(F2P_MELEE),
 };
 const ankou: TrainingOption = {
@@ -877,7 +915,10 @@ const waterfallQuest: TrainingOption = {
     "Complete Waterfall Quest first, then Tree Gnome Village and Fight Arena for Attack. Their rewards replace the slowest levels of melee training.",
   benefit:
     "Waterfall Quest's 13,750 Attack and 13,750 Strength XP takes a fresh account from 1 to 30 in both, with no required combat.",
-  requirements: ["Membership", "A rope and 6 each of air, earth and water runes"],
+  requirements: [
+    "Membership",
+    "A rope and 6 each of air, earth and water runes",
+  ],
   risks:
     "The route passes aggressive mid-level monsters; bring some food even though no fight is required.",
   gear: gear(
@@ -898,18 +939,29 @@ const rockCrabs: TrainingOption = {
       label: "Rock crabs north of Rellekka",
       wiki: "Rock_crab",
       map: { x: 2666, y: 3715, plane: 0, mapId: 28 },
-      access: "Walk north along the coast from the Fremennik Province lodestone.",
+      access:
+        "Walk north along the coast from the Fremennik Province lodestone.",
     },
   ],
   method:
     "Walk next to the rocks on the coast north of Rellekka; rock crabs wake when you are a tile away and attack you, so you can fight several at once.",
   benefit:
     "A safe, fast grind from the mid-20s: low damage, 8,400 life points each and a lodestone nearby.",
-  risks: "Ranged and Magic can't target a crab until it wakes, so stand next to the rocks.",
-  gear: gear(30, "Level 47 rock crabs attack once woken and hit up to 300 in melee."),
+  risks:
+    "Ranged and Magic can't target a crab until it wakes, so stand next to the rocks.",
+  gear: gear(
+    30,
+    "Level 47 rock crabs attack once woken and hit up to 300 in melee.",
+  ),
   ...checked(P2P_MELEE),
 };
-const strongholdSite = (label: string, wiki: string, x: number, y: number, access: string) => ({
+const strongholdSite = (
+  label: string,
+  wiki: string,
+  x: number,
+  y: number,
+  access: string,
+) => ({
   label,
   wiki,
   map: { x, y, plane: 0 as const, mapId: 24 },
@@ -921,13 +973,25 @@ const fleshCrawlers: TrainingOption = {
   wiki: "Flesh_Crawler",
   image: "Flesh_Crawler.png",
   locations: ["Stronghold of Security"],
-  sites: [strongholdSite("Stronghold second-level flesh crawlers", "Flesh_Crawler", 92, 139, "Descend to the second level of the Stronghold of Security.")],
+  sites: [
+    strongholdSite(
+      "Stronghold second-level flesh crawlers",
+      "Flesh_Crawler",
+      92,
+      139,
+      "Descend to the second level of the Stronghold of Security.",
+    ),
+  ],
   method:
     "Fight Flesh Crawlers on the second level of the Stronghold of Security. They gather in groups, so area-of-effect abilities hit several at once.",
   benefit:
     "The Wiki's melee guide calls AoE here extremely effective, viable up to 70; they are weak to stab and drop grimy herbs.",
-  risks: "You'll fight several at once, so bring food; a herb bag keeps the herb drops from filling your pack.",
-  gear: gear(20, "Level 26 Flesh Crawlers don't attack first, but their ranged attacks hit up to 320 and they come in groups."),
+  risks:
+    "You'll fight several at once, so bring food; a herb bag keeps the herb drops from filling your pack.",
+  gear: gear(
+    20,
+    "Level 26 Flesh Crawlers don't attack first, but their ranged attacks hit up to 320 and they come in groups.",
+  ),
   ...checked(F2P_MELEE, P2P_MELEE, F2P_RANGED),
 };
 const abyss: TrainingOption = {
@@ -942,7 +1006,8 @@ const abyss: TrainingOption = {
       label: "Abyss, south-west corner",
       wiki: "Abyss/Combat_training",
       map: { x: 3025, y: 4811, plane: 0, mapId: 187 },
-      access: "The Mage of Zamorak teleports you in from the low Wilderness north of Edgeville after Enter the Abyss.",
+      access:
+        "The Mage of Zamorak teleports you in from the low Wilderness north of Edgeville after Enter the Abyss.",
     },
   ],
   method:
@@ -979,8 +1044,12 @@ const lesserDemons: TrainingOption = {
     "Fight lesser demons in the Crandor and Karamja Dungeon. They are weak to bolts; mages cast Air Blast.",
   benefit:
     "Easy to hit even at middling levels: the Wiki's guides put it at about 110,000 Ranged or 100,000 Magic XP an hour. Accursed ashes feed Prayer.",
-  risks: "They're aggressive and attack with magic from range, so there is no safe spot.",
-  gear: gear(40, "Level 70 lesser demons attack on sight and hit up to 480 with magic."),
+  risks:
+    "They're aggressive and attack with magic from range, so there is no safe spot.",
+  gear: gear(
+    40,
+    "Level 70 lesser demons attack on sight and hit up to 480 with magic.",
+  ),
   ...checked(F2P_RANGED, F2P_MAGIC),
 };
 const catablepons: TrainingOption = {
@@ -989,13 +1058,24 @@ const catablepons: TrainingOption = {
   wiki: "Catablepon",
   image: "Catablepon.png",
   locations: ["Stronghold of Security"],
-  sites: [strongholdSite("Stronghold third-level catablepons", "Catablepon", 15, 64, "Descend to the third level of the Stronghold of Security.")],
+  sites: [
+    strongholdSite(
+      "Stronghold third-level catablepons",
+      "Catablepon",
+      15,
+      64,
+      "Descend to the third level of the Stronghold of Security.",
+    ),
+  ],
   method:
     "Fight catablepons on the third level of the Stronghold of Security, skipping the drops. They are weak to bolts.",
   benefit:
     "Easy kills that rarely hurt: the Wiki's Ranged guide puts it at up to about 110,000 XP an hour.",
   risks: "Their Weaken spell lowers your Strength by up to 8.",
-  gear: gear(40, "Level 43 catablepons don't attack first, but hit up to 480 in melee and 700 with magic."),
+  gear: gear(
+    40,
+    "Level 43 catablepons don't attack first, but hit up to 480 in melee and 700 with magic.",
+  ),
   ...checked(F2P_RANGED),
 };
 const skoblins: TrainingOption = {
@@ -1009,13 +1089,18 @@ const skoblins: TrainingOption = {
       label: "Lumbridge Catacombs skoblins",
       wiki: "Skoblin",
       map: { x: 3993, y: 5493, plane: 0, mapId: 165 },
-      access: "The ninth room of the Lumbridge Catacombs, after The Blood Pact.",
+      access:
+        "The ninth room of the Lumbridge Catacombs, after The Blood Pact.",
     },
   ],
   method: "Fight skoblins in the ninth room of the Lumbridge Catacombs.",
-  benefit: "The best free Ranged XP the Wiki lists for 70+: up to 170,000 an hour.",
+  benefit:
+    "The best free Ranged XP the Wiki lists for 70+: up to 170,000 an hour.",
   requirements: ["The Blood Pact"],
-  gear: gear(20, "Level 19 skoblins don't attack first and hit up to 280 in melee."),
+  gear: gear(
+    20,
+    "Level 19 skoblins don't attack first and hit up to 280 in melee.",
+  ),
   ...checked(F2P_RANGED),
 };
 const trollBrutes: TrainingOption = {
@@ -1035,7 +1120,10 @@ const trollBrutes: TrainingOption = {
     "Cast Air Strike, then air spells as you unlock them, on troll brutes in the west cave of the Burthorpe Troll Cave. A staff of air or Caitlin's staff saves the air runes.",
   benefit:
     "Weak to air, so cheap spells kill them quickly; good XP for how easy they are. Their drops aren't worth picking up.",
-  gear: gear(1, "Level 7 troll brutes don't attack first and hit at most 100 in melee."),
+  gear: gear(
+    1,
+    "Level 7 troll brutes don't attack first and hit at most 100 in melee.",
+  ),
   ...checked(F2P_MAGIC, P2P_MAGIC),
 };
 const marauders: TrainingOption = {
@@ -1050,15 +1138,20 @@ const marauders: TrainingOption = {
       label: "Exiled Kalphite Hive marauders",
       wiki: "Exiled_kalphite_marauder",
       map: { x: 64, y: 29, plane: 0, mapId: 45 },
-      access: "The Kalphite entrance south of the Jaldraocht Pyramid, north of Menaphos.",
+      access:
+        "The Kalphite entrance south of the Jaldraocht Pyramid, north of Menaphos.",
     },
   ],
   method:
     "Fight marauders in the first room of the Exiled Kalphite Hive. They're always aggressive, so you don't need aggression potions.",
   benefit:
     "AFK with Soul Split: the Wiki puts it at up to 300,000 Ranged XP an hour, or 147,000 Necromancy XP on tier 70 gear. A strong source of blue charms, herbs and seeds.",
-  risks: "Their attacks stack up, so without Soul Split you'll bank for food often.",
-  gear: gear(70, "Level 98 marauders attack on sight in groups and hit up to 280 with magic; the Necromancy guide rates it on tier 70 gear."),
+  risks:
+    "Their attacks stack up, so without Soul Split you'll bank for food often.",
+  gear: gear(
+    70,
+    "Level 98 marauders attack on sight in groups and hit up to 280 with magic; the Necromancy guide rates it on tier 70 gear.",
+  ),
   ...checked(P2P_RANGED, NECRO),
 };
 const chaosDruids: TrainingOption = {
@@ -1075,9 +1168,14 @@ const chaosDruids: TrainingOption = {
       map: { x: 2929, y: 9848, plane: 0, mapId: 17 },
     },
   ],
-  method: "Fight chaos druids in Taverley Dungeon. They're aggressive and weak to arrows.",
-  benefit: "Semi-AFK, and they drop herbs often, which an Ironman needs for Herblore.",
-  gear: gear(10, "Level 32 chaos druids attack on sight but hit only up to 92 with magic."),
+  method:
+    "Fight chaos druids in Taverley Dungeon. They're aggressive and weak to arrows.",
+  benefit:
+    "Semi-AFK, and they drop herbs often, which an Ironman needs for Herblore.",
+  gear: gear(
+    10,
+    "Level 32 chaos druids attack on sight but hit only up to 92 with magic.",
+  ),
   ...checked(P2P_RANGED),
 };
 const highAlchemy: TrainingOption = {
@@ -1087,7 +1185,8 @@ const highAlchemy: TrainingOption = {
   image: "High_Level_Alchemy_icon.png",
   locations: [],
   sites: [],
-  locationNote: "Cast it anywhere, such as at a bank or while you train a gathering skill.",
+  locationNote:
+    "Cast it anywhere, such as at a bank or while you train a gathering skill.",
   method:
     "From level 55, cast High Level Alchemy on the drops you'd otherwise sell. A staff of fire saves the fire runes, so each cast costs one nature rune.",
   benefit:
@@ -1324,7 +1423,10 @@ const combatNecro = option(
     ],
     risks:
       "Move to stronger enemies only when your equipment and survival are adequate.",
-    gear: gear(1, "Level 7 ghostly trolls don't attack first and hit at most 100 in melee, so any gear will do."),
+    gear: gear(
+      1,
+      "Level 7 ghostly trolls don't attack first and hit at most 100 in melee, so any gear will do.",
+    ),
     ...checked(NECRO, IRON_NECRO),
   },
 );
@@ -1394,7 +1496,10 @@ const memberNecro: TrainingOption = {
     "Fight the skeletons in the Lumbridge Catacombs with area-of-effect abilities; upgrade your equipment through Kili's tasks every 10 levels.",
   benefit:
     "Undead, so undead-slayer effects such as a salve amulet (e) add damage. The Ironman guide recommends them from 20 to 70.",
-  gear: gear(10, "Level 15 skeletons don't attack first and hit up to 220 in melee."),
+  gear: gear(
+    10,
+    "Level 15 skeletons don't attack first and hit up to 220 in melee.",
+  ),
 };
 const necroAnkou: TrainingOption = {
   ...ankou,
@@ -1426,7 +1531,10 @@ const armouredZombies: TrainingOption = {
   benefit:
     "Very AFK on tier 60 armour with only your conjured ghost for healing; drops include planks, herbs, essence and charms.",
   requirements: ["Partial completion of Defender of Varrock"],
-  gear: gear(60, "The Necromancy guide rates them AFK on tier 60 armour; level 85–86 zombies attack on sight and hit up to 297 in melee."),
+  gear: gear(
+    60,
+    "The Necromancy guide rates them AFK on tier 60 armour; level 85–86 zombies attack on sight and hit up to 297 in melee.",
+  ),
   ...checked(NECRO),
 };
 const ravenousGhouls: TrainingOption = {
@@ -1441,15 +1549,21 @@ const ravenousGhouls: TrainingOption = {
       label: "Slayer Tower Mausoleum",
       wiki: "Ravenous_ghoul",
       map: { x: 4431, y: 7898, plane: 0, mapId: -1 },
-      access: "Through the trapdoor in the south-east corner of the Slayer Tower.",
+      access:
+        "Through the trapdoor in the south-east corner of the Slayer Tower.",
     },
   ],
   method:
     "Fight ravenous ghouls in the Slayer Tower Mausoleum with a blood essence equipped, which keeps them aggressive.",
   benefit:
     "The AFK alternative to rituals from 90: the Wiki puts it at up to 850,000 XP an hour. Their bones help make a demon horn necklace; other loot is poor.",
-  requirements: ["Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul"],
-  gear: gear(80, "Level 105 ravenous ghouls have 14,500 life points and hit up to 595 in melee."),
+  requirements: [
+    "Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul",
+  ],
+  gear: gear(
+    80,
+    "Level 105 ravenous ghouls have 14,500 life points and hit up to 595 in melee.",
+  ),
   // The ghoul and mausoleum pages list no quest; Morytania's page gives its entry rule, quoted above.
   ...checked(NECRO, W + "Morytania", W + "Ravenous_ghoul"),
 };
@@ -1466,12 +1580,20 @@ const necroAbyssals: TrainingOption = {
 // 2023 combat XP changes, so the hourly rates below are the Wiki's own figures, not ones measured here.
 // Spawn tiles are the LocLine tables on each creature's Wiki page; max hits and life points are from its infobox.
 const NOW = "2026-12-15";
-const gearNow = (minTier: number, reason: string) => ({ minTier, reason, checked: NOW });
+const gearNow = (minTier: number, reason: string) => ({
+  minTier,
+  reason,
+  checked: NOW,
+});
 const checkedNow = (...sources: string[]) => ({ checked: NOW, sources });
 const IRON_MELEE = W + "Ironman_Mode/Guide/Melee";
 
 type Style = "melee" | "ranged" | "magic";
-const GUIDE: Record<Style, string> = { melee: P2P_MELEE, ranged: P2P_RANGED, magic: P2P_MAGIC };
+const GUIDE: Record<Style, string> = {
+  melee: P2P_MELEE,
+  ranged: P2P_RANGED,
+  magic: P2P_MAGIC,
+};
 
 const bogolins = (style: Style): TrainingOption => ({
   id: "sanguine-bogolins",
@@ -1502,8 +1624,12 @@ const bogolins = (style: Style): TrainingOption => ({
         : "Corruption Blast is expensive but raises the rate a lot."
   }`,
   requirements: ["Partial completion of Heralds of Crimson"],
-  risks: "They hit very hard and the village is crowded; sustaining health is difficult without Vampyrism or Soul Split.",
-  gear: gearNow(80, "Level 81-89 sanguine bogolins are permanently aggressive, hit up to 1,240 in melee and have up to 9,450 life points."),
+  risks:
+    "They hit very hard and the village is crowded; sustaining health is difficult without Vampyrism or Soul Split.",
+  gear: gearNow(
+    80,
+    "Level 81-89 sanguine bogolins are permanently aggressive, hit up to 1,240 in melee and have up to 9,450 life points.",
+  ),
   ...checkedNow(GUIDE[style], W + "Sanguine_bogolin", W + "Heralds_of_Crimson"),
 });
 const vyrelords = (style: Style): TrainingOption => ({
@@ -1518,20 +1644,26 @@ const vyrelords = (style: Style): TrainingOption => ({
       label: "Darkmeyer vyrelords",
       wiki: "Vyrelord",
       map: { x: 3603, y: 3325, plane: 0, mapId: 28 },
-      access: "Upper tier of Darkmeyer; stand near the altar west of the bank so you can use prayers while they swarm you.",
+      access:
+        "Upper tier of Darkmeyer; stand near the altar west of the bank so you can use prayers while they swarm you.",
     },
   ],
   method:
     "Fight vyrelords and vyreladies in Darkmeyer. They are permanently aggressive, so they come to you, and they attack from a 180 degree field of view.",
   benefit: `Fully AFK with decent healing: the Wiki puts it at ${{ melee: "490,000", ranged: "470,000", magic: "450,000" }[style]} XP an hour. Every kill restores prayer points${
-    style === "magic" ? " and gives Prayer and Firemaking XP" : `, and a sunspear (${style}) gives 150,000 to 250,000 Prayer and Firemaking XP an hour`
+    style === "magic"
+      ? " and gives Prayer and Firemaking XP"
+      : `, and a sunspear (${style}) gives 150,000 to 250,000 Prayer and Firemaking XP an hour`
   } once you have cremated vyre corpses at the columbarium.`,
   requirements: [
     "River of Blood",
     "Partial completion of The Branches of Darkmeyer, which the vyrelord page lists for the area",
   ],
   risks: "The area is crowded.",
-  gear: gearNow(70, "Level 98 vyrelords attack on sight in groups, hit up to 672 with magic and have 11,370 life points."),
+  gear: gearNow(
+    70,
+    "Level 98 vyrelords attack on sight in groups, hit up to 672 with magic and have 11,370 life points.",
+  ),
   ...checkedNow(GUIDE[style], W + "Vyrelord"),
 });
 const combatGhouls = (style: Style): TrainingOption => ({
@@ -1546,8 +1678,12 @@ const combatGhouls = (style: Style): TrainingOption => ({
     "River of Blood, for the blood essence",
     "Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul",
   ],
-  risks: "The mausoleum is crowded, and sustaining health is difficult without Soul Split.",
-  gear: gearNow(70, "Level 105 ravenous ghouls are aggressive while you wear blood essence, have 14,500 life points and hit up to 595 in melee."),
+  risks:
+    "The mausoleum is crowded, and sustaining health is difficult without Soul Split.",
+  gear: gearNow(
+    70,
+    "Level 105 ravenous ghouls are aggressive while you wear blood essence, have 14,500 life points and hit up to 595 in melee.",
+  ),
   ...checkedNow(GUIDE[style], W + "Ravenous_ghoul"),
 });
 const abyssChinchompas: TrainingOption = {
@@ -1580,8 +1716,15 @@ const bandits: TrainingOption = {
   benefit:
     "Very AFK and needs little or no food: the Wiki's Ranged and Magic guides both put it at about 100,000 XP an hour, less than the Abyss or the other Magic picks.",
   risks: "Lower XP an hour than the more active options.",
-  gear: gearNow(20, "Level 54 bandits are only aggressive if you wear a god item, and hit up to 156 in melee."),
-  ...checkedNow(P2P_RANGED, P2P_MAGIC, W + "Bandit_(Kharidian_Desert_Bandit_Camp)"),
+  gear: gearNow(
+    20,
+    "Level 54 bandits are only aggressive if you wear a god item, and hit up to 156 in melee.",
+  ),
+  ...checkedNow(
+    P2P_RANGED,
+    P2P_MAGIC,
+    W + "Bandit_(Kharidian_Desert_Bandit_Camp)",
+  ),
 };
 const waterfiends: TrainingOption = {
   id: "waterfiends",
@@ -1606,8 +1749,16 @@ const waterfiends: TrainingOption = {
     "92 Prayer for Soul Split; 96 Herblore for overloads is highly recommended",
     "Partial completion of the Barbarian Firemaking achievement",
   ],
-  supplies: ["20 prayer potions", "4 overloads", "2 geyser titan pouches", "2 sharks"],
-  gear: gearNow(70, "Level 107 waterfiends hit up to 800 with magic, ranged and melee; the guide's AFK method asks for at least tier 70 armour."),
+  supplies: [
+    "20 prayer potions",
+    "4 overloads",
+    "2 geyser titan pouches",
+    "2 sharks",
+  ],
+  gear: gearNow(
+    70,
+    "Level 107 waterfiends hit up to 800 with magic, ranged and melee; the guide's AFK method asks for at least tier 70 armour.",
+  ),
   ...checkedNow(P2P_RANGED, W + "Waterfiend"),
 };
 const bloodvelds: TrainingOption = {
@@ -1625,14 +1776,18 @@ const bloodvelds: TrainingOption = {
       access: "Second floor of the Slayer Tower.",
     },
   ],
-  method: "Cast fire spells on bloodvelds on the second floor of the Slayer Tower.",
+  method:
+    "Cast fire spells on bloodvelds on the second floor of the Slayer Tower.",
   benefit:
     "The Magic guide's first 50–60 pick at about 200,000 XP an hour, 512.5 XP a kill, with charms, food and alchables as drops.",
   requirements: [
     "50 Slayer",
     "Enter Morytania by completing Priest in Peril or defeating the Paterdomus mausoleum ghoul",
   ],
-  gear: gearNow(40, "Level 52 bloodvelds hit up to 680 in melee and have 10,250 life points."),
+  gear: gearNow(
+    40,
+    "Level 52 bloodvelds hit up to 680 in melee and have 10,250 life points.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Bloodveld"),
 };
 const wildZombies: TrainingOption = {
@@ -1649,11 +1804,15 @@ const wildZombies: TrainingOption = {
       access: "North-east of the Wilderness Crater lodestone.",
     },
   ],
-  method: "Cast fire spells on the zombies in the Graveyard of Shadows. They are aggressive and gather close together.",
+  method:
+    "Cast fire spells on the zombies in the Graveyard of Shadows. They are aggressive and gather close together.",
   benefit:
     "The Magic guide's 30–40 pick: 40 XP a kill, easy to kill, weak to fire and a low maximum hit. They drop herbs and charms.",
   risks: "It is in the Wilderness, so other players can attack you.",
-  gear: gearNow(10, "Level 22 and 29 zombies attack on sight and hit up to 64 in melee, in the Wilderness where players can attack too."),
+  gear: gearNow(
+    10,
+    "Level 22 and 29 zombies attack on sight and hit up to 64 in melee, in the Wilderness where players can attack too.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Zombie_(Wilderness)"),
 };
 const crocodiles: TrainingOption = {
@@ -1672,9 +1831,13 @@ const crocodiles: TrainingOption = {
     },
   ],
   method: "Cast air spells on the crocodiles in the desert.",
-  benefit: "The Magic guide's 40–50 pick: 145 XP a kill, weak to air, low defence and a low maximum hit. They drop nothing.",
+  benefit:
+    "The Magic guide's 40–50 pick: 145 XP a kill, weak to air, low defence and a low maximum hit. They drop nothing.",
   risks: "The desert heat drains you without protection.",
-  gear: gearNow(10, "Level 77 crocodiles don't attack first and hit up to 116 in melee."),
+  gear: gearNow(
+    10,
+    "Level 77 crocodiles don't attack first and hit up to 116 in melee.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Crocodile"),
 };
 const fetidZombies: TrainingOption = {
@@ -1692,12 +1855,16 @@ const fetidZombies: TrainingOption = {
       access: "In the Wilderness, north and west of Fort Forinthry.",
     },
   ],
-  method: "Cast air spells on fetid zombies near the Wilderness crypt. They are permanently aggressive.",
+  method:
+    "Cast air spells on fetid zombies near the Wilderness crypt. They are permanently aggressive.",
   benefit:
     "The Magic guide's 40–50 pick: 250 XP a kill, weak to air, and you can't be logged out while in combat in the Wilderness, so it can be AFKed for over 15 minutes.",
   risks:
     "Wilderness threats. The guide recommends a blood amulet of fury, Protect from Melee and prayer restoration; Vampyrism gloves also heal.",
-  gear: gearNow(30, "Level 66 fetid zombies attack on sight and hit up to 480 in melee, in the Wilderness where players can attack too."),
+  gear: gearNow(
+    30,
+    "Level 66 fetid zombies attack on sight and hit up to 480 in melee, in the Wilderness where players can attack too.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Fetid_zombie"),
 };
 const ivar: TrainingOption = {
@@ -1711,7 +1878,8 @@ const ivar: TrainingOption = {
       label: "Hollow Hill, Havenhythe",
       wiki: "Ivar,_King_of_Bones",
       map: { x: 4348, y: 3424, plane: 0, mapId: 28 },
-      access: "Instanced: use the bone pile, and re-enter every 2 kills to avoid slow respawns.",
+      access:
+        "Instanced: use the bone pile, and re-enter every 2 kills to avoid slow respawns.",
     },
   ],
   method:
@@ -1719,8 +1887,12 @@ const ivar: TrainingOption = {
   benefit:
     "2,000 XP a kill, about 128,000 an hour by the Magic guide, plus a boss kill and colossal bones for Prayer. Instances are free to make.",
   requirements: ["Visions of Havenhythe"],
-  risks: "Not weak to melee: the F2P melee guide needs 85 Attack with a tier 55 weapon for 100% accuracy.",
-  gear: gearNow(50, "Level 206 Ivar has 40,000 life points and hits up to 1,250 with every style."),
+  risks:
+    "Not weak to melee: the F2P melee guide needs 85 Attack with a tier 55 weapon for 100% accuracy.",
+  gear: gearNow(
+    50,
+    "Level 206 Ivar has 40,000 life points and hits up to 1,250 with every style.",
+  ),
   ...checkedNow(P2P_MAGIC, F2P_MELEE, W + "Ivar,_King_of_Bones"),
 };
 const mhekarnahz: TrainingOption = {
@@ -1735,15 +1907,25 @@ const mhekarnahz: TrainingOption = {
       label: "Mhekarnahz resource dungeon entrance",
       wiki: "Flesh-hatcher_Mhekarnahz_resource_dungeon",
       map: { x: 3354, y: 3757, plane: 0, mapId: 28 },
-      access: "Mysterious entrance in level 30 Wilderness. Prepare on the platform, then jump down the ledge to start the fight.",
+      access:
+        "Mysterious entrance in level 30 Wilderness. Prepare on the platform, then jump down the ledge to start the fight.",
     },
   ],
-  method: "Fight Flesh-hatcher Mhekarnahz in his resource dungeon; he is weak to Ranged.",
-  benefit: "9,375 XP a kill with a 50% combat experience boost: the Magic guide's 60–70 pick at 230,000 XP an hour, though it can't be fully AFKed.",
+  method:
+    "Fight Flesh-hatcher Mhekarnahz in his resource dungeon; he is weak to Ranged.",
+  benefit:
+    "9,375 XP a kill with a 50% combat experience boost: the Magic guide's 60–70 pick at 230,000 XP an hour, though it can't be fully AFKed.",
   requirements: ["40 Dungeoneering"],
   risks: "A Wilderness entrance and a 125,000 life point boss.",
-  gear: gearNow(60, "Level 368 Flesh-hatcher Mhekarnahz has 125,000 life points and hits up to 1,750 with each style, with a 4,000 special."),
-  ...checkedNow(P2P_MAGIC, W + "Flesh-hatcher_Mhekarnahz", W + "Flesh-hatcher_Mhekarnahz_resource_dungeon"),
+  gear: gearNow(
+    60,
+    "Level 368 Flesh-hatcher Mhekarnahz has 125,000 life points and hits up to 1,750 with each style, with a 4,000 special.",
+  ),
+  ...checkedNow(
+    P2P_MAGIC,
+    W + "Flesh-hatcher_Mhekarnahz",
+    W + "Flesh-hatcher_Mhekarnahz_resource_dungeon",
+  ),
 };
 const muspahs: TrainingOption = {
   id: "muspahs",
@@ -1758,9 +1940,17 @@ const muspahs: TrainingOption = {
     "Fight muspah in their instance with Ancient Magicks combat spells, which deal double damage to them. They are permanently aggressive.",
   benefit:
     "The Wiki puts it at 520,000 XP an hour and 1,000 XP a kill. Instanced, so no time is lost finding a world, and a good source of money.",
-  requirements: ["Fate of the Gods", "76 Slayer to harm the muspah", "Ancient Magicks"],
-  risks: "Hard to survive for long without Soul Split; Vampyrism and a blood amulet of fury may be enough.",
-  gear: gearNow(70, "Level 150 muspah are aggressive, have 20,000 life points and hit up to 500 with melee, ranged or magic."),
+  requirements: [
+    "Fate of the Gods",
+    "76 Slayer to harm the muspah",
+    "Ancient Magicks",
+  ],
+  risks:
+    "Hard to survive for long without Soul Split; Vampyrism and a blood amulet of fury may be enough.",
+  gear: gearNow(
+    70,
+    "Level 150 muspah are aggressive, have 20,000 life points and hit up to 500 with melee, ranged or magic.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Muspah", W + "Force_muspah"),
 };
 const abyssalBeasts: TrainingOption = {
@@ -1787,7 +1977,10 @@ const abyssalBeasts: TrainingOption = {
     "Best-in-slot gear and perks, a style-matched multicannon with the Restocking Cannon upgrade, and the Stone of Jas buff from the Glaacor cave for full efficiency",
   ],
   risks: "Wilderness threats.",
-  gear: gearNow(90, "Level 119 abyssal beasts have 39,000 life points and hit up to 1,415 in melee; the guide asks for best-in-slot gear."),
+  gear: gearNow(
+    90,
+    "Level 119 abyssal beasts have 39,000 life points and hit up to 1,415 in melee; the guide asks for best-in-slot gear.",
+  ),
   ...checkedNow(P2P_MAGIC, W + "Abyssal_beast"),
 };
 const bigTop: TrainingOption = {
@@ -1800,8 +1993,10 @@ const bigTop: TrainingOption = {
   sites: [],
   locationNote:
     "The circus moves to another city every Wednesday at 00:00 GMT: look for the Distractions and Diversions icon on the world map and take a circus ticket from the ticket vendor.",
-  method: "Give the Magic performance at the circus. It can be done once a week and takes a few minutes.",
-  benefit: "The Wiki says a single visit easily reaches level 20 Magic. It also trains Ranged, Agility, Firemaking and Thieving.",
+  method:
+    "Give the Magic performance at the circus. It can be done once a week and takes a few minutes.",
+  benefit:
+    "The Wiki says a single visit easily reaches level 20 Magic. It also trains Ranged, Agility, Firemaking and Thieving.",
   requirements: ["Membership"],
   ...checkedNow(P2P_MAGIC, W + "Balthazar_Beauregard's_Big_Top_Bonanza"),
 };
@@ -1813,13 +2008,18 @@ const superglass: TrainingOption = {
   members: true,
   locations: [],
   sites: [],
-  locationNote: "Cast it anywhere, such as at a bank with a bank preset and a keybind.",
+  locationNote:
+    "Cast it anywhere, such as at a bank with a bank preset and a keybind.",
   method:
     "Cast Superglass Make once per tick with a keybind and a bank preset, turning buckets of sand and soda ash into molten glass without a furnace.",
   benefit:
     "78 XP a cast, up to 468,000 XP an hour, and it trains Crafting too. You must stockpile sand and soda ash first: both have a buy limit of 10,000.",
   requirements: ["77 Magic", "Dream Mentor", "The Lunar spellbook"],
-  supplies: ["Buckets of sand", "Soda ash or seaweed", "Air, fire and astral runes"],
+  supplies: [
+    "Buckets of sand",
+    "Soda ash or seaweed",
+    "Air, fire and astral runes",
+  ],
   ...checkedNow(P2P_MAGIC, W + "Superglass_Make"),
 };
 const siftSoil: TrainingOption = {
@@ -1852,15 +2052,25 @@ const warpedCockroaches: TrainingOption = {
       label: "Lumbridge Catacombs zombie spiders",
       wiki: "Zombie_spider",
       map: { x: 3981, y: 5551, plane: 0, mapId: 165 },
-      access: "The second room of the Lumbridge Catacombs, after The Blood Pact.",
+      access:
+        "The second room of the Lumbridge Catacombs, after The Blood Pact.",
     },
   ],
-  method: "Fight warped cockroaches and zombie spiders in the Lumbridge Catacombs with a fast weapon such as a bronze or iron 2h sword or a mace.",
+  method:
+    "Fight warped cockroaches and zombie spiders in the Lumbridge Catacombs with a fast weapon such as a bronze or iron 2h sword or a mace.",
   benefit:
     "Extremely fast spawns and very low defence, so they often die in one hit: the Wiki's free-to-play guide puts it at about 20,000 XP an hour, below troll chuckers.",
   requirements: ["The Blood Pact"],
-  gear: gearNow(1, "Level 1 warped cockroaches and level 4 zombie spiders hit for almost nothing: a cockroach's maximum is 20."),
-  ...checkedNow(F2P_MELEE, F2P_RANGED, W + "Warped_cockroach", W + "The_Blood_Pact"),
+  gear: gearNow(
+    1,
+    "Level 1 warped cockroaches and level 4 zombie spiders hit for almost nothing: a cockroach's maximum is 20.",
+  ),
+  ...checkedNow(
+    F2P_MELEE,
+    F2P_RANGED,
+    W + "Warped_cockroach",
+    W + "The_Blood_Pact",
+  ),
 };
 const strengthQuests: TrainingOption = {
   ...waterfallQuest,
@@ -1886,11 +2096,21 @@ const holyGrail: TrainingOption = {
   locationNote: "Camelot, west of Seers' Village.",
   method:
     "Complete Holy Grail. The Wiki's melee guide uses it to reach 31 Defence; the only required fight is the level 28 Black Knight Titan.",
-  benefit: "15,300 Defence XP and 11,000 Prayer XP, with a fight the Ironman guide calls extremely easy.",
+  benefit:
+    "15,300 Defence XP and 11,000 Prayer XP, with a fight the Ironman guide calls extremely easy.",
   requirements: ["Membership", "30 Attack, which Waterfall Quest provides"],
-  risks: "Bank your weapons and armour before taking the boat to Entrana; the quest page gives the full steps.",
-  gear: gearNow(1, "The required fight is the level 28 Black Knight Titan, which the Ironman guide calls extremely easy; bring food anyway."),
-  ...checkedNow(P2P_MELEE, IRON_MELEE, W + "Holy_Grail", W + "Defence_training"),
+  risks:
+    "Bank your weapons and armour before taking the boat to Entrana; the quest page gives the full steps.",
+  gear: gearNow(
+    1,
+    "The required fight is the level 28 Black Knight Titan, which the Ironman guide calls extremely easy; bring food anyway.",
+  ),
+  ...checkedNow(
+    P2P_MELEE,
+    IRON_MELEE,
+    W + "Holy_Grail",
+    W + "Defence_training",
+  ),
 };
 const witchsHouse: TrainingOption = {
   id: "witchs-house-xp",
@@ -1911,9 +2131,18 @@ const witchsHouse: TrainingOption = {
     "Complete Witch's House, a free quest. The last fight is the witch's experiment, which changes form four times back to back, ending as a level 49 wolf; water spells work best.",
   benefit:
     "6,325 Constitution XP, enough to take a fresh account from 10 to 24 Constitution (the Wiki's melee guide says 23).",
-  risks: "Bring food and a super set at low levels: the wolf has 8,000 life points.",
-  gear: gearNow(10, "The witch's experiment fights as a level 16 chicken, level 23 giant spider, level 37 bear and level 49 wolf back to back."),
-  ...checkedNow(P2P_MELEE, IRON_MELEE, W + "Witch's_House", W + "Pay-to-play_Constitution_training"),
+  risks:
+    "Bring food and a super set at low levels: the wolf has 8,000 life points.",
+  gear: gearNow(
+    10,
+    "The witch's experiment fights as a level 16 chicken, level 23 giant spider, level 37 bear and level 49 wolf back to back.",
+  ),
+  ...checkedNow(
+    P2P_MELEE,
+    IRON_MELEE,
+    W + "Witch's_House",
+    W + "Pay-to-play_Constitution_training",
+  ),
 };
 const soulWars: TrainingOption = {
   id: "soul-wars",
@@ -1935,7 +2164,10 @@ const soulWars: TrainingOption = {
   benefit:
     "Trains Constitution without gaining experience in other skills. The Wiki gives no hourly rate, so it is a side option rather than the fastest.",
   requirements: ["Membership"],
-  gear: gearNow(1, "Soul Wars is a minigame where you fight other players and monsters; higher combat levels help but are not required."),
+  gear: gearNow(
+    1,
+    "Soul Wars is a minigame where you fight other players and monsters; higher combat levels help but are not required.",
+  ),
   ...checkedNow(W + "Pay-to-play_Constitution_training", W + "Soul_Wars"),
 };
 const pestControl: TrainingOption = {
@@ -1951,18 +2183,42 @@ const pestControl: TrainingOption = {
     "Play Pest Control: defend the Void Knight and destroy the portals, then spend void knight commendations on Constitution experience.",
   benefit:
     "Gives Constitution experience for killing pests and when you spend commendations. A safe minigame: you keep your items if you die. The Wiki gives no hourly rate.",
-  requirements: ["Combat level 35 or higher (70 for the intermediate lander, 100 for the veteran)"],
-  gear: gearNow(1, "Pest Control is a safe minigame and the Wiki advises against bringing food or potions, so no minimum gear is needed."),
+  requirements: [
+    "Combat level 35 or higher (70 for the intermediate lander, 100 for the veteran)",
+  ],
+  gear: gearNow(
+    1,
+    "Pest Control is a safe minigame and the Wiki advises against bringing food or potions, so no minimum gear is needed.",
+  ),
   ...checkedNow(W + "Pay-to-play_Constitution_training", W + "Pest_Control"),
 };
 
 // Plans. Each row is the range that ends at its first value (the last row ends at the skill's cap).
-const meleeRows = (first: TrainingOption[], second: TrainingOption[], abyssRow: TrainingOption[] = [abyss, ankou, iceGiants, moss]): Row[] => [
+const meleeRows = (
+  first: TrainingOption[],
+  second: TrainingOption[],
+  abyssRow: TrainingOption[] = [abyss, ankou, iceGiants, moss],
+): Row[] => [
   [20, "Learn combat", first],
   [50, "Build up on stronger targets", second],
   [70, "Train in the Abyss and on groups", abyssRow],
-  [80, "Sanguine bogolins and free AFK spots", [bogolins("melee"), abyss, ankou, ivar, iceGiants, hellhounds]],
-  [99, "AFK ghouls and vyrelords", [bogolins("melee"), combatGhouls("melee"), vyrelords("melee"), abyss, ankou, hellhounds]],
+  [
+    80,
+    "Sanguine bogolins and free AFK spots",
+    [bogolins("melee"), abyss, ankou, ivar, iceGiants, hellhounds],
+  ],
+  [
+    99,
+    "AFK ghouls and vyrelords",
+    [
+      bogolins("melee"),
+      combatGhouls("melee"),
+      vyrelords("melee"),
+      abyss,
+      ankou,
+      hellhounds,
+    ],
+  ],
 ];
 // Blue dragons stay on the shared Defence and Constitution list and the Ranged list: the current guides no longer name adult blue dragons.
 const DEFENCE_ROW = [abyss, dragons, ankou, iceGiants, moss];
@@ -1972,19 +2228,83 @@ const MELEE_MID = [rockCrabs, fleshCrawlers, giants, moss];
 const RANGED_PLAN: Row[] = [
   [20, "Learn combat", [trolls, chicken, cows]],
   [50, "Build up on stronger targets", [chaosDruids, fleshCrawlers, giants]],
-  [70, "Abyss, bandits and chinchompas", [abyssChinchompas, bandits, dragons, catablepons, lesserDemons]],
-  [80, "Sanguine bogolins", [bogolins("ranged"), abyssChinchompas, skoblins, catablepons, lesserDemons]],
-  [99, "AFK ghouls, vyrelords and waterfiends", [bogolins("ranged"), combatGhouls("ranged"), vyrelords("ranged"), waterfiends, abyssChinchompas, skoblins, lesserDemons]],
+  [
+    70,
+    "Abyss, bandits and chinchompas",
+    [abyssChinchompas, bandits, dragons, catablepons, lesserDemons],
+  ],
+  [
+    80,
+    "Sanguine bogolins",
+    [bogolins("ranged"), abyssChinchompas, skoblins, catablepons, lesserDemons],
+  ],
+  [
+    99,
+    "AFK ghouls, vyrelords and waterfiends",
+    [
+      bogolins("ranged"),
+      combatGhouls("ranged"),
+      vyrelords("ranged"),
+      waterfiends,
+      abyssChinchompas,
+      skoblins,
+      lesserDemons,
+    ],
+  ],
 ];
 const MAGIC_PLAN: Row[] = [
   [20, "Big Top Bonanza and troll brutes", [bigTop, trollBrutes]],
   [40, "Wilderness zombies and giants", [wildZombies, iceGiants, giants]],
-  [50, "Crocodiles and fetid zombies", [crocodiles, fetidZombies, iceGiants, lesserDemons, ankou]],
-  [60, "Bloodvelds, ankou, Ivar and bandits", [bloodvelds, bandits, ankou, ivar, lesserDemons, highAlchemy]],
-  [70, "Mhekarnahz and the Abyss", [mhekarnahz, abyss, ankou, lesserDemons, highAlchemy]],
-  [80, "Sanguine bogolins", [bogolins("magic"), abyss, superglass, ankou, lesserDemons, highAlchemy]],
-  [99, "Muspah, ghouls and vyrelords", [muspahs, combatGhouls("magic"), vyrelords("magic"), bogolins("magic"), abyss, superglass, siftSoil, ankou, highAlchemy]],
-  [120, "Abyssal beasts", [abyssalBeasts, muspahs, combatGhouls("magic"), bogolins("magic"), vyrelords("magic"), siftSoil, ankou, lesserDemons, highAlchemy]],
+  [
+    50,
+    "Crocodiles and fetid zombies",
+    [crocodiles, fetidZombies, iceGiants, lesserDemons, ankou],
+  ],
+  [
+    60,
+    "Bloodvelds, ankou, Ivar and bandits",
+    [bloodvelds, bandits, ankou, ivar, lesserDemons, highAlchemy],
+  ],
+  [
+    70,
+    "Mhekarnahz and the Abyss",
+    [mhekarnahz, abyss, ankou, lesserDemons, highAlchemy],
+  ],
+  [
+    80,
+    "Sanguine bogolins",
+    [bogolins("magic"), abyss, superglass, ankou, lesserDemons, highAlchemy],
+  ],
+  [
+    99,
+    "Muspah, ghouls and vyrelords",
+    [
+      muspahs,
+      combatGhouls("magic"),
+      vyrelords("magic"),
+      bogolins("magic"),
+      abyss,
+      superglass,
+      siftSoil,
+      ankou,
+      highAlchemy,
+    ],
+  ],
+  [
+    120,
+    "Abyssal beasts",
+    [
+      abyssalBeasts,
+      muspahs,
+      combatGhouls("magic"),
+      bogolins("magic"),
+      vyrelords("magic"),
+      siftSoil,
+      ankou,
+      lesserDemons,
+      highAlchemy,
+    ],
+  ],
 ];
 
 export const COMBAT_SKILLS: SkillRecord[] = [
@@ -2004,7 +2324,11 @@ export const COMBAT_SKILLS: SkillRecord[] = [
     "Select Defence experience in combat settings; Defence can be trained with your chosen combat style.",
     ["Suitable weapon and armour", "Food"],
     "Defence_training",
-    meleeRows([holyGrail, trolls, warpedCockroaches, chicken, cows], [holyGrail, ...MELEE_MID], DEFENCE_ROW),
+    meleeRows(
+      [holyGrail, trolls, warpedCockroaches, chicken, cows],
+      [holyGrail, ...MELEE_MID],
+      DEFENCE_ROW,
+    ),
   ),
   combatSkill(
     "Strength",
@@ -2022,7 +2346,19 @@ export const COMBAT_SKILLS: SkillRecord[] = [
     "Constitution experience accompanies combat; use the style and equipment appropriate to the target.",
     ["Suitable combat equipment", "Food"],
     "Pay-to-play_Constitution_training",
-    meleeRows([witchsHouse, ...MELEE_START], [rockCrabs, pestControl, soulWars, fleshCrawlers, giants, moss, witchsHouse], DEFENCE_ROW),
+    meleeRows(
+      [witchsHouse, ...MELEE_START],
+      [
+        rockCrabs,
+        pestControl,
+        soulWars,
+        fleshCrawlers,
+        giants,
+        moss,
+        witchsHouse,
+      ],
+      DEFENCE_ROW,
+    ),
   ),
   combatSkill(
     "Ranged",

@@ -74,14 +74,21 @@
       ? allRows
       : allRows.filter((row) => row.playerId === selectedPlayer),
   );
-  const tally = (list: readonly ActivityRow[], pick: (row: ActivityRow) => string) => {
+  const tally = (
+    list: readonly ActivityRow[],
+    pick: (row: ActivityRow) => string,
+  ) => {
     const counts = new Map<string, number>();
-    for (const row of list) counts.set(pick(row), (counts.get(pick(row)) ?? 0) + 1);
+    for (const row of list)
+      counts.set(pick(row), (counts.get(pick(row)) ?? 0) + 1);
     return counts;
   };
-  let categoryCounts = $derived(tally(rows, (row) => filterGroup(row.category)));
+  let categoryCounts = $derived(
+    tally(rows, (row) => filterGroup(row.category)),
+  );
   let categories = $derived(FILTER_GROUPS.filter((g) => categoryCounts.has(g)));
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const plural = (n: number, word: string) =>
+    `${n} ${word}${n === 1 ? "" : "s"}`;
   let selectedCategory = $derived(
     categories.includes(category) ? category : "all",
   );
@@ -134,44 +141,44 @@
 
 <div class="feed" class:compact aria-busy={resolving}>
   {#if !framed}{#each scopedSources as source (source.playerId)}
-    <div class="source">
-      <strong>{source.name}</strong>
-      {#if source.status !== "available"}
-        ·
-        <a
-          href={"https://secure.runescape.com/m=adventurers-log/api/v1/playerEvents/" +
-            encodeURIComponent(source.name)}
-          target="_blank"
-          rel="noopener noreferrer">Jagex source ↗</a
-        >
-      {/if}
-      {#if source.fetchedAt != null}
+      <div class="source">
+        <strong>{source.name}</strong>
         {#if source.status !== "available"}
-          <span> · Last available snapshot {date(source.fetchedAt)}</span>
+          ·
+          <a
+            href={"https://secure.runescape.com/m=adventurers-log/api/v1/playerEvents/" +
+              encodeURIComponent(source.name)}
+            target="_blank"
+            rel="noopener noreferrer">Jagex source ↗</a
+          >
         {/if}
-      {:else if !source.status}
-        <span> · Refresh this player to load public activity.</span>
-      {/if}
-      {#if source.status && source.status !== "available"}
-        <SourceBanner
-          notice={{
-            tone:
-              source.status === "private-or-unavailable" ? "private" : "info",
-            title: "Event log unavailable",
-            message:
-              source.status === "not-member"
-                ? "This event log requires active membership; Jagex reports this account is not a member."
-                : source.status === "private-or-unavailable"
-                  ? "Jagex did not expose an event log for this player."
-                  : "The event service could not be reached. Any last available snapshot is kept.",
-            retry: false,
-          }}
-        />
-      {:else if source.fetchedAt != null && !source.events?.length}
-        <p>No public events were returned.</p>
-      {/if}
-    </div>
-  {/each}{/if}
+        {#if source.fetchedAt != null}
+          {#if source.status !== "available"}
+            <span> · Last available snapshot {date(source.fetchedAt)}</span>
+          {/if}
+        {:else if !source.status}
+          <span> · Refresh this player to load public activity.</span>
+        {/if}
+        {#if source.status && source.status !== "available"}
+          <SourceBanner
+            notice={{
+              tone:
+                source.status === "private-or-unavailable" ? "private" : "info",
+              title: "Event log unavailable",
+              message:
+                source.status === "not-member"
+                  ? "This event log requires active membership; Jagex reports this account is not a member."
+                  : source.status === "private-or-unavailable"
+                    ? "Jagex did not expose an event log for this player."
+                    : "The event service could not be reached. Any last available snapshot is kept.",
+              retry: false,
+            }}
+          />
+        {:else if source.fetchedAt != null && !source.events?.length}
+          <p>No public events were returned.</p>
+        {/if}
+      </div>
+    {/each}{/if}
   {#if framed}
     <!-- Page mode sits under the page's Log tab, which names it and counts the events. -->
     <section class="page-log" aria-labelledby={instance + "-log"}>
@@ -254,7 +261,12 @@
                 : undefined}
             <li>
               <span class="art" aria-hidden="true"
-                >{#if icon}<img src={wikiImage(icon)} alt="" loading="lazy" decoding="async" />{:else}<Activity size={20} />{/if}</span
+                >{#if icon}<img
+                    src={wikiImage(icon)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />{:else}<Activity size={20} />{/if}</span
               >
               <div class="ev-main">
                 {#each item.runs as run (run.skill)}
@@ -268,22 +280,32 @@
                 {/each}
                 {@render meta(
                   newest,
-                  item.rows.length > 1 ? plural(item.rows.length, "milestone") : "XP milestone",
+                  item.rows.length > 1
+                    ? plural(item.rows.length, "milestone")
+                    : "XP milestone",
                 )}
               </div>
             </li>
           {:else if item.kind === "kills"}
             {@const newest = item.rows[0]}
-            {@const single = item.kills.length === 1 ? item.kills[0] : undefined}
+            {@const single =
+              item.kills.length === 1 ? item.kills[0] : undefined}
             <li>
               <span class="art" aria-hidden="true"
-                >{#if single?.boss?.image}<img src={wikiImage(single.boss.image)} alt="" loading="lazy" decoding="async" />{:else}<Swords size={20} />{/if}</span
+                >{#if single?.boss?.image}<img
+                    src={wikiImage(single.boss.image)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />{:else}<Swords size={20} />{/if}</span
               >
               <div class="ev-main">
                 <p class="title">
                   {#if showNames}<strong>{item.playerName}</strong>{/if}
                   {#if single}Killed {@render bossName(single)}
-                    {single.count === 1 ? "once" : `${single.count} times`}{:else}{item.total}
+                    {single.count === 1
+                      ? "once"
+                      : `${single.count} times`}{:else}{item.total}
                     kills across {item.kills.length} bosses{/if}
                 </p>
                 {#if !single}<ul class="levels">
@@ -291,7 +313,10 @@
                       <li>{@render bossName(kill)} ×{kill.count}</li>
                     {/each}
                   </ul>{/if}
-                {@render meta(newest, single ? "Boss kills" : "Bossing session")}
+                {@render meta(
+                  newest,
+                  single ? "Boss kills" : "Bossing session",
+                )}
               </div>
             </li>
           {:else}
@@ -356,26 +381,28 @@
     <p class="source">No public events yet for the players in scope.</p>
   {/if}
   {#if help}<details class="help">
-    <summary>About this log</summary>
-    <p class="source">
-      Jagex returns each player's latest 20 events, and Jagex and Compass can
-      each cache them for up to 10 minutes. The log shows what happened, not
-      what a player holds now.
-    </p>
-  </details>
+      <summary>About this log</summary>
+      <p class="source">
+        Jagex returns each player's latest 20 events, and Jagex and Compass can
+        each cache them for up to 10 minutes. The log shows what happened, not
+        what a player holds now.
+      </p>
+    </details>
   {/if}
   {#if help && !framed}<details class="help">
       <summary>Event settings</summary>
       <p>
         Active members can enable event types in Settings → Gameplay → Chat
-        &amp; Social → RuneMetrics Event Log. Changes are not retroactive;
-        kills and level-ups can be batched. Compass planning mode does not
-        change account membership.
+        &amp; Social → RuneMetrics Event Log. Changes are not retroactive; kills
+        and level-ups can be batched. Compass planning mode does not change
+        account membership.
       </p>
     </details>{/if}
 {/snippet}
 
-{#snippet bossName(kill: Kill)}{#if kill.boss}<a href={`/bossing/${kill.boss.id}`}>{kill.name}</a>{:else}{kill.name}{/if}{/snippet}
+{#snippet bossName(kill: Kill)}{#if kill.boss}<a
+      href={`/bossing/${kill.boss.id}`}>{kill.name}</a
+    >{:else}{kill.name}{/if}{/snippet}
 
 {#snippet highlight()}<span class="highlight"
     ><Star size={12} aria-hidden="true" />Highlight</span
@@ -387,7 +414,9 @@
   <div class="meta">
     <span>{label ?? (level ? `Level ${level}` : row.category)}</span>
     <time datetime={row.event.date} title={date(row.event.date)}
-      >{Number.isNaN(when) ? date(row.event.date) : relativeTime(when, now)}</time
+      >{Number.isNaN(when)
+        ? date(row.event.date)
+        : relativeTime(when, now)}</time
     >
   </div>
 {/snippet}

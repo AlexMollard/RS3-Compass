@@ -35,7 +35,9 @@ const profile = (extra = {}) => ({
 
 test("constants", () => {
   assert.deepEqual(TIER_STATS, { Free: 60, Low: 75, Mid: 85, High: 95 });
-  assert.ok(TIER_ORDER.Free < TIER_ORDER.Low && TIER_ORDER.Mid < TIER_ORDER.High);
+  assert.ok(
+    TIER_ORDER.Free < TIER_ORDER.Low && TIER_ORDER.Mid < TIER_ORDER.High,
+  );
   assert.equal(stageOf("Free"), "Start here");
   assert.equal(stageOf("Low"), "Early members");
   assert.equal(stageOf("Mid"), "Mid-game");
@@ -53,7 +55,10 @@ test("ladder orders by tier, level, then name", () => {
 });
 
 test("f2p profiles hide members bosses", () => {
-  const bosses = [boss("m", "Free", 1, { members: true }), boss("f", "Free", 2)];
+  const bosses = [
+    boss("m", "Free", 1, { members: true }),
+    boss("f", "Free", 2),
+  ];
   assert.deepEqual(
     visibleBosses(profile({ mode: "f2p" }), bosses).map((b) => b.id),
     ["f"],
@@ -71,7 +76,10 @@ test("ladderPosition falls back to the full ladder for a boss off the player's l
   const f2p = profile({ mode: "f2p" });
   // On the F2P ladder: steps through F2P bosses only.
   const onLadder = ladderPosition(f2p, bosses, "f1");
-  assert.deepEqual(onLadder.list.map((b) => b.id), ["f1", "f2"]);
+  assert.deepEqual(
+    onLadder.list.map((b) => b.id),
+    ["f1", "f2"],
+  );
   assert.equal(onLadder.next?.id, "f2");
   assert.equal(onLadder.previous, undefined);
   // A members boss opened in F2P mode: the full ladder, so it still has neighbours.
@@ -118,7 +126,9 @@ test("status rules in order", () => {
 test("ready, levels and unknown statuses", () => {
   const b = boss("b", "Mid", 1);
   assert.equal(bossStatus(profile(), b).text, "Ready now");
-  const weak = profile({ levels: { Attack: 50, Strength: 50, Defence: 50, Constitution: 50 } });
+  const weak = profile({
+    levels: { Attack: 50, Strength: 50, Defence: 50, Constitution: 50 },
+  });
   assert.deepEqual(bossStatus(weak, b), {
     kind: "levels",
     text: "Around 85 combat stats",
@@ -133,21 +143,42 @@ test("meetsTier", () => {
   const base = { Attack: 60, Strength: 62, Defence: 60, Constitution: 60 };
   assert.equal(meetsTier(base, "Free"), true);
   assert.equal(meetsTier({ ...base, Defence: 59 }, "Free"), false);
-  assert.equal(meetsTier({ Magic: 80, Defence: 80, Constitution: 80 }, "Low"), true);
-  assert.equal(meetsTier({ Attack: 99, Strength: 10, Defence: 99, Constitution: 99 }, "Free"), false);
+  assert.equal(
+    meetsTier({ Magic: 80, Defence: 80, Constitution: 80 }, "Low"),
+    true,
+  );
+  assert.equal(
+    meetsTier(
+      { Attack: 99, Strength: 10, Defence: 99, Constitution: 99 },
+      "Free",
+    ),
+    false,
+  );
 });
 
 test("meetsTier counts a Necromancy main", () => {
   const others = { Attack: 70, Strength: 70, Ranged: 70, Magic: 70 };
   const tanky = { Defence: 99, Constitution: 99 };
-  assert.equal(meetsTier({ ...others, ...tanky, Necromancy: 99 }, "High"), true);
-  assert.equal(meetsTier({ ...others, ...tanky, Necromancy: 70 }, "High"), false);
+  assert.equal(
+    meetsTier({ ...others, ...tanky, Necromancy: 99 }, "High"),
+    true,
+  );
+  assert.equal(
+    meetsTier({ ...others, ...tanky, Necromancy: 70 }, "High"),
+    false,
+  );
 });
 
 test("defaultDropVersion", () => {
   const drops = { Normal: [], "Normal F2P": [], "Hard Mode": [] };
-  assert.equal(defaultDropVersion(boss("x", "Free", 1, { drops }), "f2p"), "Normal F2P");
-  assert.equal(defaultDropVersion(boss("x", "Free", 1, { drops }), "members"), "Normal");
+  assert.equal(
+    defaultDropVersion(boss("x", "Free", 1, { drops }), "f2p"),
+    "Normal F2P",
+  );
+  assert.equal(
+    defaultDropVersion(boss("x", "Free", 1, { drops }), "members"),
+    "Normal",
+  );
   assert.equal(defaultDropVersion(boss("x", "Free", 1), "members"), undefined);
   assert.equal(
     defaultDropVersion(boss("x", "Free", 1, { drops: { Hard: [] } }), "f2p"),
@@ -155,6 +186,12 @@ test("defaultDropVersion", () => {
   );
   // Some tables name the free version "Free-to-play" rather than "F2P".
   const named = { Members: [], "Free-to-play": [] };
-  assert.equal(defaultDropVersion(boss("x", "Free", 1, { drops: named }), "f2p"), "Free-to-play");
-  assert.equal(defaultDropVersion(boss("x", "Free", 1, { drops: named }), "members"), "Members");
+  assert.equal(
+    defaultDropVersion(boss("x", "Free", 1, { drops: named }), "f2p"),
+    "Free-to-play",
+  );
+  assert.equal(
+    defaultDropVersion(boss("x", "Free", 1, { drops: named }), "members"),
+    "Members",
+  );
 });

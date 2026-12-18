@@ -25,10 +25,15 @@ export interface Kill {
   boss?: BossRecord;
 }
 
-const squash = (s: string) => s.toLocaleLowerCase("en").replace(/[^a-z0-9]/g, "");
+const squash = (s: string) =>
+  s.toLocaleLowerCase("en").replace(/[^a-z0-9]/g, "");
 const bossIndex = new Map<string, BossRecord>();
 for (const boss of BOSSES)
-  for (const key of [boss.name, boss.name.split(/,| &/)[0], boss.name.replace(/^The /, "")])
+  for (const key of [
+    boss.name,
+    boss.name.split(/,| &/)[0],
+    boss.name.replace(/^The /, ""),
+  ])
     if (!bossIndex.has(squash(key))) bossIndex.set(squash(key), boss);
 
 /** Jagex pluralises names ("Croesus's", "Kerapacs", "Araxxi", "(Hard mode) Gregorovics"); Compass names its bosses in full. */
@@ -50,7 +55,9 @@ export function matchBoss(jagexName: string): BossRecord | undefined {
 export function parseKill(event: PlayerEvent): Kill | undefined {
   if (!event.type.startsWith("rs_plog_npc_kill")) return undefined;
   // A first kill has no number: "I killed  Telos."
-  const match = /^I killed\s+(?:(\d+|an?)\s+)?(.+?)\.?$/i.exec(event.text.trim());
+  const match = /^I killed\s+(?:(\d+|an?)\s+)?(.+?)\.?$/i.exec(
+    event.text.trim(),
+  );
   if (!match) return undefined;
   const count = match[1] && /^\d+$/.test(match[1]) ? Number(match[1]) : 1;
   const boss = matchBoss(match[2]);
@@ -161,7 +168,11 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     }
     const kill = parseKill(row.event);
     if (kill) {
-      const tally = bosses.get(kill.name) ?? { name: kill.name, kills: 0, boss: kill.boss };
+      const tally = bosses.get(kill.name) ?? {
+        name: kill.name,
+        kills: 0,
+        boss: kill.boss,
+      };
       tally.kills += kill.count;
       bosses.set(kill.name, tally);
       continue;
@@ -185,7 +196,11 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     } else if (row.category === "Item drop" || row.category === "Item found") {
       const subject = activitySubject(row.event);
       if (subject)
-        drops.push({ name: subject.name, row, rare: row.category === "Item drop" });
+        drops.push({
+          name: subject.name,
+          row,
+          rare: row.category === "Item drop",
+        });
     } else if (row.category === "Quest completed") {
       quests++;
       const subject = activitySubject(row.event);
@@ -194,9 +209,16 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
   }
   const gains = new Map<string, SkillGain>();
   for (const [key, gain] of skills) {
-    const base = before.has(key) ? Math.min(before.get(key)!, gain.from) : gain.from;
+    const base = before.has(key)
+      ? Math.min(before.get(key)!, gain.from)
+      : gain.from;
     const merged = gains.get(gain.skill);
-    const next = { skill: gain.skill, gain: gain.to - base, from: base, to: gain.to };
+    const next = {
+      skill: gain.skill,
+      gain: gain.to - base,
+      from: base,
+      to: gain.to,
+    };
     // Several players in one skill: add their gains, keep the widest range.
     gains.set(
       gain.skill,
@@ -211,10 +233,15 @@ export function digest(rows: readonly ActivityRow[], since: number): Digest {
     );
   }
   for (const gain of levelGains.values()) {
-    gain.gained = gain.from != null && gain.to != null ? Math.max(gain.count, gain.to - gain.from + 1) : gain.count;
+    gain.gained =
+      gain.from != null && gain.to != null
+        ? Math.max(gain.count, gain.to - gain.from + 1)
+        : gain.count;
     levels += gain.gained;
   }
-  const skillList = [...gains.values()].sort((a, b) => b.gain - a.gain || b.to - a.to);
+  const skillList = [...gains.values()].sort(
+    (a, b) => b.gain - a.gain || b.to - a.to,
+  );
   const bossList = [...bosses.values()].sort((a, b) => b.kills - a.kills);
   return {
     xp: skillList.reduce((sum, s) => sum + s.gain, 0),
@@ -254,7 +281,14 @@ export interface DayCell {
   groups: DayGroup[];
 }
 
-const KIND_ORDER: ActivityKind[] = ["level", "xp", "boss", "quest", "drop", "other"];
+const KIND_ORDER: ActivityKind[] = [
+  "level",
+  "xp",
+  "boss",
+  "quest",
+  "drop",
+  "other",
+];
 
 /** Local calendar day, the same key groupActivity uses. */
 export const dayKey = (time: number) => {
@@ -263,7 +297,10 @@ export const dayKey = (time: number) => {
 };
 
 /** `span` consecutive local days ending today, oldest first. */
-export function calendarDays(now: number, span: number): { key: string; date: Date }[] {
+export function calendarDays(
+  now: number,
+  span: number,
+): { key: string; date: Date }[] {
   const days = [];
   for (let back = span - 1; back >= 0; back--) {
     const date = new Date(now);
@@ -278,7 +315,22 @@ const capital = (s: string) => s.charAt(0).toLocaleUpperCase("en") + s.slice(1);
 
 /** Everything each player did on each day, keyed `playerId\nday`, merged by kind so nothing is cut off. */
 export function dayCells(rows: readonly ActivityRow[]): Map<string, DayCell> {
-  const raw = new Map<string, { events: number; kinds: Map<ActivityKind, { events: number; entries: Map<string, DayEntry & { lo?: number; hi?: number; n: number }> }> }>();
+  const raw = new Map<
+    string,
+    {
+      events: number;
+      kinds: Map<
+        ActivityKind,
+        {
+          events: number;
+          entries: Map<
+            string,
+            DayEntry & { lo?: number; hi?: number; n: number }
+          >;
+        }
+      >;
+    }
+  >();
   for (const row of rows) {
     const time = Date.parse(row.event.date);
     if (!Number.isFinite(time)) continue;
@@ -286,7 +338,13 @@ export function dayCells(rows: readonly ActivityRow[]): Map<string, DayCell> {
     const cell = raw.get(key) ?? { events: 0, kinds: new Map() };
     raw.set(key, cell);
     cell.events++;
-    const add = (kind: ActivityKind, id: string, entry: DayEntry, value?: number, n = 1) => {
+    const add = (
+      kind: ActivityKind,
+      id: string,
+      entry: DayEntry,
+      value?: number,
+      n = 1,
+    ) => {
       const group = cell.kinds.get(kind) ?? { events: 0, entries: new Map() };
       cell.kinds.set(kind, group);
       group.events++;
@@ -301,9 +359,23 @@ export function dayCells(rows: readonly ActivityRow[]): Map<string, DayCell> {
     const milestone = parseMilestone(row.event);
     const kill = !milestone && parseKill(row.event);
     const up = !milestone && !kill && levelUp(row.event);
-    if (milestone) add("xp", milestone.skill, { label: milestone.skill, skill: milestone.skill }, milestone.xp);
-    else if (kill) add("boss", kill.name, { label: kill.name, boss: kill.boss }, undefined, kill.count);
-    else if (up) add("level", up.skill, { label: up.skill, skill: up.skill }, up.level);
+    if (milestone)
+      add(
+        "xp",
+        milestone.skill,
+        { label: milestone.skill, skill: milestone.skill },
+        milestone.xp,
+      );
+    else if (kill)
+      add(
+        "boss",
+        kill.name,
+        { label: kill.name, boss: kill.boss },
+        undefined,
+        kill.count,
+      );
+    else if (up)
+      add("level", up.skill, { label: up.skill, skill: up.skill }, up.level);
     else if (row.category === "Quest completed") {
       const name = activitySubject(row.event)?.name ?? row.event.text;
       add("quest", name, { label: name });
@@ -311,27 +383,41 @@ export function dayCells(rows: readonly ActivityRow[]): Map<string, DayCell> {
       const name = capital(activitySubject(row.event)?.name ?? row.event.text);
       add("drop", name, { label: name });
     } else {
-      const text = capital(row.event.text.trim().replace(/^I /, "").replace(/\.$/, ""));
+      const text = capital(
+        row.event.text.trim().replace(/^I /, "").replace(/\.$/, ""),
+      );
       add("other", text, { label: text });
     }
   }
   const cells = new Map<string, DayCell>();
   for (const [key, cell] of raw) {
-    const groups = KIND_ORDER.filter((kind) => cell.kinds.has(kind)).map((kind) => {
-      const group = cell.kinds.get(kind)!;
-      const entries = [...group.entries.values()].map(({ lo, hi, n, ...entry }) => ({
-        ...entry,
-        label:
-          kind === "xp"
-            ? lo !== hi ? `${entry.label} ${shortXp(lo!)} → ${shortXp(hi!)}` : `${entry.label} ${shortXp(hi!)}`
-            : kind === "level"
-              ? hi == null ? entry.label : lo !== hi ? `${entry.label} ${lo} → ${hi}` : `${entry.label} ${hi}`
-              : kind === "boss"
-                ? `${entry.label} ×${n}`
-                : n > 1 ? `${entry.label} ×${n}` : entry.label,
-      }));
-      return { kind, events: group.events, entries };
-    });
+    const groups = KIND_ORDER.filter((kind) => cell.kinds.has(kind)).map(
+      (kind) => {
+        const group = cell.kinds.get(kind)!;
+        const entries = [...group.entries.values()].map(
+          ({ lo, hi, n, ...entry }) => ({
+            ...entry,
+            label:
+              kind === "xp"
+                ? lo !== hi
+                  ? `${entry.label} ${shortXp(lo!)} → ${shortXp(hi!)}`
+                  : `${entry.label} ${shortXp(hi!)}`
+                : kind === "level"
+                  ? hi == null
+                    ? entry.label
+                    : lo !== hi
+                      ? `${entry.label} ${lo} → ${hi}`
+                      : `${entry.label} ${hi}`
+                  : kind === "boss"
+                    ? `${entry.label} ×${n}`
+                    : n > 1
+                      ? `${entry.label} ×${n}`
+                      : entry.label,
+          }),
+        );
+        return { kind, events: group.events, entries };
+      },
+    );
     cells.set(key, { events: cell.events, groups });
   }
   return cells;
@@ -372,7 +458,10 @@ export function periodStart(days: number, now: number): number {
 }
 
 /** The shortest of 7 or 30 days that has any events, so the page never opens empty when it need not. */
-export function defaultPeriod(rows: readonly ActivityRow[], now: number): number {
+export function defaultPeriod(
+  rows: readonly ActivityRow[],
+  now: number,
+): number {
   const since = periodStart(7, now);
   return rows.some((row) => Date.parse(row.event.date) >= since) ? 7 : 30;
 }

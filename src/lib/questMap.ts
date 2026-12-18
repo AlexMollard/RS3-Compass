@@ -20,13 +20,21 @@ export const shortQuestName = (name: string) =>
   name.replace(/ \((miniquest|quest|saga|historical)\)$/i, "");
 
 /** Done, ready (every earlier quest done) or locked. */
-export function questStatus(quest: Node, completed: ReadonlySet<string>): QuestStatus {
+export function questStatus(
+  quest: Node,
+  completed: ReadonlySet<string>,
+): QuestStatus {
   if (completed.has(quest.id)) return "done";
-  return quest.questRequirements.every((id) => completed.has(id)) ? "ready" : "locked";
+  return quest.questRequirements.every((id) => completed.has(id))
+    ? "ready"
+    : "locked";
 }
 
 /** Every quest that must be finished before `id`, however far back; never `id` itself. */
-export function earlierQuests(id: string, quests: readonly Node[]): Set<string> {
+export function earlierQuests(
+  id: string,
+  quests: readonly Node[],
+): Set<string> {
   const byId = new Map(quests.map((q) => [q.id, q]));
   const found = new Set<string>();
   const walk = (at: string) => {
@@ -93,8 +101,12 @@ export function layoutQuestMap(quests: readonly Node[]): MapLayout {
   for (let t = 0; t < count; t++) {
     const members = quests.filter((q) => tierOf.get(q.id) === t);
     const key = (q: Node) => {
-      const ys = q.questRequirements.flatMap((r) => (nodes.has(r) ? [nodes.get(r)!.y] : []));
-      return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : order.get(q.id)! * ROW;
+      const ys = q.questRequirements.flatMap((r) =>
+        nodes.has(r) ? [nodes.get(r)!.y] : [],
+      );
+      return ys.length
+        ? ys.reduce((a, b) => a + b, 0) / ys.length
+        : order.get(q.id)! * ROW;
     };
     const keyed = members.map((q) => ({ q, k: key(q) }));
     keyed.sort((a, b) => a.k - b.k || order.get(a.q.id)! - order.get(b.q.id)!);
@@ -110,7 +122,10 @@ export function layoutQuestMap(quests: readonly Node[]): MapLayout {
     tiers.push({ tier: t, x, width });
     x += width + TIER_GAP;
   }
-  const bottom = Math.max(TOP, ...[...nodes.values()].map((n) => n.y + CARD.height));
+  const bottom = Math.max(
+    TOP,
+    ...[...nodes.values()].map((n) => n.y + CARD.height),
+  );
   return { nodes, tiers, width: x - TIER_GAP + EDGE, height: bottom + EDGE };
 }
 
@@ -130,7 +145,9 @@ export function pathColumns(goal: string, quests: readonly Node[]): string[][] {
   for (let t = 0; t <= last; t++) {
     const members = subset.filter((q) => tierOf.get(q.id) === t);
     const key = (q: Node) => {
-      const rs = q.questRequirements.flatMap((r) => (rank.has(r) ? [rank.get(r)!] : []));
+      const rs = q.questRequirements.flatMap((r) =>
+        rank.has(r) ? [rank.get(r)!] : [],
+      );
       return rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0;
     };
     members.sort((a, b) => key(a) - key(b));

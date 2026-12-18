@@ -56,7 +56,12 @@ export function ladderPosition(
   profile: Profile,
   bosses: readonly BossRecord[],
   id: string,
-): { list: BossRecord[]; at: number; previous?: BossRecord; next?: BossRecord } {
+): {
+  list: BossRecord[];
+  at: number;
+  previous?: BossRecord;
+  next?: BossRecord;
+} {
   const visible = visibleBosses(profile, bosses);
   const list = visible.some((b) => b.id === id) ? visible : ladder(bosses);
   const at = list.findIndex((b) => b.id === id);
@@ -101,7 +106,10 @@ export function bossStatus(profile: Profile, boss: BossRecord): BossStatus {
   const recorded = Object.keys(profile.levels).length > 0;
   if (recorded) {
     for (const req of boss.requirements) {
-      if (req.kind === "skill" && (profile.levels[req.skill] ?? 1) < req.level) {
+      if (
+        req.kind === "skill" &&
+        (profile.levels[req.skill] ?? 1) < req.level
+      ) {
         return { kind: "skill", text: `Needs ${req.level} ${req.skill}` };
       }
     }
@@ -123,5 +131,7 @@ export function defaultDropVersion(
   const keys = Object.keys(boss.drops);
   if (keys.length === 0) return undefined;
   const f2p = (k: string) => /\bf2p\b|free-to-play/i.test(k);
-  return (mode === "f2p" ? keys.find(f2p) : keys.find((k) => !f2p(k))) ?? keys[0];
+  return (
+    (mode === "f2p" ? keys.find(f2p) : keys.find((k) => !f2p(k))) ?? keys[0]
+  );
 }

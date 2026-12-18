@@ -43,22 +43,32 @@
   const cellOf = (player: string, day: string): DayCell | undefined =>
     cells.get(`${player}\n${day}`);
   let busiest = $derived(
-    Math.max(1, ...players.flatMap((p) => days.map((d) => cellOf(p.id, d.key)?.events ?? 0))),
+    Math.max(
+      1,
+      ...players.flatMap((p) =>
+        days.map((d) => cellOf(p.id, d.key)?.events ?? 0),
+      ),
+    ),
   );
   // The latest day anyone played, so the detail panel never opens empty.
   let latest = $derived.by(() => {
     for (const day of [...days].reverse())
       for (const player of players)
-        if (cellOf(player.id, day.key)) return { player: player.id, day: day.key };
+        if (cellOf(player.id, day.key))
+          return { player: player.id, day: day.key };
     return undefined;
   });
   let picked = $state<{ player: string; day: string }>();
   let selected = $derived(
     picked && cellOf(picked.player, picked.day) ? picked : latest,
   );
-  let selectedCell = $derived(selected && cellOf(selected.player, selected.day));
+  let selectedCell = $derived(
+    selected && cellOf(selected.player, selected.day),
+  );
   let selectedDate = $derived(days.find((d) => d.key === selected?.day)?.date);
-  let selectedName = $derived(players.find((p) => p.id === selected?.player)?.name);
+  let selectedName = $derived(
+    players.find((p) => p.id === selected?.player)?.name,
+  );
   let played = $derived(
     days.filter((d) => players.some((p) => cellOf(p.id, d.key))).length,
   );
@@ -70,22 +80,33 @@
     if (scroller) scroller.scrollLeft = scroller.scrollWidth;
   });
   const todayKey = $derived(days.at(-1)?.key);
-  const weekday = (date: Date) => date.toLocaleDateString(undefined, { weekday: "short" });
-  const month = (date: Date) => date.toLocaleDateString(undefined, { month: "short" });
+  const weekday = (date: Date) =>
+    date.toLocaleDateString(undefined, { weekday: "short" });
+  const month = (date: Date) =>
+    date.toLocaleDateString(undefined, { month: "short" });
   const longDate = (date: Date) =>
-    date.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+    date.toLocaleDateString(undefined, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
   const cellLabel = (name: string, date: Date, cell?: DayCell) =>
     `${name}, ${longDate(date)}: ` +
     (cell ? cell.groups.map(groupSummary).join(", ") : "nothing logged");
 </script>
 
-{#if rows.length}<section class="flat-section calendar" aria-labelledby={instance + "-title"}>
+{#if rows.length}<section
+    class="flat-section calendar"
+    aria-labelledby={instance + "-title"}
+  >
     <header>
       <!-- The page's tab already says Calendar. -->
       <h2 id={instance + "-title"} class="sr-only">Calendar</h2>
       <span class="meta">{played} of {span} days played</span>
       <ul class="key" aria-label="Key">
-        {#each KINDS as [kind, label] (kind)}<li><i class="k-{kind}"></i>{label}</li>{/each}
+        {#each KINDS as [kind, label] (kind)}<li>
+            <i class="k-{kind}"></i>{label}
+          </li>{/each}
       </ul>
     </header>
     <div class="scroll" bind:this={scroller}>
@@ -97,14 +118,30 @@
         aria-labelledby={instance + "-title"}
       >
         <div class="row head" role="row">
-          <span class="who" role="columnheader"><span class="sr-only">Player</span></span>
+          <span class="who" role="columnheader"
+            ><span class="sr-only">Player</span></span
+          >
           {#each days as day, i (day.key)}
-            <span class="day" class:today={day.key === todayKey} role="columnheader" aria-label={longDate(day.date)}>
+            <span
+              class="day"
+              class:today={day.key === todayKey}
+              role="columnheader"
+              aria-label={longDate(day.date)}
+            >
               {#if compact}
-                <b>{day.date.getDate()}</b>{#if i === 0 || day.date.getDate() === 1}<small>{month(day.date)}</small>{/if}
+                <b>{day.date.getDate()}</b
+                >{#if i === 0 || day.date.getDate() === 1}<small
+                    >{month(day.date)}</small
+                  >{/if}
               {:else}
-                <small>{day.key === todayKey ? "Today" : weekday(day.date)}</small>
-                <b>{day.date.getDate()}{#if i === 0 || day.date.getDate() === 1}&nbsp;{month(day.date)}{/if}</b>
+                <small
+                  >{day.key === todayKey ? "Today" : weekday(day.date)}</small
+                >
+                <b
+                  >{day.date.getDate()}{#if i === 0 || day.date.getDate() === 1}&nbsp;{month(
+                      day.date,
+                    )}{/if}</b
+                >
               {/if}
             </span>
           {/each}
@@ -112,12 +149,22 @@
         {#each players as player (player.id)}
           <div class="row" role="row">
             <span class="who" role="rowheader">
-              {#if onPlayer}<button type="button" class="name" title="Show only {player.name}" onclick={() => onPlayer(player.id)}>{player.name}</button>{:else}<span class="name">{player.name}</span>{/if}
+              {#if onPlayer}<button
+                  type="button"
+                  class="name"
+                  title="Show only {player.name}"
+                  onclick={() => onPlayer(player.id)}>{player.name}</button
+                >{:else}<span class="name">{player.name}</span>{/if}
             </span>
             {#each days as day (day.key)}
               {@const cell = cellOf(player.id, day.key)}
-              {@const on = selected?.player === player.id && selected?.day === day.key}
-              <span role="gridcell" class="slot" class:today={day.key === todayKey}>
+              {@const on =
+                selected?.player === player.id && selected?.day === day.key}
+              <span
+                role="gridcell"
+                class="slot"
+                class:today={day.key === todayKey}
+              >
                 {#if cell}<button
                     type="button"
                     class="cell"
@@ -125,14 +172,23 @@
                     aria-pressed={on}
                     aria-label={cellLabel(player.name, day.date, cell)}
                     style:--heat={cell.events / busiest}
-                    onclick={() => (picked = { player: player.id, day: day.key })}
+                    onclick={() =>
+                      (picked = { player: player.id, day: day.key })}
                   >
                     {#if compact}
-                      <span class="dots">{#each cell.groups as group (group.kind)}<i class="k-{group.kind}"></i>{/each}</span>
+                      <span class="dots"
+                        >{#each cell.groups as group (group.kind)}<i
+                            class="k-{group.kind}"
+                          ></i>{/each}</span
+                      >
                       <span class="n">{cell.events}</span>
                     {:else}
                       {#each cell.groups as group (group.kind)}
-                        <span class="line"><i class="k-{group.kind}"></i><span class="txt">{groupSummary(group)}</span></span>
+                        <span class="line"
+                          ><i class="k-{group.kind}"></i><span class="txt"
+                            >{groupSummary(group)}</span
+                          ></span
+                        >
                       {/each}
                     {/if}
                   </button>{/if}
@@ -147,19 +203,34 @@
       <div class="detail" aria-live="polite">
         <div class="detail-head">
           <h3>{selectedName} <span>{longDate(selectedDate)}</span></h3>
-          <span class="meta">{selectedCell.events} {selectedCell.events === 1 ? "event" : "events"}</span>
-          {#if onPlayer}<Button variant="quiet" onclick={() => onPlayer(selected!.player)}>Show only {selectedName}</Button>{/if}
+          <span class="meta"
+            >{selectedCell.events}
+            {selectedCell.events === 1 ? "event" : "events"}</span
+          >
+          {#if onPlayer}<Button
+              variant="quiet"
+              onclick={() => onPlayer(selected!.player)}
+              >Show only {selectedName}</Button
+            >{/if}
         </div>
         <div class="groups">
           {#each selectedCell.groups as group (group.kind)}
             <section>
-              <h4><i class="k-{group.kind}"></i>{kindName.get(group.kind)}<span class="meta">{group.events}</span></h4>
+              <h4>
+                <i class="k-{group.kind}"></i>{kindName.get(group.kind)}<span
+                  class="meta">{group.events}</span
+                >
+              </h4>
               <ul>
                 {#each group.entries as entry (entry.label)}
-                  {@const icon = entry.skill ? skillByName(entry.skill)?.icon : entry.boss?.image}
+                  {@const icon = entry.skill
+                    ? skillByName(entry.skill)?.icon
+                    : entry.boss?.image}
                   <li>
                     {#if icon}<GameArt file={icon} size={18} />{/if}
-                    {#if entry.boss}<a href={`/bossing/${entry.boss.id}`}>{entry.label}</a>{:else}<span>{entry.label}</span>{/if}
+                    {#if entry.boss}<a href={`/bossing/${entry.boss.id}`}
+                        >{entry.label}</a
+                      >{:else}<span>{entry.label}</span>{/if}
                   </li>
                 {/each}
               </ul>
@@ -287,7 +358,11 @@
     padding: 6px;
     border: 1px solid transparent;
     border-radius: 3px;
-    background: color-mix(in srgb, var(--raised) calc(40% + var(--heat) * 60%), transparent);
+    background: color-mix(
+      in srgb,
+      var(--raised) calc(40% + var(--heat) * 60%),
+      transparent
+    );
     color: var(--muted);
     font: inherit;
     font-size: 12px;

@@ -61,7 +61,9 @@ function assertEnums(quests) {
       quest.id + " kind",
     );
     assert.ok(
-      [undefined, "seasonal", "tutorial", "removed"].includes(quest.availability),
+      [undefined, "seasonal", "tutorial", "removed"].includes(
+        quest.availability,
+      ),
       quest.id + " availability",
     );
     const targets = new Set();
@@ -127,7 +129,10 @@ test("Removed and historical quests stay searchable but never join the members r
     assert.equal(route.has(id), false, id + " is on the members route");
     assert.equal(QUESTS.find((q) => q.id === id)?.availability, "removed", id);
   }
-  assert.deepEqual([...route].filter((id) => id.endsWith("-historical")), []);
+  assert.deepEqual(
+    [...route].filter((id) => id.endsWith("-historical")),
+    [],
+  );
 });
 test("Imported quest-point requirements stay visible as preparation notes", () => {
   const needs = {
@@ -141,7 +146,9 @@ test("Imported quest-point requirements stay visible as preparation notes", () =
   };
   for (const [id, points] of Object.entries(needs))
     assert.ok(
-      QUESTS.find((q) => q.id === id)?.preparationNotes?.includes(`Requires ${points} quest points.`),
+      QUESTS.find((q) => q.id === id)?.preparationNotes?.includes(
+        `Requires ${points} quest points.`,
+      ),
       id,
     );
 });

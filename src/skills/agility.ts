@@ -5,7 +5,10 @@ const W = "https://runescape.wiki/w/";
 const GUIDE = W + "Agility_training";
 const IRON = W + "Ironman_Mode/Guide/Agility";
 type Opt = Partial<TrainingOption> &
-  Pick<TrainingOption, "id" | "title" | "wiki" | "image" | "method" | "benefit">;
+  Pick<
+    TrainingOption,
+    "id" | "title" | "wiki" | "image" | "method" | "benefit"
+  >;
 // Every option here was checked against the Agility training guide and the course's own Wiki page.
 const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   members: true,
@@ -59,7 +62,8 @@ export const AGILITY_LOCATIONS: Record<string, LocationRecord> = {
     image: "Bandos_Throne_Room_Agility_Course.png",
     members: true,
     summary: "A short grappling course in Bandos's throne room.",
-    access: "Complete The Chosen Commander. Needs 60 Agility, Ranged and Strength.",
+    access:
+      "Complete The Chosen Commander. Needs 60 Agility, Ranged and Strength.",
   },
   Havenhythe: {
     name: "Havenhythe",
@@ -70,58 +74,51 @@ export const AGILITY_LOCATIONS: Record<string, LocationRecord> = {
   },
 };
 
-const gnome = option(
-  "Gnome_Stronghold_Agility_Course",
-  [],
-  {
-    id: "gnome-course",
-    title: "Gnome Stronghold course",
-    wiki: "Gnome Stronghold Agility Course",
-    image: "Gnome_Stronghold_agility_course.png",
-    locations: ["Gnome Stronghold"],
-    sites: [
-      {
-        label: "Gnome Stronghold course",
-        wiki: "Gnome Stronghold Agility Course",
-        map: { x: 2480, y: 3427, plane: 0 },
-      },
-    ],
-    method:
-      "Run laps of the basic course. No obstacle can be failed, so no damage and no repeats.",
-    benefit: "About 13,400 XP an hour, the Wiki's pick up to level 25.",
-  },
-);
-const burthorpeF2p = option(
-  "Burthorpe_Agility_Course",
-  [IRON],
-  {
-    id: "burthorpe-course",
-    title: "Burthorpe course",
-    wiki: "Burthorpe Agility Course",
-    image: "Burthorpe_Agility_Course.png",
-    members: false,
-    locations: ["Burthorpe Agility Course"],
-    sites: [
-      {
-        label: "Burthorpe course",
-        wiki: "Burthorpe Agility Course",
-        map: { x: 2916, y: 3575, plane: 0 },
-      },
-    ],
-    requirements: ["1 Agility"],
-    method:
-      "Run laps of the course beside Drill Sergeant Hartman and finish every lap.",
-    benefit:
-      "The free course; the Ironman guide puts it at about 7,500 XP an hour.",
-  },
-);
+const gnome = option("Gnome_Stronghold_Agility_Course", [], {
+  id: "gnome-course",
+  title: "Gnome Stronghold course",
+  wiki: "Gnome Stronghold Agility Course",
+  image: "Gnome_Stronghold_agility_course.png",
+  locations: ["Gnome Stronghold"],
+  sites: [
+    {
+      label: "Gnome Stronghold course",
+      wiki: "Gnome Stronghold Agility Course",
+      map: { x: 2480, y: 3427, plane: 0 },
+    },
+  ],
+  method:
+    "Run laps of the basic course. No obstacle can be failed, so no damage and no repeats.",
+  benefit: "About 13,400 XP an hour, the Wiki's pick up to level 25.",
+});
+const burthorpeF2p = option("Burthorpe_Agility_Course", [IRON], {
+  id: "burthorpe-course",
+  title: "Burthorpe course",
+  wiki: "Burthorpe Agility Course",
+  image: "Burthorpe_Agility_Course.png",
+  members: false,
+  locations: ["Burthorpe Agility Course"],
+  sites: [
+    {
+      label: "Burthorpe course",
+      wiki: "Burthorpe Agility Course",
+      map: { x: 2916, y: 3575, plane: 0 },
+    },
+  ],
+  requirements: ["1 Agility"],
+  method:
+    "Run laps of the course beside Drill Sergeant Hartman and finish every lap.",
+  benefit:
+    "The free course; the Ironman guide puts it at about 7,500 XP an hour.",
+});
 const questLamps = option("Quests/Experience_rewards", [IRON], {
   id: "agility-quest-lamps",
   title: "Quest lamps and Agility rewards",
   wiki: "Ironman Mode/Guide/Agility",
   image: "Agility-icon.png",
   account: "ironman",
-  locationNote: "No fixed spot: these are quest rewards. Put any lamp on Agility.",
+  locationNote:
+    "No fixed spot: these are quest rewards. Put any lamp on Agility.",
   requirements: [
     "3 Herblore for Recruitment Drive",
     "10 Fletching and 20 Smithing for The Tourist Trap",
@@ -165,60 +162,54 @@ const penguin = option("Penguin_Agility_Course", [], {
       map: { x: 2655, y: 4063, plane: 0 },
     },
   ],
-  requirements: ["30 Agility", "Cold War (partial, until you learn to make a clockwork suit)"],
-  method:
-    "Wear the clockwork suit and run laps of the penguin outpost course.",
+  requirements: [
+    "30 Agility",
+    "Cold War (partial, until you learn to make a clockwork suit)",
+  ],
+  method: "Wear the clockwork suit and run laps of the penguin outpost course.",
   benefit: "About 40,500 XP an hour.",
   risks: "Some obstacles can be failed.",
   supplies: ["Food", "Clockwork suit"],
 });
-const anachroniaNorth = option(
-  "Anachronia_Agility_Course",
-  [IRON],
-  {
-    id: "anachronia-north",
-    title: "Anachronia course, northern sections",
-    wiki: "Anachronia Agility Course",
-    image: "Anachronia_Agility_Course.png",
-    account: "ironman",
-    locations: ["Anachronia"],
-    sites: [
-      {
-        label: "Anachronia lodestone",
-        wiki: "Anachronia lodestone",
-        map: { x: 3894, y: 4258, plane: 0 },
-      },
-    ],
-    requirements: ["30 Agility"],
-    method:
-      "Repeat the northern section of the Anachronia course your level allows (sections need 30, 50 and 70 Agility). A failed obstacle costs 5% of your health but still gives full XP.",
-    benefit:
-      "About 28,000 XP an hour from 30 to 52 and it needs no quest or kit; the Ironman guide's pick. Codex pages and base camp materials drop along the way.",
-  },
-);
-const barbarian = option(
-  "Barbarian_Outpost_Agility_Course",
-  [],
-  {
-    id: "barbarian-course",
-    title: "Barbarian Outpost course",
-    wiki: "Barbarian Outpost Agility Course",
-    image: "Barbarian_Outpost_Agility_Course.png",
-    locations: ["Barbarian Outpost Agility Course"],
-    sites: [
-      {
-        label: "Barbarian course",
-        wiki: "Barbarian Outpost Agility Course",
-        map: { x: 2543, y: 3558, plane: 0 },
-      },
-    ],
-    requirements: ["35 Agility", "Bar Crawl (miniquest)"],
-    method: "Run laps of the basic Barbarian Outpost course.",
-    benefit: "About 42,000 XP an hour.",
-    risks: "Some obstacles can be failed.",
-    supplies: ["Food"],
-  },
-);
+const anachroniaNorth = option("Anachronia_Agility_Course", [IRON], {
+  id: "anachronia-north",
+  title: "Anachronia course, northern sections",
+  wiki: "Anachronia Agility Course",
+  image: "Anachronia_Agility_Course.png",
+  account: "ironman",
+  locations: ["Anachronia"],
+  sites: [
+    {
+      label: "Anachronia lodestone",
+      wiki: "Anachronia lodestone",
+      map: { x: 3894, y: 4258, plane: 0 },
+    },
+  ],
+  requirements: ["30 Agility"],
+  method:
+    "Repeat the northern section of the Anachronia course your level allows (sections need 30, 50 and 70 Agility). A failed obstacle costs 5% of your health but still gives full XP.",
+  benefit:
+    "About 28,000 XP an hour from 30 to 52 and it needs no quest or kit; the Ironman guide's pick. Codex pages and base camp materials drop along the way.",
+});
+const barbarian = option("Barbarian_Outpost_Agility_Course", [], {
+  id: "barbarian-course",
+  title: "Barbarian Outpost course",
+  wiki: "Barbarian Outpost Agility Course",
+  image: "Barbarian_Outpost_Agility_Course.png",
+  locations: ["Barbarian Outpost Agility Course"],
+  sites: [
+    {
+      label: "Barbarian course",
+      wiki: "Barbarian Outpost Agility Course",
+      map: { x: 2543, y: 3558, plane: 0 },
+    },
+  ],
+  requirements: ["35 Agility", "Bar Crawl (miniquest)"],
+  method: "Run laps of the basic Barbarian Outpost course.",
+  benefit: "About 42,000 XP an hour.",
+  risks: "Some obstacles can be failed.",
+  supplies: ["Food"],
+});
 const apeAtoll = option("Ape_Atoll_Agility_Course", [], {
   id: "ape-atoll-course",
   title: "Ape Atoll course",
@@ -284,8 +275,7 @@ const bandos = option("Bandos%27s_Throne_Room_Agility_Course", [], {
   ],
   method:
     "Grapple between the statues and the throne with a crossbow and a mithril grapple (or an enhanced grappling hook).",
-  benefit:
-    "About 60,171 XP an hour, with Ranged and Strength XP as well.",
+  benefit: "About 60,171 XP an hour, with Ranged and Strength XP as well.",
   supplies: ["Crossbow", "Mithril grapple or enhanced grappling hook"],
 });
 const werewolfCourse = option("Werewolf_Agility_Course", [], {
@@ -366,7 +356,8 @@ const hefin = option("Hefin_Agility_Course", [IRON], {
   requirements: ["77 Agility (not boostable)", "Plague's End"],
   method:
     "Run laps in Prifddinas. Obstacles cannot be failed. Click the next obstacle during the cutscenes to save time, and use the shortcuts that appear after laps. The Voice of Seren adds 20% Agility XP and some Prayer XP.",
-  benefit: "About 102,857 XP an hour at 77, rising as XP scales every 5 levels.",
+  benefit:
+    "About 102,857 XP an hour at 77, rising as XP scales every 5 levels.",
 });
 const moths = option("Spirit_moths", [], {
   id: "spirit-moths",
@@ -387,31 +378,25 @@ const moths = option("Spirit_moths", [], {
   benefit:
     "355 Agility XP a moth and about 150,000 XP an hour. Charm drops are greatly reduced.",
 });
-const anachroniaFull = option(
-  "Anachronia_Agility_Course",
-  [IRON],
-  {
-    id: "anachronia-full",
-    title: "Anachronia course, full lap",
-    wiki: "Anachronia Agility Course",
-    image: "Anachronia_Agility_Course.png",
-    locations: ["Anachronia"],
-    sites: [
-      {
-        label: "Anachronia lodestone",
-        wiki: "Anachronia lodestone",
-        map: { x: 3894, y: 4258, plane: 0 },
-      },
-    ],
-    requirements: [
-      "85 Agility for the full lap (start from 80 with a boost)",
-    ],
-    method:
-      "Run the island-wide lap: 22 XP an obstacle, a bonus for each of the seven sections and 21,736 for the whole lap. From 80, one or two bites of summer pie or the daily god banner boost you to 85 for the one section that needs it. Use Surge and Dive or Bladed Dive, and the Mobile perk or Shadow's Grace.",
-    benefit:
-      "About 210,000 XP an hour. The Roar of Osseous adds 25% and the base camp spa 5-10%. The Ironman guide quotes about 150,000.",
-  },
-);
+const anachroniaFull = option("Anachronia_Agility_Course", [IRON], {
+  id: "anachronia-full",
+  title: "Anachronia course, full lap",
+  wiki: "Anachronia Agility Course",
+  image: "Anachronia_Agility_Course.png",
+  locations: ["Anachronia"],
+  sites: [
+    {
+      label: "Anachronia lodestone",
+      wiki: "Anachronia lodestone",
+      map: { x: 3894, y: 4258, plane: 0 },
+    },
+  ],
+  requirements: ["85 Agility for the full lap (start from 80 with a boost)"],
+  method:
+    "Run the island-wide lap: 22 XP an obstacle, a bonus for each of the seven sections and 21,736 for the whole lap. From 80, one or two bites of summer pie or the daily god banner boost you to 85 for the one section that needs it. Use Surge and Dive or Bladed Dive, and the Mobile perk or Shadow's Grace.",
+  benefit:
+    "About 210,000 XP an hour. The Roar of Osseous adds 25% and the base camp spa 5-10%. The Ironman guide quotes about 150,000.",
+});
 
 export const AGILITY: SkillRecord = {
   name: "Agility",

@@ -22,7 +22,11 @@
   } from "../../questsImported";
   import { wikiHref } from "../../wiki";
   import { activeProfile, getCompass } from "../compassContext";
-  import { INVENTORY_SIZE, inventorySlots, supplyReferences } from "../inventorySlots";
+  import {
+    INVENTORY_SIZE,
+    inventorySlots,
+    supplyReferences,
+  } from "../inventorySlots";
   import { bossPath, questPath, skillPath } from "../navigation";
   import { packKey } from "../packing";
   import { questLine } from "../questLine";
@@ -68,7 +72,9 @@
   let complete = $derived(profile.completedQuests.includes(quest.id));
   let wikiKey = $derived(quest.wiki.replaceAll(" ", "_"));
   let quickGuide = $derived(QUICK_GUIDES.has(wikiKey));
-  let guidePage = $derived(quickGuide ? quest.wiki + "/Quick_guide" : quest.wiki);
+  let guidePage = $derived(
+    quickGuide ? quest.wiki + "/Quick_guide" : quest.wiki,
+  );
   let start = $derived(quest.start);
   let startLocation = $derived(LOCATIONS[start.location]);
   let subtitle = $derived(
@@ -76,7 +82,9 @@
       quest.members ? "Members" : "F2P",
       kindLabel[quest.kind ?? "quest"],
       quest.availability
-        ? { seasonal: "Seasonal", removed: "Removed", tutorial: "Tutorial" }[quest.availability]
+        ? { seasonal: "Seasonal", removed: "Removed", tutorial: "Tutorial" }[
+            quest.availability
+          ]
         : "",
       quest.difficulty,
       quest.length !== "None" && quest.length !== "Unknown" ? quest.length : "",
@@ -88,10 +96,16 @@
 
   // Packing
   let packedItems = $derived(
-    quest.supplies.filter((item) => profile.packed.includes(packKey(quest.id, item))),
+    quest.supplies.filter((item) =>
+      profile.packed.includes(packKey(quest.id, item)),
+    ),
   );
-  let supplyLinks = $derived(supplyReferences(quest, SUPPLY_LINKS, REWARD_REFERENCES));
-  let slots = $derived(inventorySlots(quest, profile.packed, supplyLinks).slots.length);
+  let supplyLinks = $derived(
+    supplyReferences(quest, SUPPLY_LINKS, REWARD_REFERENCES),
+  );
+  let slots = $derived(
+    inventorySlots(quest, profile.packed, supplyLinks).slots.length,
+  );
   let copied = $state(false);
 
   // Can you do it? One row per need, with the player's side and what it means for them.
@@ -109,13 +123,20 @@
   };
   let combat = $derived(QUEST_COMBAT[quest.id]);
   let prerequisites = $derived(
-    quest.questRequirements.map((id) => QUESTS.find((entry) => entry.id === id)!),
+    quest.questRequirements.map((id) =>
+      QUESTS.find((entry) => entry.id === id)!,
+    ),
   );
   let allEarlier = $derived(earlierQuests(quest.id, QUESTS).size);
   // The highest-level required fight, the one worth preparing food and gear for.
   let toughest = $derived(
-    (combat?.required ?? []).reduce<{ name: string; level: number } | undefined>(
-      (top, e) => (typeof e.level === "number" && e.level > (top?.level ?? -1) ? { name: e.name, level: e.level } : top),
+    (combat?.required ?? []).reduce<
+      { name: string; level: number } | undefined
+    >(
+      (top, e) =>
+        typeof e.level === "number" && e.level > (top?.level ?? -1)
+          ? { name: e.name, level: e.level }
+          : top,
       undefined,
     )?.name,
   );
@@ -147,7 +168,12 @@
             : status === "unknown"
               ? "Not recorded"
               : `${r.level - have!} short${r.recommended ? " · optional" : ""}`,
-        tone: status === "met" ? "ok" : status === "unknown" || r.recommended ? "info" : "gap",
+        tone:
+          status === "met"
+            ? "ok"
+            : status === "unknown" || r.recommended
+              ? "info"
+              : "gap",
       });
     }
     for (const q of prerequisites) {
@@ -180,14 +206,23 @@
         art: enemy.image,
         level: enemy.level,
         // Only worth calling out when there is more than one fight to compare.
-        tag: optional ? "Optional" : (combat?.required.length ?? 0) > 1 && enemy.name === toughest ? "Toughest" : "",
+        tag: optional
+          ? "Optional"
+          : (combat?.required.length ?? 0) > 1 && enemy.name === toughest
+            ? "Toughest"
+            : "",
         // At or above your combat level is the one to prepare for.
-        tough: typeof enemy.level === "number" && myCombat !== undefined && enemy.level >= myCombat,
+        tough:
+          typeof enemy.level === "number" &&
+          myCombat !== undefined &&
+          enemy.level >= myCombat,
       })),
     ),
   );
   let gaps = $derived(needs.filter((n) => n.tone === "gap").length);
-  let unrecorded = $derived(needs.filter((n) => n.verdict === "Not recorded").length);
+  let unrecorded = $derived(
+    needs.filter((n) => n.verdict === "Not recorded").length,
+  );
   let verdict = $derived(
     complete
       ? "Already done"
@@ -218,9 +253,12 @@
   );
   let music = $derived(QUEST_MUSIC[quest.id] ?? []);
   let unlockedBosses = $derived(bossesUnlockedBy(quest.id));
-  let unlockedQuests = $derived(QUESTS.filter((q) => q.questRequirements.includes(quest.id)));
+  let unlockedQuests = $derived(
+    QUESTS.filter((q) => q.questRequirements.includes(quest.id)),
+  );
   let line = $derived(questLine(quest, QUESTS));
-  const skillIcon = (name: string) => skillByName(name)?.icon ?? "Skills_icon.png";
+  const skillIcon = (name: string) =>
+    skillByName(name)?.icon ?? "Skills_icon.png";
   /** "61 → 64" when the player's XP is known (Hiscores), so the reward reads in their levels. */
   function levelGain(skill: string, amount: number): string | undefined {
     const xp = profile.statistics?.skills?.[skill]?.xp;
@@ -233,7 +271,9 @@
 
   $effect(() => {
     const id = quest.id;
-    controller.updateProfile((p) => (p.activeTask === id ? p : { ...p, activeTask: id }));
+    controller.updateProfile((p) =>
+      p.activeTask === id ? p : { ...p, activeTask: id },
+    );
   });
   function toggleSupply(item: string) {
     controller.updateProfile((p) => ({
@@ -260,7 +300,9 @@
         href={need.href}
         target={need.external ? "_blank" : undefined}
         rel={need.external ? "noopener noreferrer" : undefined}>{need.label}</a
-      >{:else}<span>{need.label}</span>{/if}{#if need.note}<small class="cap">{need.note}</small>{/if}</span
+      >{:else}<span>{need.label}</span>{/if}{#if need.note}<small class="cap"
+        >{need.note}</small
+      >{/if}</span
   >
 {/snippet}
 
@@ -268,11 +310,17 @@
   <ul class="fights">
     {#each fights as fight, index (index)}
       <li class:tough={fight.tough}>
-        <span class="tile">{#if fight.art}<GameArt file={fight.art} size={28} />{/if}</span>
+        <span class="tile"
+          >{#if fight.art}<GameArt file={fight.art} size={28} />{/if}</span
+        >
         <span class="gain-text">
-          <a href={fight.href} target="_blank" rel="noopener noreferrer">{fight.name}</a>
+          <a href={fight.href} target="_blank" rel="noopener noreferrer"
+            >{fight.name}</a
+          >
           <small
-            >{typeof fight.level === "number" ? "Level " + fight.level : fight.level}{#if myCombat !== undefined && typeof fight.level === "number"}{` · you're ${myCombat}`}{/if}</small
+            >{typeof fight.level === "number"
+              ? "Level " + fight.level
+              : fight.level}{#if myCombat !== undefined && typeof fight.level === "number"}{` · you're ${myCombat}`}{/if}</small
           >
         </span>
         {#if fight.tag}<span class="fight-tag">{fight.tag}</span>{/if}
@@ -295,203 +343,295 @@
 {/snippet}
 
 {#snippet completeButton()}
-  <Button variant={complete ? "success" : "secondary"} aria-pressed={complete} onclick={toggleComplete}
-    >{#if complete}<Check size={15} aria-hidden="true" />{/if}{complete ? "Completed" : "Mark complete"}</Button
+  <Button
+    variant={complete ? "success" : "secondary"}
+    aria-pressed={complete}
+    onclick={toggleComplete}
+    >{#if complete}<Check size={15} aria-hidden="true" />{/if}{complete
+      ? "Completed"
+      : "Mark complete"}</Button
   >
 {/snippet}
 
 <div class="quest-page page-enter">
-    <PageHeading id="quest-title" title={quest.name} {subtitle}>
-      {#snippet trailing()}
-        <div class="quest-actions">
-          <a class="btn btn-primary" href={wikiHref(guidePage)} target="_blank" rel="noopener noreferrer"
-            >{quickGuide ? "Quick guide on the Wiki" : "Walkthrough on the Wiki"}<ExternalLink
-              size={15}
-              aria-hidden="true"
-            /></a
-          >
-          {#if quickGuide}<a class="btn btn-secondary" href={wikiHref(quest.wiki)} target="_blank" rel="noopener noreferrer"
-              >Full Wiki page<ExternalLink size={15} aria-hidden="true" /></a
-            >{/if}
-          {@render completeButton()}
-        </div>
-      {/snippet}
-    </PageHeading>
-    <p class="quest-why"><GameText text={quest.why} /></p>
-
-    <div class="quest-layout">
-      <div class="quest-main">
-        <section class="flat-section" aria-labelledby="needs-title">
-          <header>
-            <h2 id="needs-title">Can you do it?</h2>
-            <span class="verdict" class:gap={gaps > 0}>{verdict}</span>
-          </header>
-          {#if needs.length}<table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Needs</th>
-                  <th scope="col" class="num">Needed</th>
-                  <th scope="col" class="num">You</th>
-                  <th scope="col">For you</th>
-                </tr>
-              </thead>
-              <tbody>
-                {#each needs as need (need.kind + need.label + need.note)}
-                  <tr>
-                    <td>{@render needCell(need)}</td>
-                    <td class="num">{need.needed}</td>
-                    <td class="num">{need.you}</td>
-                    <td class="tone-{need.tone}">{need.verdict}</td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>{:else}<p class="cap">No skill levels or earlier quests needed.</p>{/if}
-          {#if start.access}<p class="cap">{start.access}</p>{/if}
-          {#if allEarlier > prerequisites.length}<a class="cap-link" href="/quests?goal={encodeURIComponent(quest.id)}&view=path"
-              >All {allEarlier} earlier quests on the quest map ›</a
-            >{/if}
-          {#if quest.preparationNotes?.length}<ul class="notes">
-              {#each quest.preparationNotes as note (note)}<li><GameText text={note} /></li>{/each}
-            </ul>{/if}
-        </section>
-
-        {#if fights.length || combat?.notes.length}<section class="flat-section" aria-labelledby="fights-title">
-            <header>
-              <h2 id="fights-title">Fights</h2>
-              {#if fights.length}<span class="meta">{fights.length}</span>{/if}
-            </header>
-            {#if fights.length}{@render fightTable()}{/if}
-            {#if combat?.notes.length}<ul class="notes">
-                {#each combat.notes as note (note)}<li><GameText text={note} /></li>{/each}
-              </ul>{/if}
-          </section>{/if}
-
-        <section class="flat-section" aria-labelledby="pack-title">
-          <header>
-            <h2 id="pack-title">Pack</h2>
-            {#if quest.supplies.length}<span class="meta"
-                >{packedItems.length} of {quest.supplies.length} packed · {slots} of {INVENTORY_SIZE} slots</span
-              ><button type="button" class="copy" onclick={copyList}>{copied ? "Copied" : "Copy as list"}</button>{/if}
-          </header>
-          {@render packList()}
-          {#if slots > INVENTORY_SIZE}<p class="cap tone-gap">
-              Needs {slots} slots, more than one inventory holds. Plan a bank trip.
-            </p>{/if}
-        </section>
+  <PageHeading id="quest-title" title={quest.name} {subtitle}>
+    {#snippet trailing()}
+      <div class="quest-actions">
+        <a
+          class="btn btn-primary"
+          href={wikiHref(guidePage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          >{quickGuide
+            ? "Quick guide on the Wiki"
+            : "Walkthrough on the Wiki"}<ExternalLink
+            size={15}
+            aria-hidden="true"
+          /></a
+        >
+        {#if quickGuide}<a
+            class="btn btn-secondary"
+            href={wikiHref(quest.wiki)}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Full Wiki page<ExternalLink size={15} aria-hidden="true" /></a
+          >{/if}
+        {@render completeButton()}
       </div>
+    {/snippet}
+  </PageHeading>
+  <p class="quest-why"><GameText text={quest.why} /></p>
 
-      <aside class="quest-side">
-        <section class="flat-section" aria-labelledby="start-title">
-          <header><h2 id="start-title">Start</h2></header>
-          <div class="start-who">
-            <GameArt file={start.image} alt="" size={40} />
-            <div>
-              <a href={wikiHref(start.npcWiki)} target="_blank" rel="noopener noreferrer"><strong>{start.npc}</strong></a>
-              <span class="cap"
-                >{#if startLocation}<a href={wikiHref(startLocation.wiki)} target="_blank" rel="noopener noreferrer"
-                    >{startLocation.name}</a
-                  > · {/if}{start.meetingPoint}</span
-              >
-            </div>
-          </div>
-          <div class="start-map"><WorldMap point={start.map} label={start.npc} /></div>
-        </section>
-
-        <section class="flat-section" aria-labelledby="rewards-title">
-          <header><h2 id="rewards-title">What you get</h2></header>
-          <ul class="gains">
-            {#each groups.questPoints as qp (qp)}<li>
-                <span class="tile"><GameArt file="Quest.png" size={24} /></span>
-                <span class="gain-text"><small>Quest points</small><span><GameText text={qp} /></span></span>
-              </li>{/each}
-            {#each [...experience.fixed] as [skill, amount] (skill)}
-              {@const gain = levelGain(skill, amount)}
-              <li>
-                <span class="tile"><GameArt file={skillIcon(skill)} size={24} /></span>
-                <span class="gain-text"><small>{skill} XP</small><span class="num-text">+{amount.toLocaleString("en")}</span></span>
-                {#if gain}<span class="gain-side">{gain}</span>{/if}
-              </li>
-            {/each}
-            {#each experience.lamps as lamp, index (index)}
-              {@const label = lampLabel(lamp)}
-              <li>
-                <span class="tile"><GameArt file={lamp.skill ? skillIcon(lamp.skill) : "Antique_lamp.png"} size={24} /></span>
-                <span class="gain-text"
-                  ><small>{lamp.count > 1 ? lamp.count + " XP lamps" : "XP lamp"} · claim it yourself</small><span
-                    >{label.detail ?? label.title}</span
-                  ></span
-                >
-              </li>
-            {/each}
-            {#each otherXpLines as entry (entry)}<li>
-                <span class="tile"><GameArt file="Antique_lamp.png" size={24} /></span>
-                <span class="gain-text"><small>Experience</small><span><GameText text={entry} /></span></span>
-              </li>{/each}
-            {#each [...groups.items.map((l) => [l, "items"] as const), ...groups.unlocks.map((l) => [l, "unlocks"] as const)] as [entry, group] (entry)}
-              {@const links = rewardLinks.get(entry)}
-              {@const art = rewardTileArt(entry, group, links, REWARD_REFERENCES)}
-              <li>
-                <span class="tile"
-                  >{#if "image" in art}<GameArt file={art.image} size={24} />{:else}{@const Icon = REWARD_ICON[art.icon]}<Icon
-                      size={18}
-                      aria-hidden="true"
-                    />{/if}</span
-                >
-                <span class="gain-text"
-                  ><small>{group === "items" ? "Item" : "Unlock"}</small><span
-                    >{#if links}<GameText
-                        text={entry}
-                        references={rewardLineReferences(links, REWARD_REFERENCES)}
-                        images={false}
-                      />{:else}<GameText text={entry} />{/if}</span
-                  ></span
-                >
-              </li>
-            {/each}
-            {#each unlockedBosses as boss (boss.id)}<li>
-                <span class="tile"><LockOpen size={18} aria-hidden="true" /></span>
-                <span class="gain-text"><small>Boss</small><a href={bossPath(boss.id)}>{boss.name}</a></span>
-              </li>{/each}
-            {#if music.length}<li>
-                <span class="tile"><EighthNotes size={18} aria-hidden="true" /></span>
-                <span class="gain-text"
-                  ><small>Music · {music.length} {music.length === 1 ? "track" : "tracks"}</small><span
-                    >{#each music as track, index (track)}{#if index}{", "}{/if}<a
-                        href={wikiHref(track)}
-                        target="_blank"
-                        rel="noopener noreferrer">{musicTrackName(track)}</a
-                      >{/each}</span
-                  ></span
-                >
-              </li>{/if}
-          </ul>
-        </section>
-
-        {#if unlockedQuests.length}<section class="flat-section" aria-labelledby="opens-title">
-            <header>
-              <h2 id="opens-title">Opens up</h2>
-              <span class="meta">{unlockedQuests.length} {unlockedQuests.length === 1 ? "quest" : "quests"}</span>
-            </header>
-            <ul class="gains">
-              {#each unlockedQuests as q (q.id)}
-                {@const left = q.questRequirements.filter((id) => !profile.completedQuests.includes(id)).length}
-                {@const done = profile.completedQuests.includes(q.id)}
-                <li>
-                  <span class="tile"><GameArt file={q.icon} size={24} /></span>
-                  <span class="gain-text"
-                    ><small>{q.members ? "Members" : "F2P"} · {q.difficulty}</small><a href={questPath(q.id)}>{q.name}</a></span
-                  >
-                  <span class="gain-side" class:ready={!done && !left}
-                    >{done ? "Done" : left ? `${left} more ${left === 1 ? "quest" : "quests"} first` : "Can start"}</span
-                  >
-                </li>
+  <div class="quest-layout">
+    <div class="quest-main">
+      <section class="flat-section" aria-labelledby="needs-title">
+        <header>
+          <h2 id="needs-title">Can you do it?</h2>
+          <span class="verdict" class:gap={gaps > 0}>{verdict}</span>
+        </header>
+        {#if needs.length}<table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Needs</th>
+                <th scope="col" class="num">Needed</th>
+                <th scope="col" class="num">You</th>
+                <th scope="col">For you</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each needs as need (need.kind + need.label + need.note)}
+                <tr>
+                  <td>{@render needCell(need)}</td>
+                  <td class="num">{need.needed}</td>
+                  <td class="num">{need.you}</td>
+                  <td class="tone-{need.tone}">{need.verdict}</td>
+                </tr>
               {/each}
-            </ul>
-          </section>{/if}
-      </aside>
+            </tbody>
+          </table>{:else}<p class="cap">
+            No skill levels or earlier quests needed.
+          </p>{/if}
+        {#if start.access}<p class="cap">{start.access}</p>{/if}
+        {#if allEarlier > prerequisites.length}<a
+            class="cap-link"
+            href="/quests?goal={encodeURIComponent(quest.id)}&view=path"
+            >All {allEarlier} earlier quests on the quest map ›</a
+          >{/if}
+        {#if quest.preparationNotes?.length}<ul class="notes">
+            {#each quest.preparationNotes as note (note)}<li>
+                <GameText text={note} />
+              </li>{/each}
+          </ul>{/if}
+      </section>
+
+      {#if fights.length || combat?.notes.length}<section
+          class="flat-section"
+          aria-labelledby="fights-title"
+        >
+          <header>
+            <h2 id="fights-title">Fights</h2>
+            {#if fights.length}<span class="meta">{fights.length}</span>{/if}
+          </header>
+          {#if fights.length}{@render fightTable()}{/if}
+          {#if combat?.notes.length}<ul class="notes">
+              {#each combat.notes as note (note)}<li>
+                  <GameText text={note} />
+                </li>{/each}
+            </ul>{/if}
+        </section>{/if}
+
+      <section class="flat-section" aria-labelledby="pack-title">
+        <header>
+          <h2 id="pack-title">Pack</h2>
+          {#if quest.supplies.length}<span class="meta"
+              >{packedItems.length} of {quest.supplies.length} packed · {slots} of
+              {INVENTORY_SIZE} slots</span
+            ><button type="button" class="copy" onclick={copyList}
+              >{copied ? "Copied" : "Copy as list"}</button
+            >{/if}
+        </header>
+        {@render packList()}
+        {#if slots > INVENTORY_SIZE}<p class="cap tone-gap">
+            Needs {slots} slots, more than one inventory holds. Plan a bank trip.
+          </p>{/if}
+      </section>
     </div>
 
-    {#if line}<QuestLine name={line.name} quests={line.quests} current={quest} completed={profile.completedQuests} />{/if}
+    <aside class="quest-side">
+      <section class="flat-section" aria-labelledby="start-title">
+        <header><h2 id="start-title">Start</h2></header>
+        <div class="start-who">
+          <GameArt file={start.image} alt="" size={40} />
+          <div>
+            <a
+              href={wikiHref(start.npcWiki)}
+              target="_blank"
+              rel="noopener noreferrer"><strong>{start.npc}</strong></a
+            >
+            <span class="cap"
+              >{#if startLocation}<a
+                  href={wikiHref(startLocation.wiki)}
+                  target="_blank"
+                  rel="noopener noreferrer">{startLocation.name}</a
+                > ·
+              {/if}{start.meetingPoint}</span
+            >
+          </div>
+        </div>
+        <div class="start-map">
+          <WorldMap point={start.map} label={start.npc} />
+        </div>
+      </section>
+
+      <section class="flat-section" aria-labelledby="rewards-title">
+        <header><h2 id="rewards-title">What you get</h2></header>
+        <ul class="gains">
+          {#each groups.questPoints as qp (qp)}<li>
+              <span class="tile"><GameArt file="Quest.png" size={24} /></span>
+              <span class="gain-text"
+                ><small>Quest points</small><span><GameText text={qp} /></span
+                ></span
+              >
+            </li>{/each}
+          {#each [...experience.fixed] as [skill, amount] (skill)}
+            {@const gain = levelGain(skill, amount)}
+            <li>
+              <span class="tile"
+                ><GameArt file={skillIcon(skill)} size={24} /></span
+              >
+              <span class="gain-text"
+                ><small>{skill} XP</small><span class="num-text"
+                  >+{amount.toLocaleString("en")}</span
+                ></span
+              >
+              {#if gain}<span class="gain-side">{gain}</span>{/if}
+            </li>
+          {/each}
+          {#each experience.lamps as lamp, index (index)}
+            {@const label = lampLabel(lamp)}
+            <li>
+              <span class="tile"
+                ><GameArt
+                  file={lamp.skill ? skillIcon(lamp.skill) : "Antique_lamp.png"}
+                  size={24}
+                /></span
+              >
+              <span class="gain-text"
+                ><small
+                  >{lamp.count > 1 ? lamp.count + " XP lamps" : "XP lamp"} · claim
+                  it yourself</small
+                ><span>{label.detail ?? label.title}</span></span
+              >
+            </li>
+          {/each}
+          {#each otherXpLines as entry (entry)}<li>
+              <span class="tile"
+                ><GameArt file="Antique_lamp.png" size={24} /></span
+              >
+              <span class="gain-text"
+                ><small>Experience</small><span><GameText text={entry} /></span
+                ></span
+              >
+            </li>{/each}
+          {#each [...groups.items.map((l) => [l, "items"] as const), ...groups.unlocks.map((l) => [l, "unlocks"] as const)] as [entry, group] (entry)}
+            {@const links = rewardLinks.get(entry)}
+            {@const art = rewardTileArt(entry, group, links, REWARD_REFERENCES)}
+            <li>
+              <span class="tile"
+                >{#if "image" in art}<GameArt
+                    file={art.image}
+                    size={24}
+                  />{:else}{@const Icon = REWARD_ICON[art.icon]}<Icon
+                    size={18}
+                    aria-hidden="true"
+                  />{/if}</span
+              >
+              <span class="gain-text"
+                ><small>{group === "items" ? "Item" : "Unlock"}</small><span
+                  >{#if links}<GameText
+                      text={entry}
+                      references={rewardLineReferences(
+                        links,
+                        REWARD_REFERENCES,
+                      )}
+                      images={false}
+                    />{:else}<GameText text={entry} />{/if}</span
+                ></span
+              >
+            </li>
+          {/each}
+          {#each unlockedBosses as boss (boss.id)}<li>
+              <span class="tile"><LockOpen size={18} aria-hidden="true" /></span
+              >
+              <span class="gain-text"
+                ><small>Boss</small><a href={bossPath(boss.id)}>{boss.name}</a
+                ></span
+              >
+            </li>{/each}
+          {#if music.length}<li>
+              <span class="tile"
+                ><EighthNotes size={18} aria-hidden="true" /></span
+              >
+              <span class="gain-text"
+                ><small
+                  >Music · {music.length}
+                  {music.length === 1 ? "track" : "tracks"}</small
+                ><span
+                  >{#each music as track, index (track)}{#if index}{", "}{/if}<a
+                      href={wikiHref(track)}
+                      target="_blank"
+                      rel="noopener noreferrer">{musicTrackName(track)}</a
+                    >{/each}</span
+                ></span
+              >
+            </li>{/if}
+        </ul>
+      </section>
+
+      {#if unlockedQuests.length}<section
+          class="flat-section"
+          aria-labelledby="opens-title"
+        >
+          <header>
+            <h2 id="opens-title">Opens up</h2>
+            <span class="meta"
+              >{unlockedQuests.length}
+              {unlockedQuests.length === 1 ? "quest" : "quests"}</span
+            >
+          </header>
+          <ul class="gains">
+            {#each unlockedQuests as q (q.id)}
+              {@const left = q.questRequirements.filter(
+                (id) => !profile.completedQuests.includes(id),
+              ).length}
+              {@const done = profile.completedQuests.includes(q.id)}
+              <li>
+                <span class="tile"><GameArt file={q.icon} size={24} /></span>
+                <span class="gain-text"
+                  ><small
+                    >{q.members ? "Members" : "F2P"} · {q.difficulty}</small
+                  ><a href={questPath(q.id)}>{q.name}</a></span
+                >
+                <span class="gain-side" class:ready={!done && !left}
+                  >{done
+                    ? "Done"
+                    : left
+                      ? `${left} more ${left === 1 ? "quest" : "quests"} first`
+                      : "Can start"}</span
+                >
+              </li>
+            {/each}
+          </ul>
+        </section>{/if}
+    </aside>
+  </div>
+
+  {#if line}<QuestLine
+      name={line.name}
+      quests={line.quests}
+      current={quest}
+      completed={profile.completedQuests}
+    />{/if}
 </div>
 
 <style>

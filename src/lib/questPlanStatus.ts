@@ -69,7 +69,12 @@ export function memberQuestState(
   const name = (id: string) => questsById.get(id)!.name;
   const later = missing.filter(waits).map(name);
   const quests = missing.filter((id) => !waits(id)).map(name);
-  return { kind: "blocked", levels, quests, ...(later.length ? { later } : {}) };
+  return {
+    kind: "blocked",
+    levels,
+    quests,
+    ...(later.length ? { later } : {}),
+  };
 }
 
 function requirementTree(

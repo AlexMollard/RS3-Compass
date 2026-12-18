@@ -14,7 +14,8 @@
     {value}
     maxlength="4000"
     oninput={(event) => onChange(event.currentTarget.value)}></textarea>
-  {#if value.length > 3600}<span class="note-count">{value.length}/4,000</span>{/if}
+  {#if value.length > 3600}<span class="note-count">{value.length}/4,000</span
+    >{/if}
 </section>
 
 <style>

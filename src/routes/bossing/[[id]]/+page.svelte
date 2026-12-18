@@ -4,4 +4,5 @@
   import BossingHome from "../../../lib/pages/BossingHome.svelte";
 </script>
 
-{#if page.params.id}<BossPage selectedId={page.params.id} />{:else}<BossingHome />{/if}
+{#if page.params.id}<BossPage selectedId={page.params.id} />{:else}<BossingHome
+  />{/if}

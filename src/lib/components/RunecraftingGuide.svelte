@@ -38,14 +38,27 @@
   import WikiAction from "./WikiAction.svelte";
 
   // "guide" is the centre column (Craft now, Rune stockpile, Unlock next); "kit" is the aside (Your kit).
-  let { profile, part = "guide" }: { profile: Profile; part?: "guide" | "kit" } = $props();
+  let {
+    profile,
+    part = "guide",
+  }: { profile: Profile; part?: "guide" | "kit" } = $props();
   const compass = getCompass();
 
   type Kit = NonNullable<Profile["runecrafting"]>;
   const MAX_STOCK_ROWS = 30;
   const MAX_RUNES = 100_000_000;
-  const TONE = { met: "ok", unmet: "bad", unknown: "warn", check: "info" } as const;
-  const WORD: Record<ReqState, string> = { met: "met", unmet: "unmet", unknown: "unknown", check: "check in game" };
+  const TONE = {
+    met: "ok",
+    unmet: "bad",
+    unknown: "warn",
+    check: "info",
+  } as const;
+  const WORD: Record<ReqState, string> = {
+    met: "met",
+    unmet: "unmet",
+    unknown: "unknown",
+    check: "check in game",
+  };
   const TRACK: Record<UnlockStep["track"], string> = {
     savvy: "Savvy Runecrafting",
     pouch: "Pouch",
@@ -55,7 +68,10 @@
     milestone: "Milestone",
   };
   const count = new Intl.NumberFormat("en-GB");
-  const short = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const short = new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
   const xp = (n: number) => short.format(n).toLowerCase();
   const unique = (list: string[]) => [...new Set(list)];
 
@@ -64,7 +80,9 @@
   const level = $derived(profile.levels.Runecrafting);
   const ironman = $derived(isIronman(profile.kind));
   const rule = $derived(kit.xpRule ?? defaultXpRule(profile.kind));
-  const perTrip = $derived(essencePerTrip(kit, level, profile.levels.Summoning));
+  const perTrip = $derived(
+    essencePerTrip(kit, level, profile.levels.Summoning),
+  );
   const craft = $derived(craftNow(profile, kit, level));
   const picks = $derived("needsLevel" in craft ? undefined : craft);
   // Saved rows keep their index so edits hit the right row; runes with no altar are skipped.
@@ -72,24 +90,45 @@
     (kit.stock ?? []).flatMap((target, index) => {
       const altar = ALTARS.find((a) => a.rune === target.rune);
       if (!altar) return [];
-      return [{ index, target, altar, plan: level === undefined ? undefined : planStock(profile, kit, level, target) }];
+      return [
+        {
+          index,
+          target,
+          altar,
+          plan:
+            level === undefined
+              ? undefined
+              : planStock(profile, kit, level, target),
+        },
+      ];
     }),
   );
-  const addable = $derived(ALTARS.filter((a) => !(kit.stock ?? []).some((t) => t.rune === a.rune)));
+  const addable = $derived(
+    ALTARS.filter((a) => !(kit.stock ?? []).some((t) => t.rune === a.rune)),
+  );
   let picked = $state("");
-  const toAdd = $derived(addable.some((a) => a.rune === picked) ? picked : (addable[0]?.rune ?? ""));
-  const steps = $derived(level === undefined ? [] : unlockNext(profile, kit, level));
+  const toAdd = $derived(
+    addable.some((a) => a.rune === picked) ? picked : (addable[0]?.rune ?? ""),
+  );
+  const steps = $derived(
+    level === undefined ? [] : unlockNext(profile, kit, level),
+  );
   const kitUnrecorded = $derived(!kit.pouches?.length && !kit.familiar);
 
   // For profit (Regular account only): runes the player can craft now, by GE price × runes per essence.
   const profitAltars = $derived(
     part !== "guide" || ironman || level === undefined
       ? []
-      : ALTARS.filter((a) => altarAccess(profile, a).every((r) => r.state !== "unmet")),
+      : ALTARS.filter((a) =>
+          altarAccess(profile, a).every((r) => r.state !== "unmet"),
+        ),
   );
   // shortcut: a failed price fetch isn't retried until the craftable rune set changes or the page reloads; add a
   // retry button if users hit rate limits.
-  let priced = $state<{ key: string; done: boolean; prices?: Prices }>({ key: "", done: false });
+  let priced = $state<{ key: string; done: boolean; prices?: Prices }>({
+    key: "",
+    done: false,
+  });
   $effect(() => {
     const names = profitAltars.map((a) => `${a.rune} rune`);
     const key = names.join("|");
@@ -106,7 +145,9 @@
           .flatMap((altar) => {
             const price = priced.prices?.[`${altar.rune} rune`];
             const per = runesPerEssence(altar, level);
-            return price === undefined ? [] : [{ altar, per, value: price * per }];
+            return price === undefined
+              ? []
+              : [{ altar, per, value: price * per }];
           })
           .sort((a, b) => b.value - a.value)
           .slice(0, 5),
@@ -119,14 +160,24 @@
       ...(picks?.xp?.sources ?? []).flatMap((s) => s.source.sources),
     ]),
   );
-  const stockSources = $derived(unique([...rows.flatMap((r) => r.altar.sources), ...POUCHES[0].sources]));
-  const unlockSources = $derived(unique([...steps.map((s) => s.wiki), ...SAVVY_SOURCE.sources]));
+  const stockSources = $derived(
+    unique([...rows.flatMap((r) => r.altar.sources), ...POUCHES[0].sources]),
+  );
+  const unlockSources = $derived(
+    unique([...steps.map((s) => s.wiki), ...SAVVY_SOURCE.sources]),
+  );
   const kitSources = $derived(
-    unique([...POUCHES.flatMap((p) => p.sources), ...FAMILIARS.flatMap((f) => f.sources)]),
+    unique([
+      ...POUCHES.flatMap((p) => p.sources),
+      ...FAMILIARS.flatMap((f) => f.sources),
+    ]),
   );
 
   function saveKit(change: (kit: Kit) => Kit) {
-    compass.updateProfile((p) => ({ ...p, runecrafting: change(p.runecrafting ?? {}) }));
+    compass.updateProfile((p) => ({
+      ...p,
+      runecrafting: change(p.runecrafting ?? {}),
+    }));
   }
   function setRule(value: string) {
     const xpRule = value === "fastest" ? "fastest" : "save-essence";
@@ -137,30 +188,51 @@
       const owned = k.pouches ?? [];
       const has = owned.includes(id);
       // Rebuilt in POUCHES order so the saved list stays unique.
-      return { ...k, pouches: POUCHES.map((p) => p.id).filter((p) => (p === id ? !has : owned.includes(p))) };
+      return {
+        ...k,
+        pouches: POUCHES.map((p) => p.id).filter((p) =>
+          p === id ? !has : owned.includes(p),
+        ),
+      };
     });
   }
   function setFamiliar(value: string) {
     const familiar = FAMILIARS.find((f) => f.id === value)?.id;
     saveKit((k) => ({ ...k, familiar }));
   }
-  function setStock(index: number, field: "have" | "want", input: HTMLInputElement) {
+  function setStock(
+    index: number,
+    field: "have" | "want",
+    input: HTMLInputElement,
+  ) {
     const typed = Math.trunc(Number(input.value));
-    const n = Number.isFinite(typed) ? Math.min(MAX_RUNES, Math.max(0, typed)) : 0;
+    const n = Number.isFinite(typed)
+      ? Math.min(MAX_RUNES, Math.max(0, typed))
+      : 0;
     input.value = String(n);
     saveKit((k) => ({
       ...k,
-      stock: (k.stock ?? []).map((row, i) => (i === index ? { ...row, [field]: n } : row)),
+      stock: (k.stock ?? []).map((row, i) =>
+        i === index ? { ...row, [field]: n } : row,
+      ),
     }));
   }
   function removeStock(index: number) {
-    saveKit((k) => ({ ...k, stock: (k.stock ?? []).filter((_, i) => i !== index) }));
+    saveKit((k) => ({
+      ...k,
+      stock: (k.stock ?? []).filter((_, i) => i !== index),
+    }));
   }
   function addStock() {
     const rune = toAdd;
     saveKit((k) => {
       const stock = k.stock ?? [];
-      if (!rune || stock.length >= MAX_STOCK_ROWS || stock.some((t) => t.rune === rune)) return k;
+      if (
+        !rune ||
+        stock.length >= MAX_STOCK_ROWS ||
+        stock.some((t) => t.rune === rune)
+      )
+        return k;
       return { ...k, stock: [...stock, { rune, have: 0, want: 0 }] };
     });
   }
@@ -170,7 +242,12 @@
   {#if reqs.length}
     <ul class="chips">
       {#each reqs as req, i (i)}
-        <li><StatusChip tone={TONE[req.state]} label={`${req.text} · ${WORD[req.state]}`} /></li>
+        <li>
+          <StatusChip
+            tone={TONE[req.state]}
+            label={`${req.text} · ${WORD[req.state]}`}
+          />
+        </li>
       {/each}
     </ul>
   {/if}
@@ -194,23 +271,37 @@
 
 {#if part === "kit"}
   <div id="rc-kit" class="rc-kit">
-    <GameWindow title="Your kit" trailing={`${kit.pouches?.length ?? 0} of ${POUCHES.length} pouches`}>
+    <GameWindow
+      title="Your kit"
+      trailing={`${kit.pouches?.length ?? 0} of ${POUCHES.length} pouches`}
+    >
       <div class="body">
-        <p class="cap">Tick what you have. Anything not ticked counts as not owned.</p>
+        <p class="cap">
+          Tick what you have. Anything not ticked counts as not owned.
+        </p>
         <h4>Essence pouches</h4>
         <ul class="kit-list">
           {#each POUCHES as pouch (pouch.id)}
             {@const owned = kit.pouches?.includes(pouch.id) ?? false}
             <li>
               <label class="check">
-                <input type="checkbox" checked={owned} onchange={() => togglePouch(pouch.id)} />
+                <input
+                  type="checkbox"
+                  checked={owned}
+                  onchange={() => togglePouch(pouch.id)}
+                />
                 <GameArt file={pouch.image} size={28} />
-                <span class="grow">{pouch.name} <span class="cap">· {pouch.capacity} essence</span></span>
+                <span class="grow"
+                  >{pouch.name}
+                  <span class="cap">· {pouch.capacity} essence</span></span
+                >
               </label>
               {#if level === undefined || level < pouch.level}
                 {@render chips([
                   {
-                    text: owned ? `Needs level ${pouch.level} to use` : `Runecrafting ${pouch.level}`,
+                    text: owned
+                      ? `Needs level ${pouch.level} to use`
+                      : `Runecrafting ${pouch.level}`,
                     state: level === undefined ? "unknown" : "unmet",
                   },
                 ])}
@@ -218,7 +309,12 @@
               {#if !owned}
                 <p class="cap how">{pouch.how}</p>
                 {#if pouch.otherRequirements.length}
-                  {@render chips(pouch.otherRequirements.map((text) => ({ text, state: "check" as const })))}
+                  {@render chips(
+                    pouch.otherRequirements.map((text) => ({
+                      text,
+                      state: "check" as const,
+                    })),
+                  )}
                 {/if}
               {/if}
             </li>
@@ -241,9 +337,14 @@
           onChange={setFamiliar}
         />
         {@render chips(
-          FAMILIARS.filter((f) => (profile.levels.Summoning ?? 0) < f.summoning).map((f) => ({
+          FAMILIARS.filter(
+            (f) => (profile.levels.Summoning ?? 0) < f.summoning,
+          ).map((f) => ({
             text: `${f.name}: Summoning ${f.summoning}`,
-            state: profile.levels.Summoning === undefined ? ("unknown" as const) : ("unmet" as const),
+            state:
+              profile.levels.Summoning === undefined
+                ? ("unknown" as const)
+                : ("unmet" as const),
           })),
         )}
         {#if !kit.familiar}<p class="cap">{FAMILIARS[0].how}</p>{/if}
@@ -252,21 +353,38 @@
           <input
             type="checkbox"
             checked={kit.infinityOutfit ?? false}
-            onchange={() => saveKit((k) => ({ ...k, infinityOutfit: !k.infinityOutfit }))}
+            onchange={() =>
+              saveKit((k) => ({ ...k, infinityOutfit: !k.infinityOutfit }))}
           />
-          <span class="grow">Infinity ethereal outfit <span class="cap">· +{INFINITY_OUTFIT_CAPACITY} essence</span></span>
+          <span class="grow"
+            >Infinity ethereal outfit <span class="cap"
+              >· +{INFINITY_OUTFIT_CAPACITY} essence</span
+            ></span
+          >
         </label>
-        {#if !kit.infinityOutfit}<WikiAction page="Infinity ethereal outfit" label="How to get it" />{/if}
+        {#if !kit.infinityOutfit}<WikiAction
+            page="Infinity ethereal outfit"
+            label="How to get it"
+          />{/if}
         <label class="check">
           <input
             type="checkbox"
             checked={kit.attuner ?? false}
             onchange={() => saveKit((k) => ({ ...k, attuner: !k.attuner }))}
           />
-          <span class="grow">Runic attuner <span class="cap">· rare drop from The Gate of Elidinis</span></span>
+          <span class="grow"
+            >Runic attuner <span class="cap"
+              >· rare drop from The Gate of Elidinis</span
+            ></span
+          >
         </label>
-        {#if !kit.attuner}<WikiAction page="Runic attuner" label="How to get it" />{/if}
-        <p class="cap"><CheckedSources checked={RC_CHECKED} sources={kitSources} /></p>
+        {#if !kit.attuner}<WikiAction
+            page="Runic attuner"
+            label="How to get it"
+          />{/if}
+        <p class="cap">
+          <CheckedSources checked={RC_CHECKED} sources={kitSources} />
+        </p>
       </div>
     </GameWindow>
   </div>
@@ -276,8 +394,8 @@
       <div class="body">
         {#if !picks}
           <p class="prompt" role="status">
-            <a href="/levels">Record your Runecrafting level</a> to see what to craft now, your stock numbers and what to
-            unlock next.
+            <a href="/levels">Record your Runecrafting level</a> to see what to craft
+            now, your stock numbers and what to unlock next.
           </p>
         {:else}
           <ChoiceStrip
@@ -285,8 +403,16 @@
             name="rc-xp-rule"
             value={rule}
             choices={[
-              { value: "save-essence", label: "Save essence", detail: "No-essence methods first" },
-              { value: "fastest", label: "Fastest", detail: "Uses essence you gather" },
+              {
+                value: "save-essence",
+                label: "Save essence",
+                detail: "No-essence methods first",
+              },
+              {
+                value: "fastest",
+                label: "Fastest",
+                detail: "Uses essence you gather",
+              },
             ]}
             onChange={setRule}
           />
@@ -299,8 +425,13 @@
                   <GameArt file={method.image} size={48} className="pick-art" />
                   <div class="pick-copy">
                     <p class="big">
-                      <a href={method.wiki} target="_blank" rel="noopener noreferrer"
-                        >{method.label}<span class="sr-only"> (opens a new tab)</span></a
+                      <a
+                        href={method.wiki}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{method.label}<span class="sr-only">
+                          (opens a new tab)</span
+                        ></a
                       >
                     </p>
                     <p class="cap">
@@ -309,7 +440,9 @@
                         ? `from ${xp(method.rate[0])}`
                         : `${xp(method.rate[0])}–${xp(method.rate[1])}`} XP/hr base{#if method.provisional}{" "}<span
                           class="estimate">estimate</span
-                        >{/if} · {method.needsEssence ? "uses essence" : "uses no essence"}
+                        >{/if} · {method.needsEssence
+                        ? "uses essence"
+                        : "uses no essence"}
                     </p>
                     <p class="cap">{method.where}</p>
                   </div>
@@ -319,9 +452,16 @@
                   <h4>Best ways to get {sources[0].source.kind} essence</h4>
                   {@render sourceList(sources[0].source.kind, sources)}
                 {/if}
-                <p class="cap"><CheckedSources checked={method.checked} sources={method.sources} /></p>
+                <p class="cap">
+                  <CheckedSources
+                    checked={method.checked}
+                    sources={method.sources}
+                  />
+                </p>
               {:else}
-                <p class="cap">No XP method fits your level, quests and kit yet.</p>
+                <p class="cap">
+                  No XP method fits your level, quests and kit yet.
+                </p>
               {/if}
             </article>
 
@@ -333,23 +473,37 @@
                   <GameArt file={altar.image} size={48} className="pick-art" />
                   <div class="pick-copy">
                     <p class="big">
-                      <a href={altar.wiki} target="_blank" rel="noopener noreferrer"
-                        >{altar.rune} runes<span class="sr-only"> (opens a new tab)</span></a
-                      > · {count.format(remaining)} short
+                      <a
+                        href={altar.wiki}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{altar.rune} runes<span class="sr-only">
+                          (opens a new tab)</span
+                        ></a
+                      >
+                      · {count.format(remaining)} short
                     </p>
                     <p class="cap">
-                      Furthest from its target · {perEssence} per essence at {level} · {count.format(essence)}
+                      Furthest from its target · {perEssence} per essence at {level}
+                      · {count.format(essence)}
                       {altar.essence} essence
                     </p>
                   </div>
                 </div>
               {:else if !rows.length}
-                <p class="cap">Add a rune to the stockpile to get a pick here.</p>
+                <p class="cap">
+                  Add a rune to the stockpile to get a pick here.
+                </p>
               {:else}
-                <p class="cap">No rune on your list is short of its target at an altar you can reach.</p>
+                <p class="cap">
+                  No rune on your list is short of its target at an altar you
+                  can reach.
+                </p>
               {/if}
               {#each picks.skippedLocked as skipped, i (i)}
-                <p class="cap">{skipped.altar.rune} runes skipped, altar locked:</p>
+                <p class="cap">
+                  {skipped.altar.rune} runes skipped, altar locked:
+                </p>
                 {@render chips(skipped.locked)}
               {/each}
             </article>
@@ -369,21 +523,33 @@
                   {#each profit as row (row.altar.rune)}
                     <li>
                       <GameArt file={row.altar.image} size={24} />
-                      <span class="grow">{row.altar.rune} runes <span class="cap">· {row.per} per essence</span></span>
-                      <span class="num">{count.format(Math.round(row.value))} gp</span>
+                      <span class="grow"
+                        >{row.altar.rune} runes
+                        <span class="cap">· {row.per} per essence</span></span
+                      >
+                      <span class="num"
+                        >{count.format(Math.round(row.value))} gp</span
+                      >
                     </li>
                   {/each}
                 </ol>
-                <p class="cap">GE value per essence, from live Grand Exchange prices.</p>
+                <p class="cap">
+                  GE value per essence, from live Grand Exchange prices.
+                </p>
               {/if}
             </article>
           {/if}
         {/if}
-        <p class="cap"><CheckedSources checked={RC_CHECKED} sources={craftSources} /></p>
+        <p class="cap">
+          <CheckedSources checked={RC_CHECKED} sources={craftSources} />
+        </p>
       </div>
     </GameWindow>
 
-    <GameWindow title="Rune stockpile" trailing={`${perTrip} essence a trip, from the kit you can use`}>
+    <GameWindow
+      title="Rune stockpile"
+      trailing={`${perTrip} essence a trip, from the kit you can use`}
+    >
       <div class="body">
         {#if kitUnrecorded}
           <p class="prompt" role="status">
@@ -412,8 +578,13 @@
                     <td>
                       <span class="rune">
                         <GameArt file={altar.image} size={28} />
-                        <a href={altar.wiki} target="_blank" rel="noopener noreferrer"
-                          >{altar.rune}<span class="sr-only"> rune (opens a new tab)</span></a
+                        <a
+                          href={altar.wiki}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >{altar.rune}<span class="sr-only">
+                            rune (opens a new tab)</span
+                          ></a
                         >
                       </span>
                     </td>
@@ -425,7 +596,8 @@
                         step="1"
                         aria-label={`${altar.rune} runes you have`}
                         value={target.have}
-                        onchange={(e) => setStock(index, "have", e.currentTarget)}
+                        onchange={(e) =>
+                          setStock(index, "have", e.currentTarget)}
                       />
                     </td>
                     <td>
@@ -436,7 +608,8 @@
                         step="1"
                         aria-label={`${altar.rune} runes you want`}
                         value={target.want}
-                        onchange={(e) => setStock(index, "want", e.currentTarget)}
+                        onchange={(e) =>
+                          setStock(index, "want", e.currentTarget)}
                       />
                     </td>
                     {#if plan}
@@ -447,10 +620,15 @@
                         </td>
                       {:else if plan.remaining === 0}
                         <td class="num">{plan.perEssence}</td>
-                        <td colspan="2"><StatusChip tone="ok" label="At target" /></td>
+                        <td colspan="2"
+                          ><StatusChip tone="ok" label="At target" /></td
+                        >
                       {:else}
                         <td class="num">{plan.perEssence}</td>
-                        <td class="num">{count.format(plan.essence)} <span class="cap">{altar.essence}</span></td>
+                        <td class="num"
+                          >{count.format(plan.essence)}
+                          <span class="cap">{altar.essence}</span></td
+                        >
                         <td class="num strong">{count.format(plan.trips)}</td>
                       {/if}
                     {/if}
@@ -459,7 +637,8 @@
                         variant="quiet"
                         className="remove"
                         aria-label={`Remove ${altar.rune} runes`}
-                        onclick={() => removeStock(index)}><X size={16} aria-hidden="true" /></Button
+                        onclick={() => removeStock(index)}
+                        ><X size={16} aria-hidden="true" /></Button
                       >
                     </td>
                   </tr>
@@ -467,7 +646,8 @@
                     <tr class="sources-row">
                       <td colspan="7">
                         <details>
-                          <summary>Where to get {altar.essence} essence</summary>
+                          <summary>Where to get {altar.essence} essence</summary
+                          >
                           {@render sourceList(altar.essence, plan.sources)}
                         </details>
                       </td>
@@ -478,18 +658,26 @@
             </table>
           </div>
         {:else}
-          <p class="cap">No runes yet. Add the runes you want a back stock of.</p>
+          <p class="cap">
+            No runes yet. Add the runes you want a back stock of.
+          </p>
         {/if}
         <div class="add">
           <label class="picker"
             >Rune to add
-            <select value={toAdd} disabled={!addable.length} onchange={(e) => (picked = e.currentTarget.value)}>
+            <select
+              value={toAdd}
+              disabled={!addable.length}
+              onchange={(e) => (picked = e.currentTarget.value)}
+            >
               {#each addable as altar (altar.rune)}
                 <option value={altar.rune}>{altar.rune}</option>
               {/each}
             </select>
           </label>
-          <Button onclick={addStock} disabled={!toAdd || (kit.stock?.length ?? 0) >= MAX_STOCK_ROWS}
+          <Button
+            onclick={addStock}
+            disabled={!toAdd || (kit.stock?.length ?? 0) >= MAX_STOCK_ROWS}
             ><Plus size={16} aria-hidden="true" />Add a rune</Button
           >
         </div>
@@ -497,9 +685,12 @@
           <p class="cap">The list holds up to {MAX_STOCK_ROWS} runes.</p>
         {/if}
         <p class="cap">
-          Have is what you type. Compass can't see your bank. Boosts like the cape and potions aren't counted.
+          Have is what you type. Compass can't see your bank. Boosts like the
+          cape and potions aren't counted.
         </p>
-        <p class="cap"><CheckedSources checked={RC_CHECKED} sources={stockSources} /></p>
+        <p class="cap">
+          <CheckedSources checked={RC_CHECKED} sources={stockSources} />
+        </p>
       </div>
     </GameWindow>
 
@@ -514,8 +705,13 @@
                   <div class="pick-copy">
                     <h4>{TRACK[step.track]}</h4>
                     <p class="big">
-                      <a href={step.wiki} target="_blank" rel="noopener noreferrer"
-                        >{step.name}<span class="sr-only"> (opens a new tab)</span></a
+                      <a
+                        href={step.wiki}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{step.name}<span class="sr-only">
+                          (opens a new tab)</span
+                        ></a
                       >
                     </p>
                     <p class="cap">{step.how}</p>
@@ -527,7 +723,9 @@
           {:else}
             <p class="cap">Nothing left to unlock on these tracks.</p>
           {/if}
-          <p class="cap"><CheckedSources checked={RC_CHECKED} sources={unlockSources} /></p>
+          <p class="cap">
+            <CheckedSources checked={RC_CHECKED} sources={unlockSources} />
+          </p>
         </div>
       </GameWindow>
     {/if}

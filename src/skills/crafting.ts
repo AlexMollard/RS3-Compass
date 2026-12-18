@@ -45,7 +45,12 @@ const quests = option({
   image: "Quest_points.png",
   how: "Complete Goblin Diplomacy, Sheep Shearer, Gunnar's Ground and Murder Mystery for Crafting experience.",
   why: "The Ironman guide's way from level 1 to 16, since Ironmen cannot buy materials.",
-  needs: ["Goblin Diplomacy", "Sheep Shearer", "Gunnar's Ground", "Murder Mystery"],
+  needs: [
+    "Goblin Diplomacy",
+    "Sheep Shearer",
+    "Gunnar's Ground",
+    "Murder Mystery",
+  ],
   account: "ironman",
   src: [IRON, P2P],
 });
@@ -335,7 +340,8 @@ export const CRAFTING: SkillRecord = {
   icon: "Crafting-icon.png",
   goal: 110,
   maxLevel: 110,
-  description: "Turn fibres, hides and gems into useful materials and jewellery.",
+  description:
+    "Turn fibres, hides and gems into useful materials and jewellery.",
   payoff: "Produce bowstrings, jewellery, armour and flasks for other skills.",
   wiki: "Crafting",
   trainingWiki: P2P,
@@ -349,11 +355,7 @@ export const CRAFTING: SkillRecord = {
       crafteneering,
       commonRocks,
     ]),
-    stage(22, 27, "Sapphires", [
-      sapphire,
-      sapphireNecklace,
-      uncommonRocks,
-    ]),
+    stage(22, 27, "Sapphires", [sapphire, sapphireNecklace, uncommonRocks]),
     stage(27, 34, "Emeralds", [
       emerald,
       emeraldRing,

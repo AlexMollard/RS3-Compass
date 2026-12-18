@@ -20,18 +20,46 @@ test("a quest is startable only when earlier quests and required levels are done
     questRequirements: ["a"],
   };
   const profile = (levels) => ({ levels, packed: [] });
-  assert.equal(questStartStatus(q, profile({ Mining: 10 }), new Set()), "locked");
-  assert.equal(questStartStatus(q, profile({ Mining: 9 }), new Set(["a"])), "levels");
-  assert.equal(questStartStatus(q, profile({ Mining: 10 }), new Set(["a"])), "ready");
-  assert.equal(questStartStatus(q, profile({}), new Set(["a"])), "ready", "unrecorded counts as met");
+  assert.equal(
+    questStartStatus(q, profile({ Mining: 10 }), new Set()),
+    "locked",
+  );
+  assert.equal(
+    questStartStatus(q, profile({ Mining: 9 }), new Set(["a"])),
+    "levels",
+  );
+  assert.equal(
+    questStartStatus(q, profile({ Mining: 10 }), new Set(["a"])),
+    "ready",
+  );
+  assert.equal(
+    questStartStatus(q, profile({}), new Set(["a"])),
+    "ready",
+    "unrecorded counts as met",
+  );
   assert.equal(questStartStatus(q, profile({}), new Set(["a", "q"])), "done");
 });
 
 test("the quest page never says ready while earlier quests are unfinished", () => {
-  const base = { complete: false, membersOnly: false, levelsShort: 0, packed: 0, supplies: 0 };
-  assert.equal(questStartMessage({ ...base, earlierLeft: 1 }), "1 earlier quest to finish first.");
-  assert.equal(questStartMessage({ ...base, earlierLeft: 3 }), "3 earlier quests to finish first.");
-  assert.equal(questStartMessage({ ...base, earlierLeft: 0 }), "Ready to start. Follow the walkthrough on the Wiki.");
+  const base = {
+    complete: false,
+    membersOnly: false,
+    levelsShort: 0,
+    packed: 0,
+    supplies: 0,
+  };
+  assert.equal(
+    questStartMessage({ ...base, earlierLeft: 1 }),
+    "1 earlier quest to finish first.",
+  );
+  assert.equal(
+    questStartMessage({ ...base, earlierLeft: 3 }),
+    "3 earlier quests to finish first.",
+  );
+  assert.equal(
+    questStartMessage({ ...base, earlierLeft: 0 }),
+    "Ready to start. Follow the walkthrough on the Wiki.",
+  );
 });
 
 const quest = (over = {}) => ({
@@ -76,7 +104,10 @@ test("pack counts packed supply lines", () => {
 });
 
 test("danger is null without a combat entry", () => {
-  assert.equal(questReadiness(quest({ id: "no-such-quest" }), profile()).danger, null);
+  assert.equal(
+    questReadiness(quest({ id: "no-such-quest" }), profile()).danger,
+    null,
+  );
 });
 
 test("danger is the highest numeric-level enemy", () => {
@@ -129,12 +160,24 @@ test("closeToUnlocking returns incomplete quests within five levels", () => {
 
 test("closeToUnlocking skips far, unknown, met, recommended and completed", () => {
   const q = quest();
-  assert.deepEqual(closeToUnlocking([q], profile({ levels: { Crafting: 4 } })), []);
-  assert.deepEqual(closeToUnlocking([q], profile()), []);
-  assert.deepEqual(closeToUnlocking([q], profile({ levels: { Crafting: 10 } })), []);
-  assert.deepEqual(closeToUnlocking([q], profile({ levels: { Mining: 3 } })), []);
   assert.deepEqual(
-    closeToUnlocking([q], profile({ levels: { Crafting: 8 }, completedQuests: ["q"] })),
+    closeToUnlocking([q], profile({ levels: { Crafting: 4 } })),
+    [],
+  );
+  assert.deepEqual(closeToUnlocking([q], profile()), []);
+  assert.deepEqual(
+    closeToUnlocking([q], profile({ levels: { Crafting: 10 } })),
+    [],
+  );
+  assert.deepEqual(
+    closeToUnlocking([q], profile({ levels: { Mining: 3 } })),
+    [],
+  );
+  assert.deepEqual(
+    closeToUnlocking(
+      [q],
+      profile({ levels: { Crafting: 8 }, completedQuests: ["q"] }),
+    ),
     [],
   );
 });

@@ -467,9 +467,7 @@ test("A regular account is saved and restored; an unknown account type is not", 
   assert.deepEqual(get(load().state), saved);
   regular.kind = "Pure";
   storage.set(KEY, JSON.stringify(saved));
-  assert.ok(
-    !get(load().state).profiles.some((p) => p.id === regular.id),
-  );
+  assert.ok(!get(load().state).profiles.some((p) => p.id === regular.id));
 });
 
 test("Hiscores detection sets regular or Solo Ironman on lookup and refresh, and keeps Group Ironman", () => {
@@ -483,7 +481,9 @@ test("Hiscores detection sets regular or Solo Ironman on lookup and refresh, and
   assert.equal(kindOf(), "Regular account");
   controller.addPlayer(at(3, undefined), "Solo Ironman", "f2p");
   assert.equal(kindOf(), "Regular account");
-  const id = get(controller.state).profiles.find((p) => p.source === "hiscores").id;
+  const id = get(controller.state).profiles.find(
+    (p) => p.source === "hiscores",
+  ).id;
   controller.updatePlayer(id, { kind: "Group Ironman", mode: "f2p" });
   controller.addPlayer(at(4, false), "Regular account", "f2p");
   assert.equal(kindOf(), "Group Ironman");
@@ -579,7 +579,10 @@ test("A synced event log auto-ticks boss uniques once, and an untick survives th
 });
 
 test("A saved Slayer task loads, an old save without one loads, and a malformed one is rejected", (t) => {
-  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const descriptor = Object.getOwnPropertyDescriptor(
+    globalThis,
+    "localStorage",
+  );
   const storage = new Map();
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
@@ -591,7 +594,8 @@ test("A saved Slayer task loads, an old save without one loads, and a malformed 
   const controllers = [];
   t.after(() => {
     controllers.forEach((c) => c.destroy());
-    if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
+    if (descriptor)
+      Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   });
   const load = () => {
@@ -603,7 +607,10 @@ test("A saved Slayer task loads, an old save without one loads, and a malformed 
   const first = load();
   assert.equal(current(first).slayerTask, undefined);
   first.setSlayerTask({ master: "kuradal", task: "abyssal-demons" });
-  assert.deepEqual(current(load()).slayerTask, { master: "kuradal", task: "abyssal-demons" });
+  assert.deepEqual(current(load()).slayerTask, {
+    master: "kuradal",
+    task: "abyssal-demons",
+  });
 
   const raw = JSON.parse(storage.get(KEY));
   const withTask = (slayerTask) =>
@@ -611,19 +618,30 @@ test("A saved Slayer task loads, an old save without one loads, and a malformed 
       ...raw,
       profiles: raw.profiles.map((p) => ({ ...p, slayerTask })),
     });
-  for (const bad of [{ master: "kuradal" }, { master: 1, task: "x" }, "kuradal", { master: "", task: "x" }]) {
+  for (const bad of [
+    { master: "kuradal" },
+    { master: 1, task: "x" },
+    "kuradal",
+    { master: "", task: "x" },
+  ]) {
     storage.set(KEY, withTask(bad));
     // A rejected save falls back to the samples, which carry no Slayer task.
     assert.equal(current(load()).slayerTask, undefined, JSON.stringify(bad));
   }
-  const old = { ...raw, profiles: raw.profiles.map(({ slayerTask, ...rest }) => rest) };
+  const old = {
+    ...raw,
+    profiles: raw.profiles.map(({ slayerTask, ...rest }) => rest),
+  };
   storage.set(KEY, JSON.stringify(old));
   assert.equal(current(load()).slayerTask, undefined);
 });
 
 test("Necromancy progress validates, merges and clears", (t) => {
   const storage = new Map();
-  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const descriptor = Object.getOwnPropertyDescriptor(
+    globalThis,
+    "localStorage",
+  );
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
     value: {
@@ -635,7 +653,8 @@ test("Necromancy progress validates, merges and clears", (t) => {
   const controllers = [];
   t.after(() => {
     controllers.forEach((c) => c.destroy());
-    if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
+    if (descriptor)
+      Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   });
   const load = () => {
@@ -671,7 +690,11 @@ test("Necromancy progress validates, merges and clears", (t) => {
       ...raw,
       profiles: raw.profiles.map((p) => ({ ...p, necromancy })),
     });
-  for (const ok of [{}, { weaponTier: 10, robeTier: 90, souls: 0 }, { souls: 1000000 }]) {
+  for (const ok of [
+    {},
+    { weaponTier: 10, robeTier: 90, souls: 0 },
+    { souls: 1000000 },
+  ]) {
     storage.set(KEY, withProgress(ok));
     assert.deepEqual(current(load()).necromancy, ok, JSON.stringify(ok));
   }
@@ -689,13 +712,19 @@ test("Necromancy progress validates, merges and clears", (t) => {
     // A rejected save falls back to the samples, which carry no progress.
     assert.equal(current(load()).necromancy, undefined, JSON.stringify(bad));
   }
-  const old = { ...raw, profiles: raw.profiles.map(({ necromancy, ...rest }) => rest) };
+  const old = {
+    ...raw,
+    profiles: raw.profiles.map(({ necromancy, ...rest }) => rest),
+  };
   storage.set(KEY, JSON.stringify(old));
   assert.equal(current(load()).necromancy, undefined);
 });
 
 test("A saved Runecrafting kit loads and round-trips, and a malformed one is rejected", (t) => {
-  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const descriptor = Object.getOwnPropertyDescriptor(
+    globalThis,
+    "localStorage",
+  );
   const storage = new Map();
   Object.defineProperty(globalThis, "localStorage", {
     configurable: true,
@@ -707,7 +736,8 @@ test("A saved Runecrafting kit loads and round-trips, and a malformed one is rej
   const controllers = [];
   t.after(() => {
     controllers.forEach((c) => c.destroy());
-    if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
+    if (descriptor)
+      Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   });
   const load = () => {
@@ -730,8 +760,13 @@ test("A saved Runecrafting kit loads and round-trips, and a malformed one is rej
 
   const raw = JSON.parse(storage.get(KEY));
   const withKit = (runecrafting) =>
-    JSON.stringify({ ...raw, profiles: raw.profiles.map((p) => ({ ...p, runecrafting })) });
-  const row = (over) => ({ stock: [{ rune: "Blood", have: 0, want: 5, ...over }] });
+    JSON.stringify({
+      ...raw,
+      profiles: raw.profiles.map((p) => ({ ...p, runecrafting })),
+    });
+  const row = (over) => ({
+    stock: [{ rune: "Blood", have: 0, want: 5, ...over }],
+  });
   const bads = [
     { pouches: ["huge"] },
     { pouches: ["small", "small"] },
@@ -745,16 +780,34 @@ test("A saved Runecrafting kit loads and round-trips, and a malformed one is rej
     row({ rune: "Nope" }),
     row({ want: 1.5 }),
     row({ want: 100000001 }),
-    { stock: Array.from({ length: 31 }, () => ({ rune: "Blood", have: 0, want: 5 })) },
+    {
+      stock: Array.from({ length: 31 }, () => ({
+        rune: "Blood",
+        have: 0,
+        want: 5,
+      })),
+    },
   ];
   for (const bad of bads) {
     storage.set(KEY, withKit(bad));
     // A rejected save falls back to the samples, which carry no kit.
     assert.equal(current(load()).runecrafting, undefined, JSON.stringify(bad));
   }
-  storage.set(KEY, withKit({ stock: Array.from({ length: 30 }, () => ({ rune: "Soul", have: 0, want: 100000000 })) }));
+  storage.set(
+    KEY,
+    withKit({
+      stock: Array.from({ length: 30 }, () => ({
+        rune: "Soul",
+        have: 0,
+        want: 100000000,
+      })),
+    }),
+  );
   assert.equal(current(load()).runecrafting?.stock?.length, 30);
-  const old = { ...raw, profiles: raw.profiles.map(({ runecrafting, ...rest }) => rest) };
+  const old = {
+    ...raw,
+    profiles: raw.profiles.map(({ runecrafting, ...rest }) => rest),
+  };
   storage.set(KEY, JSON.stringify(old));
   assert.equal(current(load()).runecrafting, undefined);
 });

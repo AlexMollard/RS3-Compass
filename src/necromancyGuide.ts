@@ -30,14 +30,21 @@ export type StoryStep = Checked & {
  * A Well of Souls threshold. `unlocks` names the levels and quests that also gate what it opens. `quest` is the QUESTS
  * id it starts, when it starts one: the gate stays next until that quest is done.
  */
-export type SoulGate = Checked & { souls: number; unlocks: string; quest?: string };
+export type SoulGate = Checked & {
+  souls: number;
+  unlocks: string;
+  quest?: string;
+};
 
 /**
  * Free-to-play limits the import can't show, because it marks membership per ritual, not per recipe or ink.
  * `membersRecipes` are NECRO_RITUALS ids of members-only recipes in free rituals; `freeInks` are the ghostly inks
  * free-to-play can use.
  */
-export type F2pLimits = Checked & { membersRecipes: string[]; freeInks: string[] };
+export type F2pLimits = Checked & {
+  membersRecipes: string[];
+  freeInks: string[];
+};
 
 /**
  * The method to train at Necromancy levels [from, to). `optionId` is a training option id in skillsCombat.ts's
@@ -59,11 +66,17 @@ export type XpTarget = Checked & {
 };
 
 /** Something to kill, fetch or do. `wiki` is a page title, `image` a Wiki file name. */
-export type Target = { name: string; wiki: string; image?: string; detail: string };
+export type Target = {
+  name: string;
+  wiki: string;
+  image?: string;
+  detail: string;
+};
 
 export type UpgradeLine = "weapon" | "deathwarden" | "deathdealer";
 export type StepKey = `${UpgradeLine}:${number}`;
-export const progressKey = (line: UpgradeLine, tier: number): StepKey => `${line}:${tier}`;
+export const progressKey = (line: UpgradeLine, tier: number): StepKey =>
+  `${line}:${tier}`;
 
 /**
  * What moves one upgrade step forward, beyond its quests and materials (those are in NECRO_UPGRADES). `task` equals
@@ -76,7 +89,13 @@ export type StepTarget = Checked & {
   targets: Target[];
   /** What the task needs beyond the tier's Necromancy level and the previous task. */
   requires?: string;
-  drop?: { item: string; qty: number; image?: string; from: Target; rate: string };
+  drop?: {
+    item: string;
+    qty: number;
+    image?: string;
+    from: Target;
+    rate: string;
+  };
   note?: string;
   mainNote?: string;
 };
@@ -104,7 +123,12 @@ export type DungeoneeringWeapon = Checked & {
   /** The Necromancy level to wield it. */
   level: number;
   dungeoneering: number;
-  purchases: { items: string[]; tokens: number; plus?: string; image?: string }[];
+  purchases: {
+    items: string[];
+    tokens: number;
+    plus?: string;
+    image?: string;
+  }[];
   note: string;
   /** Set when the Wiki contradicts itself on a cost. */
   unverified?: string;
@@ -117,7 +141,10 @@ const TRAINING = page("Necromancy training");
 const IRONMAN = page("Ironman Mode/Guide/Necromancy");
 const WELL = page("Well of Souls");
 const TALENTS = page("Talents");
-const dated = (...sources: string[]): Checked => ({ checked: CHECKED, sources });
+const dated = (...sources: string[]): Checked => ({
+  checked: CHECKED,
+  sources,
+});
 
 export const NECRO_STORY: StoryStep[] = [
   {
@@ -194,7 +221,11 @@ export const NECRO_STORY: StoryStep[] = [
     unlocks:
       "The Ungael ritual site, which allows every glyph spot before 90 Necromancy but gives 20% less XP and no communion rituals, plus Zorgoth's ring and a 100,000 Necromancy XP lamp. Its rituals need 75 Necromancy; its five greater ensouled bars need 80 Necromancy and, for Ironmen, 80 Smithing (both boostable), unless bought from Thalmund's Wares.",
     members: true,
-    ...dated(page("Requiem for a Dragon"), page("Ungael ritual site"), TRAINING),
+    ...dated(
+      page("Requiem for a Dragon"),
+      page("Ungael ritual site"),
+      TRAINING,
+    ),
   },
   {
     quest: "remains-of-the-necrolord",
@@ -259,7 +290,11 @@ export const DISTURBANCES: Checked & { note: string } = {
  * free. Basic ghostly ink is free; regular, greater and powerful ghostly ink are members items.
  */
 export const F2P_LIMITS: F2pLimits = {
-  membersRecipes: ["lesser-communion-wyvern-bones", "lesser-communion-broken-memento", "lesser-communion-fragile-memento"],
+  membersRecipes: [
+    "lesser-communion-wyvern-bones",
+    "lesser-communion-broken-memento",
+    "lesser-communion-fragile-memento",
+  ],
   freeInks: ["Basic ghostly ink"],
   checked: "2026-11-17",
   sources: [
@@ -277,7 +312,8 @@ export const SOUL_GATES: SoulGate[] = [
   {
     souls: 3000,
     quest: "the-spirit-of-war",
-    unlocks: "Starts The Spirit of War (65 Necromancy), which opens Kili's tier 70 to 90 upgrades.",
+    unlocks:
+      "Starts The Spirit of War (65 Necromancy), which opens Kili's tier 70 to 90 upgrades.",
     ...dated(WELL, TRAINING),
   },
   {
@@ -295,7 +331,8 @@ export const SOUL_GATES: SoulGate[] = [
   {
     souls: 30000,
     quest: "alpha-vs-omega",
-    unlocks: "Starts Alpha vs Omega (95 Necromancy), which opens the Rasial boss fight.",
+    unlocks:
+      "Starts Alpha vs Omega (95 Necromancy), which opens the Rasial boss fight.",
     ...dated(WELL, TRAINING),
   },
   {
@@ -331,7 +368,8 @@ export const XP_TARGETS: XpTarget[] = [
     optionId: "necro-combat",
     members: true,
     note: "The Ironman guide's Lumbridge Catacombs skeletons (20 to 70), or the troll cave the main guide keeps to 40. Do Kili Row at 20 and Rune Mythos at 24, and upgrade again with Kili's Knowledge I at 30.",
-    mainNote: "The main guide keeps to lesser communion with fragile mementos until about 26, then does both quests.",
+    mainNote:
+      "The main guide keeps to lesser communion with fragile mementos until about 26, then does both quests.",
     ...dated(IRONMAN, TRAINING),
   },
   {
@@ -378,7 +416,8 @@ const chickens: Target = {
   name: "Chickens",
   wiki: "Chicken",
   image: "Chicken.png",
-  detail: "Fill the soul urn: kill five chickens with Necromancy, or run one lesser communion ritual.",
+  detail:
+    "Fill the soul urn: kill five chickens with Necromancy, or run one lesser communion ritual.",
 };
 const kiliRow = {
   task: "Kili Row",
@@ -393,7 +432,8 @@ const knowledge1 = {
       name: "Ghostly trolls",
       wiki: "City of Um troll cave",
       image: "Ghostly_troll_bruiser.png",
-      detail: "Fill the soul urn: 25 troll kills in the City of Um troll cave, or three lesser communion rituals.",
+      detail:
+        "Fill the soul urn: 25 troll kills in the City of Um troll cave, or three lesser communion rituals.",
     },
   ],
   ...dated(page("Kili's Knowledge I"), IRONMAN),
@@ -404,13 +444,15 @@ const knowledge2 = {
     {
       name: "Undead",
       wiki: "Undead",
-      detail: "Fill the soul urn: 50 undead kills, or five lesser communion rituals.",
+      detail:
+        "Fill the soul urn: 50 undead kills, or five lesser communion rituals.",
     },
     {
       name: "Meat pie",
       wiki: "Meat pie",
       image: "Meat_pie.png",
-      detail: "Give Kili a meat pie; Let Them Eat Pie and Nature Spirit both give one.",
+      detail:
+        "Give Kili a meat pie; Let Them Eat Pie and Nature Spirit both give one.",
     },
   ],
   ...dated(page("Kili's Knowledge II"), IRONMAN),
@@ -422,13 +464,15 @@ const knowledge3 = {
       name: "Mogres",
       wiki: "Mogre",
       image: "Necromancer's_flippers.png",
-      detail: "Kill mogres with Necromancy for the necromancer's flippers, a common drop once the mogre lore activity is done.",
+      detail:
+        "Kill mogres with Necromancy for the necromancer's flippers, a common drop once the mogre lore activity is done.",
     },
     {
       name: "Demons",
       wiki: "Imp",
       image: "Imp.png",
-      detail: "Fill the soul urn: 75 demon kills (imps in the Karamja Volcano resource dungeon are fast), or 10 lesser communion rituals.",
+      detail:
+        "Fill the soul urn: 75 demon kills (imps in the Karamja Volcano resource dungeon are fast), or 10 lesser communion rituals.",
     },
     {
       name: "Apple pie",
@@ -448,13 +492,15 @@ const knowledge4 = {
       name: "Ankou",
       wiki: "Ankou",
       image: "Ankou_residue.png",
-      detail: "Use Kili's ankou agitator on ankou out of combat ten times; the tougher ankou that spawns drops the ankou residue. Any style.",
+      detail:
+        "Use Kili's ankou agitator on ankou out of combat ten times; the tougher ankou that spawns drops the ankou residue. Any style.",
     },
     {
       name: "Level 70+ monsters",
       wiki: "Abyssal leech",
       image: "Abyssal_leech.png",
-      detail: "Fill the soul urn: 50 kills of monsters of combat level 70 or more (Abyss leeches, walkers and guardians die fast), or 10 greater communion rituals.",
+      detail:
+        "Fill the soul urn: 50 kills of monsters of combat level 70 or more (Abyss leeches, walkers and guardians die fast), or 10 greater communion rituals.",
     },
     {
       name: "Garden pie",
@@ -472,13 +518,15 @@ const knowledge5 = {
       name: "Barrows Brothers",
       wiki: "The Barrows Brothers",
       image: "United_Barrows_necroplasm.png",
-      detail: "Kill the six original brothers and use 20 greater necroplasm on each sarcophagus, then loot the chest for the united Barrows necroplasm.",
+      detail:
+        "Kill the six original brothers and use 20 greater necroplasm on each sarcophagus, then loot the chest for the united Barrows necroplasm.",
     },
     {
       name: "Dragons",
       wiki: "Baby blue dragon",
       image: "Baby_blue_dragon.png",
-      detail: "Fill the soul urn: 100 dragons killed with Necromancy (baby blue dragons in Taverley Dungeon are quick), or 20 greater communion rituals.",
+      detail:
+        "Fill the soul urn: 100 dragons killed with Necromancy (baby blue dragons in Taverley Dungeon are quick), or 20 greater communion rituals.",
     },
     {
       name: "Fish pie",
@@ -487,7 +535,8 @@ const knowledge5 = {
       detail: "Give Kili a fish pie.",
     },
   ],
-  requires: "The Spirit of War. Ironmen: 47 Cooking to cook the pie, or 28 Hunter for a gourmet impling.",
+  requires:
+    "The Spirit of War. Ironmen: 47 Cooking to cook the pie, or 28 Hunter for a gourmet impling.",
   ...dated(page("Kili's Knowledge V"), IRONMAN),
 };
 const knowledge6 = {
@@ -497,12 +546,14 @@ const knowledge6 = {
       name: "God Wars Dungeon generals",
       wiki: "Spiritbound hammer (charged)",
       image: "Spiritbound_hammer_(charged).png",
-      detail: "Kill General Graardor, Kree'arra, K'ril Tsutsaroth and Commander Zilyana with Necromancy, using the hammer on each one's altar straight after, to charge the spiritbound hammer.",
+      detail:
+        "Kill General Graardor, Kree'arra, K'ril Tsutsaroth and Commander Zilyana with Necromancy, using the hammer on each one's altar straight after, to charge the spiritbound hammer.",
     },
     {
       name: "Slayer monsters",
       wiki: "Slayer assignment",
-      detail: "Fill the soul urn: 150 monsters on Slayer assignments killed with Necromancy, or 30 greater communion rituals.",
+      detail:
+        "Fill the soul urn: 150 monsters on Slayer assignments killed with Necromancy, or 30 greater communion rituals.",
     },
     {
       name: "Redberry pie",
@@ -511,7 +562,8 @@ const knowledge6 = {
       detail: "Give Kili a redberry pie.",
     },
   ],
-  requires: "Partial Troll Stronghold, and 70 Agility, Constitution, Ranged and Strength.",
+  requires:
+    "Partial Troll Stronghold, and 70 Agility, Constitution, Ranged and Strength.",
   ...dated(page("Kili's Knowledge VI"), IRONMAN),
 };
 const knowledge7 = {
@@ -521,24 +573,28 @@ const knowledge7 = {
       name: "Heart of Gielinor generals",
       wiki: "Kili's Knowledge VII",
       image: "Powered_necromantic_seal_of_the_Cywir.png",
-      detail: "Kill the Twin Furies, Helwyr, Gregorovic and Vindicta & Gorvek (any style) carrying 25 greater necroplasm for ten unpowered seals of each, then power each seal through its own activity.",
+      detail:
+        "Kill the Twin Furies, Helwyr, Gregorovic and Vindicta & Gorvek (any style) carrying 25 greater necroplasm for ten unpowered seals of each, then power each seal through its own activity.",
     },
     {
       name: "TzTok-Jad",
       wiki: "TzTok-Jad",
       image: "Pulsating_onyx.png",
-      detail: "Beat TzTok-Jad at the end of the TzHaar Fight Cave for the pulsating onyx.",
+      detail:
+        "Beat TzTok-Jad at the end of the TzHaar Fight Cave for the pulsating onyx.",
     },
     {
       name: "Soul Reaper",
       wiki: "Soul Reaper",
-      detail: "Fill the soul urn: one soul from a Soul Reaper task, or 50 powerful communion rituals.",
+      detail:
+        "Fill the soul urn: one soul from a Soul Reaper task, or 50 powerful communion rituals.",
     },
     {
       name: "Blueberry pie",
       wiki: "Blueberry pie",
       image: "Blueberry_pie.png",
-      detail: "Give Kili a blueberry pie: Evil Bob trades the blueberries for golden wool.",
+      detail:
+        "Give Kili a blueberry pie: Evil Bob trades the blueberries for golden wool.",
     },
   ],
   requires:
@@ -550,7 +606,8 @@ const hermod: Target = {
   name: "Hermod, the Spirit of War",
   wiki: "Hermod, the Spirit of War",
   image: "Hermod,_the_Spirit_of_War.png",
-  detail: "The Spirit of War opens the fight; Kharen's gondola in north-west Um takes you to Rasial's Citadel.",
+  detail:
+    "The Spirit of War opens the fight; Kharen's gondola in north-west Um takes you to Rasial's Citadel.",
 };
 const plates = (qty: number) => ({
   item: "Hermodic plate",
@@ -569,13 +626,15 @@ const power5 = {
       name: "Giant mole",
       wiki: "Giant mole",
       image: "Giant_mole.png",
-      detail: "Five hideous moleskins: they drop only when the mole dies to Necromancy.",
+      detail:
+        "Five hideous moleskins: they drop only when the mole dies to Necromancy.",
     },
     {
       name: "Kalphite Queen",
       wiki: "Kalphite Queen",
       image: "Kalphite_Queen.png",
-      detail: "Five royal chitin: kill her second form with Necromancy (the exiled Kalphite Queen counts too).",
+      detail:
+        "Five royal chitin: kill her second form with Necromancy (the exiled Kalphite Queen counts too).",
     },
   ],
   requires: "The Spirit of War.",
@@ -588,7 +647,8 @@ const power6 = {
       name: "Nex",
       wiki: "Nex",
       image: "Nex.png",
-      detail: "Five Zaryte fragments: every player who used Necromancy gets one per kill, so masses work.",
+      detail:
+        "Five Zaryte fragments: every player who used Necromancy gets one per kill, so masses work.",
     },
     {
       name: "Queen Black Dragon",
@@ -597,7 +657,8 @@ const power6 = {
       detail: "Five tortured soul essences: kill her with Necromancy.",
     },
   ],
-  requires: "The Dig Site, partial Troll Stronghold, 70 Agility, Constitution, Ranged and Strength, and 60 Summoning.",
+  requires:
+    "The Dig Site, partial Troll Stronghold, 70 Agility, Constitution, Ranged and Strength, and 60 Summoning.",
   ...dated(page("Kili's Knowledge VI (power)"), IRONMAN),
 };
 const power7 = {
@@ -613,13 +674,15 @@ const power7 = {
       name: "The Ambassador",
       wiki: "The Ambassador",
       image: "Ulthven_necroplasm.png",
-      detail: "Ulthven necroplasm: kill him in the Shadow Reef on normal mode (not story mode), mostly with Necromancy.",
+      detail:
+        "Ulthven necroplasm: kill him in the Shadow Reef on normal mode (not story mode), mostly with Necromancy.",
     },
     {
       name: "Araxxi",
       wiki: "Araxxi",
       image: "Venomous_greater_ensouled_cloth.png",
-      detail: "Venomous greater ensouled cloth: use a greater ensouled cloth on Araxxi's body after the kill. Any style.",
+      detail:
+        "Venomous greater ensouled cloth: use a greater ensouled cloth on Araxxi's body after the kill. Any style.",
     },
   ],
   ...dated(page("Kili's Knowledge VII (power)"), IRONMAN),
@@ -635,43 +698,65 @@ const weapon = (tier: number, t: TaskTarget, note?: string): StepTarget => ({
   ...(note ? { note: t.note ? `${t.note} ${note}` : note } : {}),
   sources: [...t.sources, IRONMAN].filter((s, i, all) => all.indexOf(s) === i),
 });
-const robe = (line: "deathwarden" | "deathdealer", tier: number, t: TaskTarget, extra: Partial<StepTarget> = {}): StepTarget => ({
+const robe = (
+  line: "deathwarden" | "deathdealer",
+  tier: number,
+  t: TaskTarget,
+  extra: Partial<StepTarget> = {},
+): StepTarget => ({
   line,
   tier,
   ...t,
   mainNote: ROBE_CLOTH_NOTE,
   ...extra,
-  sources: [...t.sources, ...(extra.sources ?? [])].filter((s, i, all) => all.indexOf(s) === i),
+  sources: [...t.sources, ...(extra.sources ?? [])].filter(
+    (s, i, all) => all.indexOf(s) === i,
+  ),
 });
 
 /** Tier 10 steps have no Kili task and so no entry: callers fall back to the step's quest (Necromancy!). */
-export const PROGRESS_TARGETS: Partial<Record<StepKey, StepTarget>> = Object.fromEntries(
-  [
-    weapon(20, kiliRow),
-    weapon(30, knowledge1),
-    weapon(40, knowledge2),
-    weapon(50, knowledge3),
-    weapon(60, knowledge4),
-    weapon(70, knowledge5, EITHER),
-    weapon(80, knowledge6, EITHER),
-    weapon(90, knowledge7, EITHER),
-    robe("deathwarden", 20, kiliRow),
-    robe("deathwarden", 30, knowledge1),
-    robe("deathwarden", 40, knowledge2),
-    robe("deathwarden", 50, knowledge3),
-    robe("deathwarden", 60, knowledge4),
-    robe("deathwarden", 70, knowledge5),
-    robe("deathwarden", 80, knowledge6, { note: HOLD_ARMOUR, sources: [TRAINING] }),
-    robe("deathwarden", 90, knowledge7, { note: HOLD_ARMOUR, sources: [TRAINING] }),
-    robe("deathdealer", 70, power5, {
-      drop: plates(5),
-      note: "Deathdealer branches from tier 60 Deathwarden robes.",
-      sources: [HERMOD, PLATE],
-    }),
-    robe("deathdealer", 80, power6, { drop: plates(10), note: HOLD_ARMOUR, sources: [HERMOD, PLATE, TRAINING] }),
-    robe("deathdealer", 90, power7, { drop: plates(15), note: HOLD_ARMOUR, sources: [HERMOD, PLATE, TRAINING] }),
-  ].map((t) => [progressKey(t.line, t.tier), t]),
-) as Partial<Record<StepKey, StepTarget>>;
+export const PROGRESS_TARGETS: Partial<Record<StepKey, StepTarget>> =
+  Object.fromEntries(
+    [
+      weapon(20, kiliRow),
+      weapon(30, knowledge1),
+      weapon(40, knowledge2),
+      weapon(50, knowledge3),
+      weapon(60, knowledge4),
+      weapon(70, knowledge5, EITHER),
+      weapon(80, knowledge6, EITHER),
+      weapon(90, knowledge7, EITHER),
+      robe("deathwarden", 20, kiliRow),
+      robe("deathwarden", 30, knowledge1),
+      robe("deathwarden", 40, knowledge2),
+      robe("deathwarden", 50, knowledge3),
+      robe("deathwarden", 60, knowledge4),
+      robe("deathwarden", 70, knowledge5),
+      robe("deathwarden", 80, knowledge6, {
+        note: HOLD_ARMOUR,
+        sources: [TRAINING],
+      }),
+      robe("deathwarden", 90, knowledge7, {
+        note: HOLD_ARMOUR,
+        sources: [TRAINING],
+      }),
+      robe("deathdealer", 70, power5, {
+        drop: plates(5),
+        note: "Deathdealer branches from tier 60 Deathwarden robes.",
+        sources: [HERMOD, PLATE],
+      }),
+      robe("deathdealer", 80, power6, {
+        drop: plates(10),
+        note: HOLD_ARMOUR,
+        sources: [HERMOD, PLATE, TRAINING],
+      }),
+      robe("deathdealer", 90, power7, {
+        drop: plates(15),
+        note: HOLD_ARMOUR,
+        sources: [HERMOD, PLATE, TRAINING],
+      }),
+    ].map((t) => [progressKey(t.line, t.tier), t]),
+  ) as Partial<Record<StepKey, StepTarget>>;
 
 const RASIAL = page("Rasial, the First Necromancer");
 export const ENDGAME_TARGETS: EndgameTarget[] = [
@@ -682,12 +767,36 @@ export const ENDGAME_TARGETS: EndgameTarget[] = [
     lines: ["weapon", "robe"],
     drops: [
       { item: "Omni guard", rate: "1/640", image: "Omni_guard.png" },
-      { item: "Soulbound lantern", rate: "1/640", image: "Soulbound_lantern.png" },
-      { item: "Crown of the First Necromancer", rate: "1/640", image: "Crown_of_the_First_Necromancer.png" },
-      { item: "Robe top of the First Necromancer", rate: "1/640", image: "Robe_top_of_the_First_Necromancer.png" },
-      { item: "Robe bottom of the First Necromancer", rate: "1/640", image: "Robe_bottom_of_the_First_Necromancer.png" },
-      { item: "Hand wrap of the First Necromancer", rate: "1/640", image: "Hand_wrap_of_the_First_Necromancer.png" },
-      { item: "Foot wraps of the First Necromancer", rate: "1/640", image: "Foot_wraps_of_the_First_Necromancer.png" },
+      {
+        item: "Soulbound lantern",
+        rate: "1/640",
+        image: "Soulbound_lantern.png",
+      },
+      {
+        item: "Crown of the First Necromancer",
+        rate: "1/640",
+        image: "Crown_of_the_First_Necromancer.png",
+      },
+      {
+        item: "Robe top of the First Necromancer",
+        rate: "1/640",
+        image: "Robe_top_of_the_First_Necromancer.png",
+      },
+      {
+        item: "Robe bottom of the First Necromancer",
+        rate: "1/640",
+        image: "Robe_bottom_of_the_First_Necromancer.png",
+      },
+      {
+        item: "Hand wrap of the First Necromancer",
+        rate: "1/640",
+        image: "Hand_wrap_of_the_First_Necromancer.png",
+      },
+      {
+        item: "Foot wraps of the First Necromancer",
+        rate: "1/640",
+        image: "Foot_wraps_of_the_First_Necromancer.png",
+      },
     ],
     quests: ["alpha-vs-omega"],
     skills: [
@@ -698,7 +807,11 @@ export const ENDGAME_TARGETS: EndgameTarget[] = [
       { skill: "Prayer", level: 40 },
     ],
     note: "Alpha vs Omega opens the fight and needs 30,000 souls to start. The weapons and the robes roll separately each kill, so one kill can give both.",
-    ...dated(RASIAL, page("Alpha vs Omega"), page("First Necromancer's equipment")),
+    ...dated(
+      RASIAL,
+      page("Alpha vs Omega"),
+      page("First Necromancer's equipment"),
+    ),
   },
   {
     boss: "Amascut, the Devourer",
@@ -706,7 +819,11 @@ export const ENDGAME_TARGETS: EndgameTarget[] = [
     image: "Amascut,_the_Devourer.png",
     lines: ["weapon"],
     drops: [
-      { item: "Devourer's Guard", rate: "1/4,800 on normal mode; 1/560 at 100% enrage, down to 1/200 at 2,000% and above", image: "Devourer's_Guard.png" },
+      {
+        item: "Devourer's Guard",
+        rate: "1/4,800 on normal mode; 1/560 at 100% enrage, down to 1/200 at 2,000% and above",
+        image: "Devourer's_Guard.png",
+      },
     ],
     quests: ["eclipse-of-the-heart"],
     skills: [
@@ -715,7 +832,11 @@ export const ENDGAME_TARGETS: EndgameTarget[] = [
     ],
     wield: 95,
     note: "A boss for teams of up to five. Eclipse of the Heart opens it, and that quest's own tree runs through the Desert quests, Requiem for a Dragon and Tomes of the Warlock. Devourer's Guard is a main-hand guard with no off-hand, and needs 95 Necromancy to wield.",
-    ...dated(page("Amascut, the Devourer"), page("Eclipse of the Heart"), page("Devourer's Guard")),
+    ...dated(
+      page("Amascut, the Devourer"),
+      page("Eclipse of the Heart"),
+      page("Devourer's Guard"),
+    ),
   },
 ];
 
@@ -726,10 +847,18 @@ export const DUNGEONEERING_WEAPONS: DungeoneeringWeapon[] = [
     dungeoneering: 35,
     purchases: [
       { items: ["Gravite guard"], tokens: 22500, image: "Gravite_guard.png" },
-      { items: ["Gravite lantern"], tokens: 7500, image: "Gravite_lantern.png" },
+      {
+        items: ["Gravite lantern"],
+        tokens: 7500,
+        image: "Gravite_lantern.png",
+      },
     ],
     note: "Tier 55, no Kili task needed; degrades. From Marmaros outside Daemonheim.",
-    ...dated(page("Gravite weaponry"), page("Gravite guard"), page("Gravite lantern")),
+    ...dated(
+      page("Gravite weaponry"),
+      page("Gravite guard"),
+      page("Gravite lantern"),
+    ),
   },
   {
     name: "Chaotic",
@@ -737,10 +866,18 @@ export const DUNGEONEERING_WEAPONS: DungeoneeringWeapon[] = [
     dungeoneering: 70,
     purchases: [
       { items: ["Chaotic guard"], tokens: 150000, image: "Chaotic_guard.png" },
-      { items: ["Chaotic lantern"], tokens: 50000, image: "Chaotic_lantern.png" },
+      {
+        items: ["Chaotic lantern"],
+        tokens: 50000,
+        image: "Chaotic_lantern.png",
+      },
     ],
     note: "Tier 80, no Kili task needed; breaks on death and must be repaired.",
-    ...dated(page("Chaotic equipment"), page("Chaotic guard"), page("Chaotic lantern")),
+    ...dated(
+      page("Chaotic equipment"),
+      page("Chaotic guard"),
+      page("Chaotic lantern"),
+    ),
   },
   {
     name: "Ruinous",
@@ -755,6 +892,11 @@ export const DUNGEONEERING_WEAPONS: DungeoneeringWeapon[] = [
       },
     ],
     note: "Tier 90 damage with tier 100 accuracy; degrades in combat. Bought as a pair since 1 June 2026. The Siphon page's 750,000 is the older main-hand-only price.",
-    ...dated(page("Ruinous weapons"), page("Ruinous guard"), page("Ruinous lantern"), page("Siphon")),
+    ...dated(
+      page("Ruinous weapons"),
+      page("Ruinous guard"),
+      page("Ruinous lantern"),
+      page("Siphon"),
+    ),
   },
 ];

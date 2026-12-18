@@ -4,4 +4,5 @@
   import QuestsHome from "../../../lib/pages/QuestsHome.svelte";
 </script>
 
-{#if page.params.id}<QuestPage selectedId={page.params.id} />{:else}<QuestsHome />{/if}
+{#if page.params.id}<QuestPage selectedId={page.params.id} />{:else}<QuestsHome
+  />{/if}

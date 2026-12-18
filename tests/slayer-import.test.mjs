@@ -174,13 +174,19 @@ const task = (result, name) => {
 test("parseLuaTable reads nested tables, escaped quotes, nil and missing trailing commas", () => {
   const data = parseLuaTable(laniakea);
   assert.equal(data["Abyssal demons"].min, 180);
-  assert.equal(data["Shadow creatures"].reqs.other, "[[File:Quest.png|24px|link=Plague's End]] [[Plague's End]]");
+  assert.equal(
+    data["Shadow creatures"].reqs.other,
+    "[[File:Quest.png|24px|link=Plague's End]] [[Plague's End]]",
+  );
   assert.equal(data["Sanguine werewolves"].weight, undefined);
   assert.throws(() => parseLuaTable("return { a = os.exit() }"));
 });
 
 test("Laniakea's Abyssal demons: amount, Slayer level, Morytania text and weight", () => {
-  const result = parseAssignments("laniakea", laniakea, { quests: QUESTS, members: true });
+  const result = parseAssignments("laniakea", laniakea, {
+    quests: QUESTS,
+    members: true,
+  });
   assert.deepEqual(task(result, "Abyssal demons"), {
     id: "abyssal-demons",
     master: "laniakea",
@@ -195,7 +201,10 @@ test("Laniakea's Abyssal demons: amount, Slayer level, Morytania text and weight
 });
 
 test("a quest-gated task maps its quest to a QUESTS id; other levels stay", () => {
-  const result = parseAssignments("laniakea", laniakea, { quests: QUESTS, members: true });
+  const result = parseAssignments("laniakea", laniakea, {
+    quests: QUESTS,
+    members: true,
+  });
   assert.deepEqual(task(result, "Shadow creatures").requirements, {
     levels: [],
     quests: ["plagues-end"],
@@ -209,7 +218,10 @@ test("a quest-gated task maps its quest to a QUESTS id; other levels stay", () =
 });
 
 test("the combat level requirement is its own field, absent when it is 0", () => {
-  const result = parseAssignments("laniakea", laniakea, { quests: QUESTS, members: true });
+  const result = parseAssignments("laniakea", laniakea, {
+    quests: QUESTS,
+    members: true,
+  });
   assert.equal(task(result, "Edimmu").combat, 110);
   assert.equal(task(result, "Shadow creatures").combat, 100);
   assert.equal("combat" in task(result, "Abyssal demons"), false);
@@ -217,7 +229,10 @@ test("the combat level requirement is its own field, absent when it is 0", () =>
 });
 
 test("partial quest completion is not a quest requirement", () => {
-  const result = parseAssignments("laniakea", laniakea, { quests: QUESTS, members: true });
+  const result = parseAssignments("laniakea", laniakea, {
+    quests: QUESTS,
+    members: true,
+  });
   assert.deepEqual(task(result, "Corrupted creatures").requirements, {
     levels: [],
     quests: [],
@@ -226,7 +241,10 @@ test("partial quest completion is not a quest requirement", () => {
 });
 
 test("a row with a nil weight is kept with the weight unknown, not defaulted; weight 0 is kept", () => {
-  const result = parseAssignments("laniakea", laniakea, { quests: QUESTS, members: true });
+  const result = parseAssignments("laniakea", laniakea, {
+    quests: QUESTS,
+    members: true,
+  });
   assert.equal("weight" in task(result, "Sanguine werewolves"), false);
   assert.deepEqual(result.invalid, []);
   assert.equal(task(result, "Ravenous strigoi").weight, 0);
@@ -234,9 +252,16 @@ test("a row with a nil weight is kept with the weight unknown, not defaulted; we
 });
 
 test("a free master's task is members only when the Wiki marks it so; no Slayer level means 1", () => {
-  const result = parseAssignments("turael", turael, { quests: QUESTS, members: false });
+  const result = parseAssignments("turael", turael, {
+    quests: QUESTS,
+    members: false,
+  });
   assert.equal(task(result, "Cave bugs").members, true);
-  assert.deepEqual(task(result, "Cave bugs").requirements, { levels: [], quests: [], text: [] });
+  assert.deepEqual(task(result, "Cave bugs").requirements, {
+    levels: [],
+    quests: [],
+    text: [],
+  });
   assert.equal(task(result, "Cave bugs").combat, 8);
   assert.equal(task(result, "Crawling hands").members, false);
   assert.equal(task(result, "Crawling hands").slayer, 5);
@@ -249,7 +274,13 @@ test("parseRequirements keeps compound clauses whole as text", () => {
       "(([[File:Strength.png|24px|link=Strength]] 60 or [[File:Agility.png|24px|link=Agility]] 60) and [[File:Constitution.png|24px|link=Constitution]] 70)",
       quests,
     ),
-    { levels: [], quests: [], text: ["((Strength 60 or Agility 60) and Constitution 70)"], members: false, unmatched: [] },
+    {
+      levels: [],
+      quests: [],
+      text: ["((Strength 60 or Agility 60) and Constitution 70)"],
+      members: false,
+      unmatched: [],
+    },
   );
   assert.deepEqual(
     parseRequirements(
@@ -262,7 +293,10 @@ test("parseRequirements keeps compound clauses whole as text", () => {
   );
   // A quest icon without link= (Olaf's Quest) still names the quest; an unknown quest stays text and is reported.
   assert.deepEqual(
-    parseRequirements("[[File:Quest.png|24px|Olaf's Quest]] [[Olaf's Quest]], toggled on for a cost of 50 [[Slayer points]]", quests),
+    parseRequirements(
+      "[[File:Quest.png|24px|Olaf's Quest]] [[Olaf's Quest]], toggled on for a cost of 50 [[Slayer points]]",
+      quests,
+    ),
     {
       levels: [],
       quests: [],
@@ -301,12 +335,23 @@ test("the masters table gives Kuradal and Morvran with their requirements", () =
 });
 
 test("a quest cell reads linked names joined by commas or and, and stops on any other text", () => {
-  const joined = mastersTable.replace("| [[Plague's End]]", "| [[Plague's End]], [[Unwelcome Guests]] and [[Barbarian Training]]");
-  const morvran = parseMastersTable(joined, QUESTS).find((m) => m.wiki === "Morvran");
+  const joined = mastersTable.replace(
+    "| [[Plague's End]]",
+    "| [[Plague's End]], [[Unwelcome Guests]] and [[Barbarian Training]]",
+  );
+  const morvran = parseMastersTable(joined, QUESTS).find(
+    (m) => m.wiki === "Morvran",
+  );
   assert.deepEqual(morvran.quests, ["plagues-end", "unwelcome-guests"]);
   assert.deepEqual(morvran.text, ["Barbarian Training"]);
-  const partial = mastersTable.replace("| [[Plague's End]]", "| Partial completion of [[Plague's End]]");
-  assert.throws(() => parseMastersTable(partial, QUESTS), /Morvran has unlinked quest text "Partial completion of"/);
+  const partial = mastersTable.replace(
+    "| [[Plague's End]]",
+    "| Partial completion of [[Plague's End]]",
+  );
+  assert.throws(
+    () => parseMastersTable(partial, QUESTS),
+    /Morvran has unlinked quest text "Partial completion of"/,
+  );
 });
 
 test("a category is pictured by its singular monster, else its lowest-combat one", () => {
@@ -317,11 +362,27 @@ test("a category is pictured by its singular monster, else its lowest-combat one
     { page_name: "Evil Chicken" },
   ];
   assert.equal(representativeMonster("Birds", birds), "Chicken");
-  const wolves = [{ page_name: "Big wolf", combat_level: 1 }, { page_name: "Wolf", combat_level: 25 }];
+  const wolves = [
+    { page_name: "Big wolf", combat_level: 1 },
+    { page_name: "Wolf", combat_level: 25 },
+  ];
   assert.equal(representativeMonster("Wolves", wolves), "Wolf");
-  assert.equal(representativeMonster("Gargoyles", [{ page_name: "Gargoyle", combat_level: 90 }]), "Gargoyle");
-  assert.equal(representativeMonster("Dagannoth", [{ page_name: "Dagannoth", combat_level: 90 }]), "Dagannoth");
-  const elves = [{ page_name: "Unnatural Trahaearn titan", combat_level: 1 }, { page_name: "Elf warrior", combat_level: 90 }];
+  assert.equal(
+    representativeMonster("Gargoyles", [
+      { page_name: "Gargoyle", combat_level: 90 },
+    ]),
+    "Gargoyle",
+  );
+  assert.equal(
+    representativeMonster("Dagannoth", [
+      { page_name: "Dagannoth", combat_level: 90 },
+    ]),
+    "Dagannoth",
+  );
+  const elves = [
+    { page_name: "Unnatural Trahaearn titan", combat_level: 1 },
+    { page_name: "Elf warrior", combat_level: 90 },
+  ];
   assert.equal(representativeMonster("Elves", elves), "Elf warrior");
   assert.equal(representativeMonster("Elves", []), undefined);
 });

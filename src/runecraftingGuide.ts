@@ -20,7 +20,8 @@ export type Altar = Dated & {
   /** Levels (above `level`) at which one more rune is made per essence, from the Wiki's multiple-runes table. */
   multipliers: number[];
 };
-export type PouchId = "small" | "medium" | "large" | "giant" | "massive" | "expansive";
+export type PouchId =
+  "small" | "medium" | "large" | "giant" | "massive" | "expansive";
 export type Pouch = Dated & {
   id: PouchId;
   name: string;
@@ -88,7 +89,9 @@ const altar = (
   level: number,
   quests: string[],
   multipliers: number[],
-  extra: Partial<Pick<Altar, "accessNote" | "checkInGame" | "essence" | "members">> = {},
+  extra: Partial<
+    Pick<Altar, "accessNote" | "checkInGame" | "essence" | "members">
+  > = {},
 ): Altar => ({
   rune,
   wiki: page(`${rune} altar`),
@@ -106,12 +109,20 @@ const altar = (
 const AIR = [11, 22, 33, 44, 55, 66, 77, 88, 99, 110, 121, 132, 143];
 const BODY = [46, 92, 138];
 const ASTRAL = [82, 164];
-const necrotic = (rune: string, level: number, multipliers: number[]): Altar =>
-  ({ ...altar(rune, level, ["rune-mythos"], multipliers, { essence: "impure" }), sources: [NECROTIC, RUNECRAFTING] });
+const necrotic = (
+  rune: string,
+  level: number,
+  multipliers: number[],
+): Altar => ({
+  ...altar(rune, level, ["rune-mythos"], multipliers, { essence: "impure" }),
+  sources: [NECROTIC, RUNECRAFTING],
+});
 
 export const ALTARS: Altar[] = [
   altar("Air", 1, [], AIR, { members: false }),
-  altar("Mind", 1, [], [14, 28, 42, 56, 70, 84, 98, 112, 126, 140], { members: false }),
+  altar("Mind", 1, [], [14, 28, 42, 56, 70, 84, 98, 112, 126, 140], {
+    members: false,
+  }),
   altar("Water", 5, [], [19, 38, 57, 76, 95, 114, 133], { members: false }),
   altar("Earth", 9, [], [26, 52, 78, 104, 130, 156], { members: false }),
   altar("Fire", 14, [], [35, 70, 105, 140], { members: false }),
@@ -123,9 +134,13 @@ export const ALTARS: Altar[] = [
   altar("Law", 54, [], [110, 220]),
   altar("Death", 65, ["mournings-end-part-ii"], [131, 262]),
   altar("Blood", 77, ["legacy-of-seergaze"], [154]),
-  altar("Soul", 90, ["phite-club"], [179], { accessNote: "Reached by fairy ring; the Soul altar is the AFK route from 90." }),
+  altar("Soul", 90, ["phite-club"], [179], {
+    accessNote:
+      "Reached by fairy ring; the Soul altar is the AFK route from 90.",
+  }),
   altar("Time", 100, [], [198], {
-    accessNote: "Needs an enchanted key for first access, then the Anachronia altar. Confirm the exact requirement in game.",
+    accessNote:
+      "Needs an enchanted key for first access, then the Anachronia altar. Confirm the exact requirement in game.",
     checkInGame: true,
   }),
   necrotic("Spirit", 1, AIR),
@@ -141,25 +156,70 @@ const pouch = (
   capacity: number,
   how: string,
   otherRequirements: string[] = [],
-): Pouch => ({ id, name, image: `${name.replace(" ", "_")}.png`, level, capacity, how, otherRequirements, ...dated, sources: [POUCH_PAGE] });
+): Pouch => ({
+  id,
+  name,
+  image: `${name.replace(" ", "_")}.png`,
+  level,
+  capacity,
+  how,
+  otherRequirements,
+  ...dated,
+  sources: [POUCH_PAGE],
+});
 
 export const POUCHES: Pouch[] = [
   pouch("small", "Small pouch", 1, 3, "Free from the dark mage."),
-  pouch("medium", "Medium pouch", 25, 6, "Dropped by abyssal leeches, guardians and walkers; Wizard Korvak replaces lost ones free."),
-  pouch("large", "Large pouch", 50, 9, "Dropped by abyssal creatures; Wizard Korvak sells it for 25,000 coins.", [
-    "50 Runecrafting to enter the Runecrafting Guild",
-  ]),
-  pouch("giant", "Giant pouch", 75, 12, "Dropped by abyssal creatures; Wizard Korvak sells it for 50,000 coins.", [
-    "50 Runecrafting to enter the Runecrafting Guild",
-  ]),
-  pouch("massive", "Massive pouch", 90, 18, "Bought from Wizard Finix for 1,000 Runespan points.", ["1,000 Runespan points"]),
-  pouch("expansive", "Expansive pouch", 105, 70, "Crafted by the player; it replaces all other pouches, so it cannot be used with them.", [
-    "95 Divination (boostable)",
-    "A 9x9 Runedoku puzzle, Runespan and runecrafting tasks, and feeding in the five other pouches",
-  ]),
+  pouch(
+    "medium",
+    "Medium pouch",
+    25,
+    6,
+    "Dropped by abyssal leeches, guardians and walkers; Wizard Korvak replaces lost ones free.",
+  ),
+  pouch(
+    "large",
+    "Large pouch",
+    50,
+    9,
+    "Dropped by abyssal creatures; Wizard Korvak sells it for 25,000 coins.",
+    ["50 Runecrafting to enter the Runecrafting Guild"],
+  ),
+  pouch(
+    "giant",
+    "Giant pouch",
+    75,
+    12,
+    "Dropped by abyssal creatures; Wizard Korvak sells it for 50,000 coins.",
+    ["50 Runecrafting to enter the Runecrafting Guild"],
+  ),
+  pouch(
+    "massive",
+    "Massive pouch",
+    90,
+    18,
+    "Bought from Wizard Finix for 1,000 Runespan points.",
+    ["1,000 Runespan points"],
+  ),
+  pouch(
+    "expansive",
+    "Expansive pouch",
+    105,
+    70,
+    "Crafted by the player; it replaces all other pouches, so it cannot be used with them.",
+    [
+      "95 Divination (boostable)",
+      "A 9x9 Runedoku puzzle, Runespan and runecrafting tasks, and feeding in the five other pouches",
+    ],
+  ),
 ];
 
-const familiar = (id: FamiliarId, name: string, summoning: number, capacity: number): Familiar => ({
+const familiar = (
+  id: FamiliarId,
+  name: string,
+  summoning: number,
+  capacity: number,
+): Familiar => ({
   id,
   name,
   image: `${name.replace(" ", "_")}_pouch.png`,
@@ -184,7 +244,10 @@ export const SAVVY: SavvyStep[] = [
   { level: 95, bonus: 275 },
   { level: 105, bonus: 300 },
 ];
-export const SAVVY_SOURCE: Dated = { ...dated, sources: [page("Savvy runecrafting")] };
+export const SAVVY_SOURCE: Dated = {
+  ...dated,
+  sources: [page("Savvy runecrafting")],
+};
 
 const ABYSS_QUEST = "enter-the-abyss-miniquest";
 const abyss = (
@@ -236,9 +299,33 @@ const runespan = (
 });
 
 export const XP_METHODS: XpMethod[] = [
-  runespan("runespan-lower", "Lower Runespan", "Runespan_lower_level.png", 1, 33, [56500, 83000], "Lower Runespan, via the Wizards' Tower portal. Mind storms, cyclones, then vines and fireballs."),
-  runespan("runespan-middle", "Middle Runespan", "Runespan_lower_level.png", 33, 66, [80000, 117000], "Middle Runespan. Jumpers at 54, shifters at 44, nebulae at 40."),
-  runespan("runespan-upper", "Upper Runespan (skulls, blood pools)", "Runespan_lower_level.png", 66, 111, [118000, 136000], "Upper Runespan. Skulls from 65, blood pools from 77, living and undead souls from 90."),
+  runespan(
+    "runespan-lower",
+    "Lower Runespan",
+    "Runespan_lower_level.png",
+    1,
+    33,
+    [56500, 83000],
+    "Lower Runespan, via the Wizards' Tower portal. Mind storms, cyclones, then vines and fireballs.",
+  ),
+  runespan(
+    "runespan-middle",
+    "Middle Runespan",
+    "Runespan_lower_level.png",
+    33,
+    66,
+    [80000, 117000],
+    "Middle Runespan. Jumpers at 54, shifters at 44, nebulae at 40.",
+  ),
+  runespan(
+    "runespan-upper",
+    "Upper Runespan (skulls, blood pools)",
+    "Runespan_lower_level.png",
+    66,
+    111,
+    [118000, 136000],
+    "Upper Runespan. Skulls from 65, blood pools from 77, living and undead souls from 90.",
+  ),
   abyss(1, 25, "Body", [12000, 25000]),
   abyss(25, 35, "Cosmic", [36000, 67000], ["lost-city"]),
   abyss(35, 50, "Nature", [70000, 118000]),
@@ -261,7 +348,8 @@ export const XP_METHODS: XpMethod[] = [
     quests: ["phite-club"],
     rate: [364000, 407000],
     provisional: false,
-    where: "The Soul altar, by fairy ring. About 364k XP/hr at 90, 465k at 105 or more.",
+    where:
+      "The Soul altar, by fairy ring. About 364k XP/hr at 90, 465k at 105 or more.",
     ...dated,
     sources: [TRAINING, page("Soul altar")],
   },
@@ -277,7 +365,8 @@ export const XP_METHODS: XpMethod[] = [
     requiresAttuner: true,
     rate: [900000, 1100000],
     provisional: true,
-    where: "Any altar the attuner picks. A 1/480 drop from The Gate of Elidinis; needs 80 Runecrafting to use.",
+    where:
+      "Any altar the attuner picks. A 1/480 drop from The Gate of Elidinis; needs 80 Runecrafting to use.",
     ...dated,
     sources: [TRAINING, page("Runic attuner")],
   },
@@ -292,7 +381,8 @@ export const XP_METHODS: XpMethod[] = [
     quests: ["rune-mythos"],
     rate: [59000, 512000],
     provisional: true,
-    where: "The Necromantic Rune Temple. The rate grows from 59k-87k at level 1 to 349k-512k from 105. Impure essence.",
+    where:
+      "The Necromantic Rune Temple. The rate grows from 59k-87k at level 1 to 349k-512k from 105. Impure essence.",
     ...dated,
     sources: [TRAINING, NECROTIC],
   },

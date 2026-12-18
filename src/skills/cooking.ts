@@ -25,7 +25,8 @@ const kitchen = pin(
   "Partial Murder on the Border",
 );
 
-const GAUNTLETS = "Cooking gauntlets (Family Crest) stop burns at a lower level";
+const GAUNTLETS =
+  "Cooking gauntlets (Family Crest) stop burns at a lower level";
 
 const crayfish = method({
   id: "cook-crayfish",
@@ -48,7 +49,8 @@ const trout = method({
   wiki: "Raw trout",
   image: "Raw_trout.png",
   location: "Lumbridge Castle",
-  method: "Fly-fish trout with feathers and cook them on a bonfire or the Cook-o-matic 25.",
+  method:
+    "Fly-fish trout with feathers and cook them on a bonfire or the Cook-o-matic 25.",
   benefit: "70 XP each; stops burning at 49 Cooking (46 on the Cook-o-matic).",
   requirements: ["15 Cooking", "20 Fishing"],
   supplies: ["Raw trout"],
@@ -62,7 +64,8 @@ const salmon = method({
   wiki: "Raw salmon",
   image: "Raw_salmon.png",
   location: "Lumbridge Castle",
-  method: "Fly-fish salmon at the same spots as trout and cook them on a bonfire or the Cook-o-matic 25.",
+  method:
+    "Fly-fish salmon at the same spots as trout and cook them on a bonfire or the Cook-o-matic 25.",
   benefit: "90 XP each; stops burning at 58 Cooking (55 on the Cook-o-matic).",
   requirements: ["25 Cooking", "30 Fishing"],
   supplies: ["Raw salmon"],
@@ -76,7 +79,8 @@ const sweetcorn = method({
   wiki: "Cooked sweetcorn",
   image: "Sweetcorn.png",
   location: "Fort Forinthry",
-  method: "Cook about 1,000 sweetcorn on a range or bonfire from 28 to 52 Cooking.",
+  method:
+    "Cook about 1,000 sweetcorn on a range or bonfire from 28 to 52 Cooking.",
   benefit: "104 XP each and stops burning at 53 Cooking.",
   requirements: ["28 Cooking"],
   supplies: ["Sweetcorn (Grand Exchange or 20 Farming allotment)"],
@@ -104,7 +108,8 @@ const lobster = method({
   wiki: "Raw lobster",
   image: "Raw_lobster.png",
   location: "Musa Point",
-  method: "Catch lobsters with a cage at Musa Point and cook them on a bonfire or range.",
+  method:
+    "Catch lobsters with a cage at Musa Point and cook them on a bonfire or range.",
   benefit: `120 XP each; stops burning at 74 Cooking. ${GAUNTLETS} (64).`,
   requirements: ["40 Cooking", "40 Fishing"],
   supplies: ["Raw lobster", "Logs and Tinderbox for a bonfire"],
@@ -132,11 +137,20 @@ const desertSole = method({
   image: "Raw_desert_sole.png",
   location: "Menaphos Port district",
   method: "Fish desert sole in the Menaphos Port district and cook them.",
-  benefit: "142.5 XP each; stops burning at 81 Cooking with cooking gauntlets. A possible route to 99.",
+  benefit:
+    "142.5 XP each; stops burning at 81 Cooking with cooking gauntlets. A possible route to 99.",
   requirements: ["52 Cooking", "52 Fishing", "The Jack of Spades"],
   supplies: ["Raw desert sole", "Fishing rod and fishing bait"],
   members: true,
-  sites: [pin("Port district fishing spots", "Fishing spot (Menaphos)", 3212, 2625, "The Jack of Spades")],
+  sites: [
+    pin(
+      "Port district fishing spots",
+      "Fishing spot (Menaphos)",
+      3212,
+      2625,
+      "The Jack of Spades",
+    ),
+  ],
   pages: [P2P, "Raw desert sole", "Fishing spot (Menaphos)"],
 });
 const ghostlySole = method({
@@ -145,12 +159,24 @@ const ghostlySole = method({
   wiki: "Raw ghostly sole",
   image: "Raw_ghostly_sole.png",
   location: "City of Um",
-  method: "Fish at the ghostly sole spot in the City of Um graveyard, which never moves, and cook the catch.",
+  method:
+    "Fish at the ghostly sole spot in the City of Um graveyard, which never moves, and cook the catch.",
   benefit: "160 XP each from a spot that stays put, so it suits low attention.",
   requirements: ["66 Cooking", "66 Fishing", "Necromancy!"],
   supplies: ["Raw ghostly sole", "Fishing rod and fishing bait"],
   members: true,
-  sites: [pin("Ghostly sole spot", "Ghostly sole spot", 1134, 1726, "Necromancy!", undefined, -1, 1)],
+  sites: [
+    pin(
+      "Ghostly sole spot",
+      "Ghostly sole spot",
+      1134,
+      1726,
+      "Necromancy!",
+      undefined,
+      -1,
+      1,
+    ),
+  ],
   pages: [P2P, "Raw ghostly sole", "Ghostly sole spot"],
 });
 const beltfish = method({
@@ -159,13 +185,24 @@ const beltfish = method({
   wiki: "Raw beltfish",
   image: "Raw_beltfish.png",
   location: "Menaphos Port district",
-  method: "Fish beltfish in the Menaphos Port district and cook them, ideally with cooking gauntlets on a range.",
-  benefit: "165 XP each (180 on a range); the Wiki suggests switching to sharks at 85 if cooking on a range with gauntlets.",
+  method:
+    "Fish beltfish in the Menaphos Port district and cook them, ideally with cooking gauntlets on a range.",
+  benefit:
+    "165 XP each (180 on a range); the Wiki suggests switching to sharks at 85 if cooking on a range with gauntlets.",
   requirements: ["72 Cooking", "72 Fishing", "The Jack of Spades"],
   supplies: ["Raw beltfish", "Fishing rod and fishing bait"],
-  risks: "High burn rate without cooking gauntlets (Family Crest); stops burning at 90 with them.",
+  risks:
+    "High burn rate without cooking gauntlets (Family Crest); stops burning at 90 with them.",
   members: true,
-  sites: [pin("Port district fishing spots", "Fishing spot (Menaphos)", 3212, 2625, "The Jack of Spades")],
+  sites: [
+    pin(
+      "Port district fishing spots",
+      "Fishing spot (Menaphos)",
+      3212,
+      2625,
+      "The Jack of Spades",
+    ),
+  ],
   pages: [P2P, "Raw beltfish", "Fishing spot (Menaphos)"],
 });
 const shark = method({
@@ -174,9 +211,15 @@ const shark = method({
   wiki: "Raw shark",
   image: "Raw_shark.png",
   location: "Fort Forinthry",
-  method: "Cook sharks in the Fort Forinthry kitchen with cooking gauntlets and bank the successful ones.",
-  benefit: "210 XP each; about 1% burn at 93 Cooking with gauntlets, and no stop-burning level without them.",
-  requirements: ["80 Cooking", "76 Fishing", "Family Crest (cooking gauntlets)"],
+  method:
+    "Cook sharks in the Fort Forinthry kitchen with cooking gauntlets and bank the successful ones.",
+  benefit:
+    "210 XP each; about 1% burn at 93 Cooking with gauntlets, and no stop-burning level without them.",
+  requirements: [
+    "80 Cooking",
+    "76 Fishing",
+    "Family Crest (cooking gauntlets)",
+  ],
   supplies: ["Raw shark"],
   risks: "Never stops burning without cooking gauntlets; 94 Cooking with them.",
   members: true,
@@ -191,8 +234,13 @@ const giantCrayfish = method({
   location: "Fort Forinthry",
   method:
     "Catch giant crayfish in Havenhythe or at the Wendlewick fish farm and cook them with cooking gauntlets.",
-  benefit: "212 XP each; the Ironman guide pairs it with sharks from 80 Cooking.",
-  requirements: ["86 Cooking", "82 Fishing", "Family Crest (cooking gauntlets)"],
+  benefit:
+    "212 XP each; the Ironman guide pairs it with sharks from 80 Cooking.",
+  requirements: [
+    "86 Cooking",
+    "82 Fishing",
+    "Family Crest (cooking gauntlets)",
+  ],
   supplies: ["Raw giant crayfish", "Lobster pot"],
   risks: "Burns until 94 Cooking even with cooking gauntlets (Family Crest).",
   members: true,
@@ -208,7 +256,11 @@ const rocktail = method({
   location: "Fort Forinthry",
   method: "Cook rocktails with cooking gauntlets and bank the successful ones.",
   benefit: "225 XP each; stops burning at 94 Cooking with gauntlets.",
-  requirements: ["93 Cooking", "90 Fishing", "Family Crest (cooking gauntlets)"],
+  requirements: [
+    "93 Cooking",
+    "90 Fishing",
+    "Family Crest (cooking gauntlets)",
+  ],
   supplies: ["Raw rocktail"],
   risks: "Without cooking gauntlets you never stop burning rocktails.",
   members: true,
@@ -222,9 +274,15 @@ const blueBlubber = method({
   wiki: "Raw blue blubber jellyfish",
   image: "Raw_blue_blubber_jellyfish.png",
   location: "Deep Sea Fishing hub",
-  method: "Cook blue blubber jellyfish from the Deep Sea Fishing Hub with cooking gauntlets on a range.",
-  benefit: "235 XP each; with gauntlets and a range you can expect no burns from 95 to 97.",
-  requirements: ["95 Cooking", "91 Fishing", "Family Crest (cooking gauntlets)"],
+  method:
+    "Cook blue blubber jellyfish from the Deep Sea Fishing Hub with cooking gauntlets on a range.",
+  benefit:
+    "235 XP each; with gauntlets and a range you can expect no burns from 95 to 97.",
+  requirements: [
+    "95 Cooking",
+    "91 Fishing",
+    "Family Crest (cooking gauntlets)",
+  ],
   supplies: ["Raw blue blubber jellyfish"],
   members: true,
   account: "regular",
@@ -247,12 +305,28 @@ export const COOKING: SkillRecord = {
   stages: [
     stage(1, 15, "Crayfish", [crayfish]),
     stage(15, 28, "Trout and salmon", [trout, salmon]),
-    stage(28, 52, "Sweetcorn, tuna and lobster", [sweetcorn, tuna, lobster, swordfish]),
+    stage(28, 52, "Sweetcorn, tuna and lobster", [
+      sweetcorn,
+      tuna,
+      lobster,
+      swordfish,
+    ]),
     stage(52, 66, "Desert sole", [desertSole, swordfish, lobster]),
     stage(66, 80, "Ghostly sole", [ghostlySole, swordfish, lobster]),
-    stage(80, 90, "Beltfish and sharks", [beltfish, shark, giantCrayfish, swordfish]),
+    stage(80, 90, "Beltfish and sharks", [
+      beltfish,
+      shark,
+      giantCrayfish,
+      swordfish,
+    ]),
     stage(90, 93, "Sharks", [shark, giantCrayfish, swordfish]),
     stage(93, 95, "Rocktails", [rocktail, shark, giantCrayfish, swordfish]),
-    stage(95, 99, "Blue blubber jellyfish", [blueBlubber, rocktail, shark, giantCrayfish, swordfish]),
+    stage(95, 99, "Blue blubber jellyfish", [
+      blueBlubber,
+      rocktail,
+      shark,
+      giantCrayfish,
+      swordfish,
+    ]),
   ],
 };

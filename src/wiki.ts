@@ -3,7 +3,9 @@ export const wikiHref = (page: string) =>
 
 /** The page title a RuneScape Wiki URL points at ("https://runescape.wiki/w/Slayer_training" → "Slayer training"). */
 export const wikiTitle = (url: string) =>
-  decodeURIComponent(url.replace(/^https:\/\/runescape\.wiki\/w\//, "")).replaceAll("_", " ");
+  decodeURIComponent(
+    url.replace(/^https:\/\/runescape\.wiki\/w\//, ""),
+  ).replaceAll("_", " ");
 
 export const wikiImage = (filename: string) =>
   "https://runescape.wiki/images/" +

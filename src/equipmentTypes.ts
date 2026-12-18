@@ -47,7 +47,16 @@ export interface GearRoute {
 }
 
 export type GearClass = "melee" | "ranged" | "magic" | "necromancy" | "none";
-export type GearSlot = "2h" | "weapon" | "off-hand weapon" | "off-hand" | "head" | "body" | "legs" | "hands" | "feet";
+export type GearSlot =
+  | "2h"
+  | "weapon"
+  | "off-hand weapon"
+  | "off-hand"
+  | "head"
+  | "body"
+  | "legs"
+  | "hands"
+  | "feet";
 export type GearTool = "pickaxe" | "hatchet" | "mattock";
 
 /** An equipment item's facts from its Wiki page (src/equipmentImported.ts, generated). */

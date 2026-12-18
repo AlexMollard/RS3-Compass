@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { QUESTS, availableTrainingOptions, skillByName, trainingStage } from "../src/data.ts";
+import {
+  QUESTS,
+  availableTrainingOptions,
+  skillByName,
+  trainingStage,
+} from "../src/data.ts";
 import {
   DISTURBANCES,
   DUNGEONEERING_WEAPONS,
@@ -16,7 +21,11 @@ import {
   XP_TARGETS,
   progressKey,
 } from "../src/necromancyGuide.ts";
-import { NECRO_GLYPHS, NECRO_RITUALS, NECRO_UPGRADES } from "../src/necromancyImported.ts";
+import {
+  NECRO_GLYPHS,
+  NECRO_RITUALS,
+  NECRO_UPGRADES,
+} from "../src/necromancyImported.ts";
 import { isSkillName } from "../src/skillNames.ts";
 
 // Hand-judged Necromancy data (spec: docs/superpowers/specs/2026-11-16-necromancy-guide-design.md), checked on the Wiki.
@@ -30,24 +39,38 @@ const dated = (entry, label) => {
   assert.equal(entry.checked, CHECKED, `${label} checked`);
   assert.ok(entry.sources.length > 0, `${label} has sources`);
   // CheckedSources keys its links by URL, so a repeat would break the render.
-  assert.equal(new Set(entry.sources).size, entry.sources.length, `${label} sources are unique`);
-  for (const url of entry.sources) assert.match(url, WIKI, `${label} source ${url}`);
-  if (entry.mainNote !== undefined) assert.ok(entry.mainNote.trim(), `${label} mainNote`);
+  assert.equal(
+    new Set(entry.sources).size,
+    entry.sources.length,
+    `${label} sources are unique`,
+  );
+  for (const url of entry.sources)
+    assert.match(url, WIKI, `${label} source ${url}`);
+  if (entry.mainNote !== undefined)
+    assert.ok(entry.mainNote.trim(), `${label} mainNote`);
 };
-const text = (value, label) => assert.ok(typeof value === "string" && value.trim(), `${label} text`);
+const text = (value, label) =>
+  assert.ok(typeof value === "string" && value.trim(), `${label} text`);
 const image = (file, label) => {
   if (file !== undefined) assert.match(file, FILE, `${label} image`);
 };
 
 test("the guide module imports types only, so it stays out of the main chunk", () => {
-  const source = readFileSync(new URL("../src/necromancyGuide.ts", import.meta.url), "utf8");
+  const source = readFileSync(
+    new URL("../src/necromancyGuide.ts", import.meta.url),
+    "utf8",
+  );
   const imports = source.split(/\r?\n/).filter((l) => /^import\b/.test(l));
   for (const line of imports) assert.match(line, /^import type /, line);
 });
 
 test("the storyline names real quests, in level order, with their icons", () => {
   assert.equal(NECRO_STORY[0].quest, "necromancy");
-  assert.equal(new Set(NECRO_STORY.map((s) => s.quest)).size, NECRO_STORY.length, "each quest once");
+  assert.equal(
+    new Set(NECRO_STORY.map((s) => s.quest)).size,
+    NECRO_STORY.length,
+    "each quest once",
+  );
   let level = 0;
   for (const step of NECRO_STORY) {
     const quest = quests.get(step.quest);
@@ -57,12 +80,23 @@ test("the storyline names real quests, in level order, with their icons", () => 
     assert.equal(step.members, quest.members, `${step.quest} members`);
     assert.ok(step.level >= level, `${step.quest} is in level order`);
     level = step.level;
-    const listed = quest.requirements.find((r) => r.skill === "Necromancy")?.level;
-    if (listed !== undefined) assert.equal(step.level, listed, `${step.quest} level matches QUESTS`);
+    const listed = quest.requirements.find(
+      (r) => r.skill === "Necromancy",
+    )?.level;
+    if (listed !== undefined)
+      assert.equal(step.level, listed, `${step.quest} level matches QUESTS`);
     if (step.souls !== undefined) {
-      assert.ok(SOUL_GATES.some((g) => g.souls === step.souls), `${step.quest} souls is a soul gate`);
+      assert.ok(
+        SOUL_GATES.some((g) => g.souls === step.souls),
+        `${step.quest} souls is a soul gate`,
+      );
     }
-    if (step.optional !== undefined) assert.equal(step.optional, true, `${step.quest} optional is only ever true`);
+    if (step.optional !== undefined)
+      assert.equal(
+        step.optional,
+        true,
+        `${step.quest} optional is only ever true`,
+      );
     text(step.unlocks, step.quest);
     dated(step, step.quest);
   }
@@ -105,7 +139,12 @@ const resolves = (mode, level, id) => {
 const covers = (targets, upTo) => {
   const sorted = [...targets].sort((a, b) => a.from - b.from);
   assert.equal(sorted[0].from, 1, "starts at 1");
-  for (let i = 1; i < sorted.length; i++) assert.equal(sorted[i].from, sorted[i - 1].to, `no gap or overlap at ${sorted[i].from}`);
+  for (let i = 1; i < sorted.length; i++)
+    assert.equal(
+      sorted[i].from,
+      sorted[i - 1].to,
+      `no gap or overlap at ${sorted[i].from}`,
+    );
   assert.ok(sorted.at(-1).to >= upTo, `reaches ${upTo}`);
 };
 
@@ -124,15 +163,29 @@ test("every XP target resolves to its option in the stage the app picks", () => 
     assert.ok(t.from < t.to, `${label} range`);
     text(t.note, label);
     dated(t, label);
-    for (let level = t.from; level < t.to || (t.to === 120 && level === 120); level++) {
-      assert.ok(resolves("members", level, t.optionId), `${label} at ${level} (members)`);
-      if (t.altOptionId) assert.ok(resolves("members", level, t.altOptionId), `${label} alternative at ${level}`);
+    for (
+      let level = t.from;
+      level < t.to || (t.to === 120 && level === 120);
+      level++
+    ) {
+      assert.ok(
+        resolves("members", level, t.optionId),
+        `${label} at ${level} (members)`,
+      );
+      if (t.altOptionId)
+        assert.ok(
+          resolves("members", level, t.altOptionId),
+          `${label} alternative at ${level}`,
+        );
     }
     if (!t.members) {
       // Free entries also cover the F2P cap itself, where most free profiles sit.
       for (let level = t.from; level < t.to || level === 20; level++) {
         if (level > 20) break;
-        assert.ok(resolves("f2p", level, t.optionId), `${label} at ${level} (free)`);
+        assert.ok(
+          resolves("f2p", level, t.optionId),
+          `${label} at ${level} (free)`,
+        );
       }
     }
   }
@@ -176,16 +229,26 @@ test("tier 10 steps have no progress target, and every later step has one", () =
   // Tier 10 comes from Necromancy! with no Kili task; callers fall back to the step's quest.
   for (const step of NECRO_UPGRADES) {
     const key = progressKey(step.line, step.tier);
-    if (step.tier === 10) assert.equal(PROGRESS_TARGETS[key], undefined, `${key} has no entry`);
+    if (step.tier === 10)
+      assert.equal(PROGRESS_TARGETS[key], undefined, `${key} has no entry`);
     else assert.ok(PROGRESS_TARGETS[key], `${key} has an entry`);
   }
-  assert.ok(NECRO_UPGRADES.some((s) => s.tier === 10), "the import has tier 10 steps");
+  assert.ok(
+    NECRO_UPGRADES.some((s) => s.tier === 10),
+    "the import has tier 10 steps",
+  );
 });
 
 test("every Deathdealer step names Hermod for its hermodic plates", () => {
-  for (const step of NECRO_UPGRADES.filter((s) => s.materials.some((m) => m.item === "Hermodic plate"))) {
+  for (const step of NECRO_UPGRADES.filter((s) =>
+    s.materials.some((m) => m.item === "Hermodic plate"),
+  )) {
     const entry = PROGRESS_TARGETS[progressKey(step.line, step.tier)];
-    assert.equal(entry.drop?.item, "Hermodic plate", `${step.line} ${step.tier}`);
+    assert.equal(
+      entry.drop?.item,
+      "Hermodic plate",
+      `${step.line} ${step.tier}`,
+    );
     assert.equal(entry.drop.from.wiki, "Hermod, the Spirit of War");
   }
 });
@@ -196,12 +259,20 @@ test("the tier 95 bosses carry their requirements", () => {
     ["Rasial, the First Necromancer", "Amascut, the Devourer"],
   );
   for (const boss of ENDGAME_TARGETS) {
-    assert.ok(boss.lines.length > 0 && boss.lines.every((l) => l === "weapon" || l === "robe"), `${boss.boss} lines`);
+    assert.ok(
+      boss.lines.length > 0 &&
+        boss.lines.every((l) => l === "weapon" || l === "robe"),
+      `${boss.boss} lines`,
+    );
     assert.ok(boss.quests.length > 0, `${boss.boss} needs a quest`);
-    for (const id of boss.quests) assert.ok(quests.has(id), `${boss.boss} quest ${id}`);
+    for (const id of boss.quests)
+      assert.ok(quests.has(id), `${boss.boss} quest ${id}`);
     for (const { skill, level } of boss.skills) {
       assert.ok(isSkillName(skill), `${boss.boss} skill ${skill}`);
-      assert.ok(Number.isInteger(level) && level > 0, `${boss.boss} ${skill} level`);
+      assert.ok(
+        Number.isInteger(level) && level > 0,
+        `${boss.boss} ${skill} level`,
+      );
     }
     assert.ok(boss.drops.length > 0, `${boss.boss} drops`);
     for (const drop of boss.drops) {
@@ -219,7 +290,11 @@ test("the tier 95 bosses carry their requirements", () => {
   // It needs 95 Necromancy to wield, above the 90 to fight Amascut, so the guide offers it only from 95.
   assert.equal(ENDGAME_TARGETS[1].wield, 95);
   for (const boss of ENDGAME_TARGETS) {
-    if (boss.wield !== undefined) assert.ok(Number.isInteger(boss.wield) && boss.wield > 0, `${boss.boss} wield`);
+    if (boss.wield !== undefined)
+      assert.ok(
+        Number.isInteger(boss.wield) && boss.wield > 0,
+        `${boss.boss} wield`,
+      );
   }
 });
 
@@ -240,10 +315,22 @@ test("the disturbances line is cited", () => {
 
 test("soul gates name the storyline quest they start, with the same souls", () => {
   const tied = SOUL_GATES.filter((g) => g.quest);
-  assert.deepEqual(tied.map((g) => g.quest), ["the-spirit-of-war", "alpha-vs-omega"]);
-  for (const g of tied) assert.equal(NECRO_STORY.find((s) => s.quest === g.quest)?.souls, g.souls, g.quest);
+  assert.deepEqual(
+    tied.map((g) => g.quest),
+    ["the-spirit-of-war", "alpha-vs-omega"],
+  );
+  for (const g of tied)
+    assert.equal(
+      NECRO_STORY.find((s) => s.quest === g.quest)?.souls,
+      g.souls,
+      g.quest,
+    );
   // Every storyline quest that needs souls has its gate.
-  for (const s of NECRO_STORY.filter((s) => s.souls)) assert.ok(tied.some((g) => g.quest === s.quest), s.quest);
+  for (const s of NECRO_STORY.filter((s) => s.souls))
+    assert.ok(
+      tied.some((g) => g.quest === s.quest),
+      s.quest,
+    );
 });
 
 test("the free-to-play limits name real free recipes and inks, checked on the Wiki", () => {
@@ -251,7 +338,12 @@ test("the free-to-play limits name real free recipes and inks, checked on the Wi
   assert.equal(new Set(F2P_LIMITS.sources).size, F2P_LIMITS.sources.length);
   for (const url of F2P_LIMITS.sources) assert.match(url, WIKI, url);
   const rituals = new Map(NECRO_RITUALS.map((r) => [r.id, r]));
-  for (const id of F2P_LIMITS.membersRecipes) assert.equal(rituals.get(id)?.members, false, `${id} is a recipe of a free ritual`);
+  for (const id of F2P_LIMITS.membersRecipes)
+    assert.equal(
+      rituals.get(id)?.members,
+      false,
+      `${id} is a recipe of a free ritual`,
+    );
   const inks = new Set(NECRO_GLYPHS.map((g) => g.ink));
   for (const ink of F2P_LIMITS.freeInks) assert.ok(inks.has(ink), ink);
 });
@@ -262,16 +354,32 @@ test("the ritual site levels are cited", () => {
 });
 
 test("the imported data is dated with the import and cites the pages the importer reads", () => {
-  const header = readFileSync(new URL("../src/necromancyImported.ts", import.meta.url), "utf8").split(/\r?\n/)[0];
-  const date = header.match(/^\/\/ Generated by scripts\/import-necromancy\.mjs on (\d{4}-\d{2}-\d{2})\./)?.[1];
+  const header = readFileSync(
+    new URL("../src/necromancyImported.ts", import.meta.url),
+    "utf8",
+  ).split(/\r?\n/)[0];
+  const date = header.match(
+    /^\/\/ Generated by scripts\/import-necromancy\.mjs on (\d{4}-\d{2}-\d{2})\./,
+  )?.[1];
   assert.ok(date, header);
   assert.equal(NECRO_IMPORT.checked, date);
   assert.equal(new Set(NECRO_IMPORT.sources).size, NECRO_IMPORT.sources.length);
   for (const url of NECRO_IMPORT.sources) assert.match(url, WIKI, url);
-  const importer = readFileSync(new URL("../scripts/import-necromancy.mjs", import.meta.url), "utf8");
-  for (const title of ["Module:Necromancy/rituals/data", "Template:Death Skull upgrades", "Template:Deathdealer upgrades", "Deathwarden robe armour"]) {
+  const importer = readFileSync(
+    new URL("../scripts/import-necromancy.mjs", import.meta.url),
+    "utf8",
+  );
+  for (const title of [
+    "Module:Necromancy/rituals/data",
+    "Template:Death Skull upgrades",
+    "Template:Deathdealer upgrades",
+    "Deathwarden robe armour",
+  ]) {
     assert.ok(importer.includes(`"${title}"`), `the importer reads ${title}`);
-    assert.ok(NECRO_IMPORT.sources.some((s) => s.endsWith(title.replaceAll(" ", "_"))), `cites ${title}`);
+    assert.ok(
+      NECRO_IMPORT.sources.some((s) => s.endsWith(title.replaceAll(" ", "_"))),
+      `cites ${title}`,
+    );
   }
 });
 
@@ -285,7 +393,10 @@ test("the Dungeoneering weapons are cited, in level order", () => {
     ],
   );
   for (const w of DUNGEONEERING_WEAPONS) {
-    assert.ok(Number.isInteger(w.dungeoneering) && w.dungeoneering > 0, `${w.name} Dungeoneering`);
+    assert.ok(
+      Number.isInteger(w.dungeoneering) && w.dungeoneering > 0,
+      `${w.name} Dungeoneering`,
+    );
     assert.ok(w.purchases.length > 0, `${w.name} purchases`);
     for (const p of w.purchases) {
       assert.ok(p.items.length > 0, `${w.name} items`);

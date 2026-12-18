@@ -48,7 +48,10 @@ const routes =
     );
 
 test("the search, the group page and the scores page produce group data", () => {
-  assert.equal(parseGroupSearch(search(["iron", "IronManies"]), "ironmanies", true), "IronManies");
+  assert.equal(
+    parseGroupSearch(search(["iron", "IronManies"]), "ironmanies", true),
+    "IronManies",
+  );
   assert.deepEqual(parseGroupPage(page()), {
     rank: 1,
     totalLevel: 3517,
@@ -69,13 +72,24 @@ test("the search, the group page and the scores page produce group data", () => 
 test("script and SVG bodies around the content do not change the parsed group", () => {
   const noise = (html) =>
     `<script>self.__next_f.push(["</div><a href=\\"x\\">"])</script><SCRIPT type="x">a</SCRIPT >${html}<svg><path d="M0"/></svg><script>b</script>`;
-  assert.equal(parseGroupSearch(noise(search(["iron", "IronManies"])), "ironmanies", true), "IronManies");
+  assert.equal(
+    parseGroupSearch(noise(search(["iron", "IronManies"])), "ironmanies", true),
+    "IronManies",
+  );
   assert.deepEqual(parseGroupPage(noise(page())), parseGroupPage(page()));
 });
 
 test("the scanner reads quoted attributes, entities and row boundaries like a browser", () => {
-  const href = (value) => `<a data-note="a>b" href="/hiscores/group-ironman/competitive/group/${value}">x</a>`;
-  assert.equal(parseGroupSearch(`<div>${href("R&amp;D")}<!-- ${href("r&amp;d")} --></div>`, "r&d", true), "R&D");
+  const href = (value) =>
+    `<a data-note="a>b" href="/hiscores/group-ironman/competitive/group/${value}">x</a>`;
+  assert.equal(
+    parseGroupSearch(
+      `<div>${href("R&amp;D")}<!-- ${href("r&amp;d")} --></div>`,
+      "r&d",
+      true,
+    ),
+    "R&D",
+  );
   const later = `<div role="table"><div role="row"><div role="cell">9</div><div role="cell">Attack</div><div role="cell">99</div><div role="cell">1</div></div></div>`;
   assert.deepEqual(parseGroupPage(page() + later), parseGroupPage(page()));
   // A second Overall row is ambiguous, so the page fails closed.
@@ -90,10 +104,15 @@ test("an empty search is not found; malformed or mismatched sources fail closed"
     () => parseGroupSearch(search([]), "ironmanies", true),
     (error) => error instanceof GroupLookupError && error.status === 404,
   );
-  for (const html of [search(["other"]), search(["ironmanies"]).replaceAll("competitive", "regular")])
+  for (const html of [
+    search(["other"]),
+    search(["ironmanies"]).replaceAll("competitive", "regular"),
+  ])
     assert.throws(
       () => parseGroupSearch(html, "ironmanies", true),
-      (error) => error instanceof GroupLookupError && error.status === (html.includes("regular") ? 404 : 502),
+      (error) =>
+        error instanceof GroupLookupError &&
+        error.status === (html.includes("regular") ? 404 : 502),
     );
   for (const json of [
     "not json",
@@ -112,7 +131,10 @@ test("an empty search is not found; malformed or mismatched sources fail closed"
     page(["Warmiar", "warmiar"]),
     page(["A", "B", "C", "D", "E", "F"]),
     page(undefined, "-"),
-    page().replace(/<div role="row"><div role="cell"><div>1.*?<\/div><\/div><\/div>/, ""),
+    page().replace(
+      /<div role="row"><div role="cell"><div>1.*?<\/div><\/div><\/div>/,
+      "",
+    ),
     page().replace("secure.runescape.com", "example.org"),
     page().replace('alt="Ariatsa"', 'alt="Someone"'),
   ])
@@ -131,7 +153,10 @@ test("the group page needs the scores page that holds its rank and no more membe
   const found = await service.lookup({ ...query, name: "IRONMANIES" });
   assert.equal(found.rank, 1213);
   assert.equal(found.name, "ironmanies");
-  assert.equal(urls[1].pathname, "/hiscores/group-ironman/competitive/group/ironmanies");
+  assert.equal(
+    urls[1].pathname,
+    "/hiscores/group-ironman/competitive/group/ironmanies",
+  );
   assert.deepEqual(Object.fromEntries(urls[2].searchParams), {
     groupSize: "3",
     size: "20",
@@ -152,7 +177,9 @@ test("coalesces aliases, caches successes and does not cache failed source data"
   const service = createGroupLookupService(
     async (url) => {
       calls++;
-      return broken && !url.pathname.includes("/group/") && url.hostname !== "secure.runescape.com"
+      return broken &&
+        !url.pathname.includes("/group/") &&
+        url.hostname !== "secure.runescape.com"
         ? response("bad")
         : answer(url);
     },
@@ -179,7 +206,12 @@ test("a group that changed size is found under its current size", async () => {
   const urls = [];
   const answer = routes();
   const service = createGroupLookupService(async (url) => {
-    urls.push(url.pathname + (url.searchParams.has("groupSize") ? `?${url.searchParams.get("groupSize")}` : ""));
+    urls.push(
+      url.pathname +
+        (url.searchParams.has("groupSize")
+          ? `?${url.searchParams.get("groupSize")}`
+          : ""),
+    );
     return answer(url);
   });
   const found = await service.lookup({ ...query, size: 2 });
@@ -207,7 +239,9 @@ test("every group request names its source and carries its own timeout", async (
       "user-agent": "RS3 Compass public Group Ironman lookup",
     })),
   );
-  assert.ok(inits.every((i) => i.signal instanceof AbortSignal && !i.signal.aborted));
+  assert.ok(
+    inits.every((i) => i.signal instanceof AbortSignal && !i.signal.aborted),
+  );
   assert.equal(new Set(inits.map((i) => i.signal)).size, 3);
 });
 
@@ -257,13 +291,16 @@ test("the shared group budget allows 60 requests a minute and expires each at ex
     () => time,
   );
   const lookup = (name) => service.lookup({ ...query, name });
-  for (let i = 0; i < 30; i++) await assert.rejects(lookup("a" + i), { status: 404 });
+  for (let i = 0; i < 30; i++)
+    await assert.rejects(lookup("a" + i), { status: 404 });
   time = 30_000;
-  for (let i = 0; i < 30; i++) await assert.rejects(lookup("b" + i), { status: 404 });
+  for (let i = 0; i < 30; i++)
+    await assert.rejects(lookup("b" + i), { status: 404 });
   time = 59_999;
   await assert.rejects(lookup("c"), { status: 429, retryAfter: 1 });
   time = 60_000;
-  for (let i = 0; i < 30; i++) await assert.rejects(lookup("c" + i), { status: 404 });
+  for (let i = 0; i < 30; i++)
+    await assert.rejects(lookup("c" + i), { status: 404 });
   await assert.rejects(lookup("d"), { status: 429, retryAfter: 30 });
   assert.equal(calls, 90);
 });
@@ -276,7 +313,8 @@ test("the group cache keeps the 128 most recently used searches", async () => {
       calls++;
       const name = url.searchParams.get("name");
       if (name) return response(search([name]));
-      if (url.hostname === "secure.runescape.com") return response(scores([{ ...entry, name: last }]));
+      if (url.hostname === "secure.runescape.com")
+        return response(scores([{ ...entry, name: last }]));
       last = decodeURIComponent(url.pathname.split("/").pop());
       return response(page(["Alice"]));
     },

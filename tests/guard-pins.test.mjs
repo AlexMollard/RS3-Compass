@@ -31,11 +31,25 @@ const LEVELS = [
 
 test("public player lookups accept only integer skill levels from 1 to 120", () => {
   for (const [level, ok] of LEVELS)
-    assert.equal(isPlayerLookup(platformPlayer({ levels: { Mining: level } })), ok, String(level));
+    assert.equal(
+      isPlayerLookup(platformPlayer({ levels: { Mining: level } })),
+      ok,
+      String(level),
+    );
   for (const levels of [{ Nope: 5 }, { constructor: 5 }, [], null])
     assert.equal(isPlayerLookup(platformPlayer({ levels })), false);
-  for (const [fetchedAt, ok] of [[0, true], [MAX_DATE, true], [MAX_DATE + 1, false], [-1, false], [1.5, false]])
-    assert.equal(isPlayerLookup(platformPlayer({ fetchedAt })), ok, String(fetchedAt));
+  for (const [fetchedAt, ok] of [
+    [0, true],
+    [MAX_DATE, true],
+    [MAX_DATE + 1, false],
+    [-1, false],
+    [1.5, false],
+  ])
+    assert.equal(
+      isPlayerLookup(platformPlayer({ fetchedAt })),
+      ok,
+      String(fetchedAt),
+    );
   assert.equal(isPlayerLookup([]), false);
 });
 
@@ -54,12 +68,25 @@ const group = (extra = {}, member = {}) => ({
 
 test("saved groups accept the same skill levels and bounded integers", () => {
   for (const [level, ok] of LEVELS)
-    assert.equal(isGroupLookup(group({}, { levels: { Attack: level } })), ok, String(level));
+    assert.equal(
+      isGroupLookup(group({}, { levels: { Attack: level } })),
+      ok,
+      String(level),
+    );
   for (const levels of [{}, { Nope: 5 }, { constructor: 5 }, [], null])
     assert.equal(isGroupLookup(group({}, { levels })), false);
-  for (const [fetchedAt, ok] of [[MAX_DATE, true], [MAX_DATE + 1, false], [-1, false], [1.5, false]])
+  for (const [fetchedAt, ok] of [
+    [MAX_DATE, true],
+    [MAX_DATE + 1, false],
+    [-1, false],
+    [1.5, false],
+  ])
     assert.equal(isGroupLookup(group({ fetchedAt })), ok, String(fetchedAt));
-  for (const [totalXp, ok] of [[2 ** 53 - 1, true], [2 ** 53, false], [-1, false]])
+  for (const [totalXp, ok] of [
+    [2 ** 53 - 1, true],
+    [2 ** 53, false],
+    [-1, false],
+  ])
     assert.equal(isGroupLookup(group({ totalXp })), ok, String(totalXp));
   assert.equal(isGroupLookup(group({ id: 0 })), false);
   assert.equal(isGroupLookup(group({}, { totalLevel: 0 })), false);
@@ -100,14 +127,35 @@ test("the server quest parser and the saved-quest guard agree on statuses and co
       name: "Example",
       qp: 1,
       qp_max: 5,
-      quests: { 1: { title: "Q", eligible: true, members: false, difficulty: 0, qp: 1, status: "STARTED", ...quest } },
+      quests: {
+        1: {
+          title: "Q",
+          eligible: true,
+          members: false,
+          difficulty: 0,
+          qp: 1,
+          status: "STARTED",
+          ...quest,
+        },
+      },
       ...extra,
     }).status === "available";
   const client = (quest, extra = {}) =>
     isQuestProgress({
       questPoints: 1,
       maxQuestPoints: 5,
-      records: [{ id: "1", title: "Q", eligible: true, members: false, difficulty: 0, questPoints: 1, status: "STARTED", ...quest }],
+      records: [
+        {
+          id: "1",
+          title: "Q",
+          eligible: true,
+          members: false,
+          difficulty: 0,
+          questPoints: 1,
+          status: "STARTED",
+          ...quest,
+        },
+      ],
       ...extra,
     });
   for (const [status, ok] of [
@@ -122,11 +170,20 @@ test("the server quest parser and the saved-quest guard agree on statuses and co
     assert.equal(server({ status }), ok, String(status));
     assert.equal(client({ status }), ok, String(status));
   }
-  for (const [difficulty, ok] of [[0, true], [-1, false], [1.5, false], [2 ** 53, false]]) {
+  for (const [difficulty, ok] of [
+    [0, true],
+    [-1, false],
+    [1.5, false],
+    [2 ** 53, false],
+  ]) {
     assert.equal(server({ difficulty }), ok, String(difficulty));
     assert.equal(client({ difficulty }), ok, String(difficulty));
   }
-  for (const [qp, ok] of [[0, true], [-1, false], [1.5, false]]) {
+  for (const [qp, ok] of [
+    [0, true],
+    [-1, false],
+    [1.5, false],
+  ]) {
     assert.equal(server({}, { qp, qp_max: 5 }), ok, String(qp));
     assert.equal(client({}, { questPoints: qp }), ok, String(qp));
   }
@@ -138,7 +195,10 @@ const KEY = "rs3-compass-design-v1";
 
 /** Whether a save with `mutate` applied to its first profile loads unchanged. */
 function loads(t, mutate) {
-  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const descriptor = Object.getOwnPropertyDescriptor(
+    globalThis,
+    "localStorage",
+  );
   const saved = structuredClone(get(createCompassController().state));
   const result = mutate(saved) ?? saved;
   const storage = new Map([[KEY, JSON.stringify(result)]]);
@@ -158,7 +218,8 @@ function loads(t, mutate) {
     );
   } finally {
     controller.destroy();
-    if (descriptor) Object.defineProperty(globalThis, "localStorage", descriptor);
+    if (descriptor)
+      Object.defineProperty(globalThis, "localStorage", descriptor);
     else delete globalThis.localStorage;
   }
 }
@@ -175,14 +236,46 @@ test("saved profiles accept the same skill levels in every level map", (t) => {
         `${field} ${level}`,
       );
   }
-  assert.equal(loads(t, () => {}), true);
-  assert.equal(loads(t, (s) => void (s.profiles[0].hiscoresLevels = {})), false);
-  assert.equal(loads(t, (s) => void (s.profiles[0].hiscoresLevels = { Nope: 5 })), false);
-  assert.equal(loads(t, (s) => void (s.profiles[0].levels = { Nope: 5 })), true);
-  for (const field of ["levels", "trainingRanges", "trainingMethods", "notes", "hiscoresLevels"]) {
-    assert.equal(loads(t, (s) => void (s.profiles[0][field] = [])), false, field);
-    assert.equal(loads(t, (s) => void (s.profiles[0][field] = null)), false, field);
+  assert.equal(
+    loads(t, () => {}),
+    true,
+  );
+  assert.equal(
+    loads(t, (s) => void (s.profiles[0].hiscoresLevels = {})),
+    false,
+  );
+  assert.equal(
+    loads(t, (s) => void (s.profiles[0].hiscoresLevels = { Nope: 5 })),
+    false,
+  );
+  assert.equal(
+    loads(t, (s) => void (s.profiles[0].levels = { Nope: 5 })),
+    true,
+  );
+  for (const field of [
+    "levels",
+    "trainingRanges",
+    "trainingMethods",
+    "notes",
+    "hiscoresLevels",
+  ]) {
+    assert.equal(
+      loads(t, (s) => void (s.profiles[0][field] = [])),
+      false,
+      field,
+    );
+    assert.equal(
+      loads(t, (s) => void (s.profiles[0][field] = null)),
+      false,
+      field,
+    );
   }
-  assert.equal(loads(t, (s) => void (s.profiles[0] = [])), false);
-  assert.equal(loads(t, (s) => [s]), false);
+  assert.equal(
+    loads(t, (s) => void (s.profiles[0] = [])),
+    false,
+  );
+  assert.equal(
+    loads(t, (s) => [s]),
+    false,
+  );
 });

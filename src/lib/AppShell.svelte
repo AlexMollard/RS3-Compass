@@ -75,14 +75,19 @@
   let route = $derived(routeFor(page.url.pathname));
   let peopleRoute = $derived(
     ["players", "groups", "group-quests", "activity"].includes(route),
-  );  let showFirstVisit = $derived(
+  );
+  let showFirstVisit = $derived(
     $ready &&
       !page.error &&
       (($saved.welcomed === false && !$storageError) ||
         (!profile && !peopleRoute)),
   );
   let bossBar = $derived(
-    route === "bossing" && !!page.params.id && !page.error && !showFirstVisit && !!profile,
+    route === "bossing" &&
+      !!page.params.id &&
+      !page.error &&
+      !showFirstVisit &&
+      !!profile,
   );
   let samples = $derived(
     $saved.profiles.filter((p) => SAMPLE_PROFILES.some((s) => s.id === p.id)),
@@ -118,8 +123,10 @@
   });
   afterNavigate(({ from, to, type }) => {
     if (!scroller) return;
-    if (type === "popstate") scroller.scrollTop = (to && scrollSpots.get(to.url.href)) ?? 0;
-    else if (!to?.url.hash && from?.url.pathname !== to?.url.pathname) scroller.scrollTop = 0;
+    if (type === "popstate")
+      scroller.scrollTop = (to && scrollSpots.get(to.url.href)) ?? 0;
+    else if (!to?.url.hash && from?.url.pathname !== to?.url.pathname)
+      scroller.scrollTop = 0;
   });
   let playerButton = $state<HTMLButtonElement>();
   // Popovers sit in the top layer, so place the menu under its button by hand.
@@ -147,12 +154,13 @@
       return [
         { label: "Overview", href: "/skills", image: "Skills_icon.png" },
         // Same order as the Skills page list: by category, then as listed.
-        ...["Combat", "Gathering", "Artisan", "Support", "Elite"].flatMap((group) =>
-          SKILLS.filter((s) => s.category === group).map((s) => ({
-            label: s.name,
-            href: skillPath(s.name),
-            image: s.icon,
-          })),
+        ...["Combat", "Gathering", "Artisan", "Support", "Elite"].flatMap(
+          (group) =>
+            SKILLS.filter((s) => s.category === group).map((s) => ({
+              label: s.name,
+              href: skillPath(s.name),
+              image: s.icon,
+            })),
         ),
       ];
     if (id === "bossing")
@@ -162,8 +170,8 @@
         { label: "Collection log", href: "/bossing?view=log" },
       ];
     if (id === "players")
-      return PEOPLE_PAGES.map(
-        (page) => NAV_GROUPS.flatMap((g) => g.items).find((item) => item.id === page)!,
+      return PEOPLE_PAGES.map((page) =>
+        NAV_GROUPS.flatMap((g) => g.items).find((item) => item.id === page)!,
       );
     return SECTION_LINKS[id] ?? [];
   }
@@ -339,10 +347,7 @@
       class="player-badge"
       style:width={size + "px"}
       style:height={size + "px"}
-      ><GameArt
-        file={accountBadge(p.kind)}
-        size={size - 12}
-      /></span
+      ><GameArt file={accountBadge(p.kind)} size={size - 12} /></span
     >{/if}
 {/snippet}
 
@@ -369,7 +374,8 @@
     <header class="topbar" bind:this={topbar}>
       <div class="topbar-row">
         <a class="brand" href="/" aria-label="RS3 Compass home"
-          ><span class="brand-mark"><Compass size={18} strokeWidth={1.75} /></span
+          ><span class="brand-mark"
+            ><Compass size={18} strokeWidth={1.75} /></span
           ><span class="brand-name">RS3 Compass</span></a
         >
         <span class="topbar-title"
@@ -387,11 +393,19 @@
             <div class="nav-entry">
               <a
                 href={item.href}
-                aria-current={!page.error && !showFirstVisit && item.matches.includes(route)
+                aria-current={!page.error &&
+                !showFirstVisit &&
+                item.matches.includes(route)
                   ? "page"
                   : undefined}
                 onclick={() => compact.set(false)}
-                ><GameArt file={item.image} size={18} />{item.label}{#if links}<ChevronDown size={12} aria-hidden="true" />{/if}</a
+                ><GameArt
+                  file={item.image}
+                  size={18}
+                />{item.label}{#if links}<ChevronDown
+                    size={12}
+                    aria-hidden="true"
+                  />{/if}</a
               >
               {#if links}<div class="nav-menu">
                   {#each links as link (link.id)}<a
@@ -435,11 +449,17 @@
             <div class="player-menu-head">
               {@render portrait(profile, 36)}<span
                 ><strong>{profile.name}</strong><small
-                  >{profile.kind}{profile.source === "hiscores" ? "" : " · sample"}</small
+                  >{profile.kind}{profile.source === "hiscores"
+                    ? ""
+                    : " · sample"}</small
                 ></span
               >
             </div>
-            <div class="access-segments" role="group" aria-label="Planning view">
+            <div
+              class="access-segments"
+              role="group"
+              aria-label="Planning view"
+            >
               <button
                 aria-pressed={profile.mode === "f2p"}
                 onclick={() =>
@@ -476,7 +496,10 @@
       {#if bossBar && profile}<div class="topbar-quest">
           <BossBar {profile} selectedId={page.params.id ?? ""} />
         </div>{/if}
-      {#if sectionLinks}<nav class="topbar-sub" aria-label="{section?.label} pages">
+      {#if sectionLinks}<nav
+          class="topbar-sub"
+          aria-label="{section?.label} pages"
+        >
           {#each sectionLinks as link (link.id)}<a
               href={link.href}
               aria-current={route === link.id ? "page" : undefined}
@@ -486,43 +509,48 @@
       <div class="route-progress" class:active={!!navigating.to}></div>
     </header>
     <div class="content-scroll" bind:this={scroller}>
-    <main id="main-content" class="main-content" bind:this={main} tabindex="-1">
-      {#if $storageError}<div class="notice storage-alert" role="alert">
-          <div>
-            <strong>Your latest changes are not saved.</strong>
-            <p>Export your progress before closing this tab.</p>
-          </div>
-          <Button onclick={controller.exportProgress}
-            ><ArrowDownToLine size={16} /> Export progress</Button
+      <main
+        id="main-content"
+        class="main-content"
+        bind:this={main}
+        tabindex="-1"
+      >
+        {#if $storageError}<div class="notice storage-alert" role="alert">
+            <div>
+              <strong>Your latest changes are not saved.</strong>
+              <p>Export your progress before closing this tab.</p>
+            </div>
+            <Button onclick={controller.exportProgress}
+              ><ArrowDownToLine size={16} /> Export progress</Button
+            >
+          </div>{/if}
+        {#if sourceNotice}<SourceBanner
+            notice={sourceNotice}
+            onRetry={() => {
+              if (profile) void controller.refreshPlayers([profile.id]);
+            }}
+          />{/if}
+        {#if showFirstVisit}
+          <FirstVisit
+            {samples}
+            canEnterByHand={!!profile}
+            onLookup={firstVisitLookup}
+            onSample={(id) => {
+              controller.selectProfile(id);
+              navigate("/");
+            }}
+            onManual={() => controller.welcome()}
+          />
+        {:else if $ready && (profile || peopleRoute || page.error)}
+          {@render children()}
+        {/if}
+        <footer class="workspace-footer">
+          <span>Unofficial RuneScape fan project · Artwork © Jagex</span><button
+            onclick={() => aboutDialog.showModal()}
+            >About <ArrowUpRight size={12} /></button
           >
-        </div>{/if}
-      {#if sourceNotice}<SourceBanner
-          notice={sourceNotice}
-          onRetry={() => {
-            if (profile) void controller.refreshPlayers([profile.id]);
-          }}
-        />{/if}
-      {#if showFirstVisit}
-        <FirstVisit
-          {samples}
-          canEnterByHand={!!profile}
-          onLookup={firstVisitLookup}
-          onSample={(id) => {
-            controller.selectProfile(id);
-            navigate("/");
-          }}
-          onManual={() => controller.welcome()}
-        />
-      {:else if $ready && (profile || peopleRoute || page.error)}
-        {@render children()}
-      {/if}
-      <footer class="workspace-footer">
-        <span>Unofficial RuneScape fan project · Artwork © Jagex</span><button
-          onclick={() => aboutDialog.showModal()}
-          >About <ArrowUpRight size={12} /></button
-        >
-      </footer>
-    </main>
+        </footer>
+      </main>
     </div>
     <nav class="phone-tabs" aria-label="Sections">
       {#each PHONE_TABS as tab}
@@ -571,11 +599,15 @@
             <a
               href={link.href}
               aria-current={page.url.pathname + page.url.search === link.href ||
-              (page.url.pathname === link.href && !page.url.searchParams.has("view"))
+              (page.url.pathname === link.href &&
+                !page.url.searchParams.has("view"))
                 ? "page"
                 : undefined}
               onclick={() => sectionSheet.close()}
-              >{#if link.image}<GameArt file={link.image} size={20} />{/if}{link.label}</a
+              >{#if link.image}<GameArt
+                  file={link.image}
+                  size={20}
+                />{/if}{link.label}</a
             >
           {/each}
         </nav>
@@ -629,66 +661,66 @@
     </div>
     <div class="search-results">
       {#if searchOpen}
-      {#if questMatches.length}<span class="rail-eyebrow">Quests</span>{/if}
-      {#each questMatches as q (q.id)}
-        <div class="search-row">
-          <button
-            class="search-result"
-            aria-label={"Open preparation for " + q.name}
-            onclick={() => {
-              searchDialog.close();
-              navigate("/quests/" + encodeURIComponent(q.id));
-            }}
-            ><GameArt file={q.icon} size={32} /><span
-              ><strong>{@render highlighted(q.name)}</strong><small
-                >{q.members ? "Members" : "Free-to-play"}
-                {q.kind ?? "quest"} · {q.difficulty}</small
-              ></span
-            ></button
-          ><a
-            class="search-wiki"
-            href={wikiHref(q.wiki)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={q.name + " on RuneScape Wiki"}
-            title={q.name + " on RuneScape Wiki (opens a new tab)"}
-            ><ExternalLink size={16} /></a
+        {#if questMatches.length}<span class="rail-eyebrow">Quests</span>{/if}
+        {#each questMatches as q (q.id)}
+          <div class="search-row">
+            <button
+              class="search-result"
+              aria-label={"Open preparation for " + q.name}
+              onclick={() => {
+                searchDialog.close();
+                navigate("/quests/" + encodeURIComponent(q.id));
+              }}
+              ><GameArt file={q.icon} size={32} /><span
+                ><strong>{@render highlighted(q.name)}</strong><small
+                  >{q.members ? "Members" : "Free-to-play"}
+                  {q.kind ?? "quest"} · {q.difficulty}</small
+                ></span
+              ></button
+            ><a
+              class="search-wiki"
+              href={wikiHref(q.wiki)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={q.name + " on RuneScape Wiki"}
+              title={q.name + " on RuneScape Wiki (opens a new tab)"}
+              ><ExternalLink size={16} /></a
+            >
+          </div>
+        {/each}
+        {#if skillMatches.length}<span class="rail-eyebrow">Skills</span>{/if}
+        {#each skillMatches as s (s.name)}
+          <div class="search-row">
+            <button
+              class="search-result"
+              aria-label={"Open training for " + s.name}
+              onclick={() => {
+                searchDialog.close();
+                navigate("/skills/" + encodeURIComponent(s.name));
+              }}
+              ><GameArt file={s.icon} size={32} /><span
+                ><strong>{@render highlighted(s.name)}</strong><small
+                  >{s.category} · {profile?.levels[s.name] != null
+                    ? "level " + profile.levels[s.name]
+                    : "not recorded"}</small
+                ></span
+              ></button
+            ><a
+              class="search-wiki"
+              href={wikiHref(s.wiki)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.name + " on RuneScape Wiki"}
+              title={s.name + " on RuneScape Wiki (opens a new tab)"}
+              ><ExternalLink size={16} /></a
+            >
+          </div>
+        {/each}
+        {#if !questMatches.length && !skillMatches.length}<p
+            class="search-empty"
           >
-        </div>
-      {/each}
-      {#if skillMatches.length}<span class="rail-eyebrow">Skills</span>{/if}
-      {#each skillMatches as s (s.name)}
-        <div class="search-row">
-          <button
-            class="search-result"
-            aria-label={"Open training for " + s.name}
-            onclick={() => {
-              searchDialog.close();
-              navigate("/skills/" + encodeURIComponent(s.name));
-            }}
-            ><GameArt file={s.icon} size={32} /><span
-              ><strong>{@render highlighted(s.name)}</strong><small
-                >{s.category} · {profile?.levels[s.name] != null
-                  ? "level " + profile.levels[s.name]
-                  : "not recorded"}</small
-              ></span
-            ></button
-          ><a
-            class="search-wiki"
-            href={wikiHref(s.wiki)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={s.name + " on RuneScape Wiki"}
-            title={s.name + " on RuneScape Wiki (opens a new tab)"}
-            ><ExternalLink size={16} /></a
-          >
-        </div>
-      {/each}
-      {#if !questMatches.length && !skillMatches.length}<p
-          class="search-empty"
-        >
-          No guides match that search.
-        </p>{/if}
+            No guides match that search.
+          </p>{/if}
       {/if}
     </div>
     <div class="search-foot">
@@ -777,7 +809,10 @@
         onclick={closeLookup}><X size={20} /></IconButton
       >
     </div>
-    <p class="muted">Imports public Hiscores and Adventurer's Log data. Your checks and notes are kept.</p>
+    <p class="muted">
+      Imports public Hiscores and Adventurer's Log data. Your checks and notes
+      are kept.
+    </p>
     <form
       onsubmit={(event) => {
         event.preventDefault();
@@ -797,10 +832,15 @@
         >Account type<select bind:value={lookupKind} disabled={lookupLoading}
           ><option value="Regular account"
             >Detect regular or Ironman from Hiscores</option
-          ><option value="Group Ironman">Group Ironman (can't be detected)</option></select
+          ><option value="Group Ironman"
+            >Group Ironman (can't be detected)</option
+          ></select
         ></label
       >
-      <p class="meta">Planning as {lookupMode === "f2p" ? "F2P" : "Members"} · change it later from the player menu</p>
+      <p class="meta">
+        Planning as {lookupMode === "f2p" ? "F2P" : "Members"} · change it later from
+        the player menu
+      </p>
       {#if lookupError}<p role="alert">{lookupError}</p>{/if}
       {#if lookupLoading}<p role="status">Looking up player…</p>{/if}
       <div class="detail-actions">

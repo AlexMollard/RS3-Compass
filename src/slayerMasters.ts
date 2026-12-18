@@ -14,7 +14,9 @@ export const ALTERNATIVE_IDS = ["the-raptor", "mandrith"];
  * sorts above Jacquelyn when their requirements tie, so he is the one chosen.
  */
 export const byLadder = (a: SlayerMaster, b: SlayerMaster) =>
-  a.slayer - b.slayer || a.combat - b.combat || Number(a.id === "turael") - Number(b.id === "turael");
+  a.slayer - b.slayer ||
+  a.combat - b.combat ||
+  Number(a.id === "turael") - Number(b.id === "turael");
 
 export type MasterChoice = {
   master?: SlayerMaster;
@@ -34,7 +36,9 @@ export const mastersFor = (profile: Profile) =>
 export function canUseMaster(profile: Profile, m: SlayerMaster): boolean {
   const combat = combatLevel(profile.levels);
   return (
-    (combat === undefined ? m.combat === 0 : levelStatus(combat, m.combat) === "met") &&
+    (combat === undefined
+      ? m.combat === 0
+      : levelStatus(combat, m.combat) === "met") &&
     levelStatus(profile.levels.Slayer, m.slayer) === "met" &&
     m.quests.every((id) => profile.completedQuests.includes(id))
   );
@@ -50,29 +54,49 @@ export function masterFor(profile: Profile): MasterChoice {
   const combat = combatLevel(profile.levels);
   const slayer = profile.levels.Slayer;
   const unrecorded: SkillName[] = [
-    ...(combat === undefined ? COMBAT_LEVEL_SKILLS.filter((skill) => profile.levels[skill] == null) : []),
+    ...(combat === undefined
+      ? COMBAT_LEVEL_SKILLS.filter((skill) => profile.levels[skill] == null)
+      : []),
     ...(slayer == null ? (["Slayer"] as const) : []),
   ];
   if (slayer == null) return { alternatives: [], unrecorded };
 
   const inMode = mastersFor(profile);
   const usable = (m: SlayerMaster) => canUseMaster(profile, m);
-  const ladder = inMode.filter((m) => !ALTERNATIVE_IDS.includes(m.id)).sort(byLadder);
+  const ladder = inMode
+    .filter((m) => !ALTERNATIVE_IDS.includes(m.id))
+    .sort(byLadder);
   const master = ladder.filter(usable).at(-1);
   return {
     master,
     next: ladder.find((m) => !master || byLadder(m, master) > 0),
-    alternatives: inMode.filter((m) => ALTERNATIVE_IDS.includes(m.id) && usable(m)),
+    alternatives: inMode.filter(
+      (m) => ALTERNATIVE_IDS.includes(m.id) && usable(m),
+    ),
     ...(unrecorded.length ? { unrecorded } : {}),
   };
 }
 
-const ROUTE_SKILLS: readonly SkillName[] = ["Attack", "Strength", "Defence", "Constitution", "Ranged", "Magic", "Necromancy"];
+const ROUTE_SKILLS: readonly SkillName[] = [
+  "Attack",
+  "Strength",
+  "Defence",
+  "Constitution",
+  "Ranged",
+  "Magic",
+  "Necromancy",
+];
 /**
  * What Slayer tasks train besides the skill fought with. Every combat skill and Slayer from the fighting; Prayer
  * from bones and ashes; Herblore from herb drops; Summoning from charm drops. See ROUTE_SOURCES.
  */
-const ROUTE_FEEDS: readonly SkillName[] = [...ROUTE_SKILLS, "Slayer", "Prayer", "Herblore", "Summoning"];
+const ROUTE_FEEDS: readonly SkillName[] = [
+  ...ROUTE_SKILLS,
+  "Slayer",
+  "Prayer",
+  "Herblore",
+  "Summoning",
+];
 const ROUTE_SOURCES = [
   // "Slayer experience is granted in addition to regular combat experience."
   "https://runescape.wiki/w/Slayer",
@@ -97,8 +121,12 @@ export type EfficientRoute = {
  * "Slayer tasks from <your master>" for a combat skill's page. Only members whose master is Vannaka or above on the
  * ladder get it: the starter masters' tasks are too short and too weak to beat focused training.
  */
-export function efficientSlayerRoute(skill: SkillName, profile: Profile): EfficientRoute | undefined {
-  if (profile.mode !== "members" || !ROUTE_SKILLS.includes(skill) || !VANNAKA) return undefined;
+export function efficientSlayerRoute(
+  skill: SkillName,
+  profile: Profile,
+): EfficientRoute | undefined {
+  if (profile.mode !== "members" || !ROUTE_SKILLS.includes(skill) || !VANNAKA)
+    return undefined;
   const { master } = masterFor(profile);
   if (!master || byLadder(master, VANNAKA) < 0) return undefined;
   return {

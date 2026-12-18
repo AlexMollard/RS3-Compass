@@ -4,1059 +4,1059 @@ import type { BossRecord } from "./bossTypes";
 
 export const IMPORTED_BOSSES: BossRecord[] = [
   {
-    "id": "amascut-the-devourer",
-    "name": "Amascut, the Devourer",
-    "wiki": "Amascut,_the_Devourer",
-    "image": "Amascut,_the_Devourer.png",
-    "level": 9999,
-    "tier": "High",
-    "team": "Group-only (2-5)",
-    "members": true,
-    "lifepoints": 4000000,
-    "weakness": "None",
-    "requirements": [
+    id: "amascut-the-devourer",
+    name: "Amascut, the Devourer",
+    wiki: "Amascut,_the_Devourer",
+    image: "Amascut,_the_Devourer.png",
+    level: 9999,
+    tier: "High",
+    team: "Group-only (2-5)",
+    members: true,
+    lifepoints: 4000000,
+    weakness: "None",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "eclipse-of-the-heart"
-      }
+        kind: "quest",
+        quest: "eclipse-of-the-heart",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "40-64",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "40-64",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "432-1376",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "432-1376",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "212-244",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "212-244",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "500-600",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "500-600",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "600-680",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "600-680",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "80-96",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "80-96",
+          rarity: "Common",
         },
         {
-          "item": "Water rune",
-          "quantity": "320",
-          "rarity": "Unknown"
+          item: "Water rune",
+          quantity: "320",
+          rarity: "Unknown",
         },
         {
-          "item": "Fire rune",
-          "quantity": "320",
-          "rarity": "Unknown"
+          item: "Fire rune",
+          quantity: "320",
+          rarity: "Unknown",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "5-8",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "5-8",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "5-6",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "5-6",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "5-8",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "5-8",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "5-6",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "5-6",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "1-4",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "1-4",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "1-4",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "1-4",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/1000"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/1000",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/1000"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/1000",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/1000"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/1000",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/4800"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/4800",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/4800"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/4800",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/12000"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/12000",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/12000"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/12000",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/12000"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/12000",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/12000"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/12000",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/12000"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/12000",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/750"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/750",
+        },
       ],
       "100% enrage": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "50-80",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "50-80",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "350-1720",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "350-1720",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "265-750",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "265-750",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "465-750",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "465-750",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "470-850",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "470-850",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "100-130",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "100-130",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "10-16",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "10-16",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "10-12",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "10-12",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "10-16",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "10-16",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "10-12",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "10-12",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "2-8",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "2-8",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "2-8",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "2-8",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/500"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/500",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/500"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/500",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/500"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/500",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/560"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/560",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/560"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/560",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1400"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1400",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1400"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1400",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1400"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1400",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1400"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1400",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1400"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1400",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/280"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/280",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/280"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/280",
+        },
       ],
       "500% enrage": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "60-96",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "60-96",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "648-2064",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "648-2064",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "318-366",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "318-366",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "750-900",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "750-900",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "900-1020",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "900-1020",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "120-144",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "120-144",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "15-24",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "15-24",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "15-18",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "15-18",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "15-24",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "15-24",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "15-18",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "15-18",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "3-12",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "3-12",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "3-12",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "3-12",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/450"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/450",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/450"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/450",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/450"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/450",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/480"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/480",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/480"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/480",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1200"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1200",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1200"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1200",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1200"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1200",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1200"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1200",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1200"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1200",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/240"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/240",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/240"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/240",
+        },
       ],
       "750% enrage": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "70-112",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "70-112",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "756-2408",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "756-2408",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "371-427",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "371-427",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "875-1050",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "875-1050",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "1050-1190",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "1050-1190",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "140-168",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "140-168",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "15-24",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "15-24",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "15-18",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "15-18",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "15-24",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "15-24",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "15-18",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "15-18",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "3-12",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "3-12",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "3-12",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "3-12",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/400"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/400",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/400"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/400",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/400"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/400",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1000"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1000",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1000"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1000",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1000"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1000",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1000"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1000",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/1000"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/1000",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/200"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/200",
+        },
       ],
       "1000% enrage": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "80-128",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "80-128",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "864-2752",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "864-2752",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "424-488",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "424-488",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "1000-1200",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "1000-1200",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "1200-1360",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "1200-1360",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "160-192",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "160-192",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "20-32",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "20-32",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "20-24",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "20-24",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "20-32",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "20-32",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "20-24",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "20-24",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "4-16",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "4-16",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "4-16",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "4-16",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "4",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "4",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/350"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/350",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/350"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/350",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/350"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/350",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/280"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/280",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/280"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/280",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/700"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/700",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/700"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/700",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/700"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/700",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/700"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/700",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/700"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/700",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/140"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/140",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/140"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/140",
+        },
       ],
       "2000%+ enrage": [
         {
-          "item": "Extreme attack (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme attack (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Extreme strength (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme strength (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Extreme defence (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme defence (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Extreme ranging (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme ranging (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Extreme magic (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme magic (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Extreme necromancy (2)",
-          "quantity": "9",
-          "rarity": "Common"
+          item: "Extreme necromancy (2)",
+          quantity: "9",
+          rarity: "Common",
         },
         {
-          "item": "Necrotic anima stone",
-          "quantity": "100-160",
-          "rarity": "Common"
+          item: "Necrotic anima stone",
+          quantity: "100-160",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "1080-3440",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "1080-3440",
+          rarity: "Common",
         },
         {
-          "item": "Soul rune",
-          "quantity": "530-610",
-          "rarity": "Common"
+          item: "Soul rune",
+          quantity: "530-610",
+          rarity: "Common",
         },
         {
-          "item": "Death rune",
-          "quantity": "1250-1500",
-          "rarity": "Common"
+          item: "Death rune",
+          quantity: "1250-1500",
+          rarity: "Common",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "1500-1700",
-          "rarity": "Common"
+          item: "Luminous energy",
+          quantity: "1500-1700",
+          rarity: "Common",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "200-240",
-          "rarity": "Common"
+          item: "Feather of Ma'at",
+          quantity: "200-240",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky orikalkum salvage",
-          "quantity": "25-40",
-          "rarity": "Common"
+          item: "Small spiky orikalkum salvage",
+          quantity: "25-40",
+          rarity: "Common",
         },
         {
-          "item": "Medium plated orikalkum salvage",
-          "quantity": "25-30",
-          "rarity": "Common"
+          item: "Medium plated orikalkum salvage",
+          quantity: "25-30",
+          rarity: "Common",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "25-40",
-          "rarity": "Common"
+          item: "Huge plated rune salvage",
+          quantity: "25-40",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "25-30",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "25-30",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "5-20",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "5-20",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Guthix",
-          "quantity": "5-20",
-          "rarity": "Common"
+          item: "Wine of Guthix",
+          quantity: "5-20",
+          rarity: "Common",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Key to the Crossing",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Manuscript of Amascut",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Vital spark",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Vital spark",
-          "quantity": "25",
-          "rarity": "5/300"
+          item: "Vital spark",
+          quantity: "25",
+          rarity: "5/300",
         },
         {
-          "item": "Vital spark",
-          "quantity": "50",
-          "rarity": "3/300"
+          item: "Vital spark",
+          quantity: "50",
+          rarity: "3/300",
         },
         {
-          "item": "Cursed Amascut sand",
-          "quantity": "1",
-          "rarity": "2/300"
+          item: "Cursed Amascut sand",
+          quantity: "1",
+          rarity: "2/300",
         },
         {
-          "item": "Devourer's Guard",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Devourer's Guard",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Tumeken's Light",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Tumeken's Light",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Mask of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/500"
+          item: "Mask of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/500",
         },
         {
-          "item": "Robe top of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/500"
+          item: "Robe top of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/500",
         },
         {
-          "item": "Robe bottom of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/500"
+          item: "Robe bottom of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/500",
         },
         {
-          "item": "Gloves of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/500"
+          item: "Gloves of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/500",
         },
         {
-          "item": "Boots of Tumeken's resplendence",
-          "quantity": "1",
-          "rarity": "3/500"
+          item: "Boots of Tumeken's resplendence",
+          quantity: "1",
+          rarity: "3/500",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "The Devourer's Nexus (unattuned)",
-          "quantity": "1",
-          "rarity": "1/100"
-        }
+          item: "The Devourer's Nexus (unattuned)",
+          quantity: "1",
+          rarity: "1/100",
+        },
       ],
       "Normal mode,Hard mode": [
         {
-          "item": "Memoirs of the Devourer",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Memoirs of the Devourer",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Amascut's crown",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Amascut's crown",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Amascut's promise",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Amascut's promise",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Amascut's promise",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Amascut's promise",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Devourer aura (Amascut)",
-          "quantity": "1",
-          "rarity": "Conditional"
-        }
-      ]
+          item: "Devourer aura (Amascut)",
+          quantity: "1",
+          rarity: "Conditional",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "The Devourer's Nexus",
       "Tumeken's Light",
       "Tumeken's resplendence equipment",
@@ -1070,9 +1070,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Boots of Tumeken's resplendence",
       "The Devourer's Nexus (unattuned)",
       "Amascut's crown",
-      "Amascut's promise"
+      "Amascut's promise",
     ],
-    "achievements": [
+    achievements: [
       "Amascut, the Devourer",
       "You Cat To Be Kitten Me Right Meow I",
       "You Cat To Be Kitten Me Right Meow II",
@@ -1117,388 +1117,388 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Missing Mandibles",
       "Four times the fun",
       "Amaskitty",
-      "Pspspspsp"
+      "Pspspspsp",
     ],
-    "strategyPage": "Amascut, the Devourer/Strategies",
-    "releaseDate": "4 August 2025"
+    strategyPage: "Amascut, the Devourer/Strategies",
+    releaseDate: "4 August 2025",
   },
   {
-    "id": "the-ambassador",
-    "name": "The Ambassador",
-    "wiki": "The_Ambassador",
-    "image": "The_Ambassador.png",
-    "level": 5500,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 1000000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
+    id: "the-ambassador",
+    name: "The Ambassador",
+    wiki: "The_Ambassador",
+    image: "The_Ambassador.png",
+    level: 5500,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 1000000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
-        }
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Ulthven necroplasm",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Ulthven necroplasm",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Elite chest",
-          "quantity": "1",
-          "rarity": "14/15"
+          item: "Elite chest",
+          quantity: "1",
+          rarity: "14/15",
         },
         {
-          "item": "Ultra elite chest",
-          "quantity": "1",
-          "rarity": "1/15"
+          item: "Ultra elite chest",
+          quantity: "1",
+          rarity: "1/15",
         },
         {
-          "item": "Head of the Ambassador",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Head of the Ambassador",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Eldritch crossbow limb",
-          "quantity": "1",
-          "rarity": "1/165"
+          item: "Eldritch crossbow limb",
+          quantity: "1",
+          rarity: "1/165",
         },
         {
-          "item": "Eldritch crossbow stock",
-          "quantity": "1",
-          "rarity": "1/165"
+          item: "Eldritch crossbow stock",
+          quantity: "1",
+          rarity: "1/165",
         },
         {
-          "item": "Eldritch crossbow mechanism",
-          "quantity": "1",
-          "rarity": "1/165"
+          item: "Eldritch crossbow mechanism",
+          quantity: "1",
+          rarity: "1/165",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "45-55 (noted)",
-          "rarity": "1020/10000"
+          item: "Reinforced dragon bones",
+          quantity: "45-55 (noted)",
+          rarity: "1020/10000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "20-70",
-          "rarity": "3780/10000"
+          item: "Black stone arrow tips",
+          quantity: "20-70",
+          rarity: "3780/10000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "200-250",
-          "rarity": "200/10000"
+          item: "Black stone arrow tips",
+          quantity: "200-250",
+          rarity: "200/10000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "4-6",
-          "rarity": "4800/10000"
+          item: "Black stone heart",
+          quantity: "4-6",
+          rarity: "4800/10000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "16-20",
-          "rarity": "200/10000"
+          item: "Black stone heart",
+          quantity: "16-20",
+          rarity: "200/10000",
         },
         {
-          "item": "Umbral urn",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Umbral urn",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "25-45",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "25-45",
+          rarity: "100/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "125-175",
-          "rarity": "50/1000"
+          item: "Onyx dust",
+          quantity: "125-175",
+          rarity: "50/1000",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "50/1000"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "50/1000",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "85-115",
-          "rarity": "100/1000"
+          item: "Onyx bolt tips",
+          quantity: "85-115",
+          rarity: "100/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "85-115",
-          "rarity": "100/1000"
+          item: "Hydrix bolt tips",
+          quantity: "85-115",
+          rarity: "100/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "60-90",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "60-90",
+          rarity: "100/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "35-53 (noted)",
-          "rarity": "125/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "35-53 (noted)",
+          rarity: "125/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "175-225, 200-300 (noted)",
-          "rarity": "200/1000"
+          item: "Black dragonhide",
+          quantity: "175-225, 200-300 (noted)",
+          rarity: "200/1000",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "145-205 (noted)",
-          "rarity": "100/1000"
+          item: "Battlestaff",
+          quantity: "145-205 (noted)",
+          rarity: "100/1000",
         },
         {
-          "item": "Crystal key",
-          "quantity": "75-115 (noted)",
-          "rarity": "30/1000"
+          item: "Crystal key",
+          quantity: "75-115 (noted)",
+          rarity: "30/1000",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "10-20",
-          "rarity": "35/1000"
+          item: "Sirenic scale",
+          quantity: "10-20",
+          rarity: "35/1000",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "10/1000"
-        }
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "10/1000",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Eldritch crossbow limb",
-          "quantity": "1",
-          "rarity": "1/333"
+          item: "Eldritch crossbow limb",
+          quantity: "1",
+          rarity: "1/333",
         },
         {
-          "item": "Eldritch crossbow stock",
-          "quantity": "1",
-          "rarity": "1/333"
+          item: "Eldritch crossbow stock",
+          quantity: "1",
+          rarity: "1/333",
         },
         {
-          "item": "Eldritch crossbow mechanism",
-          "quantity": "1",
-          "rarity": "1/333"
+          item: "Eldritch crossbow mechanism",
+          quantity: "1",
+          rarity: "1/333",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "45-55 (noted)",
-          "rarity": "1110/10000"
+          item: "Reinforced dragon bones",
+          quantity: "45-55 (noted)",
+          rarity: "1110/10000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "20-70",
-          "rarity": "3690/10000"
+          item: "Black stone arrow tips",
+          quantity: "20-70",
+          rarity: "3690/10000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "100-150",
-          "rarity": "200/10000"
+          item: "Black stone arrow tips",
+          quantity: "100-150",
+          rarity: "200/10000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "3-5",
-          "rarity": "4800/10000"
+          item: "Black stone heart",
+          quantity: "3-5",
+          rarity: "4800/10000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "8-12",
-          "rarity": "200/10000"
+          item: "Black stone heart",
+          quantity: "8-12",
+          rarity: "200/10000",
         },
         {
-          "item": "Umbral urn",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Umbral urn",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "20-30",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "20-30",
+          rarity: "100/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "60-95",
-          "rarity": "50/1000"
+          item: "Onyx dust",
+          quantity: "60-95",
+          rarity: "50/1000",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "30/1000"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "30/1000",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "70-100",
-          "rarity": "100/1000"
+          item: "Onyx bolt tips",
+          quantity: "70-100",
+          rarity: "100/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "70-100",
-          "rarity": "100/1000"
+          item: "Hydrix bolt tips",
+          quantity: "70-100",
+          rarity: "100/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "35-65",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "35-65",
+          rarity: "100/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "25-37 (noted)",
-          "rarity": "125/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "25-37 (noted)",
+          rarity: "125/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "75-125 (noted)",
-          "rarity": "100/1000"
+          item: "Black dragonhide",
+          quantity: "75-125 (noted)",
+          rarity: "100/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "125-175 (noted)",
-          "rarity": "125/1000"
+          item: "Black dragonhide",
+          quantity: "125-175 (noted)",
+          rarity: "125/1000",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "105-145 (noted)",
-          "rarity": "100/1000"
+          item: "Battlestaff",
+          quantity: "105-145 (noted)",
+          rarity: "100/1000",
         },
         {
-          "item": "Crystal key",
-          "quantity": "45-80 (noted)",
-          "rarity": "30/1000"
+          item: "Crystal key",
+          quantity: "45-80 (noted)",
+          rarity: "30/1000",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "2-6",
-          "rarity": "30/1000"
+          item: "Sirenic scale",
+          quantity: "2-6",
+          rarity: "30/1000",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "10/1000"
-        }
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "10/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Eldritch crossbow limb",
-          "quantity": "1",
-          "rarity": "1/498"
+          item: "Eldritch crossbow limb",
+          quantity: "1",
+          rarity: "1/498",
         },
         {
-          "item": "Eldritch crossbow stock",
-          "quantity": "1",
-          "rarity": "1/498"
+          item: "Eldritch crossbow stock",
+          quantity: "1",
+          rarity: "1/498",
         },
         {
-          "item": "Eldritch crossbow mechanism",
-          "quantity": "1",
-          "rarity": "1/498"
+          item: "Eldritch crossbow mechanism",
+          quantity: "1",
+          rarity: "1/498",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "85-94 (noted)",
-          "rarity": "400/100000"
+          item: "Reinforced dragon bones",
+          quantity: "85-94 (noted)",
+          rarity: "400/100000",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "15-24 (noted)",
-          "rarity": "9400/100000"
+          item: "Reinforced dragon bones",
+          quantity: "15-24 (noted)",
+          rarity: "9400/100000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "20-70",
-          "rarity": "50200/100000"
+          item: "Black stone arrow tips",
+          quantity: "20-70",
+          rarity: "50200/100000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "2",
-          "rarity": "10000/100000"
+          item: "Black stone heart",
+          quantity: "2",
+          rarity: "10000/100000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "1",
-          "rarity": "30000/100000"
+          item: "Black stone heart",
+          quantity: "1",
+          rarity: "30000/100000",
         },
         {
-          "item": "Umbral urn",
-          "quantity": "1",
-          "rarity": "1/1500"
+          item: "Umbral urn",
+          quantity: "1",
+          rarity: "1/1500",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "12-18",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "12-18",
+          rarity: "100/1000",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "25/1000"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "25/1000",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "50-70",
-          "rarity": "150/1000"
+          item: "Onyx bolt tips",
+          quantity: "50-70",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50-70",
-          "rarity": "75/1000"
+          item: "Hydrix bolt tips",
+          quantity: "50-70",
+          rarity: "75/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "30-40",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "30-40",
+          rarity: "100/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "15-21 (noted)",
-          "rarity": "160/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "15-21 (noted)",
+          rarity: "160/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "75-125 (noted)",
-          "rarity": "200/1000"
+          item: "Black dragonhide",
+          quantity: "75-125 (noted)",
+          rarity: "200/1000",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "60-90 (noted)",
-          "rarity": "175/1000"
+          item: "Battlestaff",
+          quantity: "60-90 (noted)",
+          rarity: "175/1000",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "1-3",
-          "rarity": "15/1000"
-        }
-      ]
+          item: "Sirenic scale",
+          quantity: "1-3",
+          rarity: "15/1000",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Eldritch crossbow",
       "Eldritch crossbow limb",
       "Eldritch crossbow stock",
       "Eldritch crossbow mechanism",
-      "Umbral urn"
+      "Umbral urn",
     ],
-    "achievements": [
+    achievements: [
       "The Black Stone Trilogy",
       "The Ambassador",
       "Ambassador No Maw I",
@@ -1527,267 +1527,267 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Xau-take a Leave of Absence",
       "Clenched",
       "Ambi",
-      "The Shadow Thief"
+      "The Shadow Thief",
     ],
-    "strategyPage": "The Ambassador/Strategies",
-    "releaseDate": "25 February 2019"
+    strategyPage: "The Ambassador/Strategies",
+    releaseDate: "25 February 2019",
   },
   {
-    "id": "araxxi",
-    "name": "Araxxi",
-    "wiki": "Araxxi",
-    "image": "Araxxi.png",
-    "level": 3000,
-    "tier": "High",
-    "team": "Solo or group (1-2)",
-    "members": true,
-    "lifepoints": 100000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "araxxi",
+    name: "Araxxi",
+    wiki: "Araxxi",
+    image: "Araxxi.png",
+    level: 3000,
+    tier: "High",
+    team: "Solo or group (1-2)",
+    members: true,
+    lifepoints: 100000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "text",
-        "text": "Access to Morytania"
-      }
+        kind: "text",
+        text: "Access to Morytania",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Araxyte pheromone",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Araxyte pheromone",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Araxyte arrow",
-          "quantity": "70-90",
-          "rarity": "Common"
+          item: "Araxyte arrow",
+          quantity: "70-90",
+          rarity: "Common",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Saradomin brew flask (6)",
-          "quantity": "9-15",
-          "rarity": "1/3"
+          item: "Saradomin brew flask (6)",
+          quantity: "9-15",
+          rarity: "1/3",
         },
         {
-          "item": "Super restore flask (6)",
-          "quantity": "2-5",
-          "rarity": "1/3"
+          item: "Super restore flask (6)",
+          quantity: "2-5",
+          rarity: "1/3",
         },
         {
-          "item": "Rocktail",
-          "quantity": "8-11",
-          "rarity": "4/15"
+          item: "Rocktail",
+          quantity: "8-11",
+          rarity: "4/15",
         },
         {
-          "item": "Overload flask (6)",
-          "quantity": "2-5",
-          "rarity": "1/15"
+          item: "Overload flask (6)",
+          quantity: "2-5",
+          rarity: "1/15",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "5-6",
-          "rarity": "1/17"
+          item: "Lantadyme seed",
+          quantity: "5-6",
+          rarity: "1/17",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "6",
-          "rarity": "1/17"
+          item: "Dwarf weed seed",
+          quantity: "6",
+          rarity: "1/17",
         },
         {
-          "item": "Avantoe seed",
-          "quantity": "6",
-          "rarity": "1/17"
+          item: "Avantoe seed",
+          quantity: "6",
+          rarity: "1/17",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "70-90",
-          "rarity": "1/17"
+          item: "Black dragonhide",
+          quantity: "70-90",
+          rarity: "1/17",
         },
         {
-          "item": "Magic logs",
-          "quantity": "150-324",
-          "rarity": "1/17"
+          item: "Magic logs",
+          quantity: "150-324",
+          rarity: "1/17",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "10",
-          "rarity": "1/17"
+          item: "Huge plated rune salvage",
+          quantity: "10",
+          rarity: "1/17",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "20",
-          "rarity": "1/17"
+          item: "Necrite stone spirit",
+          quantity: "20",
+          rarity: "1/17",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "20",
-          "rarity": "1/17"
+          item: "Phasmatite stone spirit",
+          quantity: "20",
+          rarity: "1/17",
         },
         {
-          "item": "Coins",
-          "quantity": "400024-449960",
-          "rarity": "1/17"
+          item: "Coins",
+          quantity: "400024-449960",
+          rarity: "1/17",
         },
         {
-          "item": "Water talisman",
-          "quantity": "40-70",
-          "rarity": "1/17"
+          item: "Water talisman",
+          quantity: "40-70",
+          rarity: "1/17",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "25",
-          "rarity": "1/17"
+          item: "Banite stone spirit",
+          quantity: "25",
+          rarity: "1/17",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "10",
-          "rarity": "1/17"
+          item: "Dwarf weed seed",
+          quantity: "10",
+          rarity: "1/17",
         },
         {
-          "item": "Magic seed",
-          "quantity": "5-8",
-          "rarity": "1/17"
+          item: "Magic seed",
+          quantity: "5-8",
+          rarity: "1/17",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "50-70",
-          "rarity": "1/17"
+          item: "Battlestaff",
+          quantity: "50-70",
+          rarity: "1/17",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "100-251",
-          "rarity": "1/17"
+          item: "Onyx bolts (e)",
+          quantity: "100-251",
+          rarity: "1/17",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "2-3",
-          "rarity": "1/17"
+          item: "Sirenic scale",
+          quantity: "2-3",
+          rarity: "1/17",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "2",
-          "rarity": "1/17"
+          item: "Uncut onyx",
+          quantity: "2",
+          rarity: "1/17",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "40",
-          "rarity": "1/17"
+          item: "Hydrix bolt tips",
+          quantity: "40",
+          rarity: "1/17",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "37-49",
-          "rarity": "1/17"
-        }
+          item: "Eternal magic wood spirit",
+          quantity: "37-49",
+          rarity: "1/17",
+        },
       ],
-      "Solo": [
+      Solo: [
         {
-          "item": "Spider leg top",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Spider leg top",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Spider leg middle",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Spider leg middle",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Spider leg bottom",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Spider leg bottom",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Araxxi's fang",
-          "quantity": "1",
-          "rarity": "1/240"
+          item: "Araxxi's fang",
+          quantity: "1",
+          rarity: "1/240",
         },
         {
-          "item": "Araxxi's web",
-          "quantity": "1",
-          "rarity": "1/240"
+          item: "Araxxi's web",
+          quantity: "1",
+          rarity: "1/240",
         },
         {
-          "item": "Araxxi's eye",
-          "quantity": "1",
-          "rarity": "1/240"
+          item: "Araxxi's eye",
+          quantity: "1",
+          rarity: "1/240",
         },
         {
-          "item": "Araxyte pet",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Araxyte pet",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Araxyte egg",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Araxyte egg",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Araxyte spider egg (unchecked)",
-          "quantity": "1",
-          "rarity": "Very Rare"
+          item: "Araxyte spider egg (unchecked)",
+          quantity: "1",
+          rarity: "Very Rare",
         },
         {
-          "item": "Araxxor's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Araxxor's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
-      "Duo": [
+      Duo: [
         {
-          "item": "Spider leg top",
-          "quantity": "1",
-          "rarity": "1/70"
+          item: "Spider leg top",
+          quantity: "1",
+          rarity: "1/70",
         },
         {
-          "item": "Spider leg middle",
-          "quantity": "1",
-          "rarity": "1/70"
+          item: "Spider leg middle",
+          quantity: "1",
+          rarity: "1/70",
         },
         {
-          "item": "Spider leg bottom",
-          "quantity": "1",
-          "rarity": "1/70"
+          item: "Spider leg bottom",
+          quantity: "1",
+          rarity: "1/70",
         },
         {
-          "item": "Araxxi's fang",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Araxxi's fang",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Araxxi's web",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Araxxi's web",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Araxxi's eye",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Araxxi's eye",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Araxyte pet",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Araxyte pet",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Araxyte egg",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Araxyte egg",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Araxyte spider egg (unchecked)",
-          "quantity": "1",
-          "rarity": "Very Rare"
+          item: "Araxyte spider egg (unchecked)",
+          quantity: "1",
+          rarity: "Very Rare",
         },
         {
-          "item": "Araxxor's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Araxxor's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Noxious scythe",
       "Noxious longbow",
       "Noxious staff",
@@ -1798,9 +1798,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Araxyte pet",
       "Araxyte egg",
       "Araxyte spider egg (unchecked)",
-      "Araxxor's head"
+      "Araxxor's head",
     ],
-    "achievements": [
+    achievements: [
       "Araxxi",
       "Along Came a Spider I",
       "Along Came a Spider II",
@@ -1823,737 +1823,737 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Lumbridge Strikes Back",
       "Barry",
       "Mallory",
-      "Friendly Neighbour"
+      "Friendly Neighbour",
     ],
-    "strategyPage": "Araxxi/Strategies",
-    "releaseDate": "28 July 2014"
+    strategyPage: "Araxxi/Strategies",
+    releaseDate: "28 July 2014",
   },
   {
-    "id": "arch-glacor",
-    "name": "Arch-Glacor",
-    "wiki": "Arch-Glacor",
-    "image": "Arch-Glacor.png",
-    "level": 7000,
-    "tier": "Low",
-    "team": "Solo or group (Normal mode) Solo-only (Hard mode)",
-    "members": true,
-    "lifepoints": 65000,
-    "weakness": "None",
-    "requirements": [],
-    "drops": {
+    id: "arch-glacor",
+    name: "Arch-Glacor",
+    wiki: "Arch-Glacor",
+    image: "Arch-Glacor.png",
+    level: 7000,
+    tier: "Low",
+    team: "Solo or group (Normal mode) Solo-only (Hard mode)",
+    members: true,
+    lifepoints: 65000,
+    weakness: "None",
+    requirements: [],
+    drops: {
       "Normal mode": [
         {
-          "item": "Resonant anima of Wen",
-          "quantity": "30-50",
-          "rarity": "Always"
+          item: "Resonant anima of Wen",
+          quantity: "30-50",
+          rarity: "Always",
         },
         {
-          "item": "Resonant anima of Wen (tradeable)",
-          "quantity": "30-50",
-          "rarity": "Always"
+          item: "Resonant anima of Wen (tradeable)",
+          quantity: "30-50",
+          rarity: "Always",
         },
         {
-          "item": "Elder Trove (Wen, T1)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Wen, T1)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Wen, T2)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Wen, T2)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Wen, T3)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Wen, T3)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Manuscript of Wen",
-          "quantity": "1",
-          "rarity": "1/25"
+          item: "Manuscript of Wen",
+          quantity: "1",
+          rarity: "1/25",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/7500"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/7500",
         },
         {
-          "item": "Glacor core",
-          "quantity": "1",
-          "rarity": "1/18000"
+          item: "Glacor core",
+          quantity: "1",
+          rarity: "1/18000",
         },
         {
-          "item": "The Journal of Fell Arnessen",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Journal of Fell Arnessen",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "Arch-Glacor core",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Arch-Glacor core",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Normal mode (5 mechs.)": [
         {
-          "item": "Leng artefact",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Leng artefact",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Scripture of Wen",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Scripture of Wen",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Coins",
-          "quantity": "78750-131250",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "78750-131250",
+          rarity: "20/200",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "26-43",
-          "rarity": "16/200"
+          item: "Banite stone spirit",
+          quantity: "26-43",
+          rarity: "16/200",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "26-43 (noted)",
-          "rarity": "18/200"
+          item: "Crushed nest",
+          quantity: "26-43 (noted)",
+          rarity: "18/200",
         },
         {
-          "item": "Crystal key",
-          "quantity": "10-17 (noted)",
-          "rarity": "8/200"
+          item: "Crystal key",
+          quantity: "10-17 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "10-17",
-          "rarity": "12/200"
+          item: "Hydrix bolt tips",
+          quantity: "10-17",
+          rarity: "12/200",
         },
         {
-          "item": "Medium blunt orikalkum salvage",
-          "quantity": "5-8 (noted)",
-          "rarity": "8/200"
+          item: "Medium blunt orikalkum salvage",
+          quantity: "5-8 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Spirit weed seed",
-          "quantity": "5-8",
-          "rarity": "16/200"
+          item: "Spirit weed seed",
+          quantity: "5-8",
+          rarity: "16/200",
         },
         {
-          "item": "Summoning focus",
-          "quantity": "5-8",
-          "rarity": "16/200"
+          item: "Summoning focus",
+          quantity: "5-8",
+          rarity: "16/200",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "10-17 (noted)",
-          "rarity": "20/200"
+          item: "Uncut dragonstone",
+          quantity: "10-17 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water battlestaff",
-          "quantity": "10-17 (noted)",
-          "rarity": "20/200"
+          item: "Water battlestaff",
+          quantity: "10-17 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water talisman",
-          "quantity": "15-26 (noted)",
-          "rarity": "20/200"
+          item: "Water talisman",
+          quantity: "15-26 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-17",
-          "rarity": "6/200"
+          item: "Onyx dust",
+          quantity: "10-17",
+          rarity: "6/200",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "75",
-          "rarity": "1/"
+          item: "Glacor remnants",
+          quantity: "75",
+          rarity: "1/",
         },
         {
-          "item": "Dark nilas",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Dark nilas",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "100",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "100",
+          rarity: "1/",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "20 (noted)",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "20 (noted)",
+          rarity: "1/",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "183-306",
-          "rarity": "1/"
-        }
+          item: "Glacor remnants",
+          quantity: "183-306",
+          rarity: "1/",
+        },
       ],
       "Normal mode (0 mechs.)": [
         {
-          "item": "Coins",
-          "quantity": "7500-12500",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "7500-12500",
+          rarity: "20/200",
         },
         {
-          "item": "Water rune",
-          "quantity": "50",
-          "rarity": "20/200"
+          item: "Water rune",
+          quantity: "50",
+          rarity: "20/200",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "1-2",
-          "rarity": "10/200"
+          item: "Ranarr seed",
+          quantity: "1-2",
+          rarity: "10/200",
         },
         {
-          "item": "Strawberry seed",
-          "quantity": "4-12",
-          "rarity": "10/200"
+          item: "Strawberry seed",
+          quantity: "4-12",
+          rarity: "10/200",
         },
         {
-          "item": "Uncut sapphire",
-          "quantity": "5-10",
-          "rarity": "20/200"
+          item: "Uncut sapphire",
+          quantity: "5-10",
+          rarity: "20/200",
         },
         {
-          "item": "Uncut emerald",
-          "quantity": "4-8",
-          "rarity": "10/200"
+          item: "Uncut emerald",
+          quantity: "4-8",
+          rarity: "10/200",
         },
         {
-          "item": "Tooth half of a key",
-          "quantity": "1",
-          "rarity": "12/200"
+          item: "Tooth half of a key",
+          quantity: "1",
+          rarity: "12/200",
         },
         {
-          "item": "Loop half of a key",
-          "quantity": "1",
-          "rarity": "12/200"
+          item: "Loop half of a key",
+          quantity: "1",
+          rarity: "12/200",
         },
         {
-          "item": "Large blunt adamant salvage",
-          "quantity": "1-2",
-          "rarity": "20/200"
+          item: "Large blunt adamant salvage",
+          quantity: "1-2",
+          rarity: "20/200",
         },
         {
-          "item": "Huge spiky mithril salvage",
-          "quantity": "3-5",
-          "rarity": "20/200"
+          item: "Huge spiky mithril salvage",
+          quantity: "3-5",
+          rarity: "20/200",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "5-8",
-          "rarity": "20/200"
+          item: "Runite stone spirit",
+          quantity: "5-8",
+          rarity: "20/200",
         },
         {
-          "item": "Tuna",
-          "quantity": "3-5",
-          "rarity": "6/200"
+          item: "Tuna",
+          quantity: "3-5",
+          rarity: "6/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "10-20",
-          "rarity": "20/200"
-        }
+          item: "Glacor remnants",
+          quantity: "10-20",
+          rarity: "20/200",
+        },
       ],
       "Normal mode (1 mech.)": [
         {
-          "item": "Coins",
-          "quantity": "9375-15625",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "9375-15625",
+          rarity: "20/200",
         },
         {
-          "item": "Water rune",
-          "quantity": "62",
-          "rarity": "20/200"
+          item: "Water rune",
+          quantity: "62",
+          rarity: "20/200",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "1-2",
-          "rarity": "10/200"
+          item: "Ranarr seed",
+          quantity: "1-2",
+          rarity: "10/200",
         },
         {
-          "item": "Strawberry seed",
-          "quantity": "5-15",
-          "rarity": "10/200"
+          item: "Strawberry seed",
+          quantity: "5-15",
+          rarity: "10/200",
         },
         {
-          "item": "Uncut sapphire",
-          "quantity": "6-12",
-          "rarity": "20/200"
+          item: "Uncut sapphire",
+          quantity: "6-12",
+          rarity: "20/200",
         },
         {
-          "item": "Uncut emerald",
-          "quantity": "5-10",
-          "rarity": "10/200"
+          item: "Uncut emerald",
+          quantity: "5-10",
+          rarity: "10/200",
         },
         {
-          "item": "Tooth half of a key",
-          "quantity": "1",
-          "rarity": "12/200"
+          item: "Tooth half of a key",
+          quantity: "1",
+          rarity: "12/200",
         },
         {
-          "item": "Loop half of a key",
-          "quantity": "1",
-          "rarity": "12/200"
+          item: "Loop half of a key",
+          quantity: "1",
+          rarity: "12/200",
         },
         {
-          "item": "Large blunt adamant salvage",
-          "quantity": "1-2",
-          "rarity": "20/200"
+          item: "Large blunt adamant salvage",
+          quantity: "1-2",
+          rarity: "20/200",
         },
         {
-          "item": "Huge spiky mithril salvage",
-          "quantity": "3-6",
-          "rarity": "20/200"
+          item: "Huge spiky mithril salvage",
+          quantity: "3-6",
+          rarity: "20/200",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "6-10",
-          "rarity": "20/200"
+          item: "Runite stone spirit",
+          quantity: "6-10",
+          rarity: "20/200",
         },
         {
-          "item": "Tuna",
-          "quantity": "3-6",
-          "rarity": "6/200"
+          item: "Tuna",
+          quantity: "3-6",
+          rarity: "6/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "12-25",
-          "rarity": "20/200"
-        }
+          item: "Glacor remnants",
+          quantity: "12-25",
+          rarity: "20/200",
+        },
       ],
       "Normal mode (2 mechs.)": [
         {
-          "item": "Coins",
-          "quantity": "22500-37500",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "22500-37500",
+          rarity: "20/200",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "7-12",
-          "rarity": "16/200"
+          item: "Banite stone spirit",
+          quantity: "7-12",
+          rarity: "16/200",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "7-12 (noted)",
-          "rarity": "18/200"
+          item: "Crushed nest",
+          quantity: "7-12 (noted)",
+          rarity: "18/200",
         },
         {
-          "item": "Crystal key",
-          "quantity": "3-5 (noted)",
-          "rarity": "8/200"
+          item: "Crystal key",
+          quantity: "3-5 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "3-5",
-          "rarity": "12/200"
+          item: "Hydrix bolt tips",
+          quantity: "3-5",
+          rarity: "12/200",
         },
         {
-          "item": "Medium blunt orikalkum salvage",
-          "quantity": "2 (noted)",
-          "rarity": "8/200"
+          item: "Medium blunt orikalkum salvage",
+          quantity: "2 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Spirit weed seed",
-          "quantity": "2",
-          "rarity": "16/200"
+          item: "Spirit weed seed",
+          quantity: "2",
+          rarity: "16/200",
         },
         {
-          "item": "Summoning focus",
-          "quantity": "2",
-          "rarity": "16/200"
+          item: "Summoning focus",
+          quantity: "2",
+          rarity: "16/200",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "3-5 (noted)",
-          "rarity": "20/200"
+          item: "Uncut dragonstone",
+          quantity: "3-5 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water battlestaff",
-          "quantity": "3-5 (noted)",
-          "rarity": "20/200"
+          item: "Water battlestaff",
+          quantity: "3-5 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water talisman",
-          "quantity": "4-7 (noted)",
-          "rarity": "20/200"
+          item: "Water talisman",
+          quantity: "4-7 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "3-5",
-          "rarity": "6/200"
+          item: "Onyx dust",
+          quantity: "3-5",
+          rarity: "6/200",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "11",
-          "rarity": "1/"
+          item: "Glacor remnants",
+          quantity: "11",
+          rarity: "1/",
         },
         {
-          "item": "Dark nilas",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Dark nilas",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "100",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "100",
+          rarity: "1/",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "20 (noted)",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "20 (noted)",
+          rarity: "1/",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "52-87",
-          "rarity": "1/"
-        }
+          item: "Glacor remnants",
+          quantity: "52-87",
+          rarity: "1/",
+        },
       ],
       "Normal mode (3 mechs.)": [
         {
-          "item": "Coins",
-          "quantity": "33750-56250",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "33750-56250",
+          rarity: "20/200",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "11-18",
-          "rarity": "16/200"
+          item: "Banite stone spirit",
+          quantity: "11-18",
+          rarity: "16/200",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "11-18 (noted)",
-          "rarity": "18/200"
+          item: "Crushed nest",
+          quantity: "11-18 (noted)",
+          rarity: "18/200",
         },
         {
-          "item": "Crystal key",
-          "quantity": "4-7 (noted)",
-          "rarity": "8/200"
+          item: "Crystal key",
+          quantity: "4-7 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "4-7",
-          "rarity": "12/200"
+          item: "Hydrix bolt tips",
+          quantity: "4-7",
+          rarity: "12/200",
         },
         {
-          "item": "Medium blunt orikalkum salvage",
-          "quantity": "3-5 (noted)",
-          "rarity": "8/200"
+          item: "Medium blunt orikalkum salvage",
+          quantity: "3-5 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Spirit weed seed",
-          "quantity": "3-5",
-          "rarity": "16/200"
+          item: "Spirit weed seed",
+          quantity: "3-5",
+          rarity: "16/200",
         },
         {
-          "item": "Summoning focus",
-          "quantity": "3-5",
-          "rarity": "16/200"
+          item: "Summoning focus",
+          quantity: "3-5",
+          rarity: "16/200",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "4-7 (noted)",
-          "rarity": "20/200"
+          item: "Uncut dragonstone",
+          quantity: "4-7 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water battlestaff",
-          "quantity": "4-7 (noted)",
-          "rarity": "20/200"
+          item: "Water battlestaff",
+          quantity: "4-7 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water talisman",
-          "quantity": "6-11 (noted)",
-          "rarity": "20/200"
+          item: "Water talisman",
+          quantity: "6-11 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "4-7",
-          "rarity": "6/200"
+          item: "Onyx dust",
+          quantity: "4-7",
+          rarity: "6/200",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "20",
-          "rarity": "1/"
+          item: "Glacor remnants",
+          quantity: "20",
+          rarity: "1/",
         },
         {
-          "item": "Dark nilas",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Dark nilas",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "100",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "100",
+          rarity: "1/",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "20 (noted)",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "20 (noted)",
+          rarity: "1/",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "105-175",
-          "rarity": "1/"
-        }
+          item: "Glacor remnants",
+          quantity: "105-175",
+          rarity: "1/",
+        },
       ],
       "Normal mode (4 mechs.)": [
         {
-          "item": "Coins",
-          "quantity": "45000-75000",
-          "rarity": "20/200"
+          item: "Coins",
+          quantity: "45000-75000",
+          rarity: "20/200",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "15-25",
-          "rarity": "16/200"
+          item: "Banite stone spirit",
+          quantity: "15-25",
+          rarity: "16/200",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "15-25 (noted)",
-          "rarity": "18/200"
+          item: "Crushed nest",
+          quantity: "15-25 (noted)",
+          rarity: "18/200",
         },
         {
-          "item": "Crystal key",
-          "quantity": "6-10 (noted)",
-          "rarity": "8/200"
+          item: "Crystal key",
+          quantity: "6-10 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "6-10",
-          "rarity": "12/200"
+          item: "Hydrix bolt tips",
+          quantity: "6-10",
+          rarity: "12/200",
         },
         {
-          "item": "Medium blunt orikalkum salvage",
-          "quantity": "5-8 (noted)",
-          "rarity": "8/200"
+          item: "Medium blunt orikalkum salvage",
+          quantity: "5-8 (noted)",
+          rarity: "8/200",
         },
         {
-          "item": "Spirit weed seed",
-          "quantity": "5-8",
-          "rarity": "16/200"
+          item: "Spirit weed seed",
+          quantity: "5-8",
+          rarity: "16/200",
         },
         {
-          "item": "Summoning focus",
-          "quantity": "5-8",
-          "rarity": "16/200"
+          item: "Summoning focus",
+          quantity: "5-8",
+          rarity: "16/200",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "6-10 (noted)",
-          "rarity": "20/200"
+          item: "Uncut dragonstone",
+          quantity: "6-10 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water battlestaff",
-          "quantity": "6-10 (noted)",
-          "rarity": "20/200"
+          item: "Water battlestaff",
+          quantity: "6-10 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Water talisman",
-          "quantity": "9-15 (noted)",
-          "rarity": "20/200"
+          item: "Water talisman",
+          quantity: "9-15 (noted)",
+          rarity: "20/200",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "6-10",
-          "rarity": "6/200"
+          item: "Onyx dust",
+          quantity: "6-10",
+          rarity: "6/200",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "35",
-          "rarity": "1/"
+          item: "Glacor remnants",
+          quantity: "35",
+          rarity: "1/",
         },
         {
-          "item": "Dark nilas",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Dark nilas",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "100",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "100",
+          rarity: "1/",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "20 (noted)",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "20 (noted)",
+          rarity: "1/",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "105-175",
-          "rarity": "1/"
-        }
+          item: "Glacor remnants",
+          quantity: "105-175",
+          rarity: "1/",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Resonant anima of Wen (tradeable)",
-          "quantity": "100-160",
-          "rarity": "Always"
+          item: "Resonant anima of Wen (tradeable)",
+          quantity: "100-160",
+          rarity: "Always",
         },
         {
-          "item": "Coins",
-          "quantity": "360000",
-          "rarity": "Common"
+          item: "Coins",
+          quantity: "360000",
+          rarity: "Common",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "50",
-          "rarity": "Common"
+          item: "Banite stone spirit",
+          quantity: "50",
+          rarity: "Common",
         },
         {
-          "item": "Crystal key",
-          "quantity": "75",
-          "rarity": "Common"
+          item: "Crystal key",
+          quantity: "75",
+          rarity: "Common",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "48",
-          "rarity": "Common"
+          item: "Crushed nest",
+          quantity: "48",
+          rarity: "Common",
         },
         {
-          "item": "Water rune",
-          "quantity": "100",
-          "rarity": "Common"
+          item: "Water rune",
+          quantity: "100",
+          rarity: "Common",
         },
         {
-          "item": "Summoning focus",
-          "quantity": "37",
-          "rarity": "Common"
+          item: "Summoning focus",
+          quantity: "37",
+          rarity: "Common",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "75",
-          "rarity": "Common"
+          item: "Uncut dragonstone",
+          quantity: "75",
+          rarity: "Common",
         },
         {
-          "item": "Water battlestaff",
-          "quantity": "50",
-          "rarity": "Common"
+          item: "Water battlestaff",
+          quantity: "50",
+          rarity: "Common",
         },
         {
-          "item": "Water talisman",
-          "quantity": "70",
-          "rarity": "Common"
+          item: "Water talisman",
+          quantity: "70",
+          rarity: "Common",
         },
         {
-          "item": "Manuscript of Wen",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Manuscript of Wen",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Glacor remnants",
-          "quantity": "188",
-          "rarity": "Common"
+          item: "Glacor remnants",
+          quantity: "188",
+          rarity: "Common",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "25",
-          "rarity": "Uncommon"
+          item: "Hydrix bolt tips",
+          quantity: "25",
+          rarity: "Uncommon",
         },
         {
-          "item": "Medium blunt orikalkum salvage",
-          "quantity": "11",
-          "rarity": "Uncommon"
+          item: "Medium blunt orikalkum salvage",
+          quantity: "11",
+          rarity: "Uncommon",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "38",
-          "rarity": "Uncommon"
+          item: "Onyx dust",
+          quantity: "38",
+          rarity: "Uncommon",
         },
         {
-          "item": "Cannonball",
-          "quantity": "100",
-          "rarity": "Uncommon"
+          item: "Cannonball",
+          quantity: "100",
+          rarity: "Uncommon",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "Rare"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "Rare",
         },
         {
-          "item": "Dark nilas",
-          "quantity": "2-42",
-          "rarity": "1/100"
+          item: "Dark nilas",
+          quantity: "2-42",
+          rarity: "1/100",
         },
         {
-          "item": "Leng artefact",
-          "quantity": "1",
-          "rarity": "1/1725.6"
+          item: "Leng artefact",
+          quantity: "1",
+          rarity: "1/1725.6",
         },
         {
-          "item": "Scripture of Wen",
-          "quantity": "1",
-          "rarity": "1/1725.6"
+          item: "Scripture of Wen",
+          quantity: "1",
+          rarity: "1/1725.6",
         },
         {
-          "item": "Frozen core of Leng",
-          "quantity": "1",
-          "rarity": "1/2732.2"
+          item: "Frozen core of Leng",
+          quantity: "1",
+          rarity: "1/2732.2",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/1000"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/1000",
         },
         {
-          "item": "Glacor core",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Glacor core",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Arch-Glacor core",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Arch-Glacor core",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Dark Shard of Leng",
       "Dark Sliver of Leng",
       "Dark ice shard",
@@ -2565,9 +2565,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Arch-Glacor core",
       "Crystal triskelion",
       "Uncut onyx",
-      "Frozen core of Leng"
+      "Frozen core of Leng",
     ],
-    "achievements": [
+    achievements: [
       "Arch-Glacor",
       "A Slippery Slope I",
       "A Slippery Slope II",
@@ -2599,129 +2599,127 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Snow Problem",
       "The Journal of Fell Arnessen",
       "Gladys",
-      "The Cold Never Bothered Me Anyway"
+      "The Cold Never Bothered Me Anyway",
     ],
-    "strategyPage": "Arch-Glacor/Strategies",
-    "releaseDate": "31 August 2021"
+    strategyPage: "Arch-Glacor/Strategies",
+    releaseDate: "31 August 2021",
   },
   {
-    "id": "astellarn",
-    "name": "Astellarn",
-    "wiki": "Astellarn",
-    "image": "Astellarn.png",
-    "level": 1200,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 250000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
+    id: "astellarn",
+    name: "Astellarn",
+    wiki: "Astellarn",
+    image: "Astellarn.png",
+    level: 1200,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 250000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "Diary of an Overzealous Gnome",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "Diary of an Overzealous Gnome",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Blue dragonhide",
-          "quantity": "5-10 (noted)",
-          "rarity": "1/3"
+          item: "Blue dragonhide",
+          quantity: "5-10 (noted)",
+          rarity: "1/3",
         },
         {
-          "item": "Red dragonhide",
-          "quantity": "5-10 (noted)",
-          "rarity": "1/3"
+          item: "Red dragonhide",
+          quantity: "5-10 (noted)",
+          rarity: "1/3",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "5-10 (noted)",
-          "rarity": "1/3"
+          item: "Black dragonhide",
+          quantity: "5-10 (noted)",
+          rarity: "1/3",
         },
         {
-          "item": "Astellarn's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Astellarn's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Greater Flurry ability codex",
-          "quantity": "1",
-          "rarity": "1/83"
+          item: "Greater Flurry ability codex",
+          quantity: "1",
+          rarity: "1/83",
         },
         {
-          "item": "Diary of an Overzealous Gnome",
-          "quantity": "1",
-          "rarity": "75/1000"
+          item: "Diary of an Overzealous Gnome",
+          quantity: "1",
+          rarity: "75/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-25",
-          "rarity": "925/1000"
-        }
+          item: "Onyx dust",
+          quantity: "5-25",
+          rarity: "925/1000",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Greater Flurry ability codex",
-          "quantity": "1",
-          "rarity": "1/166"
+          item: "Greater Flurry ability codex",
+          quantity: "1",
+          rarity: "1/166",
         },
         {
-          "item": "Diary of an Overzealous Gnome",
-          "quantity": "1",
-          "rarity": "50/1000"
+          item: "Diary of an Overzealous Gnome",
+          quantity: "1",
+          rarity: "50/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-14",
-          "rarity": "950/1000"
-        }
+          item: "Onyx dust",
+          quantity: "5-14",
+          rarity: "950/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Greater Flurry ability codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Greater Flurry ability codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Diary of an Overzealous Gnome",
-          "quantity": "1",
-          "rarity": "42/1000"
+          item: "Diary of an Overzealous Gnome",
+          quantity: "1",
+          rarity: "42/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5",
-          "rarity": "958/1000"
-        }
-      ]
+          item: "Onyx dust",
+          quantity: "5",
+          rarity: "958/1000",
+        },
+      ],
     },
-    "uniques": [
-      "Greater Flurry ability codex"
-    ],
-    "achievements": [
+    uniques: ["Greater Flurry ability codex"],
+    achievements: [
       "Astellarn",
       "Besting the Celestial I",
       "Besting the Celestial II",
@@ -2742,40 +2740,37 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Out of Orbit",
       "Supernova",
       "Dragon Ink",
-      "Dragonkin Swag"
+      "Dragonkin Swag",
     ],
-    "strategyPage": "Astellarn/Strategies",
-    "releaseDate": "13 August 2018"
+    strategyPage: "Astellarn/Strategies",
+    releaseDate: "13 August 2018",
   },
   {
-    "id": "the-barrows-brothers",
-    "name": "The Barrows Brothers",
-    "wiki": "The_Barrows_Brothers",
-    "image": "Dharok_the_Wretched.png",
-    "level": 150,
-    "tier": "Low",
-    "team": "Solo-only",
-    "members": true,
-    "requirements": [
+    id: "the-barrows-brothers",
+    name: "The Barrows Brothers",
+    wiki: "The_Barrows_Brothers",
+    image: "Dharok_the_Wretched.png",
+    level: 150,
+    tier: "Low",
+    team: "Solo-only",
+    members: true,
+    requirements: [
       {
-        "kind": "text",
-        "text": "Access to Morytania"
+        kind: "text",
+        text: "Access to Morytania",
       },
       {
-        "kind": "quest",
-        "quest": "ritual-of-the-mahjarrat"
+        kind: "quest",
+        quest: "ritual-of-the-mahjarrat",
       },
       {
-        "kind": "quest",
-        "quest": "kindred-spirits"
-      }
+        kind: "quest",
+        quest: "kindred-spirits",
+      },
     ],
-    "drops": {},
-    "uniques": [
-      "Barrows equipment",
-      "Amulet of the forsaken"
-    ],
-    "achievements": [
+    drops: {},
+    uniques: ["Barrows equipment", "Amulet of the forsaken"],
+    achievements: [
       "The Barrows Brothers",
       "Something Barrowed I",
       "Something Barrowed II",
@@ -2787,47 +2782,47 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Oh Ye of Little Faith",
       "Around the Mound in Eighty Days",
       "Bros Before Barrows",
-      "Barrowed Time"
+      "Barrowed Time",
     ],
-    "strategyPage": "The Barrows Brothers/Strategies",
-    "releaseDate": "9 May 2005"
+    strategyPage: "The Barrows Brothers/Strategies",
+    releaseDate: "9 May 2005",
   },
   {
-    "id": "the-barrows-rise-of-the-six",
-    "name": "The Barrows: Rise of the Six",
-    "wiki": "The_Barrows:_Rise_of_the_Six",
-    "image": "Ahrim_the_Blighted_(Shadow).png",
-    "level": 650,
-    "tier": "High",
-    "team": "Solo or group (1-4)",
-    "members": true,
-    "requirements": [
+    id: "the-barrows-rise-of-the-six",
+    name: "The Barrows: Rise of the Six",
+    wiki: "The_Barrows:_Rise_of_the_Six",
+    image: "Ahrim_the_Blighted_(Shadow).png",
+    level: 650,
+    tier: "High",
+    team: "Solo or group (1-4)",
+    members: true,
+    requirements: [
       {
-        "kind": "text",
-        "text": "Access to Morytania"
+        kind: "text",
+        text: "Access to Morytania",
       },
       {
-        "kind": "text",
-        "text": "Needs a Barrows totem per instance"
-      }
+        kind: "text",
+        text: "Needs a Barrows totem per instance",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Rise of the Six chest",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Rise of the Six chest",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Malevolent kiteshield",
       "Merciless kiteshield",
       "Vengeful kiteshield",
       "Malevolent armour",
-      "Rise of the Six chest"
+      "Rise of the Six chest",
     ],
-    "achievements": [
+    achievements: [
       "The Barrows: Rise of the Six",
       "Barrowed Power I",
       "Barrowed Power II",
@@ -2855,238 +2850,238 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Karil Bobblehead",
       "Torag Bobblehead",
       "Verac Bobblehead",
-      "Family Affair"
+      "Family Affair",
     ],
-    "strategyPage": "The Barrows: Rise of the Six/Strategies",
-    "releaseDate": "13 November 2013"
+    strategyPage: "The Barrows: Rise of the Six/Strategies",
+    releaseDate: "13 November 2013",
   },
   {
-    "id": "beastmaster-durzag",
-    "name": "Beastmaster Durzag",
-    "wiki": "Beastmaster_Durzag",
-    "image": "Beastmaster_Durzag.png",
-    "level": 2000,
-    "tier": "High",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 1500000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "beastmaster-durzag",
+    name: "Beastmaster Durzag",
+    wiki: "Beastmaster_Durzag",
+    image: "Beastmaster_Durzag.png",
+    level: 2000,
+    tier: "High",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 1500000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Airut bones",
-          "quantity": "8-13",
-          "rarity": "Always"
+          item: "Airut bones",
+          quantity: "8-13",
+          rarity: "Always",
         },
         {
-          "item": "Teci",
-          "quantity": "750-1500",
-          "rarity": "1/"
+          item: "Teci",
+          quantity: "750-1500",
+          rarity: "1/",
         },
         {
-          "item": "Achto Primeval mask",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Primeval mask",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Primeval gloves",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Primeval gloves",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Primeval boots",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Primeval boots",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Tempest cowl",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Tempest cowl",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Tempest gloves",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Tempest gloves",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Tempest boots",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Tempest boots",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Teralith helmet",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Teralith helmet",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Teralith gauntlets",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Teralith gauntlets",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Achto Teralith boots",
-          "quantity": "1",
-          "rarity": "1/180"
+          item: "Achto Teralith boots",
+          quantity: "1",
+          rarity: "1/180",
         },
         {
-          "item": "Mazcab ability codex",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Mazcab ability codex",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Cooked eeligator",
-          "quantity": "5-8",
-          "rarity": "1/3"
+          item: "Cooked eeligator",
+          quantity: "5-8",
+          rarity: "1/3",
         },
         {
-          "item": "Saradomin brew (4)",
-          "quantity": "5-8",
-          "rarity": "1/3"
+          item: "Saradomin brew (4)",
+          quantity: "5-8",
+          rarity: "1/3",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "5-8",
-          "rarity": "1/3"
+          item: "Super restore (4)",
+          quantity: "5-8",
+          rarity: "1/3",
         },
         {
-          "item": "Razorback gauntlets",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Razorback gauntlets",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "15-25",
-          "rarity": "1/"
+          item: "Huge plated rune salvage",
+          quantity: "15-25",
+          rarity: "1/",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "20-30",
-          "rarity": "1/"
+          item: "Medium spiky rune salvage",
+          quantity: "20-30",
+          rarity: "1/",
         },
         {
-          "item": "Ascendri bolts (e)",
-          "quantity": "25",
-          "rarity": "1/"
+          item: "Ascendri bolts (e)",
+          quantity: "25",
+          rarity: "1/",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Battlestaff",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Magic wood spirit",
-          "quantity": "54-66",
-          "rarity": "1/"
+          item: "Magic wood spirit",
+          quantity: "54-66",
+          rarity: "1/",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Black dragonhide",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Water talisman",
-          "quantity": "70-90",
-          "rarity": "1/"
+          item: "Water talisman",
+          quantity: "70-90",
+          rarity: "1/",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "25-40",
-          "rarity": "1/"
+          item: "Primal stone spirit",
+          quantity: "25-40",
+          rarity: "1/",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "20-30",
-          "rarity": "1/"
+          item: "Banite stone spirit",
+          quantity: "20-30",
+          rarity: "1/",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "25-45",
-          "rarity": "1/"
+          item: "Necrite stone spirit",
+          quantity: "25-45",
+          rarity: "1/",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "25-45",
-          "rarity": "1/"
+          item: "Phasmatite stone spirit",
+          quantity: "25-45",
+          rarity: "1/",
         },
         {
-          "item": "Raw shark",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Raw shark",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Raw rocktail",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Elder wood spirit",
-          "quantity": "35-48",
-          "rarity": "1/"
+          item: "Elder wood spirit",
+          quantity: "35-48",
+          rarity: "1/",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "27-38",
-          "rarity": "1/"
+          item: "Eternal magic wood spirit",
+          quantity: "27-38",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "23-27",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "23-27",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "30-35",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "30-35",
+          rarity: "1/",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "2-4",
-          "rarity": "1/"
+          item: "Sirenic scale",
+          quantity: "2-4",
+          rarity: "1/",
         },
         {
-          "item": "Airut bones",
-          "quantity": "60-90",
-          "rarity": "1/"
+          item: "Airut bones",
+          quantity: "60-90",
+          rarity: "1/",
         },
         {
-          "item": "Crystal key",
-          "quantity": "13-17",
-          "rarity": "1/"
+          item: "Crystal key",
+          quantity: "13-17",
+          rarity: "1/",
         },
         {
-          "item": "Small goebie burial charm",
-          "quantity": "1",
-          "rarity": "20/100"
+          item: "Small goebie burial charm",
+          quantity: "1",
+          rarity: "20/100",
         },
         {
-          "item": "Goebie burial charm",
-          "quantity": "1",
-          "rarity": "10/100"
+          item: "Goebie burial charm",
+          quantity: "1",
+          rarity: "10/100",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Lil' Tuzzy",
-          "quantity": "1",
-          "rarity": "1/800"
+          item: "Lil' Tuzzy",
+          quantity: "1",
+          rarity: "1/800",
         },
         {
-          "item": "Durzag's helmet",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Durzag's helmet",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Beastmaster Durzag's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
-      ]
+          item: "Beastmaster Durzag's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Mazcab ability codex",
       "Achto Teralith equipment",
       "Achto Primeval equipment",
@@ -3102,9 +3097,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Achto Teralith boots",
       "Starved ancient effigy",
       "Lil' Tuzzy",
-      "Durzag's helmet"
+      "Durzag's helmet",
     ],
-    "achievements": [
+    achievements: [
       "Beastmaster Durzag",
       "Master of Beatings I",
       "Master of Beatings II",
@@ -3125,216 +3120,216 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Diddyzag",
       "Lil' Tuzzy",
       "Liberated",
-      "La Petite Mort"
+      "La Petite Mort",
     ],
-    "strategyPage": "Beastmaster Durzag/Strategies",
-    "releaseDate": "13 July 2015"
+    strategyPage: "Beastmaster Durzag/Strategies",
+    releaseDate: "13 July 2015",
   },
   {
-    "id": "black-stone-dragon",
-    "name": "Black Stone Dragon",
-    "wiki": "Black_Stone_Dragon",
-    "image": "Black_stone_dragon.png",
-    "level": 2500,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 650000,
-    "weakness": "none",
-    "requirements": [],
-    "drops": {
+    id: "black-stone-dragon",
+    name: "Black Stone Dragon",
+    wiki: "Black_Stone_Dragon",
+    image: "Black_stone_dragon.png",
+    level: 2500,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 650000,
+    weakness: "none",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
-        }
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "10-20 (noted)",
-          "rarity": "480/1000"
+          item: "Uncut diamond",
+          quantity: "10-20 (noted)",
+          rarity: "480/1000",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "1-10 (noted)",
-          "rarity": "300/1000"
+          item: "Uncut dragonstone",
+          quantity: "1-10 (noted)",
+          rarity: "300/1000",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "20/1000"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "20/1000",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "50-75",
-          "rarity": "60/1000"
+          item: "Onyx bolt tips",
+          quantity: "50-75",
+          rarity: "60/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50-75",
-          "rarity": "40/1000"
+          item: "Hydrix bolt tips",
+          quantity: "50-75",
+          rarity: "40/1000",
         },
         {
-          "item": "Perfect gemstone scales",
-          "quantity": "1",
-          "rarity": "100/1000"
+          item: "Perfect gemstone scales",
+          quantity: "1",
+          rarity: "100/1000",
         },
         {
-          "item": "Black Stone Dragon's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Black Stone Dragon's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Greater Barge ability codex",
-          "quantity": "1",
-          "rarity": "1/83"
+          item: "Greater Barge ability codex",
+          quantity: "1",
+          rarity: "1/83",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "4-8",
-          "rarity": "505/1000"
+          item: "Draconic energy",
+          quantity: "4-8",
+          rarity: "505/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "7-11",
-          "rarity": "250/1000"
+          item: "Draconic energy",
+          quantity: "7-11",
+          rarity: "250/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "11-19",
-          "rarity": "150/1000"
+          item: "Draconic energy",
+          quantity: "11-19",
+          rarity: "150/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "20-40",
-          "rarity": "80/1000"
+          item: "Draconic energy",
+          quantity: "20-40",
+          rarity: "80/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "40-60",
-          "rarity": "10/1000"
+          item: "Draconic energy",
+          quantity: "40-60",
+          rarity: "10/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "90-110",
-          "rarity": "5/1000"
+          item: "Draconic energy",
+          quantity: "90-110",
+          rarity: "5/1000",
         },
         {
-          "item": "Inert black stone crystal",
-          "quantity": "1",
-          "rarity": "1/300"
-        }
+          item: "Inert black stone crystal",
+          quantity: "1",
+          rarity: "1/300",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Greater Barge ability codex",
-          "quantity": "1",
-          "rarity": "1/166"
+          item: "Greater Barge ability codex",
+          quantity: "1",
+          rarity: "1/166",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "2-4",
-          "rarity": "498/1000"
+          item: "Draconic energy",
+          quantity: "2-4",
+          rarity: "498/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "4-6",
-          "rarity": "250/1000"
+          item: "Draconic energy",
+          quantity: "4-6",
+          rarity: "250/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "6-10",
-          "rarity": "150/1000"
+          item: "Draconic energy",
+          quantity: "6-10",
+          rarity: "150/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "10-20",
-          "rarity": "86/1000"
+          item: "Draconic energy",
+          quantity: "10-20",
+          rarity: "86/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "20-30",
-          "rarity": "11/1000"
+          item: "Draconic energy",
+          quantity: "20-30",
+          rarity: "11/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "45-55",
-          "rarity": "5/1000"
+          item: "Draconic energy",
+          quantity: "45-55",
+          rarity: "5/1000",
         },
         {
-          "item": "Inert black stone crystal",
-          "quantity": "1",
-          "rarity": "1/1000"
-        }
+          item: "Inert black stone crystal",
+          quantity: "1",
+          rarity: "1/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Greater Barge ability codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Greater Barge ability codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "1-2",
-          "rarity": "498/1000"
+          item: "Draconic energy",
+          quantity: "1-2",
+          rarity: "498/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "2-3",
-          "rarity": "250/1000"
+          item: "Draconic energy",
+          quantity: "2-3",
+          rarity: "250/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "4-7",
-          "rarity": "150/1000"
+          item: "Draconic energy",
+          quantity: "4-7",
+          rarity: "150/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "7-14",
-          "rarity": "87/1000"
+          item: "Draconic energy",
+          quantity: "7-14",
+          rarity: "87/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "13-20",
-          "rarity": "10/1000"
+          item: "Draconic energy",
+          quantity: "13-20",
+          rarity: "10/1000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "30-37",
-          "rarity": "5/1000"
+          item: "Draconic energy",
+          quantity: "30-37",
+          rarity: "5/1000",
         },
         {
-          "item": "Inert black stone crystal",
-          "quantity": "1",
-          "rarity": "1/1500"
-        }
-      ]
+          item: "Inert black stone crystal",
+          quantity: "1",
+          rarity: "1/1500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Draconic energy",
       "Greater Barge ability codex",
-      "Inert black stone crystal"
+      "Inert black stone crystal",
     ],
-    "achievements": [
+    achievements: [
       "The Black Stone Trilogy",
       "Black Stone Dragon",
       "Whack Stone Dragon I",
@@ -3360,575 +3355,575 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Hand in Hand",
       "Hit Me With Your Best Shard",
       "Bisdi",
-      "Dragonkin Swag"
+      "Dragonkin Swag",
     ],
-    "strategyPage": "Black Stone Dragon/Strategies",
-    "releaseDate": "13 August 2018"
+    strategyPage: "Black Stone Dragon/Strategies",
+    releaseDate: "13 August 2018",
   },
   {
-    "id": "chaos-elemental",
-    "name": "Chaos Elemental",
-    "wiki": "Chaos_Elemental",
-    "image": "Chaos_Elemental.png",
-    "level": 305,
-    "tier": "Free",
-    "team": "Solo or group",
-    "members": false,
-    "lifepoints": 17250,
-    "weakness": "Bolts",
-    "requirements": [],
-    "drops": {
-      "Members": [
+    id: "chaos-elemental",
+    name: "Chaos Elemental",
+    wiki: "Chaos_Elemental",
+    image: "Chaos_Elemental.png",
+    level: 305,
+    tier: "Free",
+    team: "Solo or group",
+    members: false,
+    lifepoints: 17250,
+    weakness: "Bolts",
+    requirements: [],
+    drops: {
+      Members: [
         {
-          "item": "Baby dragon bones",
-          "quantity": "2",
-          "rarity": "1/12"
+          item: "Baby dragon bones",
+          quantity: "2",
+          rarity: "1/12",
         },
         {
-          "item": "Bat bones",
-          "quantity": "5",
-          "rarity": "1/12"
+          item: "Bat bones",
+          quantity: "5",
+          rarity: "1/12",
         },
         {
-          "item": "Big bones",
-          "quantity": "3",
-          "rarity": "1/12"
+          item: "Big bones",
+          quantity: "3",
+          rarity: "1/12",
         },
         {
-          "item": "Bones",
-          "quantity": "4",
-          "rarity": "1/12"
+          item: "Bones",
+          quantity: "4",
+          rarity: "1/12",
         },
         {
-          "item": "Dragon bones",
-          "quantity": "1",
-          "rarity": "1/12"
+          item: "Dragon bones",
+          quantity: "1",
+          rarity: "1/12",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "1 (noted)",
-          "rarity": "1/12"
+          item: "Mystic cloth",
+          quantity: "1 (noted)",
+          rarity: "1/12",
         },
         {
-          "item": "Attack potion (1)",
-          "quantity": "1",
-          "rarity": "1/12"
+          item: "Attack potion (1)",
+          quantity: "1",
+          rarity: "1/12",
         },
         {
-          "item": "Defence potion (1)",
-          "quantity": "1",
-          "rarity": "1/12"
+          item: "Defence potion (1)",
+          quantity: "1",
+          rarity: "1/12",
         },
         {
-          "item": "Strength potion (1)",
-          "quantity": "1",
-          "rarity": "1/12"
+          item: "Strength potion (1)",
+          quantity: "1",
+          rarity: "1/12",
         },
         {
-          "item": "Plain pizza",
-          "quantity": "3",
-          "rarity": "1/12"
+          item: "Plain pizza",
+          quantity: "3",
+          rarity: "1/12",
         },
         {
-          "item": "Tuna",
-          "quantity": "5",
-          "rarity": "1/12"
+          item: "Tuna",
+          quantity: "5",
+          rarity: "1/12",
         },
         {
-          "item": "Pineapple",
-          "quantity": "5",
-          "rarity": "1/12"
+          item: "Pineapple",
+          quantity: "5",
+          rarity: "1/12",
         },
         {
-          "item": "Dragon 2h sword",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Dragon 2h sword",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "100-250",
-          "rarity": "2/128"
+          item: "Chaos rune",
+          quantity: "100-250",
+          rarity: "2/128",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "250",
-          "rarity": "10/128"
+          item: "Chaos rune",
+          quantity: "250",
+          rarity: "10/128",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "250-500",
-          "rarity": "14/128"
+          item: "Chaos rune",
+          quantity: "250-500",
+          rarity: "14/128",
         },
         {
-          "item": "Death rune",
-          "quantity": "100-250",
-          "rarity": "2/128"
+          item: "Death rune",
+          quantity: "100-250",
+          rarity: "2/128",
         },
         {
-          "item": "Blood rune",
-          "quantity": "100-250",
-          "rarity": "2/128"
+          item: "Blood rune",
+          quantity: "100-250",
+          rarity: "2/128",
         },
         {
-          "item": "Mithril dart",
-          "quantity": "400",
-          "rarity": "5/128"
+          item: "Mithril dart",
+          quantity: "400",
+          rarity: "5/128",
         },
         {
-          "item": "Off-hand mithril dart",
-          "quantity": "400",
-          "rarity": "5/128"
+          item: "Off-hand mithril dart",
+          quantity: "400",
+          rarity: "5/128",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "200",
-          "rarity": "5/128"
+          item: "Rune arrow",
+          quantity: "200",
+          rarity: "5/128",
         },
         {
-          "item": "Corrupt dragon battleaxe",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon battleaxe",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon dagger",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon dagger",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon longsword",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon longsword",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon mace",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon mace",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon scimitar",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon scimitar",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon spear",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon spear",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon chainbody",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon chainbody",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon helm",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon helm",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon platelegs",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon platelegs",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon plateskirt",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon plateskirt",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt dragon sq shield",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt dragon sq shield",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Statius's warhammer",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Statius's warhammer",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Vesta's longsword",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Vesta's longsword",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Vesta's spear",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Vesta's spear",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Zuriel's staff",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Zuriel's staff",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Morrigan's javelin",
-          "quantity": "20-40",
-          "rarity": "1/28672"
+          item: "Morrigan's javelin",
+          quantity: "20-40",
+          rarity: "1/28672",
         },
         {
-          "item": "Morrigan's throwing axe",
-          "quantity": "20-40",
-          "rarity": "1/28672"
+          item: "Morrigan's throwing axe",
+          quantity: "20-40",
+          rarity: "1/28672",
         },
         {
-          "item": "Statius's full helm",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Statius's full helm",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Statius's platebody",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Statius's platebody",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Statius's platelegs",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Statius's platelegs",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Vesta's chainbody",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Vesta's chainbody",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Vesta's plateskirt",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Vesta's plateskirt",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Zuriel's hood",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Zuriel's hood",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Zuriel's robe top",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Zuriel's robe top",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Zuriel's robe bottom",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Zuriel's robe bottom",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Morrigan's coif",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Morrigan's coif",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Morrigan's leather body",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Morrigan's leather body",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Morrigan's leather chaps",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Morrigan's leather chaps",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Statius's warhammer",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Statius's warhammer",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Vesta's longsword",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Vesta's longsword",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Vesta's spear",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Vesta's spear",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Zuriel's staff",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Zuriel's staff",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Morrigan's javelin",
-          "quantity": "20-40",
-          "rarity": "1/28672"
+          item: "Corrupt Morrigan's javelin",
+          quantity: "20-40",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Morrigan's throwing axe",
-          "quantity": "20-40",
-          "rarity": "1/28672"
+          item: "Corrupt Morrigan's throwing axe",
+          quantity: "20-40",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Statius's full helm",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Statius's full helm",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Statius's platebody",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Statius's platebody",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Statius's platelegs",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Statius's platelegs",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Vesta's chainbody",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Vesta's chainbody",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Vesta's plateskirt",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Vesta's plateskirt",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Zuriel's hood",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Zuriel's hood",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Zuriel's robe top",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Zuriel's robe top",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Zuriel's robe bottom",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Zuriel's robe bottom",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Morrigan's coif",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Morrigan's coif",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Morrigan's leather body",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Morrigan's leather body",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Corrupt Morrigan's leather chaps",
-          "quantity": "1",
-          "rarity": "1/28672"
+          item: "Corrupt Morrigan's leather chaps",
+          quantity: "1",
+          rarity: "1/28672",
         },
         {
-          "item": "Shark",
-          "quantity": "10",
-          "rarity": "15/128"
+          item: "Shark",
+          quantity: "10",
+          rarity: "15/128",
         },
         {
-          "item": "Strange fruit",
-          "quantity": "6",
-          "rarity": "10/128"
+          item: "Strange fruit",
+          quantity: "6",
+          rarity: "10/128",
         },
         {
-          "item": "Saradomin brew (2)",
-          "quantity": "5",
-          "rarity": "10/128"
+          item: "Saradomin brew (2)",
+          quantity: "5",
+          rarity: "10/128",
         },
         {
-          "item": "Stew",
-          "quantity": "10",
-          "rarity": "10/128"
+          item: "Stew",
+          quantity: "10",
+          rarity: "10/128",
         },
         {
-          "item": "Coins",
-          "quantity": "10000-15000",
-          "rarity": "9/128"
+          item: "Coins",
+          quantity: "10000-15000",
+          rarity: "9/128",
         },
         {
-          "item": "Coins",
-          "quantity": "12000",
-          "rarity": "3/128"
+          item: "Coins",
+          quantity: "12000",
+          rarity: "3/128",
         },
         {
-          "item": "Tiny spiky rune salvage",
-          "quantity": "1",
-          "rarity": "5/128"
+          item: "Tiny spiky rune salvage",
+          quantity: "1",
+          rarity: "5/128",
         },
         {
-          "item": "Antipoison (4)",
-          "quantity": "4",
-          "rarity": "1/403.83"
+          item: "Antipoison (4)",
+          quantity: "4",
+          rarity: "1/403.83",
         },
         {
-          "item": "Weapon poison (3)",
-          "quantity": "1",
-          "rarity": "1/2867.2"
+          item: "Weapon poison (3)",
+          quantity: "1",
+          rarity: "1/2867.2",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Ribs of chaos",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Ribs of chaos",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Chaos Elemental's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Chaos Elemental's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Free-to-play": [
         {
-          "item": "Corrupt dragon battleaxe",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon battleaxe",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon dagger",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon dagger",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon longsword",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon longsword",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon mace",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon mace",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon scimitar",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon scimitar",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon spear",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon spear",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon helm",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon helm",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon platelegs",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon platelegs",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon plateskirt",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon plateskirt",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Corrupt dragon sq shield",
-          "quantity": "1",
-          "rarity": "1/20769"
+          item: "Corrupt dragon sq shield",
+          quantity: "1",
+          rarity: "1/20769",
         },
         {
-          "item": "Mithril dart",
-          "quantity": "400",
-          "rarity": "5/129"
+          item: "Mithril dart",
+          quantity: "400",
+          rarity: "5/129",
         },
         {
-          "item": "Off-hand mithril dart",
-          "quantity": "400",
-          "rarity": "5/129"
+          item: "Off-hand mithril dart",
+          quantity: "400",
+          rarity: "5/129",
         },
         {
-          "item": "Strange fruit",
-          "quantity": "6",
-          "rarity": "10/129"
+          item: "Strange fruit",
+          quantity: "6",
+          rarity: "10/129",
         },
         {
-          "item": "Swordfish",
-          "quantity": "10",
-          "rarity": "18/129"
+          item: "Swordfish",
+          quantity: "10",
+          rarity: "18/129",
         },
         {
-          "item": "Stew",
-          "quantity": "10",
-          "rarity": "10/129"
+          item: "Stew",
+          quantity: "10",
+          rarity: "10/129",
         },
         {
-          "item": "Big bones",
-          "quantity": "20",
-          "rarity": "13/129"
+          item: "Big bones",
+          quantity: "20",
+          rarity: "13/129",
         },
         {
-          "item": "Coins",
-          "quantity": "12000",
-          "rarity": "3/129"
+          item: "Coins",
+          quantity: "12000",
+          rarity: "3/129",
         },
         {
-          "item": "Coins",
-          "quantity": "12500",
-          "rarity": "8/129"
+          item: "Coins",
+          quantity: "12500",
+          rarity: "8/129",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "200",
-          "rarity": "5/129"
+          item: "Rune arrow",
+          quantity: "200",
+          rarity: "5/129",
         },
         {
-          "item": "Rune arrowheads",
-          "quantity": "40",
-          "rarity": "8/129"
+          item: "Rune arrowheads",
+          quantity: "40",
+          rarity: "8/129",
         },
         {
-          "item": "Tiny spiky rune salvage",
-          "quantity": "1",
-          "rarity": "5/129"
+          item: "Tiny spiky rune salvage",
+          quantity: "1",
+          rarity: "5/129",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "175",
-          "rarity": "2/129"
+          item: "Chaos rune",
+          quantity: "175",
+          rarity: "2/129",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "250",
-          "rarity": "10/129"
+          item: "Chaos rune",
+          quantity: "250",
+          rarity: "10/129",
         },
         {
-          "item": "Chaos rune",
-          "quantity": "375",
-          "rarity": "13/129"
+          item: "Chaos rune",
+          quantity: "375",
+          rarity: "13/129",
         },
         {
-          "item": "Medium bladed adamant salvage",
-          "quantity": "1",
-          "rarity": "5/129"
+          item: "Medium bladed adamant salvage",
+          quantity: "1",
+          rarity: "5/129",
         },
         {
-          "item": "Uncut ruby",
-          "quantity": "2",
-          "rarity": "8/129"
+          item: "Uncut ruby",
+          quantity: "2",
+          rarity: "8/129",
         },
         {
-          "item": "Prayer potion (2)",
-          "quantity": "2",
-          "rarity": "1/209.79"
+          item: "Prayer potion (2)",
+          quantity: "2",
+          rarity: "1/209.79",
         },
         {
-          "item": "Yew logs",
-          "quantity": "50 (noted)",
-          "rarity": "1/407.24"
+          item: "Yew logs",
+          quantity: "50 (noted)",
+          rarity: "1/407.24",
         },
         {
-          "item": "Ribs of chaos",
-          "quantity": "1",
-          "rarity": "1/2500"
-        }
-      ]
+          item: "Ribs of chaos",
+          quantity: "1",
+          rarity: "1/2500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Corrupt dragon equipment",
       "Ancient Warriors' equipment",
       "Dragon 2h sword",
@@ -3984,9 +3979,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (master)",
       "Ribs of chaos",
       "Chaos Elemental's head",
-      "Prayer potion (2)"
+      "Prayer potion (2)",
     ],
-    "achievements": [
+    achievements: [
       "Chaos Elemental",
       "eLeMeNtAl kIlL cHaOs I",
       "eLeMeNtAl kIlL cHaOs II",
@@ -3998,420 +3993,420 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Layering Up",
       "pUrE a ChAoS oF cOrPsE!",
       "Ellie",
-      "Chaos Theory"
+      "Chaos Theory",
     ],
-    "strategyPage": "Chaos Elemental/Strategies",
-    "releaseDate": "20 February 2006"
+    strategyPage: "Chaos Elemental/Strategies",
+    releaseDate: "20 February 2006",
   },
   {
-    "id": "commander-zilyana",
-    "name": "Commander Zilyana",
-    "wiki": "Commander_Zilyana",
-    "image": "Commander_Zilyana.png",
-    "level": 596,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 60000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "commander-zilyana",
+    name: "Commander Zilyana",
+    wiki: "Commander_Zilyana",
+    image: "Commander_Zilyana.png",
+    level: 596,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 60000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Agility",
-        "level": 70
+        kind: "skill",
+        skill: "Agility",
+        level: 70,
       },
       {
-        "kind": "quest",
-        "quest": "troll-stronghold"
-      }
+        kind: "quest",
+        quest: "troll-stronghold",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Saradomin sword",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin sword",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Armadyl crossbow",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Armadyl crossbow",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Off-hand Armadyl crossbow",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Off-hand Armadyl crossbow",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Saradomin's murmur",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's murmur",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's hiss",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's hiss",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's whisper",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's whisper",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's hum",
-          "quantity": "1",
-          "rarity": "Very rare"
+          item: "Saradomin's hum",
+          quantity: "1",
+          rarity: "Very rare",
         },
         {
-          "item": "Saradomin hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Saradomin hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "1/256",
         },
         {
-          "item": "Rune dart",
-          "quantity": "35-40",
-          "rarity": "4/128"
+          item: "Rune dart",
+          quantity: "35-40",
+          rarity: "4/128",
         },
         {
-          "item": "Off-hand rune dart",
-          "quantity": "35-40",
-          "rarity": "4/128"
+          item: "Off-hand rune dart",
+          quantity: "35-40",
+          rarity: "4/128",
         },
         {
-          "item": "Super magic potion (3)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Super magic potion (3)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Super defence (3)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Super defence (3)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Prayer potion (4)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Prayer potion (4)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Saradomin brew (3)",
-          "quantity": "3",
-          "rarity": "6/128"
+          item: "Saradomin brew (3)",
+          quantity: "3",
+          rarity: "6/128",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "3",
-          "rarity": "6/128"
+          item: "Super restore (4)",
+          quantity: "3",
+          rarity: "6/128",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "2",
-          "rarity": "16/128"
+          item: "Ranarr seed",
+          quantity: "2",
+          rarity: "16/128",
         },
         {
-          "item": "Magic seed",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Magic seed",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Huge plated adamant salvage",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Huge plated adamant salvage",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "1",
-          "rarity": "15/128"
+          item: "Large plated rune salvage",
+          quantity: "1",
+          rarity: "15/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "31/128"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "31/128",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Battlestaff",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Unicorn horn",
-          "quantity": "5-10 (noted)",
-          "rarity": "8/128"
+          item: "Unicorn horn",
+          quantity: "5-10 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Diamond",
-          "quantity": "6 (noted)",
-          "rarity": "8/128"
+          item: "Diamond",
+          quantity: "6 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Zilyana's Notes",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Zilyana's Notes",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Auburn lock",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Auburn lock",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Furniture plans: Saradomin rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Saradomin rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Saradomin altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Saradomin altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Zilyana's wings",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Zilyana's wings",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Saradomin sword",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin sword",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Armadyl crossbow",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Armadyl crossbow",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Off-hand Armadyl crossbow",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Off-hand Armadyl crossbow",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Saradomin's murmur",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's murmur",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's hiss",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's hiss",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's whisper",
-          "quantity": "1",
-          "rarity": "1/320"
+          item: "Saradomin's whisper",
+          quantity: "1",
+          rarity: "1/320",
         },
         {
-          "item": "Saradomin's hum",
-          "quantity": "1",
-          "rarity": "Very rare"
+          item: "Saradomin's hum",
+          quantity: "1",
+          rarity: "Very rare",
         },
         {
-          "item": "Saradomin hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Saradomin hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Coins",
-          "quantity": "20100-20600",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "20100-20600",
+          rarity: "1/256",
         },
         {
-          "item": "Super defence (3)",
-          "quantity": "3",
-          "rarity": "10/128"
+          item: "Super defence (3)",
+          quantity: "3",
+          rarity: "10/128",
         },
         {
-          "item": "Super ranging potion (3)",
-          "quantity": "3",
-          "rarity": "10/128"
+          item: "Super ranging potion (3)",
+          quantity: "3",
+          rarity: "10/128",
         },
         {
-          "item": "Yew seed",
-          "quantity": "40-60",
-          "rarity": "10/128"
+          item: "Yew seed",
+          quantity: "40-60",
+          rarity: "10/128",
         },
         {
-          "item": "Magic seed",
-          "quantity": "1",
-          "rarity": "2/128"
+          item: "Magic seed",
+          quantity: "1",
+          rarity: "2/128",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "3",
-          "rarity": "6/128"
+          item: "Drakolith stone spirit",
+          quantity: "3",
+          rarity: "6/128",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "3",
-          "rarity": "6/128"
+          item: "Orichalcite stone spirit",
+          quantity: "3",
+          rarity: "6/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Large plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Huge plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Coins",
-          "quantity": "10000-10500",
-          "rarity": "17/128"
+          item: "Coins",
+          quantity: "10000-10500",
+          rarity: "17/128",
         },
         {
-          "item": "Coins",
-          "quantity": "40000-45000",
-          "rarity": "12/128"
+          item: "Coins",
+          quantity: "40000-45000",
+          rarity: "12/128",
         },
         {
-          "item": "Coins",
-          "quantity": "70000-80000",
-          "rarity": "6/128"
+          item: "Coins",
+          quantity: "70000-80000",
+          rarity: "6/128",
         },
         {
-          "item": "Coins",
-          "quantity": "110000-120000",
-          "rarity": "4/128"
+          item: "Coins",
+          quantity: "110000-120000",
+          rarity: "4/128",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "20-30 (noted)",
-          "rarity": "8/128"
+          item: "Uncut diamond",
+          quantity: "20-30 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Magic logs",
-          "quantity": "30-40 (noted)",
-          "rarity": "8/128"
+          item: "Magic logs",
+          quantity: "30-40 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Grimy ranarr",
-          "quantity": "20-25 (noted)",
-          "rarity": "8/128"
+          item: "Grimy ranarr",
+          quantity: "20-25 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Unicorn horn",
-          "quantity": "40-60 (noted)",
-          "rarity": "6/128"
+          item: "Unicorn horn",
+          quantity: "40-60 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "1-3 (noted)",
-          "rarity": "8/128"
+          item: "Wine of Saradomin",
+          quantity: "1-3 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Zilyana's Notes",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Zilyana's Notes",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Auburn lock",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Auburn lock",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Furniture plans: Saradomin rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Saradomin rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Saradomin altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Saradomin altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Zilyana's wings",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Zilyana's wings",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Warpriest of Saradomin armour",
       "Armadyl crossbow",
       "Off-hand Armadyl crossbow",
@@ -4430,9 +4425,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (master)",
       "Starved ancient effigy",
       "Auburn lock",
-      "Zilyana's wings"
+      "Zilyana's wings",
     ],
-    "achievements": [
+    achievements: [
       "Commander Zilyana",
       "Zilly Way To Die I",
       "Zilly Way To Die II",
@@ -4455,238 +4450,238 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Lightning Rod",
       "Diary of the Gods",
       "Commander Miniana",
-      "Keeper of the Faith"
+      "Keeper of the Faith",
     ],
-    "strategyPage": "Commander Zilyana/Strategies",
-    "releaseDate": "28 August 2007"
+    strategyPage: "Commander Zilyana/Strategies",
+    releaseDate: "28 August 2007",
   },
   {
-    "id": "corporeal-beast",
-    "name": "Corporeal Beast",
-    "wiki": "Corporeal_Beast",
-    "image": "Corporeal_Beast.png",
-    "level": 785,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 100000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "corporeal-beast",
+    name: "Corporeal Beast",
+    wiki: "Corporeal_Beast",
+    image: "Corporeal_Beast.png",
+    level: 785,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 100000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "summers-end"
-      }
+        kind: "quest",
+        quest: "summers-end",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Spectral sigil",
-          "quantity": "1",
-          "rarity": "1/1024"
+          item: "Spectral sigil",
+          quantity: "1",
+          rarity: "1/1024",
         },
         {
-          "item": "Arcane sigil",
-          "quantity": "1",
-          "rarity": "1/1024"
+          item: "Arcane sigil",
+          quantity: "1",
+          rarity: "1/1024",
         },
         {
-          "item": "Elysian sigil",
-          "quantity": "1",
-          "rarity": "1/1024"
+          item: "Elysian sigil",
+          quantity: "1",
+          rarity: "1/1024",
         },
         {
-          "item": "Divine sigil",
-          "quantity": "1",
-          "rarity": "1/1024"
+          item: "Divine sigil",
+          quantity: "1",
+          rarity: "1/1024",
         },
         {
-          "item": "Spirit shield",
-          "quantity": "1",
-          "rarity": "8/512"
+          item: "Spirit shield",
+          quantity: "1",
+          rarity: "8/512",
         },
         {
-          "item": "Holy elixir",
-          "quantity": "1",
-          "rarity": "3/512"
+          item: "Holy elixir",
+          quantity: "1",
+          rarity: "3/512",
         },
         {
-          "item": "Mystic air staff",
-          "quantity": "1",
-          "rarity": "10/512"
+          item: "Mystic air staff",
+          quantity: "1",
+          rarity: "10/512",
         },
         {
-          "item": "Mystic water staff",
-          "quantity": "1",
-          "rarity": "10/512"
+          item: "Mystic water staff",
+          quantity: "1",
+          rarity: "10/512",
         },
         {
-          "item": "Mystic earth staff",
-          "quantity": "1",
-          "rarity": "10/512"
+          item: "Mystic earth staff",
+          quantity: "1",
+          rarity: "10/512",
         },
         {
-          "item": "Mystic fire staff",
-          "quantity": "1",
-          "rarity": "10/512"
+          item: "Mystic fire staff",
+          quantity: "1",
+          rarity: "10/512",
         },
         {
-          "item": "Law rune",
-          "quantity": "100",
-          "rarity": "17/512"
+          item: "Law rune",
+          quantity: "100",
+          rarity: "17/512",
         },
         {
-          "item": "Adamant arrow",
-          "quantity": "750",
-          "rarity": "16/512"
+          item: "Adamant arrow",
+          quantity: "750",
+          rarity: "16/512",
         },
         {
-          "item": "Rune bolts",
-          "quantity": "250",
-          "rarity": "25/512"
+          item: "Rune bolts",
+          quantity: "250",
+          rarity: "25/512",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "175",
-          "rarity": "20/512"
+          item: "Onyx bolts (e)",
+          quantity: "175",
+          rarity: "20/512",
         },
         {
-          "item": "Cannonball",
-          "quantity": "2000",
-          "rarity": "17/512"
+          item: "Cannonball",
+          quantity: "2000",
+          rarity: "17/512",
         },
         {
-          "item": "Watermelon seed",
-          "quantity": "24",
-          "rarity": "15/512"
+          item: "Watermelon seed",
+          quantity: "24",
+          rarity: "15/512",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "10",
-          "rarity": "5/512"
+          item: "Ranarr seed",
+          quantity: "10",
+          rarity: "5/512",
         },
         {
-          "item": "Toadflax seed",
-          "quantity": "10",
-          "rarity": "32/512"
+          item: "Toadflax seed",
+          quantity: "10",
+          rarity: "32/512",
         },
         {
-          "item": "Yew seed",
-          "quantity": "1",
-          "rarity": "17/512"
+          item: "Yew seed",
+          quantity: "1",
+          rarity: "17/512",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "2-3 (noted)",
-          "rarity": "36/512"
+          item: "Mystic cloth",
+          quantity: "2-3 (noted)",
+          rarity: "36/512",
         },
         {
-          "item": "Raw shark",
-          "quantity": "70 (noted)",
-          "rarity": "21/512"
+          item: "Raw shark",
+          quantity: "70 (noted)",
+          rarity: "21/512",
         },
         {
-          "item": "Green dragonhide",
-          "quantity": "100 (noted)",
-          "rarity": "18/512"
+          item: "Green dragonhide",
+          quantity: "100 (noted)",
+          rarity: "18/512",
         },
         {
-          "item": "Teak plank",
-          "quantity": "150 (noted)",
-          "rarity": "10/512"
+          item: "Teak plank",
+          quantity: "150 (noted)",
+          rarity: "10/512",
         },
         {
-          "item": "Magic logs",
-          "quantity": "75 (noted)",
-          "rarity": "12/512"
+          item: "Magic logs",
+          quantity: "75 (noted)",
+          rarity: "12/512",
         },
         {
-          "item": "Limpwurt root",
-          "quantity": "20 (noted)",
-          "rarity": "21/512"
+          item: "Limpwurt root",
+          quantity: "20 (noted)",
+          rarity: "21/512",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "35",
-          "rarity": "18/512"
+          item: "Adamantite stone spirit",
+          quantity: "35",
+          rarity: "18/512",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "25",
-          "rarity": "12/512"
+          item: "Necrite stone spirit",
+          quantity: "25",
+          rarity: "12/512",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "25",
-          "rarity": "17/512"
+          item: "Phasmatite stone spirit",
+          quantity: "25",
+          rarity: "17/512",
         },
         {
-          "item": "Mahogany wood spirit",
-          "quantity": "65-75",
-          "rarity": "10/512"
+          item: "Mahogany wood spirit",
+          quantity: "65-75",
+          rarity: "10/512",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "15 (noted)",
-          "rarity": "22/512"
+          item: "Uncut diamond",
+          quantity: "15 (noted)",
+          rarity: "22/512",
         },
         {
-          "item": "Regen bracelet",
-          "quantity": "1",
-          "rarity": "19/512"
+          item: "Regen bracelet",
+          quantity: "1",
+          rarity: "19/512",
         },
         {
-          "item": "Tuna potato",
-          "quantity": "30",
-          "rarity": "21/512"
+          item: "Tuna potato",
+          quantity: "30",
+          rarity: "21/512",
         },
         {
-          "item": "White berries",
-          "quantity": "120 (noted)",
-          "rarity": "15/512"
+          item: "White berries",
+          quantity: "120 (noted)",
+          rarity: "15/512",
         },
         {
-          "item": "Desert goat horn",
-          "quantity": "120 (noted)",
-          "rarity": "15/512"
+          item: "Desert goat horn",
+          quantity: "120 (noted)",
+          rarity: "15/512",
         },
         {
-          "item": "Coins",
-          "quantity": "20000-50000",
-          "rarity": "10/512"
+          item: "Coins",
+          quantity: "20000-50000",
+          rarity: "10/512",
         },
         {
-          "item": "Antipoison++ (4)",
-          "quantity": "40 (noted)",
-          "rarity": "10/512"
+          item: "Antipoison++ (4)",
+          quantity: "40 (noted)",
+          rarity: "10/512",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "594/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "594/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "6/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "6/128000",
         },
         {
-          "item": "Corporeal bone",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Corporeal bone",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Corporeal Beast's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Corporeal Beast's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Holy elixir",
       "Spectral spirit shield",
       "Arcane spirit shield",
@@ -4700,9 +4695,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
       "Corporeal bone",
-      "Corporeal Beast's head"
+      "Corporeal Beast's head",
     ],
-    "achievements": [
+    achievements: [
       "Corporeal Beast",
       "Corporeal Punishment I",
       "Corporeal Punishment II",
@@ -4716,172 +4711,172 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Glutton for Punishment",
       "Core Problem",
       "Corporeal Puppy",
-      "Out of Body Experience"
+      "Out of Body Experience",
     ],
-    "strategyPage": "Corporeal Beast/Strategies",
-    "releaseDate": "15 September 2008"
+    strategyPage: "Corporeal Beast/Strategies",
+    releaseDate: "15 September 2008",
   },
   {
-    "id": "crassian-leviathan",
-    "name": "Crassian Leviathan",
-    "wiki": "Crassian_Leviathan",
-    "image": "Crassian_Leviathan.png",
-    "level": 1500,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 380000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
+    id: "crassian-leviathan",
+    name: "Crassian Leviathan",
+    wiki: "Crassian_Leviathan",
+    image: "Crassian_Leviathan.png",
+    level: 1500,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 380000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "The Last Offering",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "The Last Offering",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Crassian Leviathan's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Crassian Leviathan's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "The Last Offering",
-          "quantity": "1",
-          "rarity": "150/1000"
+          item: "The Last Offering",
+          quantity: "1",
+          rarity: "150/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-20",
-          "rarity": "150/1000"
+          item: "Onyx dust",
+          quantity: "5-20",
+          rarity: "150/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "15-27",
-          "rarity": "200/1000"
+          item: "Black stone arrow tips",
+          quantity: "15-27",
+          rarity: "200/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "3",
-          "rarity": "100/1000"
+          item: "Black stone heart",
+          quantity: "3",
+          rarity: "100/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "20-30 (noted)",
-          "rarity": "150/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "20-30 (noted)",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "25-30",
-          "rarity": "150/1000"
+          item: "Hydrix bolt tips",
+          quantity: "25-30",
+          rarity: "150/1000",
         },
         {
-          "item": "Water talisman",
-          "quantity": "65-115 (noted)",
-          "rarity": "100/1000"
-        }
+          item: "Water talisman",
+          quantity: "65-115 (noted)",
+          rarity: "100/1000",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "The Last Offering",
-          "quantity": "1",
-          "rarity": "150/1000"
+          item: "The Last Offering",
+          quantity: "1",
+          rarity: "150/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-15",
-          "rarity": "150/1000"
+          item: "Onyx dust",
+          quantity: "5-15",
+          rarity: "150/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "10-22",
-          "rarity": "200/1000"
+          item: "Black stone arrow tips",
+          quantity: "10-22",
+          rarity: "200/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "2",
-          "rarity": "75/1000"
+          item: "Black stone heart",
+          quantity: "2",
+          rarity: "75/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "16-21 (noted)",
-          "rarity": "150/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "16-21 (noted)",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "15-20",
-          "rarity": "150/1000"
+          item: "Hydrix bolt tips",
+          quantity: "15-20",
+          rarity: "150/1000",
         },
         {
-          "item": "Water talisman",
-          "quantity": "55-95 (noted)",
-          "rarity": "125/1000"
-        }
+          item: "Water talisman",
+          quantity: "55-95 (noted)",
+          rarity: "125/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "The Last Offering",
-          "quantity": "1",
-          "rarity": "150/1000"
+          item: "The Last Offering",
+          quantity: "1",
+          rarity: "150/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10",
-          "rarity": "150/1000"
+          item: "Onyx dust",
+          quantity: "10",
+          rarity: "150/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "7-19",
-          "rarity": "200/1000"
+          item: "Black stone arrow tips",
+          quantity: "7-19",
+          rarity: "200/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "1",
-          "rarity": "50/1000"
+          item: "Black stone heart",
+          quantity: "1",
+          rarity: "50/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "12-17 (noted)",
-          "rarity": "150/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "12-17 (noted)",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "10-15",
-          "rarity": "150/1000"
+          item: "Hydrix bolt tips",
+          quantity: "10-15",
+          rarity: "150/1000",
         },
         {
-          "item": "Water talisman",
-          "quantity": "45-75 (noted)",
-          "rarity": "150/1000"
-        }
-      ]
+          item: "Water talisman",
+          quantity: "45-75 (noted)",
+          rarity: "150/1000",
+        },
+      ],
     },
-    "uniques": [],
-    "achievements": [
+    uniques: [],
+    achievements: [
       "Crassian Leviathan",
       "Denied the Hydra I",
       "Denied the Hydra II",
@@ -4905,91 +4900,91 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Getting Ahead of Things",
       "Toxicology Report",
       "Of Kraken Ink",
-      "The Shadow Thief"
+      "The Shadow Thief",
     ],
-    "strategyPage": "Crassian Leviathan/Strategies",
-    "releaseDate": "25 February 2019"
+    strategyPage: "Crassian Leviathan/Strategies",
+    releaseDate: "25 February 2019",
   },
   {
-    "id": "dagannoth-kings",
-    "name": "Dagannoth Kings",
-    "wiki": "Dagannoth_Kings",
-    "image": "Dagannoth_Kings.png",
-    "level": 303,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "requirements": [
+    id: "dagannoth-kings",
+    name: "Dagannoth Kings",
+    wiki: "Dagannoth_Kings",
+    image: "Dagannoth_Kings.png",
+    level: 303,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "the-fremennik-trials"
-      }
+        kind: "quest",
+        quest: "the-fremennik-trials",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Dragon hatchet",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Dragon hatchet",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Dagannoth Kings teleport",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Dagannoth Kings teleport",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Seers' ring",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Seers' ring",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Mud battlestaff",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Mud battlestaff",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Dagannoth egg",
-          "quantity": "1",
-          "rarity": "Very rare"
+          item: "Dagannoth egg",
+          quantity: "1",
+          rarity: "Very rare",
         },
         {
-          "item": "Dagannoth king heads",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Dagannoth king heads",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Warrior ring",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Warrior ring",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Berserker ring",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Berserker ring",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Shrivelled dagannoth claw",
-          "quantity": "1",
-          "rarity": "Very rare"
+          item: "Shrivelled dagannoth claw",
+          quantity: "1",
+          rarity: "Very rare",
         },
         {
-          "item": "Archers' ring",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Archers' ring",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Seercull",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Seercull",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Dagannoth scale",
-          "quantity": "1",
-          "rarity": "Very rare"
-        }
-      ]
+          item: "Dagannoth scale",
+          quantity: "1",
+          rarity: "Very rare",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Seers' ring",
       "Archers' ring",
       "Warrior ring",
@@ -5000,9 +4995,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Dagannoth egg",
       "Dagannoth king heads",
       "Shrivelled dagannoth claw",
-      "Dagannoth scale"
+      "Dagannoth scale",
     ],
-    "achievements": [
+    achievements: [
       "Dagannoth Kings",
       "Dagannoth For Everyone I",
       "Dagannoth For Everyone II",
@@ -5016,217 +5011,217 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Rex Hatchling",
       "Supreme Hatchling",
       "Prime Hatchling",
-      "Long Live the Kings!"
+      "Long Live the Kings!",
     ],
-    "strategyPage": "Dagannoth Kings/Strategies",
-    "releaseDate": "7 November 2005"
+    strategyPage: "Dagannoth Kings/Strategies",
+    releaseDate: "7 November 2005",
   },
   {
-    "id": "flesh-hatcher-mhekarnahz",
-    "name": "Flesh-hatcher Mhekarnahz",
-    "wiki": "Flesh-hatcher_Mhekarnahz",
-    "image": "Flesh-hatcher_Mhekarnahz.png",
-    "level": 368,
-    "tier": "Low",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 125000,
-    "weakness": "Ranged",
-    "requirements": [
+    id: "flesh-hatcher-mhekarnahz",
+    name: "Flesh-hatcher Mhekarnahz",
+    wiki: "Flesh-hatcher_Mhekarnahz",
+    image: "Flesh-hatcher_Mhekarnahz.png",
+    level: 368,
+    tier: "Low",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 125000,
+    weakness: "Ranged",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Dungeoneering",
-        "level": 40
-      }
+        kind: "skill",
+        skill: "Dungeoneering",
+        level: 40,
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Dragon harpoon",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Dragon harpoon",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Seeker's charm",
-          "quantity": "1",
-          "rarity": "Rare"
+          item: "Seeker's charm",
+          quantity: "1",
+          rarity: "Rare",
         },
         {
-          "item": "Stalker's charm",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Stalker's charm",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Dragon longsword",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Dragon longsword",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Off-hand dragon longsword",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Off-hand dragon longsword",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Orikalkum 2h crossbow",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Orikalkum 2h crossbow",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Small spiky adamant salvage",
-          "quantity": "2-4",
-          "rarity": "Common"
+          item: "Small spiky adamant salvage",
+          quantity: "2-4",
+          rarity: "Common",
         },
         {
-          "item": "Large bladed adamant salvage",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Large bladed adamant salvage",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Medium blunt rune salvage",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Medium blunt rune salvage",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Spirit weed seed",
-          "quantity": "2-4",
-          "rarity": "Common"
+          item: "Spirit weed seed",
+          quantity: "2-4",
+          rarity: "Common",
         },
         {
-          "item": "Irit seed",
-          "quantity": "2-4",
-          "rarity": "Common"
+          item: "Irit seed",
+          quantity: "2-4",
+          rarity: "Common",
         },
         {
-          "item": "Avantoe seed",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Avantoe seed",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Kwuarm seed",
-          "quantity": "2-7",
-          "rarity": "Common"
+          item: "Kwuarm seed",
+          quantity: "2-7",
+          rarity: "Common",
         },
         {
-          "item": "Cadantine seed",
-          "quantity": "2-4",
-          "rarity": "Common"
+          item: "Cadantine seed",
+          quantity: "2-4",
+          rarity: "Common",
         },
         {
-          "item": "Adamant arrowheads",
-          "quantity": "20-70",
-          "rarity": "Common"
+          item: "Adamant arrowheads",
+          quantity: "20-70",
+          rarity: "Common",
         },
         {
-          "item": "Dragonstone bolt tips",
-          "quantity": "15-40",
-          "rarity": "Common"
+          item: "Dragonstone bolt tips",
+          quantity: "15-40",
+          rarity: "Common",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "2",
-          "rarity": "Common"
+          item: "Onyx bolt tips",
+          quantity: "2",
+          rarity: "Common",
         },
         {
-          "item": "Bowstring",
-          "quantity": "7-12",
-          "rarity": "Common"
+          item: "Bowstring",
+          quantity: "7-12",
+          rarity: "Common",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "2-5",
-          "rarity": "Common"
+          item: "Battlestaff",
+          quantity: "2-5",
+          rarity: "Common",
         },
         {
-          "item": "Fire talisman",
-          "quantity": "4-9",
-          "rarity": "Common"
+          item: "Fire talisman",
+          quantity: "4-9",
+          rarity: "Common",
         },
         {
-          "item": "Prayer potion (3)",
-          "quantity": "1-2",
-          "rarity": "Common"
+          item: "Prayer potion (3)",
+          quantity: "1-2",
+          rarity: "Common",
         },
         {
-          "item": "Swordfish",
-          "quantity": "2-12",
-          "rarity": "Common"
+          item: "Swordfish",
+          quantity: "2-12",
+          rarity: "Common",
         },
         {
-          "item": "Gold stone spirit",
-          "quantity": "12-25",
-          "rarity": "Common"
+          item: "Gold stone spirit",
+          quantity: "12-25",
+          rarity: "Common",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "8-24",
-          "rarity": "Common"
+          item: "Orichalcite stone spirit",
+          quantity: "8-24",
+          rarity: "Common",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "6-10",
-          "rarity": "Common"
+          item: "Necrite stone spirit",
+          quantity: "6-10",
+          rarity: "Common",
         },
         {
-          "item": "Acadia wood spirit",
-          "quantity": "8-24",
-          "rarity": "Common"
+          item: "Acadia wood spirit",
+          quantity: "8-24",
+          rarity: "Common",
         },
         {
-          "item": "Mahogany wood spirit",
-          "quantity": "8-24",
-          "rarity": "Common"
+          item: "Mahogany wood spirit",
+          quantity: "8-24",
+          rarity: "Common",
         },
         {
-          "item": "Elemental anima stone",
-          "quantity": "8-20",
-          "rarity": "Common"
+          item: "Elemental anima stone",
+          quantity: "8-20",
+          rarity: "Common",
         },
         {
-          "item": "Hexhunter bow",
-          "quantity": "1",
-          "rarity": "1/1000000"
+          item: "Hexhunter bow",
+          quantity: "1",
+          rarity: "1/1000000",
         },
         {
-          "item": "Mhekarnahz's eye",
-          "quantity": "1",
-          "rarity": "1/800"
+          item: "Mhekarnahz's eye",
+          quantity: "1",
+          rarity: "1/800",
         },
         {
-          "item": "Flesh-hatcher Mhekarnahz's eye",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Flesh-hatcher Mhekarnahz's eye",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Gold charm",
-          "quantity": "8",
-          "rarity": "Common"
+          item: "Gold charm",
+          quantity: "8",
+          rarity: "Common",
         },
         {
-          "item": "Green charm",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Green charm",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Crimson charm",
-          "quantity": "6",
-          "rarity": "Common"
+          item: "Crimson charm",
+          quantity: "6",
+          rarity: "Common",
         },
         {
-          "item": "Blue charm",
-          "quantity": "2",
-          "rarity": "Common"
-        }
-      ]
+          item: "Blue charm",
+          quantity: "2",
+          rarity: "Common",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Stalker's charm",
       "Dragon harpoon",
       "Seeker's charm",
       "Hexhunter bow",
       "Mhekarnahz's eye",
-      "Flesh-hatcher Mhekarnahz's eye"
+      "Flesh-hatcher Mhekarnahz's eye",
     ],
-    "achievements": [
+    achievements: [
       "Flesh-hatcher Mhekarnahz",
       "Eye See You I",
       "Eye See You II",
@@ -5236,385 +5231,385 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Eye See You VI",
       "Flesh-hatchling Mhekarnahz",
       "Ocularis Rift",
-      "61 Shades of Red"
+      "61 Shades of Red",
     ],
-    "strategyPage": "Flesh-hatcher Mhekarnahz/Strategies",
-    "releaseDate": "8 December 2025"
+    strategyPage: "Flesh-hatcher Mhekarnahz/Strategies",
+    releaseDate: "8 December 2025",
   },
   {
-    "id": "general-graardor",
-    "name": "General Graardor",
-    "wiki": "General_Graardor",
-    "image": "General_Graardor.png",
-    "level": 624,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 40000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "general-graardor",
+    name: "General Graardor",
+    wiki: "General_Graardor",
+    image: "General_Graardor.png",
+    level: 624,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 40000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Strength",
-        "level": 70
+        kind: "skill",
+        skill: "Strength",
+        level: 70,
       },
       {
-        "kind": "quest",
-        "quest": "troll-stronghold"
-      }
+        kind: "quest",
+        quest: "troll-stronghold",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Ourg bones (General Graardor)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Ourg bones (General Graardor)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Bandos helmet",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos helmet",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos chestplate",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos chestplate",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos tassets",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos tassets",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos warshield",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos warshield",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Bandos hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "1/256",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "3",
-          "rarity": "4/128"
+          item: "Runite stone spirit",
+          quantity: "3",
+          rarity: "4/128",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Drakolith stone spirit",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Orichalcite stone spirit",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Medium bladed rune salvage",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "1",
-          "rarity": "6/128"
+          item: "Medium spiky rune salvage",
+          quantity: "1",
+          rarity: "6/128",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Large bladed rune salvage",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Huge plated rune salvage",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "32/128"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "32/128",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "1",
-          "rarity": "16/128"
+          item: "Snapdragon seed",
+          quantity: "1",
+          rarity: "16/128",
         },
         {
-          "item": "Ourg bones (General Graardor)",
-          "quantity": "3 (noted)",
-          "rarity": "8/128"
+          item: "Ourg bones (General Graardor)",
+          quantity: "3 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Magic logs",
-          "quantity": "15-20 (noted)",
-          "rarity": "8/128"
+          item: "Magic logs",
+          quantity: "15-20 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "3",
-          "rarity": "7/128"
+          item: "Super restore (4)",
+          quantity: "3",
+          rarity: "7/128",
         },
         {
-          "item": "Femur bone",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Femur bone",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "The Glory of General Graardor",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "The Glory of General Graardor",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Decaying tooth",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Decaying tooth",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "General Graardor's head",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "General Graardor's head",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Furniture plans: Bandos rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Bandos rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Bandos altar",
-          "quantity": "1",
-          "rarity": "Unknown"
-        }
+          item: "Furniture plans: Bandos altar",
+          quantity: "1",
+          rarity: "Unknown",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Ourg bones (General Graardor)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Ourg bones (General Graardor)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Bandos helmet",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos helmet",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos chestplate",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos chestplate",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos tassets",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos tassets",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos warshield",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Bandos warshield",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Bandos hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Bandos hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Coins",
-          "quantity": "20100-20600",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "20100-20600",
+          rarity: "1/256",
         },
         {
-          "item": "Dragon longsword",
-          "quantity": "1",
-          "rarity": "4/128"
+          item: "Dragon longsword",
+          quantity: "1",
+          rarity: "4/128",
         },
         {
-          "item": "Off-hand dragon longsword",
-          "quantity": "1",
-          "rarity": "4/128"
+          item: "Off-hand dragon longsword",
+          quantity: "1",
+          rarity: "4/128",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "10-12",
-          "rarity": "16/128"
+          item: "Snapdragon seed",
+          quantity: "10-12",
+          rarity: "16/128",
         },
         {
-          "item": "Yew seed",
-          "quantity": "1",
-          "rarity": "6/128"
+          item: "Yew seed",
+          quantity: "1",
+          rarity: "6/128",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Runite stone spirit",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Drakolith stone spirit",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "3",
-          "rarity": "4/128"
+          item: "Orichalcite stone spirit",
+          quantity: "3",
+          rarity: "4/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Large plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "6/128"
+          item: "Huge plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Coins",
-          "quantity": "15500-16000",
-          "rarity": "25/128"
+          item: "Coins",
+          quantity: "15500-16000",
+          rarity: "25/128",
         },
         {
-          "item": "Coins",
-          "quantity": "40000-45000",
-          "rarity": "12/128"
+          item: "Coins",
+          quantity: "40000-45000",
+          rarity: "12/128",
         },
         {
-          "item": "Coins",
-          "quantity": "75000-80000",
-          "rarity": "6/128"
+          item: "Coins",
+          quantity: "75000-80000",
+          rarity: "6/128",
         },
         {
-          "item": "Ourg bones (General Graardor)",
-          "quantity": "5 (noted)",
-          "rarity": "8/128"
+          item: "Ourg bones (General Graardor)",
+          quantity: "5 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Magic logs",
-          "quantity": "30-40 (noted)",
-          "rarity": "8/128"
+          item: "Magic logs",
+          quantity: "30-40 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "3-4 (noted)",
-          "rarity": "6/128"
+          item: "Uncut dragonstone",
+          quantity: "3-4 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Femur bone",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Femur bone",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "The Glory of General Graardor",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "The Glory of General Graardor",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Decaying tooth",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Decaying tooth",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "General Graardor's head",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "General Graardor's head",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Furniture plans: Bandos altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Bandos altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Bandos rug",
-          "quantity": "1",
-          "rarity": "Unknown"
-        }
-      ]
+          item: "Furniture plans: Bandos rug",
+          quantity: "1",
+          rarity: "Unknown",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Warpriest of Bandos armour",
       "Bandos equipment",
       "Bandos godsword",
@@ -5632,9 +5627,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
       "Decaying tooth",
-      "General Graardor's head"
+      "General Graardor's head",
     ],
-    "achievements": [
+    achievements: [
       "General Graardor",
       "General Mayhem I",
       "General Mayhem II",
@@ -5659,465 +5654,465 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Are You Graardone yet?",
       "Diary of the Gods",
       "General Awwdor",
-      "Five-Star General"
+      "Five-Star General",
     ],
-    "strategyPage": "General Graardor/Strategies",
-    "releaseDate": "28 August 2007"
+    strategyPage: "General Graardor/Strategies",
+    releaseDate: "28 August 2007",
   },
   {
-    "id": "the-ghrazi-blood-knights",
-    "name": "The Ghrazi Blood Knights",
-    "wiki": "The_Ghrazi_Blood_Knights",
-    "image": "Lady_Karmina_Ghrazi.png",
-    "level": 4914,
-    "tier": "High",
-    "team": "Solo or group (1-2)",
-    "members": true,
-    "requirements": [
+    id: "the-ghrazi-blood-knights",
+    name: "The Ghrazi Blood Knights",
+    wiki: "The_Ghrazi_Blood_Knights",
+    image: "Lady_Karmina_Ghrazi.png",
+    level: 4914,
+    tier: "High",
+    team: "Solo or group (1-2)",
+    members: true,
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "heralds-of-crimson"
-      }
+        kind: "quest",
+        quest: "heralds-of-crimson",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Crimson ichor",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/1500"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/1500",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/1500"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/1500",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/3000"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/3000",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/40"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/40",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/40"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/40",
+        },
       ],
       "100% enrage": [
         {
-          "item": "Crimson ichor",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/375"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/375",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/375"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/375",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/750"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/750",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/35"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/35",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/35"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/35",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/35"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/35",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/35"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/35",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/35"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/35",
+        },
       ],
       "500% enrage": [
         {
-          "item": "Crimson ichor",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/225"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/225",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/225"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/225",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/30"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/30",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/30"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/30",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/30"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/30",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/30"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/30",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/30"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/30",
+        },
       ],
       "750% enrage": [
         {
-          "item": "Crimson ichor",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/150"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/150",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/150"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/150",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/25"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/25",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/25"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/25",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/25"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/25",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/25"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/25",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/25"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/25",
+        },
       ],
       "1000% enrage": [
         {
-          "item": "Crimson ichor",
-          "quantity": "2",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "2",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/87.5"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/87.5",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/87.5"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/87.5",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/175"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/175",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/20"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/20",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/20"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/20",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/20"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/20",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/20"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/20",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/20"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/20",
+        },
       ],
       "2000% enrage": [
         {
-          "item": "Crimson ichor",
-          "quantity": "4",
-          "rarity": "Always"
+          item: "Crimson ichor",
+          quantity: "4",
+          rarity: "Always",
         },
         {
-          "item": "Malachi's tooth",
-          "quantity": "1",
-          "rarity": "1/62.5"
+          item: "Malachi's tooth",
+          quantity: "1",
+          rarity: "1/62.5",
         },
         {
-          "item": "Malachi's claw",
-          "quantity": "1",
-          "rarity": "1/62.5"
+          item: "Malachi's claw",
+          quantity: "1",
+          rarity: "1/62.5",
         },
         {
-          "item": "Invoke Arisen Flesh incantation codex",
-          "quantity": "1",
-          "rarity": "1/125"
+          item: "Invoke Arisen Flesh incantation codex",
+          quantity: "1",
+          rarity: "1/125",
         },
         {
-          "item": "Forgotten painting piece (1)",
-          "quantity": "1",
-          "rarity": "1/15"
+          item: "Forgotten painting piece (1)",
+          quantity: "1",
+          rarity: "1/15",
         },
         {
-          "item": "Forgotten painting piece (2)",
-          "quantity": "1",
-          "rarity": "1/15"
+          item: "Forgotten painting piece (2)",
+          quantity: "1",
+          rarity: "1/15",
         },
         {
-          "item": "Forgotten painting piece (3)",
-          "quantity": "1",
-          "rarity": "1/15"
+          item: "Forgotten painting piece (3)",
+          quantity: "1",
+          rarity: "1/15",
         },
         {
-          "item": "Forgotten painting piece (4)",
-          "quantity": "1",
-          "rarity": "1/15"
+          item: "Forgotten painting piece (4)",
+          quantity: "1",
+          rarity: "1/15",
         },
         {
-          "item": "Forgotten painting piece (5)",
-          "quantity": "1",
-          "rarity": "1/15"
-        }
+          item: "Forgotten painting piece (5)",
+          quantity: "1",
+          rarity: "1/15",
+        },
       ],
-      "Normal": [
+      Normal: [
         {
-          "item": "Crimson ichor",
-          "quantity": "5,10,20",
-          "rarity": "Common"
+          item: "Crimson ichor",
+          quantity: "5,10,20",
+          rarity: "Common",
         },
         {
-          "item": "Crimson ichor",
-          "quantity": "5,10,25",
-          "rarity": "Common"
+          item: "Crimson ichor",
+          quantity: "5,10,25",
+          rarity: "Common",
         },
         {
-          "item": "Crimson ichor",
-          "quantity": "5,15,30",
-          "rarity": "Common"
+          item: "Crimson ichor",
+          quantity: "5,15,30",
+          rarity: "Common",
         },
         {
-          "item": "Crimson ichor",
-          "quantity": "5,20,40",
-          "rarity": "Common"
+          item: "Crimson ichor",
+          quantity: "5,20,40",
+          rarity: "Common",
         },
         {
-          "item": "Coins",
-          "quantity": "300000-630000",
-          "rarity": "Common"
+          item: "Coins",
+          quantity: "300000-630000",
+          rarity: "Common",
         },
         {
-          "item": "Small spiky rune salvage",
-          "quantity": "40-50 (noted)",
-          "rarity": "Common"
+          item: "Small spiky rune salvage",
+          quantity: "40-50 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "15-20 (noted)",
-          "rarity": "Common"
+          item: "Large bladed rune salvage",
+          quantity: "15-20 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Huge bladed rune salvage",
-          "quantity": "15-30 (noted)",
-          "rarity": "Common"
+          item: "Huge bladed rune salvage",
+          quantity: "15-30 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Medium bladed orikalkum salvage",
-          "quantity": "10-15 (noted)",
-          "rarity": "Common"
+          item: "Medium bladed orikalkum salvage",
+          quantity: "10-15 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Large spiky orikalkum salvage",
-          "quantity": "5-10 (noted)",
-          "rarity": "Common"
+          item: "Large spiky orikalkum salvage",
+          quantity: "5-10 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Mystic fire staff",
-          "quantity": "10 (noted)",
-          "rarity": "Common"
+          item: "Mystic fire staff",
+          quantity: "10 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Elder seed",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Elder seed",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Fellstalk seed",
-          "quantity": "15",
-          "rarity": "Common"
+          item: "Fellstalk seed",
+          quantity: "15",
+          rarity: "Common",
         },
         {
-          "item": "Grimy avantoe",
-          "quantity": "30 (noted)",
-          "rarity": "Common"
+          item: "Grimy avantoe",
+          quantity: "30 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Grimy dwarf weed",
-          "quantity": "30 (noted)",
-          "rarity": "Common"
+          item: "Grimy dwarf weed",
+          quantity: "30 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Grimy kwuarm",
-          "quantity": "30 (noted)",
-          "rarity": "Common"
+          item: "Grimy kwuarm",
+          quantity: "30 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Grimy lantadyme",
-          "quantity": "30 (noted)",
-          "rarity": "Common"
+          item: "Grimy lantadyme",
+          quantity: "30 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Platinum stone spirit",
-          "quantity": "12-25",
-          "rarity": "Common"
+          item: "Platinum stone spirit",
+          quantity: "12-25",
+          rarity: "Common",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "21-30",
-          "rarity": "Common"
+          item: "Primal stone spirit",
+          quantity: "21-30",
+          rarity: "Common",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "20-30",
-          "rarity": "Common"
+          item: "Eternal magic wood spirit",
+          quantity: "20-30",
+          rarity: "Common",
         },
         {
-          "item": "Blood rune",
-          "quantity": "300-400",
-          "rarity": "Common"
+          item: "Blood rune",
+          quantity: "300-400",
+          rarity: "Common",
         },
         {
-          "item": "Moonstone dust",
-          "quantity": "50",
-          "rarity": "Common"
+          item: "Moonstone dust",
+          quantity: "50",
+          rarity: "Common",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "90",
-          "rarity": "Common"
+          item: "Onyx bolts (e)",
+          quantity: "90",
+          rarity: "Common",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "50",
-          "rarity": "Common"
+          item: "Onyx bolt tips",
+          quantity: "50",
+          rarity: "Common",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "75",
-          "rarity": "Common"
+          item: "Hydrix bolt tips",
+          quantity: "75",
+          rarity: "Common",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Ghrazi Fauld",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Ghrazi Fauld",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Ghrazi Fauld",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Ghrazi Fauld",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Ghrazi weapons",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Ghrazi weapons",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Malachi's tooth",
       "Malachi's claw",
       "Invoke Arisen Flesh incantation codex",
       "Ghrazi Fauld",
-      "Ghrazi weapons"
+      "Ghrazi weapons",
     ],
-    "achievements": [
+    achievements: [
       "The Ghrazi Blood Knights",
       "Stake and Honour I",
       "Stake and Honour II",
@@ -6137,394 +6132,394 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Don't Give a Damn 'bout my Bat Reputation IV",
       "Don't Give a Damn 'bout my Bat Reputation V",
       "Karmini Ghrazi",
-      "Blood and Bone"
+      "Blood and Bone",
     ],
-    "strategyPage": "The Ghrazi Blood Knights/Strategies",
-    "releaseDate": "12 October 2026"
+    strategyPage: "The Ghrazi Blood Knights/Strategies",
+    releaseDate: "12 October 2026",
   },
   {
-    "id": "giant-mole",
-    "name": "Giant Mole",
-    "wiki": "Giant_Mole",
-    "image": "Giant_mole.png",
-    "level": 230,
-    "tier": "Free",
-    "team": "Solo or group",
-    "members": false,
-    "lifepoints": 78000,
-    "weakness": "None",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "giant-mole",
+    name: "Giant Mole",
+    wiki: "Giant_Mole",
+    image: "Giant_mole.png",
+    level: 230,
+    tier: "Free",
+    team: "Solo or group",
+    members: false,
+    lifepoints: 78000,
+    weakness: "None",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Big bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Big bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Mole claw",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Mole claw",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Mole skin",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Mole skin",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Mole nose",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Mole nose",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Hideous moleskin",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Hideous moleskin",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Coins",
-          "quantity": "12000-16000",
-          "rarity": "18/128"
+          item: "Coins",
+          quantity: "12000-16000",
+          rarity: "18/128",
         },
         {
-          "item": "Coins",
-          "quantity": "18500-23500",
-          "rarity": "12/128"
+          item: "Coins",
+          quantity: "18500-23500",
+          rarity: "12/128",
         },
         {
-          "item": "Red dragonhide",
-          "quantity": "3 (noted)",
-          "rarity": "6/128"
+          item: "Red dragonhide",
+          quantity: "3 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "1",
-          "rarity": "14/128"
+          item: "Ranarr seed",
+          quantity: "1",
+          rarity: "14/128",
         },
         {
-          "item": "Grapevine seed",
-          "quantity": "4",
-          "rarity": "12/128"
+          item: "Grapevine seed",
+          quantity: "4",
+          rarity: "12/128",
         },
         {
-          "item": "Yew logs",
-          "quantity": "30 (noted)",
-          "rarity": "10/128"
+          item: "Yew logs",
+          quantity: "30 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Iron stone spirit",
-          "quantity": "40",
-          "rarity": "16/128"
+          item: "Iron stone spirit",
+          quantity: "40",
+          rarity: "16/128",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "20",
-          "rarity": "8/128"
+          item: "Adamantite stone spirit",
+          quantity: "20",
+          rarity: "8/128",
         },
         {
-          "item": "Pure essence",
-          "quantity": "600 (noted)",
-          "rarity": "14/128"
+          item: "Pure essence",
+          quantity: "600 (noted)",
+          rarity: "14/128",
         },
         {
-          "item": "Blood rune",
-          "quantity": "60",
-          "rarity": "14/128"
+          item: "Blood rune",
+          quantity: "60",
+          rarity: "14/128",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "3 (noted)",
-          "rarity": "4/128"
+          item: "Mystic cloth",
+          quantity: "3 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Numbing root",
-          "quantity": "3-6",
-          "rarity": "46/520"
+          item: "Numbing root",
+          quantity: "3-6",
+          rarity: "46/520",
         },
         {
-          "item": "Clingy mole",
-          "quantity": "1",
-          "rarity": "5/520"
+          item: "Clingy mole",
+          quantity: "1",
+          rarity: "5/520",
         },
         {
-          "item": "Dragon 2h sword",
-          "quantity": "1",
-          "rarity": "1/520"
+          item: "Dragon 2h sword",
+          quantity: "1",
+          rarity: "1/520",
         },
         {
-          "item": "Long, sharp claws",
-          "quantity": "1",
-          "rarity": "1/4"
+          item: "Long, sharp claws",
+          quantity: "1",
+          rarity: "1/4",
         },
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Rotten fang",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Rotten fang",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Giant mole's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Giant mole's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Normal F2P": [
         {
-          "item": "Coins",
-          "quantity": "18500-23500",
-          "rarity": "14/128"
+          item: "Coins",
+          quantity: "18500-23500",
+          rarity: "14/128",
         },
         {
-          "item": "Iron stone spirit",
-          "quantity": "40",
-          "rarity": "16/128"
+          item: "Iron stone spirit",
+          quantity: "40",
+          rarity: "16/128",
         },
         {
-          "item": "Coal stone spirit",
-          "quantity": "40",
-          "rarity": "16/128"
+          item: "Coal stone spirit",
+          quantity: "40",
+          rarity: "16/128",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "30",
-          "rarity": "8/128"
+          item: "Adamantite stone spirit",
+          quantity: "30",
+          rarity: "8/128",
         },
         {
-          "item": "Yew logs",
-          "quantity": "30 (noted)",
-          "rarity": "10/128"
+          item: "Yew logs",
+          quantity: "30 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Nature rune",
-          "quantity": "40",
-          "rarity": "14/128"
+          item: "Nature rune",
+          quantity: "40",
+          rarity: "14/128",
         },
         {
-          "item": "Pure essence",
-          "quantity": "600 (noted)",
-          "rarity": "14/128"
+          item: "Pure essence",
+          quantity: "600 (noted)",
+          rarity: "14/128",
         },
         {
-          "item": "Limpwurt root",
-          "quantity": "10 (noted)",
-          "rarity": "12/128"
+          item: "Limpwurt root",
+          quantity: "10 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "6",
-          "rarity": "8/128"
+          item: "Uncut diamond",
+          quantity: "6",
+          rarity: "8/128",
         },
         {
-          "item": "Grapes",
-          "quantity": "8 (noted)",
-          "rarity": "12/128"
+          item: "Grapes",
+          quantity: "8 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "3 (noted)",
-          "rarity": "4/128"
+          item: "Mystic cloth",
+          quantity: "3 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Numbing root",
-          "quantity": "2-6",
-          "rarity": "47/520"
+          item: "Numbing root",
+          quantity: "2-6",
+          rarity: "47/520",
         },
         {
-          "item": "Clingy mole",
-          "quantity": "1",
-          "rarity": "5/520"
+          item: "Clingy mole",
+          quantity: "1",
+          rarity: "5/520",
         },
         {
-          "item": "Rotten fang",
-          "quantity": "1",
-          "rarity": "1/2500"
-        }
+          item: "Rotten fang",
+          quantity: "1",
+          rarity: "1/2500",
+        },
       ],
       "Hard Mode": [
         {
-          "item": "Coins",
-          "quantity": "17500-22500",
-          "rarity": "18/128"
+          item: "Coins",
+          quantity: "17500-22500",
+          rarity: "18/128",
         },
         {
-          "item": "Coins",
-          "quantity": "25000-31000",
-          "rarity": "12/128"
+          item: "Coins",
+          quantity: "25000-31000",
+          rarity: "12/128",
         },
         {
-          "item": "Red dragonhide",
-          "quantity": "6 (noted)",
-          "rarity": "6/128"
+          item: "Red dragonhide",
+          quantity: "6 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "2",
-          "rarity": "14/128"
+          item: "Ranarr seed",
+          quantity: "2",
+          rarity: "14/128",
         },
         {
-          "item": "Grapevine seed",
-          "quantity": "8",
-          "rarity": "12/128"
+          item: "Grapevine seed",
+          quantity: "8",
+          rarity: "12/128",
         },
         {
-          "item": "Yew logs",
-          "quantity": "40 (noted)",
-          "rarity": "10/128"
+          item: "Yew logs",
+          quantity: "40 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Iron stone spirit",
-          "quantity": "55",
-          "rarity": "16/128"
+          item: "Iron stone spirit",
+          quantity: "55",
+          rarity: "16/128",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "40",
-          "rarity": "8/128"
+          item: "Adamantite stone spirit",
+          quantity: "40",
+          rarity: "8/128",
         },
         {
-          "item": "Pure essence",
-          "quantity": "900 (noted)",
-          "rarity": "14/128"
+          item: "Pure essence",
+          quantity: "900 (noted)",
+          rarity: "14/128",
         },
         {
-          "item": "Blood rune",
-          "quantity": "90",
-          "rarity": "14/128"
+          item: "Blood rune",
+          quantity: "90",
+          rarity: "14/128",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "3 (noted)",
-          "rarity": "4/128"
+          item: "Mystic cloth",
+          quantity: "3 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Ultra-growth potion (1)",
-          "quantity": "1",
-          "rarity": "30/520"
+          item: "Ultra-growth potion (1)",
+          quantity: "1",
+          rarity: "30/520",
         },
         {
-          "item": "Numbing root",
-          "quantity": "8-12",
-          "rarity": "10/520"
+          item: "Numbing root",
+          quantity: "8-12",
+          rarity: "10/520",
         },
         {
-          "item": "Clingy mole",
-          "quantity": "1",
-          "rarity": "10/520"
+          item: "Clingy mole",
+          quantity: "1",
+          rarity: "10/520",
         },
         {
-          "item": "Dragon 2h sword",
-          "quantity": "1",
-          "rarity": "2/520"
+          item: "Dragon 2h sword",
+          quantity: "1",
+          rarity: "2/520",
         },
         {
-          "item": "Long, sharp claws",
-          "quantity": "1",
-          "rarity": "1/4"
+          item: "Long, sharp claws",
+          quantity: "1",
+          rarity: "1/4",
         },
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Rotten fang",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Rotten fang",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Giant mole's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Giant mole's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard Mode F2P": [
         {
-          "item": "Coins",
-          "quantity": "2550-30500",
-          "rarity": "14/128"
+          item: "Coins",
+          quantity: "2550-30500",
+          rarity: "14/128",
         },
         {
-          "item": "Iron stone spirit",
-          "quantity": "60",
-          "rarity": "16/128"
+          item: "Iron stone spirit",
+          quantity: "60",
+          rarity: "16/128",
         },
         {
-          "item": "Coal stone spirit",
-          "quantity": "60",
-          "rarity": "16/128"
+          item: "Coal stone spirit",
+          quantity: "60",
+          rarity: "16/128",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "55",
-          "rarity": "8/128"
+          item: "Adamantite stone spirit",
+          quantity: "55",
+          rarity: "8/128",
         },
         {
-          "item": "Yew logs",
-          "quantity": "45 (noted)",
-          "rarity": "10/128"
+          item: "Yew logs",
+          quantity: "45 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Nature rune",
-          "quantity": "60",
-          "rarity": "14/128"
+          item: "Nature rune",
+          quantity: "60",
+          rarity: "14/128",
         },
         {
-          "item": "Pure essence",
-          "quantity": "900 (noted)",
-          "rarity": "14/128"
+          item: "Pure essence",
+          quantity: "900 (noted)",
+          rarity: "14/128",
         },
         {
-          "item": "Limpwurt root",
-          "quantity": "20 (noted)",
-          "rarity": "12/128"
+          item: "Limpwurt root",
+          quantity: "20 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "9",
-          "rarity": "8/128"
+          item: "Uncut diamond",
+          quantity: "9",
+          rarity: "8/128",
         },
         {
-          "item": "Grapes",
-          "quantity": "14 (noted)",
-          "rarity": "12/128"
+          item: "Grapes",
+          quantity: "14 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "3 (noted)",
-          "rarity": "4/128"
+          item: "Mystic cloth",
+          quantity: "3 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Numbing root",
-          "quantity": "8-12",
-          "rarity": "47/520"
+          item: "Numbing root",
+          quantity: "8-12",
+          rarity: "47/520",
         },
         {
-          "item": "Clingy mole",
-          "quantity": "2",
-          "rarity": "5/520"
+          item: "Clingy mole",
+          quantity: "2",
+          rarity: "5/520",
         },
         {
-          "item": "Rotten fang",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Rotten fang",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Dragon 2h sword",
       "Mole skin",
       "Mole claw",
@@ -6532,9 +6527,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Long bone",
       "Curved bone",
       "Rotten fang",
-      "Giant mole's head"
+      "Giant mole's head",
     ],
-    "achievements": [
+    achievements: [
       "Giant Mole",
       "Mole Removal I",
       "Mole Removal II",
@@ -6554,306 +6549,306 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Giant Mole (HM) Beginner Speed Killer",
       "Stunned and Done",
       "Molly",
-      "Can You Dig It?"
+      "Can You Dig It?",
     ],
-    "strategyPage": "Giant Mole/Strategies",
-    "releaseDate": "7 March 2006"
+    strategyPage: "Giant Mole/Strategies",
+    releaseDate: "7 March 2006",
   },
   {
-    "id": "gregorovic",
-    "name": "Gregorovic",
-    "wiki": "Gregorovic",
-    "image": "Gregorovic.png",
-    "level": 1000,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 200000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "gregorovic",
+    name: "Gregorovic",
+    wiki: "Gregorovic",
+    image: "Gregorovic.png",
+    level: 1000,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 200000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Prayer",
-        "level": 80
-      }
+        kind: "skill",
+        skill: "Prayer",
+        level: 80,
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Faceless",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Seal of the Faceless",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Sliske)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Sliske)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Faceless",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Faceless",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Crest of Sliske",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Crest of Sliske",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Shadow glaive",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Shadow glaive",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Off-hand shadow glaive",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Off-hand shadow glaive",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Sliskean essence",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Sliskean essence",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "18-22 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "18-22 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "8-12 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "8-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Medium plated rune salvage",
-          "quantity": "5-10 (noted)",
-          "rarity": "6/64"
+          item: "Medium plated rune salvage",
+          quantity: "5-10 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "5-10 (noted)",
-          "rarity": "3/64"
+          item: "Large plated rune salvage",
+          quantity: "5-10 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Raw shark",
-          "quantity": "45-55 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "45-55 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "60000-80000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "60000-80000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-5",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-5",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "150-250 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "150-250 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "50-60 (noted)",
-          "rarity": "8/64"
+          item: "Battlestaff",
+          quantity: "50-60 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Faceless mask",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Faceless mask",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Gregorovic's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Gregorovic's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Faceless",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Seal of the Faceless",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Sliske)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Sliske)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Faceless",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Faceless",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Crest of Sliske",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Crest of Sliske",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Shadow glaive",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Shadow glaive",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Off-hand shadow glaive",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Off-hand shadow glaive",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Sliskean essence",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Sliskean essence",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "21-26 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "21-26 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "9-14 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "9-14 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Medium plated rune salvage",
-          "quantity": "6-12 (noted)",
-          "rarity": "6/64"
+          item: "Medium plated rune salvage",
+          quantity: "6-12 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "6-12 (noted)",
-          "rarity": "3/64"
+          item: "Large plated rune salvage",
+          quantity: "6-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Raw shark",
-          "quantity": "54-66 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "54-66 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "72000-96000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "72000-96000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-6",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-6",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "180-300 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "180-300 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "60-72 (noted)",
-          "rarity": "8/64"
+          item: "Battlestaff",
+          quantity: "60-72 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Faceless mask",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Faceless mask",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Gregorovic's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Gregorovic's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Anima core of Sliske armour",
       "Shadow glaive",
       "Off-hand shadow glaive",
@@ -6862,9 +6857,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Dormant anima core legs",
       "Crest of Sliske",
       "Faceless mask",
-      "Gregorovic's head"
+      "Gregorovic's head",
     ],
-    "achievements": [
+    achievements: [
       "Gregorovic",
       "Gregorgeous I",
       "Gregorgeous II",
@@ -6887,80 +6882,80 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Blade Dancer",
       "Heart of Gielinor",
       "Greg",
-      "Game Over"
+      "Game Over",
     ],
-    "strategyPage": "Gregorovic/Strategies",
-    "releaseDate": "7 March 2016"
+    strategyPage: "Gregorovic/Strategies",
+    releaseDate: "7 March 2016",
   },
   {
-    "id": "har-aken",
-    "name": "Har-Aken",
-    "wiki": "Har-Aken",
-    "image": "Har-Aken.png",
-    "level": 800,
-    "tier": "High",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 150000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "har-aken",
+    name: "Har-Aken",
+    wiki: "Har-Aken",
+    image: "Har-Aken.png",
+    level: 800,
+    tier: "High",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 150000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "the-elder-kiln"
+        kind: "quest",
+        quest: "the-elder-kiln",
       },
       {
-        "kind": "text",
-        "text": "You must have sacrificed a Fire cape"
-      }
+        kind: "text",
+        text: "You must have sacrificed a Fire cape",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "TokHaar-Kal-Ket",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "TokHaar-Kal-Ket",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "TokHaar-Kal-Xil",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "TokHaar-Kal-Xil",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "TokHaar-Kal-Mej",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "TokHaar-Kal-Mej",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "TokHaar-Kal-Mor",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "TokHaar-Kal-Mor",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Volcanic shard",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Volcanic shard",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Har-Aken's head",
-          "quantity": "1",
-          "rarity": "1/10"
-        }
-      ]
+          item: "Har-Aken's head",
+          quantity: "1",
+          rarity: "1/10",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "TokHaar-Kal-Ket",
       "TokHaar-Kal-Mej",
       "TokHaar-Kal-Xil",
       "TokHaar-Kal-Mor",
       "Uncut onyx",
-      "Volcanic shard"
+      "Volcanic shard",
     ],
-    "achievements": [
+    achievements: [
       "Har-Aken",
       "Hardly a Challenge I",
       "Hardly a Challenge II",
@@ -6973,325 +6968,325 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Tenta-cruel",
       "All Natural",
       "Shrimpy",
-      "First Rule of Fight Caves"
+      "First Rule of Fight Caves",
     ],
-    "releaseDate": "14 February 2012"
+    releaseDate: "14 February 2012",
   },
   {
-    "id": "helwyr",
-    "name": "Helwyr",
-    "wiki": "Helwyr",
-    "image": "Helwyr.png",
-    "level": 1000,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 200000,
-    "weakness": "None",
-    "requirements": [
+    id: "helwyr",
+    name: "Helwyr",
+    wiki: "Helwyr",
+    image: "Helwyr.png",
+    level: 1000,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 200000,
+    weakness: "None",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Magic",
-        "level": 80
-      }
+        kind: "skill",
+        skill: "Magic",
+        level: 80,
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Cywir",
-          "quantity": "1-2",
-          "rarity": "always"
+          item: "Seal of the Cywir",
+          quantity: "1-2",
+          rarity: "always",
         },
         {
-          "item": "Sigil piece (Seren)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Seren)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Cywir",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Cywir",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Crest of Seren",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Crest of Seren",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Wand of the Cywir elders",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Wand of the Cywir elders",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Orb of the Cywir elders",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Orb of the Cywir elders",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Serenic essence",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Serenic essence",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "8-11",
-          "rarity": "8/64"
+          item: "Lantadyme seed",
+          quantity: "8-11",
+          rarity: "8/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-5",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-5",
+          rarity: "5/64",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "18-22 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "18-22 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "8-12 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "8-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Seren rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Seren rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Seren altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Seren altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "45-55 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "45-55 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "60000-80000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "60000-80000",
+          rarity: "6/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "150-250 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "150-250 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Crystal key",
-          "quantity": "2-4 (noted)",
-          "rarity": "6/64"
+          item: "Crystal key",
+          quantity: "2-4 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "9-15 (noted)",
-          "rarity": "3/64"
+          item: "Large bladed rune salvage",
+          quantity: "9-15 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Twisted antler",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Twisted antler",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Helwyr's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Helwyr's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Cywir",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Seal of the Cywir",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Seren)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Seren)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Cywir",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Cywir",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Crest of Seren",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Crest of Seren",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Wand of the Cywir elders",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Wand of the Cywir elders",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Orb of the Cywir elders",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Orb of the Cywir elders",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Serenic essence",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Serenic essence",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "9-13",
-          "rarity": "8/64"
+          item: "Lantadyme seed",
+          quantity: "9-13",
+          rarity: "8/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-6",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-6",
+          rarity: "5/64",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "21-26 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "21-26 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "9-14 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "9-14 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Seren rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Seren rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Seren altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Seren altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "54-66 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "54-66 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "72000-96000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "72000-96000",
+          rarity: "6/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "180-300 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "180-300 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Crystal key",
-          "quantity": "2-4 (noted)",
-          "rarity": "6/64"
+          item: "Crystal key",
+          quantity: "2-4 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "10-18 (noted)",
-          "rarity": "3/64"
+          item: "Large bladed rune salvage",
+          quantity: "10-18 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Twisted antler",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Twisted antler",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Helwyr's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Helwyr's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Anima core of Seren armour",
       "Wand of the Cywir elders",
       "Orb of the Cywir elders",
@@ -7300,9 +7295,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Dormant anima core legs",
       "Crest of Seren",
       "Twisted antler",
-      "Helwyr's head"
+      "Helwyr's head",
     ],
-    "achievements": [
+    achievements: [
       "Helwyr",
       "This Helwyr In I",
       "This Helwyr In II",
@@ -7328,265 +7323,265 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Not Mushroom to Move",
       "Heart of Gielinor",
       "Lilwyr",
-      "Once the Hunter, Now the Hunted"
+      "Once the Hunter, Now the Hunted",
     ],
-    "strategyPage": "Helwyr/Strategies",
-    "releaseDate": "17 March 2016"
+    strategyPage: "Helwyr/Strategies",
+    releaseDate: "17 March 2016",
   },
   {
-    "id": "ivar-king-of-bones",
-    "name": "Ivar, King of Bones",
-    "wiki": "Ivar,_King_of_Bones",
-    "image": "Ivar,_King_of_Bones.png",
-    "level": 206,
-    "tier": "Free",
-    "team": "Solo or group",
-    "members": false,
-    "lifepoints": 40000,
-    "weakness": "Air",
-    "requirements": [
+    id: "ivar-king-of-bones",
+    name: "Ivar, King of Bones",
+    wiki: "Ivar,_King_of_Bones",
+    image: "Ivar,_King_of_Bones.png",
+    level: 206,
+    tier: "Free",
+    team: "Solo or group",
+    members: false,
+    lifepoints: 40000,
+    weakness: "Air",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "visions-of-havenhythe"
-      }
+        kind: "quest",
+        quest: "visions-of-havenhythe",
+      },
     ],
-    "drops": {
-      "Members": [
+    drops: {
+      Members: [
         {
-          "item": "Colossal bone",
-          "quantity": "1",
-          "rarity": "always"
+          item: "Colossal bone",
+          quantity: "1",
+          rarity: "always",
         },
         {
-          "item": "Grimy harralander",
-          "quantity": "1-3",
-          "rarity": "7/128"
+          item: "Grimy harralander",
+          quantity: "1-3",
+          rarity: "7/128",
         },
         {
-          "item": "Grimy ranarr",
-          "quantity": "1-3",
-          "rarity": "11/128"
+          item: "Grimy ranarr",
+          quantity: "1-3",
+          rarity: "11/128",
         },
         {
-          "item": "Grimy toadflax",
-          "quantity": "1-3",
-          "rarity": "9/128"
+          item: "Grimy toadflax",
+          quantity: "1-3",
+          rarity: "9/128",
         },
         {
-          "item": "Toadflax seed",
-          "quantity": "2",
-          "rarity": "8/128"
+          item: "Toadflax seed",
+          quantity: "2",
+          rarity: "8/128",
         },
         {
-          "item": "Harralander seed",
-          "quantity": "2",
-          "rarity": "7/128"
+          item: "Harralander seed",
+          quantity: "2",
+          rarity: "7/128",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "1-2",
-          "rarity": "7/128"
+          item: "Ranarr seed",
+          quantity: "1-2",
+          rarity: "7/128",
         },
         {
-          "item": "Big bones",
-          "quantity": "10 (noted)",
-          "rarity": "6/128"
+          item: "Big bones",
+          quantity: "10 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Mithril stone spirit",
-          "quantity": "5",
-          "rarity": "10/128"
+          item: "Mithril stone spirit",
+          quantity: "5",
+          rarity: "10/128",
         },
         {
-          "item": "Gold stone spirit",
-          "quantity": "10",
-          "rarity": "9/128"
+          item: "Gold stone spirit",
+          quantity: "10",
+          rarity: "9/128",
         },
         {
-          "item": "Willow logs",
-          "quantity": "5-10 (noted)",
-          "rarity": "7/128"
+          item: "Willow logs",
+          quantity: "5-10 (noted)",
+          rarity: "7/128",
         },
         {
-          "item": "Death rune",
-          "quantity": "5-10",
-          "rarity": "7/128"
+          item: "Death rune",
+          quantity: "5-10",
+          rarity: "7/128",
         },
         {
-          "item": "Steel arrowheads",
-          "quantity": "10-20",
-          "rarity": "8/128"
+          item: "Steel arrowheads",
+          quantity: "10-20",
+          rarity: "8/128",
         },
         {
-          "item": "Maple plank",
-          "quantity": "7-10 (noted)",
-          "rarity": "7/128"
+          item: "Maple plank",
+          quantity: "7-10 (noted)",
+          rarity: "7/128",
         },
         {
-          "item": "Limpwurt root",
-          "quantity": "3 (noted)",
-          "rarity": "7/128"
+          item: "Limpwurt root",
+          quantity: "3 (noted)",
+          rarity: "7/128",
         },
         {
-          "item": "Snape grass",
-          "quantity": "3 (noted)",
-          "rarity": "8/128"
+          item: "Snape grass",
+          quantity: "3 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Earth battlestaff",
-          "quantity": "1",
-          "rarity": "4/128"
+          item: "Earth battlestaff",
+          quantity: "1",
+          rarity: "4/128",
         },
         {
-          "item": "Rune chainbody",
-          "quantity": "1",
-          "rarity": "4/128"
+          item: "Rune chainbody",
+          quantity: "1",
+          rarity: "4/128",
         },
         {
-          "item": "Dragonstone amulet",
-          "quantity": "1",
-          "rarity": "2/128"
+          item: "Dragonstone amulet",
+          quantity: "1",
+          rarity: "2/128",
         },
         {
-          "item": "Bonecrusher maul",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Bonecrusher maul",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Magic skull mask",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Magic skull mask",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Ivar's loincloth",
-          "quantity": "1",
-          "rarity": "1/1250"
+          item: "Ivar's loincloth",
+          quantity: "1",
+          rarity: "1/1250",
         },
         {
-          "item": "Giant Champion's scroll",
-          "quantity": "1",
-          "rarity": "Very Rare"
+          item: "Giant Champion's scroll",
+          quantity: "1",
+          rarity: "Very Rare",
         },
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "Very Rare"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "Very Rare",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "Very Rare"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "Very Rare",
         },
         {
-          "item": "Ivar's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Ivar's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Free-to-play": [
         {
-          "item": "Colossal bone",
-          "quantity": "1",
-          "rarity": "always"
+          item: "Colossal bone",
+          quantity: "1",
+          rarity: "always",
         },
         {
-          "item": "Grimy guam",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Grimy guam",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Grimy tarromin",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Grimy tarromin",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Potato seed",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Potato seed",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Onion seed",
-          "quantity": "5",
-          "rarity": "Common"
+          item: "Onion seed",
+          quantity: "5",
+          rarity: "Common",
         },
         {
-          "item": "Fire rune",
-          "quantity": "10-15",
-          "rarity": "Uncommon"
+          item: "Fire rune",
+          quantity: "10-15",
+          rarity: "Uncommon",
         },
         {
-          "item": "Water rune",
-          "quantity": "10-15",
-          "rarity": "Uncommon"
+          item: "Water rune",
+          quantity: "10-15",
+          rarity: "Uncommon",
         },
         {
-          "item": "Law rune",
-          "quantity": "5-10",
-          "rarity": "Uncommon"
+          item: "Law rune",
+          quantity: "5-10",
+          rarity: "Uncommon",
         },
         {
-          "item": "Cosmic rune",
-          "quantity": "5-10",
-          "rarity": "Uncommon"
+          item: "Cosmic rune",
+          quantity: "5-10",
+          rarity: "Uncommon",
         },
         {
-          "item": "Nature rune",
-          "quantity": "5-10",
-          "rarity": "Uncommon"
+          item: "Nature rune",
+          quantity: "5-10",
+          rarity: "Uncommon",
         },
         {
-          "item": "Big bones",
-          "quantity": "10 (noted)",
-          "rarity": "Common"
+          item: "Big bones",
+          quantity: "10 (noted)",
+          rarity: "Common",
         },
         {
-          "item": "Copper stone spirit",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Copper stone spirit",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Tin stone spirit",
-          "quantity": "7",
-          "rarity": "Common"
+          item: "Tin stone spirit",
+          quantity: "7",
+          rarity: "Common",
         },
         {
-          "item": "Iron stone spirit",
-          "quantity": "4-9",
-          "rarity": "Common"
+          item: "Iron stone spirit",
+          quantity: "4-9",
+          rarity: "Common",
         },
         {
-          "item": "Steel arrowheads",
-          "quantity": "10-15",
-          "rarity": "Common"
+          item: "Steel arrowheads",
+          quantity: "10-15",
+          rarity: "Common",
         },
         {
-          "item": "Limpwurt root",
-          "quantity": "3",
-          "rarity": "Common"
+          item: "Limpwurt root",
+          quantity: "3",
+          rarity: "Common",
         },
         {
-          "item": "Amulet of power",
-          "quantity": "1",
-          "rarity": "Uncommon"
+          item: "Amulet of power",
+          quantity: "1",
+          rarity: "Uncommon",
         },
         {
-          "item": "Bonecrusher maul",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Bonecrusher maul",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Magic skull mask",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Magic skull mask",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Ivar's loincloth",
-          "quantity": "1",
-          "rarity": "1/1250"
-        }
-      ]
+          item: "Ivar's loincloth",
+          quantity: "1",
+          rarity: "1/1250",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Bonecrusher maul",
       "Magic skull mask",
       "Colossal bone",
@@ -7594,9 +7589,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Giant Champion's scroll",
       "Long bone",
       "Curved bone",
-      "Ivar's head"
+      "Ivar's head",
     ],
-    "achievements": [
+    achievements: [
       "Ivar, King of Bones",
       "Broken Bones I",
       "Broken Bones II",
@@ -7608,193 +7603,193 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "The Skeleton Dance",
       "Protect From Ivar",
       "Ivarsson",
-      "Deboned"
+      "Deboned",
     ],
-    "strategyPage": "Ivar, King of Bones/Strategies",
-    "releaseDate": "23 March 2026"
+    strategyPage: "Ivar, King of Bones/Strategies",
+    releaseDate: "23 March 2026",
   },
   {
-    "id": "kalphite-king",
-    "name": "Kalphite King",
-    "wiki": "Kalphite_King",
-    "image": "Kalphite_King_(Melee).png",
-    "level": 2500,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 260000,
-    "weakness": "Fire",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "kalphite-king",
+    name: "Kalphite King",
+    wiki: "Kalphite_King",
+    image: "Kalphite_King_(Melee).png",
+    level: 2500,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 260000,
+    weakness: "Fire",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Damaged chitin",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Damaged chitin",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Drygore rapier",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Drygore rapier",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Off-hand drygore rapier",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Off-hand drygore rapier",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Drygore longsword",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Drygore longsword",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Off-hand drygore longsword",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Off-hand drygore longsword",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Drygore mace",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Drygore mace",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Off-hand drygore mace",
-          "quantity": "1",
-          "rarity": "1/252"
+          item: "Off-hand drygore mace",
+          quantity: "1",
+          rarity: "1/252",
         },
         {
-          "item": "Starbloom flower seed",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Starbloom flower seed",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Snapdragon seed",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "10",
-          "rarity": "8/128"
+          item: "Snapdragon seed",
+          quantity: "10",
+          rarity: "8/128",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Lantadyme seed",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "10",
-          "rarity": "5/128"
+          item: "Lantadyme seed",
+          quantity: "10",
+          rarity: "5/128",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Dwarf weed seed",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "10",
-          "rarity": "5/128"
+          item: "Dwarf weed seed",
+          quantity: "10",
+          rarity: "5/128",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Torstol seed",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Magic seed",
-          "quantity": "5",
-          "rarity": "4/128"
+          item: "Magic seed",
+          quantity: "5",
+          rarity: "4/128",
         },
         {
-          "item": "Palm tree seed",
-          "quantity": "5",
-          "rarity": "4/128"
+          item: "Palm tree seed",
+          quantity: "5",
+          rarity: "4/128",
         },
         {
-          "item": "Yew seed",
-          "quantity": "10",
-          "rarity": "4/128"
+          item: "Yew seed",
+          quantity: "10",
+          rarity: "4/128",
         },
         {
-          "item": "Shark",
-          "quantity": "50",
-          "rarity": "35/128"
+          item: "Shark",
+          quantity: "50",
+          rarity: "35/128",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "13-22",
-          "rarity": "4/128"
+          item: "Eternal magic wood spirit",
+          quantity: "13-22",
+          rarity: "4/128",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "200",
-          "rarity": "4/128"
+          item: "Onyx bolts (e)",
+          quantity: "200",
+          rarity: "4/128",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "100 (noted)",
-          "rarity": "4/128"
+          item: "Black dragonhide",
+          quantity: "100 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "40",
-          "rarity": "5/128"
+          item: "Super restore (4)",
+          quantity: "40",
+          rarity: "5/128",
         },
         {
-          "item": "Earth talisman",
-          "quantity": "50 (noted)",
-          "rarity": "2/128"
+          item: "Earth talisman",
+          quantity: "50 (noted)",
+          rarity: "2/128",
         },
         {
-          "item": "Coins",
-          "quantity": "40000-80000",
-          "rarity": "9/128"
+          item: "Coins",
+          quantity: "40000-80000",
+          rarity: "9/128",
         },
         {
-          "item": "Inert adrenaline crystal",
-          "quantity": "10 (noted)",
-          "rarity": "5/128"
+          item: "Inert adrenaline crystal",
+          quantity: "10 (noted)",
+          rarity: "5/128",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "99/12800"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "99/12800",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "1/12800"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "1/12800",
         },
         {
-          "item": "Rare drop table",
-          "quantity": "3",
-          "rarity": "1/50"
+          item: "Rare drop table",
+          quantity: "3",
+          rarity: "1/50",
         },
         {
-          "item": "Perfect chitin",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Perfect chitin",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Kalphite claw",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Kalphite claw",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Kalphite King's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Kalphite King's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Drygore weaponry",
       "Drygore rapier",
       "Off-hand drygore rapier",
@@ -7806,9 +7801,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
       "Kalphite claw",
-      "Kalphite King's head"
+      "Kalphite King's head",
     ],
-    "achievements": [
+    achievements: [
       "Kalphite King",
       "Bug Zapper I",
       "Bug Zapper II",
@@ -7826,138 +7821,138 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Orange You Glad I didn't say Blue?",
       "Kalphite King (solo)",
       "Kalphite Grubling",
-      "Exiled"
+      "Exiled",
     ],
-    "strategyPage": "Kalphite King/Strategies",
-    "releaseDate": "14 January 2013"
+    strategyPage: "Kalphite King/Strategies",
+    releaseDate: "14 January 2013",
   },
   {
-    "id": "kalphite-queen",
-    "name": "Kalphite Queen",
-    "wiki": "Kalphite_Queen",
-    "image": "Kalphite_Queen.png",
-    "level": 333,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 40000,
-    "weakness": "None",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "kalphite-queen",
+    name: "Kalphite Queen",
+    wiki: "Kalphite_Queen",
+    image: "Kalphite_Queen.png",
+    level: 333,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 40000,
+    weakness: "None",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Royal chitin",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Royal chitin",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dragon chainbody",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Dragon chainbody",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Dragon 2h sword",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dragon 2h sword",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Lava battlestaff",
-          "quantity": "2",
-          "rarity": "1/128"
+          item: "Lava battlestaff",
+          quantity: "2",
+          rarity: "1/128",
         },
         {
-          "item": "Law rune",
-          "quantity": "100-150",
-          "rarity": "10/128"
+          item: "Law rune",
+          quantity: "100-150",
+          rarity: "10/128",
         },
         {
-          "item": "Death rune",
-          "quantity": "100-150",
-          "rarity": "10/128"
+          item: "Death rune",
+          quantity: "100-150",
+          rarity: "10/128",
         },
         {
-          "item": "Blood rune",
-          "quantity": "50-150",
-          "rarity": "10/128"
+          item: "Blood rune",
+          quantity: "50-150",
+          rarity: "10/128",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "100",
-          "rarity": "12/128"
+          item: "Rune arrow",
+          quantity: "100",
+          rarity: "12/128",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "10/128"
+          item: "Medium spiky rune salvage",
+          quantity: "2 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "9/128"
+          item: "Large plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "9/128",
         },
         {
-          "item": "Medium blunt rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "2/128"
+          item: "Medium blunt rune salvage",
+          quantity: "2 (noted)",
+          rarity: "2/128",
         },
         {
-          "item": "Potato cactus",
-          "quantity": "10-15 (noted)",
-          "rarity": "20/128"
+          item: "Potato cactus",
+          quantity: "10-15 (noted)",
+          rarity: "20/128",
         },
         {
-          "item": "Fire talisman",
-          "quantity": "8-12 (noted)",
-          "rarity": "10/128"
+          item: "Fire talisman",
+          quantity: "8-12 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "20-30 (noted)",
-          "rarity": "10/128"
+          item: "Wine of Zamorak",
+          quantity: "20-30 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Shark",
-          "quantity": "14",
-          "rarity": "7/128"
+          item: "Shark",
+          quantity: "14",
+          rarity: "7/128",
         },
         {
-          "item": "Coins",
-          "quantity": "20000-80000",
-          "rarity": "5/128"
+          item: "Coins",
+          quantity: "20000-80000",
+          rarity: "5/128",
         },
         {
-          "item": "Oyster pearls",
-          "quantity": "30-50 (noted)",
-          "rarity": "1/128"
+          item: "Oyster pearls",
+          quantity: "30-50 (noted)",
+          rarity: "1/128",
         },
         {
-          "item": "Kalphite queen head",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Kalphite queen head",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Kalphite egg",
-          "quantity": "1",
-          "rarity": "1/2500"
-        }
-      ]
+          item: "Kalphite egg",
+          quantity: "1",
+          rarity: "1/2500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Dragon chainbody",
       "Dragon 2h sword",
       "Lava battlestaff",
@@ -7965,9 +7960,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (hard)",
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
-      "Kalphite egg"
+      "Kalphite egg",
     ],
-    "achievements": [
+    achievements: [
       "Kalphite Queen",
       "Bug Swatter I",
       "Bug Swatter II",
@@ -7981,295 +7976,295 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Nipped in the Bug",
       "Kalphite Grublet",
       "Checkmate",
-      "Sand in My Loot"
+      "Sand in My Loot",
     ],
-    "strategyPage": "Kalphite Queen/Strategies",
-    "releaseDate": "7 September 2004"
+    strategyPage: "Kalphite Queen/Strategies",
+    releaseDate: "7 September 2004",
   },
   {
-    "id": "kerapac-the-bound",
-    "name": "Kerapac, the bound",
-    "wiki": "Kerapac,_the_bound",
-    "image": "Kerapac,_the_bound.png",
-    "level": 3000,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 200000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
+    id: "kerapac-the-bound",
+    name: "Kerapac, the bound",
+    wiki: "Kerapac,_the_bound",
+    image: "Kerapac,_the_bound.png",
+    level: 3000,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 200000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
       "Normal mode": [
         {
-          "item": "Resonant anima of Jas",
-          "quantity": "40-60",
-          "rarity": "Always"
+          item: "Resonant anima of Jas",
+          quantity: "40-60",
+          rarity: "Always",
         },
         {
-          "item": "Resonant anima of Jas (tradeable)",
-          "quantity": "40-60",
-          "rarity": "Always"
+          item: "Resonant anima of Jas (tradeable)",
+          quantity: "40-60",
+          rarity: "Always",
         },
         {
-          "item": "Elder Trove (Jas, T1)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T1)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Jas, T2)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T2)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Jas, T3)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T3)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Kerapac's wrist wraps",
-          "quantity": "1",
-          "rarity": "1/760"
+          item: "Kerapac's wrist wraps",
+          quantity: "1",
+          rarity: "1/760",
         },
         {
-          "item": "Greater Concentrated blast ability codex",
-          "quantity": "1",
-          "rarity": "1/760"
+          item: "Greater Concentrated blast ability codex",
+          quantity: "1",
+          rarity: "1/760",
         },
         {
-          "item": "Scripture of Jas",
-          "quantity": "1",
-          "rarity": "1/760"
+          item: "Scripture of Jas",
+          quantity: "1",
+          rarity: "1/760",
         },
         {
-          "item": "Coins",
-          "quantity": "100000-150000",
-          "rarity": "10/100"
+          item: "Coins",
+          quantity: "100000-150000",
+          rarity: "10/100",
         },
         {
-          "item": "Cannonball",
-          "quantity": "250-400",
-          "rarity": "8/100"
+          item: "Cannonball",
+          quantity: "250-400",
+          rarity: "8/100",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "30-40",
-          "rarity": "6/100"
+          item: "Hydrix bolt tips",
+          quantity: "30-40",
+          rarity: "6/100",
         },
         {
-          "item": "Large plated orikalkum salvage",
-          "quantity": "1-2 (noted)",
-          "rarity": "8/100"
+          item: "Large plated orikalkum salvage",
+          quantity: "1-2 (noted)",
+          rarity: "8/100",
         },
         {
-          "item": "Dragonkin bones",
-          "quantity": "10-15 (noted)",
-          "rarity": "10/100"
+          item: "Dragonkin bones",
+          quantity: "10-15 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Super magic potion (3)",
-          "quantity": "4-8 (noted)",
-          "rarity": "8/100"
+          item: "Super magic potion (3)",
+          quantity: "4-8 (noted)",
+          rarity: "8/100",
         },
         {
-          "item": "Royal dragonhide",
-          "quantity": "75-90 (noted)",
-          "rarity": "10/100"
+          item: "Royal dragonhide",
+          quantity: "75-90 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Soul rune",
-          "quantity": "50-100",
-          "rarity": "9/100"
+          item: "Soul rune",
+          quantity: "50-100",
+          rarity: "9/100",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "17-25 (noted)",
-          "rarity": "10/100"
+          item: "Uncut dragonstone",
+          quantity: "17-25 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Light animica stone spirit",
-          "quantity": "30-40",
-          "rarity": "5/100"
+          item: "Light animica stone spirit",
+          quantity: "30-40",
+          rarity: "5/100",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "13-18",
-          "rarity": "5/100"
+          item: "Primal stone spirit",
+          quantity: "13-18",
+          rarity: "5/100",
         },
         {
-          "item": "Fire battlestaff",
-          "quantity": "15-30 (noted)",
-          "rarity": "11/100"
+          item: "Fire battlestaff",
+          quantity: "15-30 (noted)",
+          rarity: "11/100",
         },
         {
-          "item": "Manuscript of Jas",
-          "quantity": "2",
-          "rarity": "1/10"
+          item: "Manuscript of Jas",
+          quantity: "2",
+          rarity: "1/10",
         },
         {
-          "item": "Kerapac's mask piece",
-          "quantity": "1",
-          "rarity": "1/3000"
+          item: "Kerapac's mask piece",
+          quantity: "1",
+          rarity: "1/3000",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/3000"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/3000",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Kerapac's time-torn Staff of Armadyl",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Kerapac's time-torn Staff of Armadyl",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Resonant anima of Jas",
-          "quantity": "80-120",
-          "rarity": "Always"
+          item: "Resonant anima of Jas",
+          quantity: "80-120",
+          rarity: "Always",
         },
         {
-          "item": "Resonant anima of Jas (tradeable)",
-          "quantity": "80-120",
-          "rarity": "Always"
+          item: "Resonant anima of Jas (tradeable)",
+          quantity: "80-120",
+          rarity: "Always",
         },
         {
-          "item": "Elder Trove (Jas, T1)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T1)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Jas, T2)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T2)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Jas, T3)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Jas, T3)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Staff of Armadyl's fractured shaft",
-          "quantity": "1",
-          "rarity": "1/1200"
+          item: "Staff of Armadyl's fractured shaft",
+          quantity: "1",
+          rarity: "1/1200",
         },
         {
-          "item": "Fractured stabilisation gem",
-          "quantity": "1",
-          "rarity": "1/1200"
+          item: "Fractured stabilisation gem",
+          quantity: "1",
+          rarity: "1/1200",
         },
         {
-          "item": "Fractured Armadyl symbol",
-          "quantity": "1",
-          "rarity": "1/1200"
+          item: "Fractured Armadyl symbol",
+          quantity: "1",
+          rarity: "1/1200",
         },
         {
-          "item": "Kerapac's wrist wraps",
-          "quantity": "1",
-          "rarity": "399/216000"
+          item: "Kerapac's wrist wraps",
+          quantity: "1",
+          rarity: "399/216000",
         },
         {
-          "item": "Greater Concentrated blast ability codex",
-          "quantity": "1",
-          "rarity": "399/216000"
+          item: "Greater Concentrated blast ability codex",
+          quantity: "1",
+          rarity: "399/216000",
         },
         {
-          "item": "Scripture of Jas",
-          "quantity": "1",
-          "rarity": "399/216000"
+          item: "Scripture of Jas",
+          quantity: "1",
+          rarity: "399/216000",
         },
         {
-          "item": "Coins",
-          "quantity": "250000-400000",
-          "rarity": "10/100"
+          item: "Coins",
+          quantity: "250000-400000",
+          rarity: "10/100",
         },
         {
-          "item": "Cannonball",
-          "quantity": "450-900",
-          "rarity": "8/100"
+          item: "Cannonball",
+          quantity: "450-900",
+          rarity: "8/100",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50-55",
-          "rarity": "6/100"
+          item: "Hydrix bolt tips",
+          quantity: "50-55",
+          rarity: "6/100",
         },
         {
-          "item": "Large plated orikalkum salvage",
-          "quantity": "5-6 (noted)",
-          "rarity": "8/100"
+          item: "Large plated orikalkum salvage",
+          quantity: "5-6 (noted)",
+          rarity: "8/100",
         },
         {
-          "item": "Dragonkin bones",
-          "quantity": "40-70 (noted)",
-          "rarity": "10/100"
+          item: "Dragonkin bones",
+          quantity: "40-70 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Super magic potion (3)",
-          "quantity": "8-12 (noted)",
-          "rarity": "8/100"
+          item: "Super magic potion (3)",
+          quantity: "8-12 (noted)",
+          rarity: "8/100",
         },
         {
-          "item": "Royal dragonhide",
-          "quantity": "75-90 (noted)",
-          "rarity": "10/100"
+          item: "Royal dragonhide",
+          quantity: "75-90 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Soul rune",
-          "quantity": "100-250",
-          "rarity": "9/100"
+          item: "Soul rune",
+          quantity: "100-250",
+          rarity: "9/100",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "30-52 (noted)",
-          "rarity": "10/100"
+          item: "Uncut dragonstone",
+          quantity: "30-52 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Light animica stone spirit",
-          "quantity": "50-100",
-          "rarity": "5/100"
+          item: "Light animica stone spirit",
+          quantity: "50-100",
+          rarity: "5/100",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "20-32",
-          "rarity": "5/100"
+          item: "Primal stone spirit",
+          quantity: "20-32",
+          rarity: "5/100",
         },
         {
-          "item": "Fire battlestaff",
-          "quantity": "27-72 (noted)",
-          "rarity": "11/100"
+          item: "Fire battlestaff",
+          quantity: "27-72 (noted)",
+          rarity: "11/100",
         },
         {
-          "item": "Manuscript of Jas",
-          "quantity": "2",
-          "rarity": "1/7"
+          item: "Manuscript of Jas",
+          quantity: "2",
+          rarity: "1/7",
         },
         {
-          "item": "Kerapac's mask piece",
-          "quantity": "1",
-          "rarity": "1/1500"
+          item: "Kerapac's mask piece",
+          quantity: "1",
+          rarity: "1/1500",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/1000"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/1000",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Kerapac's time-torn Staff of Armadyl",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Kerapac's time-torn Staff of Armadyl",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Fractured Staff of Armadyl",
       "Scripture of Jas",
       "Greater Concentrated blast ability codex",
@@ -8279,9 +8274,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Kerapac's time-torn Staff of Armadyl",
       "Staff of Armadyl's fractured shaft",
       "Fractured stabilisation gem",
-      "Fractured Armadyl symbol"
+      "Fractured Armadyl symbol",
     ],
-    "achievements": [
+    achievements: [
       "Kerapac, the bound",
       "Time Flies I",
       "Time Flies II",
@@ -8316,119 +8311,116 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Kerapac, the bound (unorthodox)",
       "Kerry",
       "Naughty Dragonkin",
-      "Through the Eye of the Needle"
+      "Through the Eye of the Needle",
     ],
-    "strategyPage": "Kerapac, the bound/Strategies",
-    "releaseDate": "26 July 2021"
+    strategyPage: "Kerapac, the bound/Strategies",
+    releaseDate: "26 July 2021",
   },
   {
-    "id": "kezalam-the-wanderer",
-    "name": "Kezalam, the Wanderer",
-    "wiki": "Kezalam,_the_Wanderer",
-    "image": "Kezalam,_the_Wanderer.png",
-    "level": 1440,
-    "tier": "High",
-    "team": "Solo or group (1-4)",
-    "members": true,
-    "lifepoints": 600000,
-    "weakness": "Magic",
-    "requirements": [
+    id: "kezalam-the-wanderer",
+    name: "Kezalam, the Wanderer",
+    wiki: "Kezalam,_the_Wanderer",
+    image: "Kezalam,_the_Wanderer.png",
+    level: 1440,
+    tier: "High",
+    team: "Solo or group (1-4)",
+    members: true,
+    lifepoints: 600000,
+    weakness: "Magic",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "soul-searching"
-      }
+        kind: "quest",
+        quest: "soul-searching",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Beast of Darkness",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "The Beast of Darkness",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Kezalam's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Kezalam's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Beast of Darkness",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "The Beast of Darkness",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Kezalam's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
-      ]
+          item: "Kezalam's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
+      ],
     },
-    "uniques": [
-      "Divine Rage prayer codex",
-      "Scripture of Amascut"
-    ],
-    "achievements": [
+    uniques: ["Divine Rage prayer codex", "Scripture of Amascut"],
+    achievements: [
       "Kezalam, the Wanderer",
       "Where's my Dark Bow? I",
       "Where's my Dark Bow? II",
@@ -8453,320 +8445,320 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Kezalam, the Wanderer (perfect)",
       "Kezalam, the Wanderer (HM) (perfect)",
       "Tome Raider",
-      "Birth of a New Devourer"
+      "Birth of a New Devourer",
     ],
-    "strategyPage": "Kezalam, the Wanderer/Strategies",
-    "releaseDate": "22 July 2024"
+    strategyPage: "Kezalam, the Wanderer/Strategies",
+    releaseDate: "22 July 2024",
   },
   {
-    "id": "king-black-dragon",
-    "name": "King Black Dragon",
-    "wiki": "King_Black_Dragon",
-    "image": "King_Black_Dragon.png",
-    "level": 276,
-    "tier": "Free",
-    "team": "Solo or group",
-    "members": false,
-    "lifepoints": 45000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
-      "Members": [
+    id: "king-black-dragon",
+    name: "King Black Dragon",
+    wiki: "King_Black_Dragon",
+    image: "King_Black_Dragon.png",
+    level: 276,
+    tier: "Free",
+    team: "Solo or group",
+    members: false,
+    lifepoints: 45000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
+      Members: [
         {
-          "item": "Dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Black dragonhide",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dragon Rider gloves",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Dragon Rider gloves",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Dragon Rider boots",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Dragon Rider boots",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Dragon kite ornament kit (or)",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Dragon kite ornament kit (or)",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Dragon kite ornament kit (sp)",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Dragon kite ornament kit (sp)",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Dragon helm",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Dragon helm",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Law rune",
-          "quantity": "50",
-          "rarity": "7/100"
+          item: "Law rune",
+          quantity: "50",
+          rarity: "7/100",
         },
         {
-          "item": "Death rune",
-          "quantity": "50",
-          "rarity": "7/100"
+          item: "Death rune",
+          quantity: "50",
+          rarity: "7/100",
         },
         {
-          "item": "Blood rune",
-          "quantity": "30-40",
-          "rarity": "7/100"
+          item: "Blood rune",
+          quantity: "30-40",
+          rarity: "7/100",
         },
         {
-          "item": "Mithril arrow",
-          "quantity": "250",
-          "rarity": "7/100"
+          item: "Mithril arrow",
+          quantity: "250",
+          rarity: "7/100",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "50",
-          "rarity": "5/100"
+          item: "Rune arrow",
+          quantity: "50",
+          rarity: "5/100",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "75",
-          "rarity": "4/100"
+          item: "Rune arrow",
+          quantity: "75",
+          rarity: "4/100",
         },
         {
-          "item": "Silver stone spirit",
-          "quantity": "100",
-          "rarity": "7/100"
+          item: "Silver stone spirit",
+          quantity: "100",
+          rarity: "7/100",
         },
         {
-          "item": "Gold stone spirit",
-          "quantity": "50",
-          "rarity": "5/100"
+          item: "Gold stone spirit",
+          quantity: "50",
+          rarity: "5/100",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "5",
-          "rarity": "4/100"
+          item: "Adamantite stone spirit",
+          quantity: "5",
+          rarity: "4/100",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "2",
-          "rarity": "4/100"
+          item: "Runite stone spirit",
+          quantity: "2",
+          rarity: "4/100",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "3",
-          "rarity": "3/100"
+          item: "Runite stone spirit",
+          quantity: "3",
+          rarity: "3/100",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Medium bladed rune salvage",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Medium plated rune salvage",
-          "quantity": "1",
-          "rarity": "5/100"
+          item: "Medium plated rune salvage",
+          quantity: "1",
+          rarity: "5/100",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "1",
-          "rarity": "4/100"
+          item: "Large bladed rune salvage",
+          quantity: "1",
+          rarity: "4/100",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "1",
-          "rarity": "5/100"
+          item: "Huge plated rune salvage",
+          quantity: "1",
+          rarity: "5/100",
         },
         {
-          "item": "Yew logs",
-          "quantity": "50 (noted)",
-          "rarity": "7/100"
+          item: "Yew logs",
+          quantity: "50 (noted)",
+          rarity: "7/100",
         },
         {
-          "item": "Magic logs",
-          "quantity": "10 (noted)",
-          "rarity": "7/100"
+          item: "Magic logs",
+          quantity: "10 (noted)",
+          rarity: "7/100",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "1-3 (noted)",
-          "rarity": "2/100"
+          item: "Mystic cloth",
+          quantity: "1-3 (noted)",
+          rarity: "2/100",
         },
         {
-          "item": "Black dragon tail-bone",
-          "quantity": "1",
-          "rarity": "1/4"
+          item: "Black dragon tail-bone",
+          quantity: "1",
+          rarity: "1/4",
         },
         {
-          "item": "King black dragon head",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "King black dragon head",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Black dragon egg (unchecked)",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Black dragon egg (unchecked)",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Last riders",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Last riders",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Draconic visage",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Draconic visage",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "King black dragon scale",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "King black dragon scale",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "396/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "396/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "4/128000"
-        }
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "4/128000",
+        },
       ],
       "Free-to-play": [
         {
-          "item": "Dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Black dragonhide",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Law rune",
-          "quantity": "50-100",
-          "rarity": "7/100"
+          item: "Law rune",
+          quantity: "50-100",
+          rarity: "7/100",
         },
         {
-          "item": "Death rune",
-          "quantity": "50-100",
-          "rarity": "7/100"
+          item: "Death rune",
+          quantity: "50-100",
+          rarity: "7/100",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "100",
-          "rarity": "7/100"
+          item: "Rune arrow",
+          quantity: "100",
+          rarity: "7/100",
         },
         {
-          "item": "Gold stone spirit",
-          "quantity": "50-100",
-          "rarity": "5/100"
+          item: "Gold stone spirit",
+          quantity: "50-100",
+          rarity: "5/100",
         },
         {
-          "item": "Adamantite stone spirit",
-          "quantity": "8",
-          "rarity": "7/100"
+          item: "Adamantite stone spirit",
+          quantity: "8",
+          rarity: "7/100",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "3",
-          "rarity": "7/100"
+          item: "Runite stone spirit",
+          quantity: "3",
+          rarity: "7/100",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "1",
-          "rarity": "3/100"
+          item: "Medium bladed rune salvage",
+          quantity: "1",
+          rarity: "3/100",
         },
         {
-          "item": "Medium plated rune salvage",
-          "quantity": "1",
-          "rarity": "5/100"
+          item: "Medium plated rune salvage",
+          quantity: "1",
+          rarity: "5/100",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Large bladed rune salvage",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "1",
-          "rarity": "5/100"
+          item: "Huge plated rune salvage",
+          quantity: "1",
+          rarity: "5/100",
         },
         {
-          "item": "Coins",
-          "quantity": "10000-14000",
-          "rarity": "7/100"
+          item: "Coins",
+          quantity: "10000-14000",
+          rarity: "7/100",
         },
         {
-          "item": "Yew logs",
-          "quantity": "70 (noted)",
-          "rarity": "7/100"
+          item: "Yew logs",
+          quantity: "70 (noted)",
+          rarity: "7/100",
         },
         {
-          "item": "Raw swordfish",
-          "quantity": "20 (noted)",
-          "rarity": "7/100"
+          item: "Raw swordfish",
+          quantity: "20 (noted)",
+          rarity: "7/100",
         },
         {
-          "item": "Headless shaft",
-          "quantity": "300",
-          "rarity": "7/100"
+          item: "Headless shaft",
+          quantity: "300",
+          rarity: "7/100",
         },
         {
-          "item": "Uncut ruby",
-          "quantity": "6 (noted)",
-          "rarity": "6/100"
+          item: "Uncut ruby",
+          quantity: "6 (noted)",
+          rarity: "6/100",
         },
         {
-          "item": "Water talisman",
-          "quantity": "4 (noted)",
-          "rarity": "5/100"
+          item: "Water talisman",
+          quantity: "4 (noted)",
+          rarity: "5/100",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "6 (noted)",
-          "rarity": "4/100"
+          item: "Wine of Zamorak",
+          quantity: "6 (noted)",
+          rarity: "4/100",
         },
         {
-          "item": "Mystic cloth",
-          "quantity": "1-3 (noted)",
-          "rarity": "2/100"
+          item: "Mystic cloth",
+          quantity: "1-3 (noted)",
+          rarity: "2/100",
         },
         {
-          "item": "Last riders",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Last riders",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Draconic visage",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Draconic visage",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "King black dragon scale",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "King black dragon scale",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "King black dragon head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "King black dragon head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Draconic visage",
       "Dragon Rider gloves",
       "Dragon Rider boots",
@@ -8778,9 +8770,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "King black dragon scale",
       "Sealed clue scroll (hard)",
       "Sealed clue scroll (elite)",
-      "Sealed clue scroll (master)"
+      "Sealed clue scroll (master)",
     ],
-    "achievements": [
+    achievements: [
       "King Black Dragon",
       "Three Heads Are Deader Than One I",
       "Three Heads Are Deader Than One II",
@@ -8797,415 +8789,415 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "I'm the King of the Wild!",
       "One Final Ride",
       "King Black Dragonling",
-      "How to Shame your Dragon"
+      "How to Shame your Dragon",
     ],
-    "strategyPage": "King Black Dragon/Strategies",
-    "releaseDate": "24 September 2002"
+    strategyPage: "King Black Dragon/Strategies",
+    releaseDate: "24 September 2002",
   },
   {
-    "id": "kreearra",
-    "name": "Kree'arra",
-    "wiki": "Kree'arra",
-    "image": "Kree'arra.png",
-    "level": 580,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 75000,
-    "weakness": "None",
-    "requirements": [
+    id: "kreearra",
+    name: "Kree'arra",
+    wiki: "Kree'arra",
+    image: "Kree'arra.png",
+    level: 580,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 75000,
+    weakness: "None",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Agility",
-        "level": 60
+        kind: "skill",
+        skill: "Agility",
+        level: 60,
       },
       {
-        "kind": "skill",
-        "skill": "Strength",
-        "level": 60
+        kind: "skill",
+        skill: "Strength",
+        level: 60,
       },
       {
-        "kind": "skill",
-        "skill": "Ranged",
-        "level": 70
+        kind: "skill",
+        skill: "Ranged",
+        level: 70,
       },
       {
-        "kind": "quest",
-        "quest": "troll-stronghold"
-      }
+        kind: "quest",
+        quest: "troll-stronghold",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Big bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Big bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Feather",
-          "quantity": "1-16",
-          "rarity": "Always"
+          item: "Feather",
+          quantity: "1-16",
+          rarity: "Always",
         },
         {
-          "item": "Armadyl helmet",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl helmet",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl chestplate",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl chestplate",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl chainskirt",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl chainskirt",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl buckler",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl buckler",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Armadyl hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Rune bolts",
-          "quantity": "20-25",
-          "rarity": "8/128"
+          item: "Rune bolts",
+          quantity: "20-25",
+          rarity: "8/128",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "100-105",
-          "rarity": "8/128"
+          item: "Rune arrow",
+          quantity: "100-105",
+          rarity: "8/128",
         },
         {
-          "item": "Dragon bolts (e)",
-          "quantity": "5-10",
-          "rarity": "8/128"
+          item: "Dragon bolts (e)",
+          quantity: "5-10",
+          rarity: "8/128",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3",
-          "rarity": "16/128"
+          item: "Dwarf weed seed",
+          quantity: "3",
+          rarity: "16/128",
         },
         {
-          "item": "Yew seed",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Yew seed",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Small spiky rune salvage",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Small spiky rune salvage",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "1",
-          "rarity": "7/128"
+          item: "Medium bladed rune salvage",
+          quantity: "1",
+          rarity: "7/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "44.5/128"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "44.5/128",
         },
         {
-          "item": "Black dragonhide body",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Black dragonhide body",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Super ranging potion (3)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Super ranging potion (3)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Super defence (3)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Super defence (3)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "10-15 (noted)",
-          "rarity": "8/128"
+          item: "Crushed nest",
+          quantity: "10-15 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Crystal key",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Crystal key",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Giant feather",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Giant feather",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Armadyl's Assault",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Armadyl's Assault",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Furniture plans: Armadyl rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Armadyl rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Armadyl altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Armadyl altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Kree'arra's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Kree'arra's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Big bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Big bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Feather",
-          "quantity": "1-16",
-          "rarity": "Always"
+          item: "Feather",
+          quantity: "1-16",
+          rarity: "Always",
         },
         {
-          "item": "Armadyl helmet",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl helmet",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl chestplate",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl chestplate",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl chainskirt",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl chainskirt",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl buckler",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Armadyl buckler",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Armadyl hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Armadyl hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Rune arrow",
-          "quantity": "300",
-          "rarity": "12/128"
+          item: "Rune arrow",
+          quantity: "300",
+          rarity: "12/128",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "10",
-          "rarity": "4/128"
+          item: "Onyx bolts (e)",
+          quantity: "10",
+          rarity: "4/128",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3",
-          "rarity": "16/128"
+          item: "Dwarf weed seed",
+          quantity: "3",
+          rarity: "16/128",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "1",
-          "rarity": "4/128"
+          item: "Torstol seed",
+          quantity: "1",
+          rarity: "4/128",
         },
         {
-          "item": "Yew seed",
-          "quantity": "1",
-          "rarity": "10/128"
+          item: "Yew seed",
+          quantity: "1",
+          rarity: "10/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "12/128"
+          item: "Large plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Huge plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-20000",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "19500-20000",
+          rarity: "1/256",
         },
         {
-          "item": "Coins",
-          "quantity": "40000-45000",
-          "rarity": "15/128"
+          item: "Coins",
+          quantity: "40000-45000",
+          rarity: "15/128",
         },
         {
-          "item": "Coins",
-          "quantity": "75000-80000",
-          "rarity": "6/128"
+          item: "Coins",
+          quantity: "75000-80000",
+          rarity: "6/128",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "30-40 (noted)",
-          "rarity": "8/128"
+          item: "Crushed nest",
+          quantity: "30-40 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Rune arrowheads",
-          "quantity": "100",
-          "rarity": "6/128"
+          item: "Rune arrowheads",
+          quantity: "100",
+          rarity: "6/128",
         },
         {
-          "item": "Super ranging potion (3)",
-          "quantity": "3",
-          "rarity": "10/128"
+          item: "Super ranging potion (3)",
+          quantity: "3",
+          rarity: "10/128",
         },
         {
-          "item": "Super defence (3)",
-          "quantity": "3",
-          "rarity": "10/128"
+          item: "Super defence (3)",
+          quantity: "3",
+          rarity: "10/128",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "122-125 (noted)",
-          "rarity": "7/128"
+          item: "Black dragonhide",
+          quantity: "122-125 (noted)",
+          rarity: "7/128",
         },
         {
-          "item": "Feather",
-          "quantity": "3500-4000",
-          "rarity": "9/128"
+          item: "Feather",
+          quantity: "3500-4000",
+          rarity: "9/128",
         },
         {
-          "item": "Giant feather",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Giant feather",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Armadyl's Assault",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Armadyl's Assault",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Furniture plans: Armadyl rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Armadyl rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Armadyl altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Armadyl altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Kree'arra's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Kree'arra's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Warpriest of Armadyl armour",
       "Armadyl equipment",
       "Armadyl godsword",
@@ -9226,9 +9218,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (hard)",
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
-      "Kree'arra's head"
+      "Kree'arra's head",
     ],
-    "achievements": [
+    achievements: [
       "Kree'arra",
       "Bird is the Word I",
       "Bird is the Word II",
@@ -9252,407 +9244,407 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Weather Forecast",
       "Diary of the Gods",
       "Chick'arra",
-      "Light as a Feather"
+      "Light as a Feather",
     ],
-    "strategyPage": "Kree'arra/Strategies",
-    "releaseDate": "28 August 2007"
+    strategyPage: "Kree'arra/Strategies",
+    releaseDate: "28 August 2007",
   },
   {
-    "id": "kril-tsutsaroth",
-    "name": "K'ril Tsutsaroth",
-    "wiki": "K'ril_Tsutsaroth",
-    "image": "K'ril_Tsutsaroth.png",
-    "level": 650,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 55000,
-    "weakness": "Fire",
-    "requirements": [
+    id: "kril-tsutsaroth",
+    name: "K'ril Tsutsaroth",
+    wiki: "K'ril_Tsutsaroth",
+    image: "K'ril_Tsutsaroth.png",
+    level: 650,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 55000,
+    weakness: "Fire",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Agility",
-        "level": 60
+        kind: "skill",
+        skill: "Agility",
+        level: 60,
       },
       {
-        "kind": "skill",
-        "skill": "Strength",
-        "level": 60
+        kind: "skill",
+        skill: "Strength",
+        level: 60,
       },
       {
-        "kind": "skill",
-        "skill": "Constitution",
-        "level": 70
+        kind: "skill",
+        skill: "Constitution",
+        level: 70,
       },
       {
-        "kind": "quest",
-        "quest": "troll-stronghold"
-      }
+        kind: "quest",
+        quest: "troll-stronghold",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Infernal ashes",
-          "quantity": "1",
-          "rarity": "Always"
-        }
+          item: "Infernal ashes",
+          quantity: "1",
+          rarity: "Always",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Hood of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Hood of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Garb of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Garb of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Gown of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Gown of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Gloves of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Gloves of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Boots of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Boots of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Ward of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Ward of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Zamorakian spear",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Zamorakian spear",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Steam battlestaff",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Steam battlestaff",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Zamorak hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Zamorak hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Furniture plans: Zamorak altar",
-          "quantity": "1",
-          "rarity": ""
+          item: "Furniture plans: Zamorak altar",
+          quantity: "1",
+          rarity: "",
         },
         {
-          "item": "Furniture plans: Zamorak rug",
-          "quantity": "1",
-          "rarity": ""
+          item: "Furniture plans: Zamorak rug",
+          quantity: "1",
+          rarity: "",
         },
         {
-          "item": "Coins",
-          "quantity": "19500-21000",
-          "rarity": "30/128"
+          item: "Coins",
+          quantity: "19500-21000",
+          rarity: "30/128",
         },
         {
-          "item": "Super restore (3)",
-          "quantity": "3",
-          "rarity": "16/128"
+          item: "Super restore (3)",
+          quantity: "3",
+          rarity: "16/128",
         },
         {
-          "item": "Zamorak brew (3)",
-          "quantity": "3",
-          "rarity": "16/128"
+          item: "Zamorak brew (3)",
+          quantity: "3",
+          rarity: "16/128",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "3",
-          "rarity": "12/128"
+          item: "Lantadyme seed",
+          quantity: "3",
+          rarity: "12/128",
         },
         {
-          "item": "Infernal ashes",
-          "quantity": "5 (noted)",
-          "rarity": "11/128"
+          item: "Infernal ashes",
+          quantity: "5 (noted)",
+          rarity: "11/128",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "1",
-          "rarity": "11/128"
+          item: "Medium bladed rune salvage",
+          quantity: "1",
+          rarity: "11/128",
         },
         {
-          "item": "Huge plated adamant salvage",
-          "quantity": "1",
-          "rarity": "11/128"
+          item: "Huge plated adamant salvage",
+          quantity: "1",
+          rarity: "11/128",
         },
         {
-          "item": "Super attack (3)",
-          "quantity": "3",
-          "rarity": "11/128"
+          item: "Super attack (3)",
+          quantity: "3",
+          rarity: "11/128",
         },
         {
-          "item": "Super strength (3)",
-          "quantity": "3",
-          "rarity": "11/128"
+          item: "Super strength (3)",
+          quantity: "3",
+          rarity: "11/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "1",
-          "rarity": "9/128"
+          item: "Large plated rune salvage",
+          quantity: "1",
+          rarity: "9/128",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "3",
-          "rarity": "9/128"
+          item: "Orichalcite stone spirit",
+          quantity: "3",
+          rarity: "9/128",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "2-10 (noted)",
-          "rarity": "4/128"
+          item: "Wine of Zamorak",
+          quantity: "2-10 (noted)",
+          rarity: "4/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19501-21000",
-          "rarity": "3/512"
+          item: "Coins",
+          quantity: "19501-21000",
+          rarity: "3/512",
         },
         {
-          "item": "Coins",
-          "quantity": "20500-21000",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "20500-21000",
+          rarity: "1/256",
         },
         {
-          "item": "Razulei's Tale",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Razulei's Tale",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "594/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "594/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "6/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "6/128000",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Severed hoof",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Severed hoof",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "K'ril Tsutsaroth shoulder guard",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "K'ril Tsutsaroth shoulder guard",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Hood of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Hood of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Garb of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Garb of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Gown of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Gown of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Gloves of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Gloves of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Boots of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Boots of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Ward of subjugation",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Ward of subjugation",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Zamorakian spear",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Zamorakian spear",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Steam battlestaff",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Steam battlestaff",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Godsword shard 1",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 1",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 2",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 2",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Godsword shard 3",
-          "quantity": "1",
-          "rarity": "1/768"
+          item: "Godsword shard 3",
+          quantity: "1",
+          rarity: "1/768",
         },
         {
-          "item": "Zamorak hilt",
-          "quantity": "1",
-          "rarity": "1/512"
+          item: "Zamorak hilt",
+          quantity: "1",
+          rarity: "1/512",
         },
         {
-          "item": "Furniture plans: Zamorak altar",
-          "quantity": "1",
-          "rarity": ""
+          item: "Furniture plans: Zamorak altar",
+          quantity: "1",
+          rarity: "",
         },
         {
-          "item": "Furniture plans: Zamorak rug",
-          "quantity": "1",
-          "rarity": ""
+          item: "Furniture plans: Zamorak rug",
+          quantity: "1",
+          rarity: "",
         },
         {
-          "item": "Coins",
-          "quantity": "15512-79980",
-          "rarity": "32/128"
+          item: "Coins",
+          quantity: "15512-79980",
+          rarity: "32/128",
         },
         {
-          "item": "Infernal ashes",
-          "quantity": "15-20 (noted)",
-          "rarity": "12/128"
+          item: "Infernal ashes",
+          quantity: "15-20 (noted)",
+          rarity: "12/128",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "3",
-          "rarity": "12/128"
+          item: "Lantadyme seed",
+          quantity: "3",
+          rarity: "12/128",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "11/128"
+          item: "Large plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "11/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "2 (noted)",
-          "rarity": "11/128"
+          item: "Huge plated rune salvage",
+          quantity: "2 (noted)",
+          rarity: "11/128",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "4-6",
-          "rarity": "9/128"
+          item: "Orichalcite stone spirit",
+          quantity: "4-6",
+          rarity: "9/128",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "30-44 (noted)",
-          "rarity": "8/128"
+          item: "Wine of Zamorak",
+          quantity: "30-44 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Pure essence",
-          "quantity": "621-796 (noted)",
-          "rarity": "8/128"
+          item: "Pure essence",
+          quantity: "621-796 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Super strength (3)",
-          "quantity": "3",
-          "rarity": "8/128"
+          item: "Super strength (3)",
+          quantity: "3",
+          rarity: "8/128",
         },
         {
-          "item": "Dragon helm",
-          "quantity": "1",
-          "rarity": "8/128"
+          item: "Dragon helm",
+          quantity: "1",
+          rarity: "8/128",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "8-10 (noted)",
-          "rarity": "8/128"
+          item: "Battlestaff",
+          quantity: "8-10 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Palm tree seed",
-          "quantity": "1",
-          "rarity": "5/128"
+          item: "Palm tree seed",
+          quantity: "1",
+          rarity: "5/128",
         },
         {
-          "item": "Coins",
-          "quantity": "19501-21000",
-          "rarity": "3/512"
+          item: "Coins",
+          quantity: "19501-21000",
+          rarity: "3/512",
         },
         {
-          "item": "Coins",
-          "quantity": "20500-21000",
-          "rarity": "1/256"
+          item: "Coins",
+          quantity: "20500-21000",
+          rarity: "1/256",
         },
         {
-          "item": "Razulei's Tale",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Razulei's Tale",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "594/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "594/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "6/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "6/128000",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Severed hoof",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Severed hoof",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "K'ril Tsutsaroth shoulder guard",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "K'ril Tsutsaroth shoulder guard",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Warpriest of Zamorak armour",
       "Subjugation robe armour",
       "Zamorakian spear",
@@ -9673,9 +9665,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (master)",
       "Starved ancient effigy",
       "Severed hoof",
-      "K'ril Tsutsaroth shoulder guard"
+      "K'ril Tsutsaroth shoulder guard",
     ],
-    "achievements": [
+    achievements: [
       "K'ril Tsutsaroth",
       "Kill K'ril I",
       "Kill K'ril II",
@@ -9700,37 +9692,34 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Tsutsaroth-made Stalagmite",
       "Diary of the Gods",
       "K'ril Tinyroth",
-      "Whale Food"
+      "Whale Food",
     ],
-    "strategyPage": "K'ril Tsutsaroth/Strategies",
-    "releaseDate": "28 August 2007"
+    strategyPage: "K'ril Tsutsaroth/Strategies",
+    releaseDate: "28 August 2007",
   },
   {
-    "id": "legiones",
-    "name": "Legiones",
-    "wiki": "Legiones",
-    "image": "Legio_Primus.png",
-    "level": 304,
-    "tier": "Mid",
-    "team": "Solo or group (1-2)",
-    "members": true,
-    "requirements": [
+    id: "legiones",
+    name: "Legiones",
+    wiki: "Legiones",
+    image: "Legio_Primus.png",
+    level: 304,
+    tier: "Mid",
+    team: "Solo or group (1-2)",
+    members: true,
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Slayer",
-        "level": 95
+        kind: "skill",
+        skill: "Slayer",
+        level: 95,
       },
       {
-        "kind": "text",
-        "text": "An ascension keystone"
-      }
+        kind: "text",
+        text: "An ascension keystone",
+      },
     ],
-    "drops": {},
-    "uniques": [
-      "Ascension grips",
-      "Ascension signets"
-    ],
-    "achievements": [
+    drops: {},
+    uniques: ["Ascension grips", "Ascension signets"],
+    achievements: [
       "Legiones",
       "Descension I",
       "Descension II",
@@ -9749,194 +9738,194 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Legio Quartulus",
       "Legio Quintulus",
       "Legio Sextulus",
-      "We Are Legion"
+      "We Are Legion",
     ],
-    "strategyPage": "Legiones/Strategies",
-    "releaseDate": "5 August 2013"
+    strategyPage: "Legiones/Strategies",
+    releaseDate: "5 August 2013",
   },
   {
-    "id": "the-magister",
-    "name": "The Magister",
-    "wiki": "The_Magister",
-    "image": "The_Magister.png",
-    "level": 899,
-    "tier": "High",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 200000,
-    "weakness": "None",
-    "requirements": [
+    id: "the-magister",
+    name: "The Magister",
+    wiki: "The_Magister",
+    image: "The_Magister.png",
+    level: 899,
+    tier: "High",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 200000,
+    weakness: "None",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Slayer",
-        "level": 115
+        kind: "skill",
+        skill: "Slayer",
+        level: 115,
       },
       {
-        "kind": "quest",
-        "quest": "icthlarins-little-helper"
+        kind: "quest",
+        quest: "icthlarins-little-helper",
       },
       {
-        "kind": "text",
-        "text": "A Key to the Crossing is needed every kill"
-      }
+        kind: "text",
+        text: "A Key to the Crossing is needed every kill",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Phylactery",
-          "quantity": "1",
-          "rarity": "1/18"
+          item: "Phylactery",
+          quantity: "1",
+          rarity: "1/18",
         },
         {
-          "item": "Key to the Crossing",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Key to the Crossing",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Gloves of passage",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Gloves of passage",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Dragon platelegs",
-          "quantity": "1",
-          "rarity": "2/128"
+          item: "Dragon platelegs",
+          quantity: "1",
+          rarity: "2/128",
         },
         {
-          "item": "Dragon plateskirt",
-          "quantity": "1",
-          "rarity": "2/128"
+          item: "Dragon plateskirt",
+          quantity: "1",
+          rarity: "2/128",
         },
         {
-          "item": "Ranarr seed",
-          "quantity": "3",
-          "rarity": "10/128"
+          item: "Ranarr seed",
+          quantity: "3",
+          rarity: "10/128",
         },
         {
-          "item": "Toadflax seed",
-          "quantity": "3",
-          "rarity": "7/128"
+          item: "Toadflax seed",
+          quantity: "3",
+          rarity: "7/128",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "3 (noted)",
-          "rarity": "6/128"
+          item: "Large bladed rune salvage",
+          quantity: "3 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "3 (noted)",
-          "rarity": "8/128"
+          item: "Huge plated rune salvage",
+          quantity: "3 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Coins",
-          "quantity": "100000, 150000",
-          "rarity": "12/128"
+          item: "Coins",
+          quantity: "100000, 150000",
+          rarity: "12/128",
         },
         {
-          "item": "Corrupted magic logs",
-          "quantity": "100 (noted)",
-          "rarity": "10/128"
+          item: "Corrupted magic logs",
+          quantity: "100 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Dragon arrowheads",
-          "quantity": "250",
-          "rarity": "6/128"
+          item: "Dragon arrowheads",
+          quantity: "250",
+          rarity: "6/128",
         },
         {
-          "item": "Weapon poison++ (3)",
-          "quantity": "3 (noted)",
-          "rarity": "6/128"
+          item: "Weapon poison++ (3)",
+          quantity: "3 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Crystal key",
-          "quantity": "2 (noted)",
-          "rarity": "5/128"
+          item: "Crystal key",
+          quantity: "2 (noted)",
+          rarity: "5/128",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "20 (noted)",
-          "rarity": "10/128"
+          item: "Crushed nest",
+          quantity: "20 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Feather of Ma'at",
-          "quantity": "100",
-          "rarity": "6/128"
+          item: "Feather of Ma'at",
+          quantity: "100",
+          rarity: "6/128",
         },
         {
-          "item": "Dragonstone",
-          "quantity": "10 (noted)",
-          "rarity": "8/128"
+          item: "Dragonstone",
+          quantity: "10 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Platinum stone spirit",
-          "quantity": "4-6",
-          "rarity": "7/128"
+          item: "Platinum stone spirit",
+          quantity: "4-6",
+          rarity: "7/128",
         },
         {
-          "item": "Water talisman",
-          "quantity": "15 (noted)",
-          "rarity": "5/128"
+          item: "Water talisman",
+          quantity: "15 (noted)",
+          rarity: "5/128",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "15 (noted)",
-          "rarity": "8/128"
+          item: "Battlestaff",
+          quantity: "15 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "25",
-          "rarity": "6/128"
+          item: "Onyx bolt tips",
+          quantity: "25",
+          rarity: "6/128",
         },
         {
-          "item": "Vital spark",
-          "quantity": "10;20;40",
-          "rarity": "4/128"
+          item: "Vital spark",
+          quantity: "10;20;40",
+          rarity: "4/128",
         },
         {
-          "item": "The Magister's Journal 1",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Magister's Journal 1",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Magister's Journal 2",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Magister's Journal 2",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Magister's Journal 3",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Magister's Journal 3",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Magister's Journal 4",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Magister's Journal 4",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Magister's Journal 5",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "The Magister's Journal 5",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "Soul fragment (The Magister)",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Soul fragment (The Magister)",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Soul obelisk (trophy)",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Soul obelisk (trophy)",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Phylactery",
       "Gloves of passage",
       "Key to the Crossing",
       "Soul fragment (The Magister)",
-      "Soul obelisk (trophy)"
+      "Soul obelisk (trophy)",
     ],
-    "achievements": [
+    achievements: [
       "The Magister",
       "Crossing Over I",
       "Crossing Over II",
@@ -9955,119 +9944,117 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Minister",
       "Superior Successor",
       "Jungle Predator",
-      "Sand in My Loot"
+      "Sand in My Loot",
     ],
-    "strategyPage": "The Magister/Strategies",
-    "releaseDate": "3 July 2017"
+    strategyPage: "The Magister/Strategies",
+    releaseDate: "3 July 2017",
   },
   {
-    "id": "masuta-the-ascended",
-    "name": "Masuta the Ascended",
-    "wiki": "Masuta_the_Ascended",
-    "image": "Masuta_the_Ascended.png",
-    "level": 1000,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 550000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "masuta-the-ascended",
+    name: "Masuta the Ascended",
+    wiki: "Masuta_the_Ascended",
+    image: "Masuta_the_Ascended.png",
+    level: 1000,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 550000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "impressing-the-locals"
-      }
+        kind: "quest",
+        quest: "impressing-the-locals",
+      },
     ],
-    "drops": {
+    drops: {
       "Story mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "Himiko's Vision",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "Himiko's Vision",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Masuta's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Masuta's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Masuta's warspear",
-          "quantity": "1",
-          "rarity": "1/20"
+          item: "Masuta's warspear",
+          quantity: "1",
+          rarity: "1/20",
         },
         {
-          "item": "Himiko's Vision",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Himiko's Vision",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-30",
-          "rarity": "98/100"
-        }
+          item: "Onyx dust",
+          quantity: "10-30",
+          rarity: "98/100",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Masuta's warspear",
-          "quantity": "1",
-          "rarity": "1/33"
+          item: "Masuta's warspear",
+          quantity: "1",
+          rarity: "1/33",
         },
         {
-          "item": "Himiko's Vision",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Himiko's Vision",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-24",
-          "rarity": "99/100"
-        }
+          item: "Onyx dust",
+          quantity: "10-24",
+          rarity: "99/100",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Masuta's warspear",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Masuta's warspear",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Himiko's Vision",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Himiko's Vision",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10",
-          "rarity": "99/100"
-        }
-      ]
+          item: "Onyx dust",
+          quantity: "10",
+          rarity: "99/100",
+        },
+      ],
     },
-    "uniques": [
-      "Masuta's warspear"
-    ],
-    "achievements": [
+    uniques: ["Masuta's warspear"],
+    achievements: [
       "Masuta the Ascended",
       "Masuta Master I",
       "Masuta Master II",
@@ -10088,162 +10075,162 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Strength of a Raging Fire",
       "I'll Pulverise You!",
       "The Many Hands That Write",
-      "Raiders of the Lost Arc"
+      "Raiders of the Lost Arc",
     ],
-    "strategyPage": "Masuta the Ascended/Strategies",
-    "releaseDate": "25 June 2018"
+    strategyPage: "Masuta the Ascended/Strategies",
+    releaseDate: "25 June 2018",
   },
   {
-    "id": "nakatra-devourer-eternal",
-    "name": "Nakatra, Devourer Eternal",
-    "wiki": "Nakatra,_Devourer_Eternal",
-    "image": "Nakatra,_Devourer_Eternal.png",
-    "level": 2160,
-    "tier": "High",
-    "team": "Solo or group (1-4)",
-    "members": true,
-    "lifepoints": 800000,
-    "weakness": "none",
-    "requirements": [
+    id: "nakatra-devourer-eternal",
+    name: "Nakatra, Devourer Eternal",
+    wiki: "Nakatra,_Devourer_Eternal",
+    image: "Nakatra,_Devourer_Eternal.png",
+    level: 2160,
+    tier: "High",
+    team: "Solo or group (1-4)",
+    members: true,
+    lifepoints: 800000,
+    weakness: "none",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "soul-searching"
-      }
+        kind: "quest",
+        quest: "soul-searching",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Roar of Awakening",
-          "quantity": "1",
-          "rarity": "1/150"
+          item: "Roar of Awakening",
+          quantity: "1",
+          rarity: "1/150",
         },
         {
-          "item": "Ode to Deceit",
-          "quantity": "1",
-          "rarity": "1/150"
+          item: "Ode to Deceit",
+          quantity: "1",
+          rarity: "1/150",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "Death and Devourers",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "Death and Devourers",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Nefthys' tooth",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Nefthys' tooth",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Nakatra's mosaic",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Nakatra's mosaic",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Roar of Awakening",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Roar of Awakening",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Ode to Deceit",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Ode to Deceit",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Shard of Genesis Essence",
-          "quantity": "1",
-          "rarity": "1/75"
+          item: "Shard of Genesis Essence",
+          quantity: "1",
+          rarity: "1/75",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "Death and Devourers",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "Death and Devourers",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Nefthys' tooth",
-          "quantity": "1",
-          "rarity": "1/240"
+          item: "Nefthys' tooth",
+          quantity: "1",
+          rarity: "1/240",
         },
         {
-          "item": "Nakatra's mosaic",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Nakatra's mosaic",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Devourer aura (Sanctum of Rebirth)",
-          "quantity": "1",
-          "rarity": "Conditional"
-        }
-      ]
+          item: "Devourer aura (Sanctum of Rebirth)",
+          quantity: "1",
+          rarity: "Conditional",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Roar of Awakening",
       "Ode to Deceit",
       "Scripture of Amascut",
       "Divine Rage prayer codex",
-      "Nefthys' tooth"
+      "Nefthys' tooth",
     ],
-    "achievements": [
+    achievements: [
       "Nakatra, Devourer Eternal",
       "Eternal No More I",
       "Eternal No More II",
@@ -10272,263 +10259,263 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Nakatra, Devourer Eternal (HM) (perfect)",
       "Tome Raider",
       "Neffie",
-      "Birth of a New Devourer"
+      "Birth of a New Devourer",
     ],
-    "strategyPage": "Nakatra, Devourer Eternal/Strategies",
-    "releaseDate": "22 July 2024"
+    strategyPage: "Nakatra, Devourer Eternal/Strategies",
+    releaseDate: "22 July 2024",
   },
   {
-    "id": "nex",
-    "name": "Nex",
-    "wiki": "Nex",
-    "image": "Nex.png",
-    "level": 1001,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 200000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "nex",
+    name: "Nex",
+    wiki: "Nex",
+    image: "Nex.png",
+    level: 1001,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 200000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "text",
-        "text": "Frozen key and ancient ceremonial robes"
+        kind: "text",
+        text: "Frozen key and ancient ceremonial robes",
       },
       {
-        "kind": "skill",
-        "skill": "Agility",
-        "level": 70
+        kind: "skill",
+        skill: "Agility",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Strength",
-        "level": 70
+        kind: "skill",
+        skill: "Strength",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Ranged",
-        "level": 70
+        kind: "skill",
+        skill: "Ranged",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Constitution",
-        "level": 70
-      }
+        kind: "skill",
+        skill: "Constitution",
+        level: 70,
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Big bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Big bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Zaryte fragments",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Zaryte fragments",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Torva full helm",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Torva full helm",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Torva platebody",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Torva platebody",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Torva platelegs",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Torva platelegs",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Torva boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Torva boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Torva gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Torva gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Pernix cowl",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Pernix cowl",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Pernix body",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Pernix body",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Pernix chaps",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Pernix chaps",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Pernix boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Pernix boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Pernix gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Pernix gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus mask",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus mask",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus robe top",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus robe top",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus robe legs",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus robe legs",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus boots",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus boots",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus gloves",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus gloves",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus wand",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus wand",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Virtus book",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Virtus book",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Zaryte bow",
-          "quantity": "1",
-          "rarity": "1/384"
+          item: "Zaryte bow",
+          quantity: "1",
+          rarity: "1/384",
         },
         {
-          "item": "Avantoe seed",
-          "quantity": "8",
-          "rarity": "11/128"
+          item: "Avantoe seed",
+          quantity: "8",
+          rarity: "11/128",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "8",
-          "rarity": "11/128"
+          item: "Dwarf weed seed",
+          quantity: "8",
+          rarity: "11/128",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "5",
-          "rarity": "8/128"
+          item: "Torstol seed",
+          quantity: "5",
+          rarity: "8/128",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "12",
-          "rarity": "6/128"
+          item: "Torstol seed",
+          quantity: "12",
+          rarity: "6/128",
         },
         {
-          "item": "Magic seed",
-          "quantity": "5",
-          "rarity": "8/128"
+          item: "Magic seed",
+          quantity: "5",
+          rarity: "8/128",
         },
         {
-          "item": "Saradomin brew (4)",
-          "quantity": "10",
-          "rarity": "8/128"
+          item: "Saradomin brew (4)",
+          quantity: "10",
+          rarity: "8/128",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "30",
-          "rarity": "8/128"
+          item: "Super restore (4)",
+          quantity: "30",
+          rarity: "8/128",
         },
         {
-          "item": "Saradomin brew (4)",
-          "quantity": "30",
-          "rarity": "29/128"
+          item: "Saradomin brew (4)",
+          quantity: "30",
+          rarity: "29/128",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "10",
-          "rarity": "29/128"
+          item: "Super restore (4)",
+          quantity: "10",
+          rarity: "29/128",
         },
         {
-          "item": "Magic logs",
-          "quantity": "375 (noted)",
-          "rarity": "8/128"
+          item: "Magic logs",
+          quantity: "375 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "20",
-          "rarity": "16/128"
+          item: "Phasmatite stone spirit",
+          quantity: "20",
+          rarity: "16/128",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "20",
-          "rarity": "8/128"
+          item: "Necrite stone spirit",
+          quantity: "20",
+          rarity: "8/128",
         },
         {
-          "item": "Green dragonhide",
-          "quantity": "400 (noted)",
-          "rarity": "8/128"
+          item: "Green dragonhide",
+          quantity: "400 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "20 (noted)",
-          "rarity": "8/128"
+          item: "Uncut dragonstone",
+          quantity: "20 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "375",
-          "rarity": "10/128"
+          item: "Onyx bolts (e)",
+          quantity: "375",
+          rarity: "10/128",
         },
         {
-          "item": "Ancient emblem",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Ancient emblem",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Nex's Followers",
-          "quantity": "1",
-          "rarity": "3/64"
+          item: "Nex's Followers",
+          quantity: "1",
+          rarity: "3/64",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "594/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "594/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "6/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "6/128000",
         },
         {
-          "item": "Blood-soaked feather",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Blood-soaked feather",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Nex's wings",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Nex's wings",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Torva armour",
       "Pernix armour",
       "Virtus equipment",
@@ -10554,9 +10541,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
       "Blood-soaked feather",
-      "Nex's wings"
+      "Nex's wings",
     ],
-    "achievements": [
+    achievements: [
       "Nex",
       "Brass Nex I",
       "Brass Nex II",
@@ -10577,268 +10564,268 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Healing in the Name of Bleeds",
       "Diary of the Gods",
       "Nexterminator",
-      "Prison Log"
+      "Prison Log",
     ],
-    "strategyPage": "Nex/Strategies",
-    "releaseDate": "10 January 2011"
+    strategyPage: "Nex/Strategies",
+    releaseDate: "10 January 2011",
   },
   {
-    "id": "nex-angel-of-death",
-    "name": "Nex, Angel of Death",
-    "wiki": "Nex,_Angel_of_Death",
-    "image": "Nex,_Angel_of_Death.png",
-    "level": 7000,
-    "tier": "High",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 3000000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "nex-angel-of-death",
+    name: "Nex, Angel of Death",
+    wiki: "Nex,_Angel_of_Death",
+    image: "Nex,_Angel_of_Death.png",
+    level: 7000,
+    tier: "High",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 3000000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "text",
-        "text": "Frozen key and ancient ceremonial robes"
+        kind: "text",
+        text: "Frozen key and ancient ceremonial robes",
       },
       {
-        "kind": "skill",
-        "skill": "Agility",
-        "level": 70
+        kind: "skill",
+        skill: "Agility",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Strength",
-        "level": 70
+        kind: "skill",
+        skill: "Strength",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Ranged",
-        "level": 70
+        kind: "skill",
+        skill: "Ranged",
+        level: 70,
       },
       {
-        "kind": "skill",
-        "skill": "Constitution",
-        "level": 70
-      }
+        kind: "skill",
+        skill: "Constitution",
+        level: 70,
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "The Promised Gift",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "The Promised Gift",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "The Praesul",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "The Praesul",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Praesul codex",
-          "quantity": "1",
-          "rarity": "1/36"
+          item: "Praesul codex",
+          quantity: "1",
+          rarity: "1/36",
         },
         {
-          "item": "Wand of the praesul",
-          "quantity": "1",
-          "rarity": "1/284"
+          item: "Wand of the praesul",
+          quantity: "1",
+          rarity: "1/284",
         },
         {
-          "item": "Wand of the praesul",
-          "quantity": "1",
-          "rarity": "1/10000"
+          item: "Wand of the praesul",
+          quantity: "1",
+          rarity: "1/10000",
         },
         {
-          "item": "Imperium core",
-          "quantity": "1",
-          "rarity": "1/284"
+          item: "Imperium core",
+          quantity: "1",
+          rarity: "1/284",
         },
         {
-          "item": "Imperium core",
-          "quantity": "1",
-          "rarity": "1/10000"
+          item: "Imperium core",
+          quantity: "1",
+          rarity: "1/10000",
         },
         {
-          "item": "Intricate smoke-shrouded chest",
-          "quantity": "1",
-          "rarity": "1/4096"
+          item: "Intricate smoke-shrouded chest",
+          quantity: "1",
+          rarity: "1/4096",
         },
         {
-          "item": "Intricate shadow chest",
-          "quantity": "1",
-          "rarity": "1/4096"
+          item: "Intricate shadow chest",
+          quantity: "1",
+          rarity: "1/4096",
         },
         {
-          "item": "Intricate blood stained chest",
-          "quantity": "1",
-          "rarity": "1/4096"
+          item: "Intricate blood stained chest",
+          quantity: "1",
+          rarity: "1/4096",
         },
         {
-          "item": "Intricate ice chest",
-          "quantity": "1",
-          "rarity": "1/4096"
+          item: "Intricate ice chest",
+          quantity: "1",
+          rarity: "1/4096",
         },
         {
-          "item": "Ascendri bolts (e)",
-          "quantity": "60-70",
-          "rarity": "3/44"
+          item: "Ascendri bolts (e)",
+          quantity: "60-70",
+          rarity: "3/44",
         },
         {
-          "item": "Crystal key",
-          "quantity": "14-16",
-          "rarity": "3/44"
+          item: "Crystal key",
+          quantity: "14-16",
+          rarity: "3/44",
         },
         {
-          "item": "Crystal triskelion",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Crystal triskelion",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "20-35",
-          "rarity": "3/44"
+          item: "Primal stone spirit",
+          quantity: "20-35",
+          rarity: "3/44",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "10-14",
-          "rarity": "3/44"
+          item: "Snapdragon seed",
+          quantity: "10-14",
+          rarity: "3/44",
         },
         {
-          "item": "Incandescent energy",
-          "quantity": "2750-3000",
-          "rarity": "2/44"
+          item: "Incandescent energy",
+          quantity: "2750-3000",
+          rarity: "2/44",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "2750-3000",
-          "rarity": "1/44"
+          item: "Luminous energy",
+          quantity: "2750-3000",
+          rarity: "1/44",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "23-38",
-          "rarity": "3/44"
+          item: "Eternal magic wood spirit",
+          quantity: "23-38",
+          rarity: "3/44",
         },
         {
-          "item": "Magic logs",
-          "quantity": "450-700",
-          "rarity": "3/44"
+          item: "Magic logs",
+          quantity: "450-700",
+          rarity: "3/44",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "70-80",
-          "rarity": "3/44"
+          item: "Onyx bolt tips",
+          quantity: "70-80",
+          rarity: "3/44",
         },
         {
-          "item": "Tiny spiky rune salvage",
-          "quantity": "40-55",
-          "rarity": "3/44"
+          item: "Tiny spiky rune salvage",
+          quantity: "40-55",
+          rarity: "3/44",
         },
         {
-          "item": "Platinum stone spirit",
-          "quantity": "18-26",
-          "rarity": "3/44"
+          item: "Platinum stone spirit",
+          quantity: "18-26",
+          rarity: "3/44",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "13-17",
-          "rarity": "3/44"
+          item: "Large plated rune salvage",
+          quantity: "13-17",
+          rarity: "3/44",
         },
         {
-          "item": "Medium blunt rune salvage",
-          "quantity": "25-30",
-          "rarity": "3/44"
+          item: "Medium blunt rune salvage",
+          quantity: "25-30",
+          rarity: "3/44",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "1-2",
-          "rarity": "3/44"
+          item: "Sirenic scale",
+          quantity: "1-2",
+          rarity: "3/44",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "40-45",
-          "rarity": "3/44"
+          item: "Uncut dragonstone",
+          quantity: "40-45",
+          rarity: "3/44",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "500-1000",
-          "rarity": "1/13"
+          item: "Luminous energy",
+          quantity: "500-1000",
+          rarity: "1/13",
         },
         {
-          "item": "Runite stone spirit",
-          "quantity": "7-17",
-          "rarity": "1/13"
+          item: "Runite stone spirit",
+          quantity: "7-17",
+          rarity: "1/13",
         },
         {
-          "item": "Earth orb",
-          "quantity": "22-44",
-          "rarity": "1/13"
+          item: "Earth orb",
+          quantity: "22-44",
+          rarity: "1/13",
         },
         {
-          "item": "Earth talisman",
-          "quantity": "14-34",
-          "rarity": "1/13"
+          item: "Earth talisman",
+          quantity: "14-34",
+          rarity: "1/13",
         },
         {
-          "item": "Cavefish",
-          "quantity": "30-60",
-          "rarity": "1/13"
+          item: "Cavefish",
+          quantity: "30-60",
+          rarity: "1/13",
         },
         {
-          "item": "Rocktail",
-          "quantity": "20-56",
-          "rarity": "1/13"
+          item: "Rocktail",
+          quantity: "20-56",
+          rarity: "1/13",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "5-11",
-          "rarity": "1/13"
+          item: "Medium spiky rune salvage",
+          quantity: "5-11",
+          rarity: "1/13",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "7-19",
-          "rarity": "1/13"
+          item: "Wine of Zamorak",
+          quantity: "7-19",
+          rarity: "1/13",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "15-37",
-          "rarity": "1/13"
+          item: "Black dragonhide",
+          quantity: "15-37",
+          rarity: "1/13",
         },
         {
-          "item": "Super restore (3)",
-          "quantity": "10-24 (noted)",
-          "rarity": "1/13"
+          item: "Super restore (3)",
+          quantity: "10-24 (noted)",
+          rarity: "1/13",
         },
         {
-          "item": "Saradomin brew (3)",
-          "quantity": "8-16 (noted)",
-          "rarity": "1/13"
+          item: "Saradomin brew (3)",
+          quantity: "8-16 (noted)",
+          rarity: "1/13",
         },
         {
-          "item": "Mahogany plank",
-          "quantity": "42-60",
-          "rarity": "1/13"
+          item: "Mahogany plank",
+          quantity: "42-60",
+          rarity: "1/13",
         },
         {
-          "item": "Yew seed",
-          "quantity": "3-5",
-          "rarity": "1/13"
+          item: "Yew seed",
+          quantity: "3-5",
+          rarity: "1/13",
         },
         {
-          "item": "Blood tentacle",
-          "quantity": "1",
-          "rarity": "1/3000"
+          item: "Blood tentacle",
+          quantity: "1",
+          rarity: "1/3000",
         },
         {
-          "item": "Nex's elemental crystals",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Nex's elemental crystals",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Wand of the praesul",
       "Imperium core",
       "Praesul codex",
@@ -10847,9 +10834,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Intricate blood stained chest",
       "Intricate ice chest",
       "Blood tentacle",
-      "Nex's elemental crystals"
+      "Nex's elemental crystals",
     ],
-    "achievements": [
+    achievements: [
       "Nex, Angel of Death",
       "Nex Pls I",
       "Nex Pls II",
@@ -10882,198 +10869,198 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Library of Nex",
       "Reeves",
       "Fallen Angel",
-      "Insane Fallen Angel"
+      "Insane Fallen Angel",
     ],
-    "strategyPage": "Nex, Angel of Death/Strategies",
-    "releaseDate": "30 January 2017"
+    strategyPage: "Nex, Angel of Death/Strategies",
+    releaseDate: "30 January 2017",
   },
   {
-    "id": "osseous",
-    "name": "Osseous",
-    "wiki": "Osseous",
-    "image": "Osseous.png",
-    "level": 888,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 350000,
-    "weakness": "Necromancy",
-    "requirements": [
+    id: "osseous",
+    name: "Osseous",
+    wiki: "Osseous",
+    image: "Osseous.png",
+    level: 888,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 350000,
+    weakness: "Necromancy",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "osseous-rex"
-      }
+        kind: "quest",
+        quest: "osseous-rex",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Dinosaur bones",
-          "quantity": "2",
-          "rarity": "Always"
+          item: "Dinosaur bones",
+          quantity: "2",
+          rarity: "Always",
         },
         {
-          "item": "Damaged dinosaur bones",
-          "quantity": "4-6",
-          "rarity": "Always"
+          item: "Damaged dinosaur bones",
+          quantity: "4-6",
+          rarity: "Always",
         },
         {
-          "item": "Occultist's ring",
-          "quantity": "1",
-          "rarity": "2/399"
+          item: "Occultist's ring",
+          quantity: "1",
+          rarity: "2/399",
         },
         {
-          "item": "Jail cell key",
-          "quantity": "1",
-          "rarity": "1/399"
+          item: "Jail cell key",
+          quantity: "1",
+          rarity: "1/399",
         },
         {
-          "item": "Skeka's hypnowand focus",
-          "quantity": "1",
-          "rarity": "7/5000"
+          item: "Skeka's hypnowand focus",
+          quantity: "1",
+          rarity: "7/5000",
         },
         {
-          "item": "Skeka's hypnowand projector",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand projector",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Skeka's hypnowand handle",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand handle",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Skeka's hypnowand base",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand base",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Savage spear tip",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear tip",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage spear cap",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear cap",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage plume",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage plume",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage spear shaft",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear shaft",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Heart of the Berserker",
-          "quantity": "1",
-          "rarity": "1/225"
+          item: "Heart of the Berserker",
+          quantity: "1",
+          rarity: "1/225",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "1",
-          "rarity": "50/10000"
+          item: "Sirenic scale",
+          quantity: "1",
+          rarity: "50/10000",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "1",
-          "rarity": "50/10000"
+          item: "Ancient scale",
+          quantity: "1",
+          rarity: "50/10000",
         },
         {
-          "item": "Draconic energy",
-          "quantity": "1",
-          "rarity": "50/10000"
+          item: "Draconic energy",
+          quantity: "1",
+          rarity: "50/10000",
         },
         {
-          "item": "Watermelon seed",
-          "quantity": "20-30",
-          "rarity": "1000/10000"
+          item: "Watermelon seed",
+          quantity: "20-30",
+          rarity: "1000/10000",
         },
         {
-          "item": "Arbuck seed",
-          "quantity": "2",
-          "rarity": "1130/10000"
+          item: "Arbuck seed",
+          quantity: "2",
+          rarity: "1130/10000",
         },
         {
-          "item": "Medium blunt rune salvage",
-          "quantity": "4-8 (noted)",
-          "rarity": "1035/10000"
+          item: "Medium blunt rune salvage",
+          quantity: "4-8 (noted)",
+          rarity: "1035/10000",
         },
         {
-          "item": "Large spiky rune salvage",
-          "quantity": "4-6 (noted)",
-          "rarity": "1035/10000"
+          item: "Large spiky rune salvage",
+          quantity: "4-6 (noted)",
+          rarity: "1035/10000",
         },
         {
-          "item": "Coins",
-          "quantity": "75000-125000",
-          "rarity": "1000/10000"
+          item: "Coins",
+          quantity: "75000-125000",
+          rarity: "1000/10000",
         },
         {
-          "item": "Coins",
-          "quantity": "500000-700000",
-          "rarity": "150/10000"
+          item: "Coins",
+          quantity: "500000-700000",
+          rarity: "150/10000",
         },
         {
-          "item": "Damaged dinosaur bones",
-          "quantity": "40-60 (noted)",
-          "rarity": "150/10000"
+          item: "Damaged dinosaur bones",
+          quantity: "40-60 (noted)",
+          rarity: "150/10000",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "17-23",
-          "rarity": "1000/10000"
+          item: "Onyx bolt tips",
+          quantity: "17-23",
+          rarity: "1000/10000",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "8-12 (noted)",
-          "rarity": "1000/10000"
+          item: "Uncut dragonstone",
+          quantity: "8-12 (noted)",
+          rarity: "1000/10000",
         },
         {
-          "item": "White berries",
-          "quantity": "5 (noted)",
-          "rarity": "1000/10000"
+          item: "White berries",
+          quantity: "5 (noted)",
+          rarity: "1000/10000",
         },
         {
-          "item": "Dinosaur bones",
-          "quantity": "5 (noted)",
-          "rarity": "350/10000"
+          item: "Dinosaur bones",
+          quantity: "5 (noted)",
+          rarity: "350/10000",
         },
         {
-          "item": "Super necromancy (3)",
-          "quantity": "5 (noted)",
-          "rarity": "1000/10000"
+          item: "Super necromancy (3)",
+          quantity: "5 (noted)",
+          rarity: "1000/10000",
         },
         {
-          "item": "Sealed clue scroll (hard)",
-          "quantity": "1",
-          "rarity": "10/1280"
+          item: "Sealed clue scroll (hard)",
+          quantity: "1",
+          rarity: "10/1280",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "495/128000"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "495/128000",
         },
         {
-          "item": "Sealed clue scroll (master)",
-          "quantity": "1",
-          "rarity": "5/128000"
+          item: "Sealed clue scroll (master)",
+          quantity: "1",
+          rarity: "5/128000",
         },
         {
-          "item": "Calcified heart",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Calcified heart",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Osseous' skull",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Osseous' skull",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Occultist's ring",
       "Heart of the Berserker",
       "Jail cell key",
@@ -11092,9 +11079,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Sealed clue scroll (elite)",
       "Sealed clue scroll (master)",
       "Calcified heart",
-      "Osseous' skull"
+      "Osseous' skull",
     ],
-    "achievements": [
+    achievements: [
       "Rex Matriarchs",
       "I Came In Like a Rex-ing Ball I",
       "I Came In Like a Rex-ing Ball II",
@@ -11106,234 +11093,234 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Too Many Bones to Pick From",
       "Jail break",
       "Baby Osseous",
-      "Ossy Ossy Ossy!"
+      "Ossy Ossy Ossy!",
     ],
-    "strategyPage": "Osseous/Strategies",
-    "releaseDate": "28 May 2024"
+    strategyPage: "Osseous/Strategies",
+    releaseDate: "28 May 2024",
   },
   {
-    "id": "queen-black-dragon",
-    "name": "Queen Black Dragon",
-    "wiki": "Queen_Black_Dragon",
-    "image": "Queen_Black_Dragon.png",
-    "level": 900,
-    "tier": "Mid",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 100000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "queen-black-dragon",
+    name: "Queen Black Dragon",
+    wiki: "Queen_Black_Dragon",
+    image: "Queen_Black_Dragon.png",
+    level: 900,
+    tier: "Mid",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 100000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Summoning",
-        "level": 60
-      }
+        kind: "skill",
+        skill: "Summoning",
+        level: 60,
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Dragon bones",
-          "quantity": "8",
-          "rarity": "Always"
+          item: "Dragon bones",
+          quantity: "8",
+          rarity: "Always",
         },
         {
-          "item": "Royal dragonhide",
-          "quantity": "5-7",
-          "rarity": "Always"
+          item: "Royal dragonhide",
+          quantity: "5-7",
+          rarity: "Always",
         },
         {
-          "item": "Royal bolts",
-          "quantity": "70-100",
-          "rarity": "Always"
+          item: "Royal bolts",
+          quantity: "70-100",
+          rarity: "Always",
         },
         {
-          "item": "Tortured soul essence",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Tortured soul essence",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "Very rare"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "Very rare",
         },
         {
-          "item": "Saradomin brew (2)",
-          "quantity": "4-10",
-          "rarity": "1/3"
+          item: "Saradomin brew (2)",
+          quantity: "4-10",
+          rarity: "1/3",
         },
         {
-          "item": "Super restore (2)",
-          "quantity": "4-10",
-          "rarity": "1/3"
+          item: "Super restore (2)",
+          quantity: "4-10",
+          rarity: "1/3",
         },
         {
-          "item": "Rocktail",
-          "quantity": "4-10",
-          "rarity": "1/3"
+          item: "Rocktail",
+          quantity: "4-10",
+          rarity: "1/3",
         },
         {
-          "item": "First dragonkin journal",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "First dragonkin journal",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Second dragonkin journal",
-          "quantity": "1",
-          "rarity": "1/9"
+          item: "Second dragonkin journal",
+          quantity: "1",
+          rarity: "1/9",
         },
         {
-          "item": "Third dragonkin journal",
-          "quantity": "1",
-          "rarity": "1/9"
+          item: "Third dragonkin journal",
+          quantity: "1",
+          rarity: "1/9",
         },
         {
-          "item": "Fourth dragonkin journal",
-          "quantity": "1",
-          "rarity": "1/9"
+          item: "Fourth dragonkin journal",
+          quantity: "1",
+          rarity: "1/9",
         },
         {
-          "item": "Black dragon egg (unchecked)",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Black dragon egg (unchecked)",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Raw shark",
-          "quantity": "40",
-          "rarity": "7/109"
+          item: "Raw shark",
+          quantity: "40",
+          rarity: "7/109",
         },
         {
-          "item": "Inert adrenaline crystal",
-          "quantity": "1",
-          "rarity": "7/109"
+          item: "Inert adrenaline crystal",
+          quantity: "1",
+          rarity: "7/109",
         },
         {
-          "item": "Coins",
-          "quantity": "200000",
-          "rarity": "5/109"
+          item: "Coins",
+          quantity: "200000",
+          rarity: "5/109",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "25",
-          "rarity": "7/109"
+          item: "Drakolith stone spirit",
+          quantity: "25",
+          rarity: "7/109",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "25",
-          "rarity": "7/109"
+          item: "Orichalcite stone spirit",
+          quantity: "25",
+          rarity: "7/109",
         },
         {
-          "item": "Magic logs",
-          "quantity": "120 (noted)",
-          "rarity": "7/109"
+          item: "Magic logs",
+          quantity: "120 (noted)",
+          rarity: "7/109",
         },
         {
-          "item": "Magic seed",
-          "quantity": "1",
-          "rarity": "3/109"
+          item: "Magic seed",
+          quantity: "1",
+          rarity: "3/109",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "2",
-          "rarity": "8/109"
+          item: "Torstol seed",
+          quantity: "2",
+          rarity: "8/109",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "6",
-          "rarity": "8/109"
+          item: "Lantadyme seed",
+          quantity: "6",
+          rarity: "8/109",
         },
         {
-          "item": "Rare drop table",
-          "quantity": "2",
-          "rarity": "4/109"
+          item: "Rare drop table",
+          quantity: "2",
+          rarity: "4/109",
         },
         {
-          "item": "Draconic visage",
-          "quantity": "1",
-          "rarity": "1/109"
+          item: "Draconic visage",
+          quantity: "1",
+          rarity: "1/109",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "1",
-          "rarity": "3/109"
+          item: "Lantadyme seed",
+          quantity: "1",
+          rarity: "3/109",
         },
         {
-          "item": "Snapdragon seed",
-          "quantity": "5",
-          "rarity": "6/109"
+          item: "Snapdragon seed",
+          quantity: "5",
+          rarity: "6/109",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "5",
-          "rarity": "5/109"
+          item: "Uncut dragonstone",
+          quantity: "5",
+          rarity: "5/109",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "15",
-          "rarity": "5/109"
+          item: "Phasmatite stone spirit",
+          quantity: "15",
+          rarity: "5/109",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "15",
-          "rarity": "5/109"
+          item: "Necrite stone spirit",
+          quantity: "15",
+          rarity: "5/109",
         },
         {
-          "item": "Coins",
-          "quantity": "150000",
-          "rarity": "10/109"
+          item: "Coins",
+          quantity: "150000",
+          rarity: "10/109",
         },
         {
-          "item": "Yew logs",
-          "quantity": "300 (noted)",
-          "rarity": "9/109"
+          item: "Yew logs",
+          quantity: "300 (noted)",
+          rarity: "9/109",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "30",
-          "rarity": "9/109"
+          item: "Onyx bolt tips",
+          quantity: "30",
+          rarity: "9/109",
         },
         {
-          "item": "Royal torsion spring",
-          "quantity": "1",
-          "rarity": "5/253"
+          item: "Royal torsion spring",
+          quantity: "1",
+          rarity: "5/253",
         },
         {
-          "item": "Royal sight",
-          "quantity": "1",
-          "rarity": "5/253"
+          item: "Royal sight",
+          quantity: "1",
+          rarity: "5/253",
         },
         {
-          "item": "Royal frame",
-          "quantity": "1",
-          "rarity": "5/253"
+          item: "Royal frame",
+          quantity: "1",
+          rarity: "5/253",
         },
         {
-          "item": "Royal bolt stabiliser",
-          "quantity": "1",
-          "rarity": "5/253"
+          item: "Royal bolt stabiliser",
+          quantity: "1",
+          rarity: "5/253",
         },
         {
-          "item": "Dragonbone upgrade kit",
-          "quantity": "1",
-          "rarity": "2/253"
+          item: "Dragonbone upgrade kit",
+          quantity: "1",
+          rarity: "2/253",
         },
         {
-          "item": "Dragon kiteshield",
-          "quantity": "1",
-          "rarity": "1/253"
+          item: "Dragon kiteshield",
+          quantity: "1",
+          rarity: "1/253",
         },
         {
-          "item": "Queen Black Dragon scale",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Queen Black Dragon scale",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Queen Black Dragon's shackles",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Queen Black Dragon's shackles",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Royal crossbow",
       "Dragonbone upgrade kit",
       "Dragon kiteshield",
@@ -11341,9 +11328,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Black dragon egg (unchecked)",
       "Draconic visage",
       "Queen Black Dragon scale",
-      "Queen Black Dragon's shackles"
+      "Queen Black Dragon's shackles",
     ],
-    "achievements": [
+    achievements: [
       "Queen Black Dragon",
       "Loot Pinata I",
       "Loot Pinata II",
@@ -11363,147 +11350,147 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Long Live the Queen",
       "Quiet But Deadly Lore",
       "Queen Black Dragonling",
-      "Blackout"
+      "Blackout",
     ],
-    "strategyPage": "Queen Black Dragon/Strategies",
-    "releaseDate": "29 May 2012"
+    strategyPage: "Queen Black Dragon/Strategies",
+    releaseDate: "29 May 2012",
   },
   {
-    "id": "raksha-the-shadow-colossus",
-    "name": "Raksha, the Shadow Colossus",
-    "wiki": "Raksha,_the_Shadow_Colossus",
-    "image": "Raksha,_the_Shadow_Colossus.png",
-    "level": 6000,
-    "tier": "High",
-    "team": "Solo or group (1-2)",
-    "members": true,
-    "lifepoints": 800000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "raksha-the-shadow-colossus",
+    name: "Raksha, the Shadow Colossus",
+    wiki: "Raksha,_the_Shadow_Colossus",
+    image: "Raksha,_the_Shadow_Colossus.png",
+    level: 6000,
+    tier: "High",
+    team: "Solo or group (1-2)",
+    members: true,
+    lifepoints: 800000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "raksha-the-shadow-colossus-quest"
-      }
+        kind: "quest",
+        quest: "raksha-the-shadow-colossus-quest",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Fleeting boots",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Fleeting boots",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Shadow spike",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Shadow spike",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Greater Ricochet ability codex",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Greater Ricochet ability codex",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Greater Chain ability codex",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Greater Chain ability codex",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Divert ability codex",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Divert ability codex",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Arbuck seed",
-          "quantity": "2-4",
-          "rarity": "6/100"
+          item: "Arbuck seed",
+          quantity: "2-4",
+          rarity: "6/100",
         },
         {
-          "item": "Ciku seed",
-          "quantity": "2-3",
-          "rarity": "4/100"
+          item: "Ciku seed",
+          quantity: "2-3",
+          rarity: "4/100",
         },
         {
-          "item": "Dark animica stone spirit",
-          "quantity": "50-80",
-          "rarity": "8/100"
+          item: "Dark animica stone spirit",
+          quantity: "50-80",
+          rarity: "8/100",
         },
         {
-          "item": "Light animica stone spirit",
-          "quantity": "50-80",
-          "rarity": "8/100"
+          item: "Light animica stone spirit",
+          quantity: "50-80",
+          rarity: "8/100",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "15-22",
-          "rarity": "6/100"
+          item: "Primal stone spirit",
+          quantity: "15-22",
+          rarity: "6/100",
         },
         {
-          "item": "Small blunt rune salvage",
-          "quantity": "15-22 (noted)",
-          "rarity": "10/100"
+          item: "Small blunt rune salvage",
+          quantity: "15-22 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Medium spiky orikalkum salvage",
-          "quantity": "3-7 (noted)",
-          "rarity": "8/100"
+          item: "Medium spiky orikalkum salvage",
+          quantity: "3-7 (noted)",
+          rarity: "8/100",
         },
         {
-          "item": "Huge plated orikalkum salvage",
-          "quantity": "6-8 (noted)",
-          "rarity": "6/100"
+          item: "Huge plated orikalkum salvage",
+          quantity: "6-8 (noted)",
+          rarity: "6/100",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "200-300 (noted)",
-          "rarity": "10/100"
+          item: "Black dragonhide",
+          quantity: "200-300 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "25-33",
-          "rarity": "4/100"
+          item: "Onyx dust",
+          quantity: "25-33",
+          rarity: "4/100",
         },
         {
-          "item": "Dinosaur bones",
-          "quantity": "60-100 (noted)",
-          "rarity": "10/100"
+          item: "Dinosaur bones",
+          quantity: "60-100 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Crystal key",
-          "quantity": "10-14 (noted)",
-          "rarity": "10/100"
+          item: "Crystal key",
+          quantity: "10-14 (noted)",
+          rarity: "10/100",
         },
         {
-          "item": "Catalytic anima stone",
-          "quantity": "40-60",
-          "rarity": "12/100"
+          item: "Catalytic anima stone",
+          quantity: "40-60",
+          rarity: "12/100",
         },
         {
-          "item": "Soul rune",
-          "quantity": "125-175",
-          "rarity": "6/100"
+          item: "Soul rune",
+          quantity: "125-175",
+          rarity: "6/100",
         },
         {
-          "item": "Broken shackle",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Broken shackle",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Raksha's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Raksha's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Greater Ricochet ability codex",
       "Greater Chain ability codex",
       "Divert ability codex",
       "Shadow spike",
       "Fleeting boots",
       "Broken shackle",
-      "Raksha's head"
+      "Raksha's head",
     ],
-    "achievements": [
+    achievements: [
       "Raksha, the Shadow Colossus",
       "Ju-raksha Park I",
       "Ju-raksha Park II",
@@ -11527,178 +11514,178 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Raksha, the Shadow Colossus (perfect)",
       "Raksha, the Shadow Colossus (unorthodox)",
       "Raklette",
-      "Tyrannosaurus Wrecked"
+      "Tyrannosaurus Wrecked",
     ],
-    "strategyPage": "Raksha, the Shadow Colossus/Strategies",
-    "releaseDate": "7 December 2020"
+    strategyPage: "Raksha, the Shadow Colossus/Strategies",
+    releaseDate: "7 December 2020",
   },
   {
-    "id": "rasial-the-first-necromancer",
-    "name": "Rasial, the First Necromancer",
-    "wiki": "Rasial,_the_First_Necromancer",
-    "image": "Rasial,_the_First_Necromancer.png",
-    "level": 8462,
-    "tier": "High",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 800000,
-    "weakness": "Necromancy",
-    "requirements": [
+    id: "rasial-the-first-necromancer",
+    name: "Rasial, the First Necromancer",
+    wiki: "Rasial,_the_First_Necromancer",
+    image: "Rasial,_the_First_Necromancer.png",
+    level: 8462,
+    tier: "High",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 800000,
+    weakness: "Necromancy",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "alpha-vs-omega"
-      }
+        kind: "quest",
+        quest: "alpha-vs-omega",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Omni guard",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Omni guard",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Soulbound lantern",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Soulbound lantern",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Crown of the First Necromancer",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Crown of the First Necromancer",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Robe top of the First Necromancer",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Robe top of the First Necromancer",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Robe bottom of the First Necromancer",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Robe bottom of the First Necromancer",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Hand wrap of the First Necromancer",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Hand wrap of the First Necromancer",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Foot wraps of the First Necromancer",
-          "quantity": "1",
-          "rarity": "1/640"
+          item: "Foot wraps of the First Necromancer",
+          quantity: "1",
+          rarity: "1/640",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "5-8",
-          "rarity": "5/384"
+          item: "Torstol seed",
+          quantity: "5-8",
+          rarity: "5/384",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "5-8",
-          "rarity": "5/384"
+          item: "Dwarf weed seed",
+          quantity: "5-8",
+          rarity: "5/384",
         },
         {
-          "item": "Fellstalk seed",
-          "quantity": "4-7",
-          "rarity": "5/384"
+          item: "Fellstalk seed",
+          quantity: "4-7",
+          rarity: "5/384",
         },
         {
-          "item": "Dark animica stone spirit",
-          "quantity": "80",
-          "rarity": "8/128"
+          item: "Dark animica stone spirit",
+          quantity: "80",
+          rarity: "8/128",
         },
         {
-          "item": "Light animica stone spirit",
-          "quantity": "80",
-          "rarity": "8/128"
+          item: "Light animica stone spirit",
+          quantity: "80",
+          rarity: "8/128",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "19",
-          "rarity": "6/128"
+          item: "Primal stone spirit",
+          quantity: "19",
+          rarity: "6/128",
         },
         {
-          "item": "Catalytic anima stone",
-          "quantity": "60",
-          "rarity": "8/128"
+          item: "Catalytic anima stone",
+          quantity: "60",
+          rarity: "8/128",
         },
         {
-          "item": "Elder wood spirit",
-          "quantity": "5-8",
-          "rarity": "5/256"
+          item: "Elder wood spirit",
+          quantity: "5-8",
+          rarity: "5/256",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "4-7",
-          "rarity": "5/256"
+          item: "Eternal magic wood spirit",
+          quantity: "4-7",
+          rarity: "5/256",
         },
         {
-          "item": "Medium spiky orikalkum salvage",
-          "quantity": "6 (noted)",
-          "rarity": "8/128"
+          item: "Medium spiky orikalkum salvage",
+          quantity: "6 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Large blunt necronium salvage",
-          "quantity": "1 (noted)",
-          "rarity": "6/128"
+          item: "Large blunt necronium salvage",
+          quantity: "1 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Super necromancy (3)",
-          "quantity": "10 (noted)",
-          "rarity": "6/128"
+          item: "Super necromancy (3)",
+          quantity: "10 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "60",
-          "rarity": "10/128"
+          item: "Hydrix bolt tips",
+          quantity: "60",
+          rarity: "10/128",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "65",
-          "rarity": "10/128"
+          item: "Onyx bolt tips",
+          quantity: "65",
+          rarity: "10/128",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "45",
-          "rarity": "10/128"
+          item: "Onyx dust",
+          quantity: "45",
+          rarity: "10/128",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "20 (noted)",
-          "rarity": "6/128"
+          item: "Raw rocktail",
+          quantity: "20 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Robust memento",
-          "quantity": "3 (noted)",
-          "rarity": "10/128"
+          item: "Robust memento",
+          quantity: "3 (noted)",
+          rarity: "10/128",
         },
         {
-          "item": "Powerful memento",
-          "quantity": "2 (noted)",
-          "rarity": "8/128"
+          item: "Powerful memento",
+          quantity: "2 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Crystal key",
-          "quantity": "20 (noted)",
-          "rarity": "6/128"
+          item: "Crystal key",
+          quantity: "20 (noted)",
+          rarity: "6/128",
         },
         {
-          "item": "Soul rune",
-          "quantity": "120",
-          "rarity": "8/128"
+          item: "Soul rune",
+          quantity: "120",
+          rarity: "8/128",
         },
         {
-          "item": "Miso's collar",
-          "quantity": "1",
-          "rarity": "1/1500"
+          item: "Miso's collar",
+          quantity: "1",
+          rarity: "1/1500",
         },
         {
-          "item": "Rasial's crown",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Rasial's crown",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Omni guard",
       "Soulbound lantern",
       "First Necromancer's equipment",
@@ -11708,9 +11695,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Hand wrap of the First Necromancer",
       "Foot wraps of the First Necromancer",
       "Miso's collar",
-      "Rasial's crown"
+      "Rasial's crown",
     ],
-    "achievements": [
+    achievements: [
       "Rasial, the First Necromancer",
       "No-more-mancer I",
       "No-more-mancer II",
@@ -11728,136 +11715,136 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Connection lost. Please wait - attempting to reestablish",
       "Rasial, the First Necromancer (perfect)",
       "Miso",
-      "Stranger Things"
+      "Stranger Things",
     ],
-    "strategyPage": "Rasial, the First Necromancer/Strategies",
-    "releaseDate": "7 August 2023"
+    strategyPage: "Rasial, the First Necromancer/Strategies",
+    releaseDate: "7 August 2023",
   },
   {
-    "id": "rex-matriarchs",
-    "name": "Rex Matriarchs",
-    "wiki": "Rex_Matriarchs",
-    "image": "Orikalka.png",
-    "level": 888,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "requirements": [
+    id: "rex-matriarchs",
+    name: "Rex Matriarchs",
+    wiki: "Rex_Matriarchs",
+    image: "Orikalka.png",
+    level: 888,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    requirements: [
       {
-        "kind": "text",
-        "text": "Access to Anachronia"
-      }
+        kind: "text",
+        text: "Access to Anachronia",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Savage spear tip",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear tip",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage spear cap",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear cap",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage plume",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage plume",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Savage spear shaft",
-          "quantity": "1",
-          "rarity": "1/450"
+          item: "Savage spear shaft",
+          quantity: "1",
+          rarity: "1/450",
         },
         {
-          "item": "Heart of the Berserker",
-          "quantity": "1",
-          "rarity": "1/225"
+          item: "Heart of the Berserker",
+          quantity: "1",
+          rarity: "1/225",
         },
         {
-          "item": "Skeka's hypnowand focus",
-          "quantity": "1",
-          "rarity": "7/5000"
+          item: "Skeka's hypnowand focus",
+          quantity: "1",
+          rarity: "7/5000",
         },
         {
-          "item": "Skeka's hypnowand projector",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand projector",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Skeka's hypnowand handle",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand handle",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Skeka's hypnowand base",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Skeka's hypnowand base",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Bagrada rex (unchecked)",
-          "quantity": "1",
-          "rarity": "1/399"
+          item: "Bagrada rex (unchecked)",
+          quantity: "1",
+          rarity: "1/399",
         },
         {
-          "item": "Heart of the Warrior",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Heart of the Warrior",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Pristine Bagrada rex egg",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Pristine Bagrada rex egg",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Corbicula rex (unchecked)",
-          "quantity": "1",
-          "rarity": "1/399"
+          item: "Corbicula rex (unchecked)",
+          quantity: "1",
+          rarity: "1/399",
         },
         {
-          "item": "Heart of the Archer",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Heart of the Archer",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Pristine Corbicula rex egg",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Pristine Corbicula rex egg",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Pavosaurus rex (unchecked)",
-          "quantity": "1",
-          "rarity": "1/399"
+          item: "Pavosaurus rex (unchecked)",
+          quantity: "1",
+          rarity: "1/399",
         },
         {
-          "item": "Heart of the Seer",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Heart of the Seer",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Pristine Pavosaurus rex egg",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Pristine Pavosaurus rex egg",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Occultist's ring",
-          "quantity": "1",
-          "rarity": "2/399"
+          item: "Occultist's ring",
+          quantity: "1",
+          rarity: "2/399",
         },
         {
-          "item": "Jail cell key",
-          "quantity": "1",
-          "rarity": "1/399"
+          item: "Jail cell key",
+          quantity: "1",
+          rarity: "1/399",
         },
         {
-          "item": "Calcified heart",
-          "quantity": "1",
-          "rarity": "1/2000"
-        }
-      ]
+          item: "Calcified heart",
+          quantity: "1",
+          rarity: "1/2000",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Laniakea's spear",
       "Heart of the Berserker",
       "Heart of the Seer",
@@ -11879,9 +11866,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Pristine Pavosaurus rex egg",
       "Occultist's ring",
       "Jail cell key",
-      "Calcified heart"
+      "Calcified heart",
     ],
-    "achievements": [
+    achievements: [
       "Rex Matriarchs",
       "I Came In Like a Rex-ing Ball I",
       "I Came In Like a Rex-ing Ball II",
@@ -11902,117 +11889,117 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Pavo",
       "Baby Osseous",
       "Rex Flex",
-      "Ossy Ossy Ossy!"
+      "Ossy Ossy Ossy!",
     ],
-    "strategyPage": "Rex Matriarchs/Strategies",
-    "releaseDate": "19 April 2021"
+    strategyPage: "Rex Matriarchs/Strategies",
+    releaseDate: "19 April 2021",
   },
   {
-    "id": "the-sanctum-guardian",
-    "name": "The Sanctum Guardian",
-    "wiki": "The_Sanctum_Guardian",
-    "image": "The_Sanctum_Guardian.png",
-    "level": 850,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 450000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "the-sanctum-guardian",
+    name: "The Sanctum Guardian",
+    wiki: "The_Sanctum_Guardian",
+    image: "The_Sanctum_Guardian.png",
+    level: 850,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 450000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "impressing-the-locals"
-      }
+        kind: "quest",
+        quest: "impressing-the-locals",
+      },
     ],
-    "drops": {
+    drops: {
       "Story mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "Crassian Allegiance",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "Crassian Allegiance",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Sanctum Guardian's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Sanctum Guardian's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Crassian Allegiance",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Crassian Allegiance",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-25",
-          "rarity": "93/100"
+          item: "Onyx dust",
+          quantity: "5-25",
+          rarity: "93/100",
         },
         {
-          "item": "Fishy treat",
-          "quantity": "1",
-          "rarity": "5/100"
-        }
+          item: "Fishy treat",
+          quantity: "1",
+          rarity: "5/100",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Crassian Allegiance",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Crassian Allegiance",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-11",
-          "rarity": "96/100"
+          item: "Onyx dust",
+          quantity: "5-11",
+          rarity: "96/100",
         },
         {
-          "item": "Fishy treat",
-          "quantity": "1",
-          "rarity": "3/100"
-        }
+          item: "Fishy treat",
+          quantity: "1",
+          rarity: "3/100",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Crassian Allegiance",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Crassian Allegiance",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5",
-          "rarity": "97/100"
+          item: "Onyx dust",
+          quantity: "5",
+          rarity: "97/100",
         },
         {
-          "item": "Fishy treat",
-          "quantity": "1",
-          "rarity": "2/100"
-        }
-      ]
+          item: "Fishy treat",
+          quantity: "1",
+          rarity: "2/100",
+        },
+      ],
     },
-    "uniques": [],
-    "achievements": [
+    uniques: [],
+    achievements: [
       "The Sanctum Guardian",
       "Crabtivating I",
       "Crabtivating II",
@@ -12033,165 +12020,162 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Here is My Handle",
       "Here is my Spout",
       "The Many Hands That Write",
-      "Raiders of the Lost Arc"
+      "Raiders of the Lost Arc",
     ],
-    "strategyPage": "The Sanctum Guardian/Strategies",
-    "releaseDate": "25 June 2018"
+    strategyPage: "The Sanctum Guardian/Strategies",
+    releaseDate: "25 June 2018",
   },
   {
-    "id": "seiryu-the-azure-serpent",
-    "name": "Seiryu the Azure Serpent",
-    "wiki": "Seiryu_the_Azure_Serpent",
-    "image": "Seiryu_the_Azure_Serpent.png",
-    "level": 10000,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 7500000,
-    "weakness": "None",
-    "requirements": [
+    id: "seiryu-the-azure-serpent",
+    name: "Seiryu the Azure Serpent",
+    wiki: "Seiryu_the_Azure_Serpent",
+    image: "Seiryu_the_Azure_Serpent.png",
+    level: 10000,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 7500000,
+    weakness: "None",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "impressing-the-locals"
-      }
+        kind: "quest",
+        quest: "impressing-the-locals",
+      },
     ],
-    "drops": {
+    drops: {
       "Story mode": [
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
-        }
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Seiryu's horns",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Seiryu's horns",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Ancient scale",
-          "quantity": "4-8",
-          "rarity": "50/100"
+          item: "Ancient scale",
+          quantity: "4-8",
+          rarity: "50/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "7-11",
-          "rarity": "25/100"
+          item: "Ancient scale",
+          quantity: "7-11",
+          rarity: "25/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "11-19",
-          "rarity": "15/100"
+          item: "Ancient scale",
+          quantity: "11-19",
+          rarity: "15/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "20-40",
-          "rarity": "5/100"
+          item: "Ancient scale",
+          quantity: "20-40",
+          rarity: "5/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "40-60",
-          "rarity": "4/100"
+          item: "Ancient scale",
+          quantity: "40-60",
+          rarity: "4/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "90-110",
-          "rarity": "1/100"
+          item: "Ancient scale",
+          quantity: "90-110",
+          rarity: "1/100",
         },
         {
-          "item": "Chipped black stone crystal",
-          "quantity": "1",
-          "rarity": "1/300"
-        }
+          item: "Chipped black stone crystal",
+          quantity: "1",
+          rarity: "1/300",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Ancient scale",
-          "quantity": "2-4",
-          "rarity": "50/100"
+          item: "Ancient scale",
+          quantity: "2-4",
+          rarity: "50/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "4-6",
-          "rarity": "25/100"
+          item: "Ancient scale",
+          quantity: "4-6",
+          rarity: "25/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "6-10",
-          "rarity": "15/100"
+          item: "Ancient scale",
+          quantity: "6-10",
+          rarity: "15/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "10-20",
-          "rarity": "5/100"
+          item: "Ancient scale",
+          quantity: "10-20",
+          rarity: "5/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "20-30",
-          "rarity": "4/100"
+          item: "Ancient scale",
+          quantity: "20-30",
+          rarity: "4/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "45-55",
-          "rarity": "1/100"
+          item: "Ancient scale",
+          quantity: "45-55",
+          rarity: "1/100",
         },
         {
-          "item": "Chipped black stone crystal",
-          "quantity": "1",
-          "rarity": "1/1000"
-        }
+          item: "Chipped black stone crystal",
+          quantity: "1",
+          rarity: "1/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Ancient scale",
-          "quantity": "1-2",
-          "rarity": "50/100"
+          item: "Ancient scale",
+          quantity: "1-2",
+          rarity: "50/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "2-3",
-          "rarity": "25/100"
+          item: "Ancient scale",
+          quantity: "2-3",
+          rarity: "25/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "4-7",
-          "rarity": "15/100"
+          item: "Ancient scale",
+          quantity: "4-7",
+          rarity: "15/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "7-14",
-          "rarity": "5/100"
+          item: "Ancient scale",
+          quantity: "7-14",
+          rarity: "5/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "13-20",
-          "rarity": "4/100"
+          item: "Ancient scale",
+          quantity: "13-20",
+          rarity: "4/100",
         },
         {
-          "item": "Ancient scale",
-          "quantity": "30-37",
-          "rarity": "1/100"
+          item: "Ancient scale",
+          quantity: "30-37",
+          rarity: "1/100",
         },
         {
-          "item": "Chipped black stone crystal",
-          "quantity": "1",
-          "rarity": "1/1500"
-        }
-      ]
+          item: "Chipped black stone crystal",
+          quantity: "1",
+          rarity: "1/1500",
+        },
+      ],
     },
-    "uniques": [
-      "Ancient scale",
-      "Chipped black stone crystal"
-    ],
-    "achievements": [
+    uniques: ["Ancient scale", "Chipped black stone crystal"],
+    achievements: [
       "The Black Stone Trilogy",
       "Seiryu the Azure Serpent",
       "Slay-ryu I",
@@ -12216,163 +12200,163 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Hold on Tight",
       "One Hop This Time",
       "Kuroryu",
-      "Raiders of the Lost Arc"
+      "Raiders of the Lost Arc",
     ],
-    "strategyPage": "Seiryu the Azure Serpent/Strategies",
-    "releaseDate": "25 June 2018"
+    strategyPage: "Seiryu the Azure Serpent/Strategies",
+    releaseDate: "25 June 2018",
   },
   {
-    "id": "silverquill-the-dreadhog",
-    "name": "Silverquill, the Dreadhog",
-    "wiki": "Silverquill,_the_Dreadhog",
-    "image": "Silverquill,_the_Dreadhog.png",
-    "level": 222,
-    "tier": "Low",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 80000,
-    "weakness": "Stab",
-    "requirements": [
+    id: "silverquill-the-dreadhog",
+    name: "Silverquill, the Dreadhog",
+    wiki: "Silverquill,_the_Dreadhog",
+    image: "Silverquill,_the_Dreadhog.png",
+    level: 222,
+    tier: "Low",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 80000,
+    weakness: "Stab",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "hearts-of-sanguine"
-      }
+        kind: "quest",
+        quest: "hearts-of-sanguine",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Sanguine spines",
-          "quantity": "10",
-          "rarity": "1/2"
+          item: "Sanguine spines",
+          quantity: "10",
+          rarity: "1/2",
         },
         {
-          "item": "Silver spines",
-          "quantity": "10",
-          "rarity": "1/2"
+          item: "Silver spines",
+          quantity: "10",
+          rarity: "1/2",
         },
         {
-          "item": "Oak wood spirit",
-          "quantity": "8",
-          "rarity": "10/128"
+          item: "Oak wood spirit",
+          quantity: "8",
+          rarity: "10/128",
         },
         {
-          "item": "Willow wood spirit",
-          "quantity": "8",
-          "rarity": "9/128"
+          item: "Willow wood spirit",
+          quantity: "8",
+          rarity: "9/128",
         },
         {
-          "item": "Elemental anima stone",
-          "quantity": "5-10",
-          "rarity": "8/128"
+          item: "Elemental anima stone",
+          quantity: "5-10",
+          rarity: "8/128",
         },
         {
-          "item": "Teak wood spirit",
-          "quantity": "4",
-          "rarity": "7/128"
+          item: "Teak wood spirit",
+          quantity: "4",
+          rarity: "7/128",
         },
         {
-          "item": "Acadia wood spirit",
-          "quantity": "4",
-          "rarity": "7/128"
+          item: "Acadia wood spirit",
+          quantity: "4",
+          rarity: "7/128",
         },
         {
-          "item": "Uncut ruby",
-          "quantity": "5-7 (noted)",
-          "rarity": "9/128"
+          item: "Uncut ruby",
+          quantity: "5-7 (noted)",
+          rarity: "9/128",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "3-5 (noted)",
-          "rarity": "7/128"
+          item: "Uncut diamond",
+          quantity: "3-5 (noted)",
+          rarity: "7/128",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "2-3 (noted)",
-          "rarity": "5/128"
+          item: "Uncut dragonstone",
+          quantity: "2-3 (noted)",
+          rarity: "5/128",
         },
         {
-          "item": "Sanguine matter",
-          "quantity": "1",
-          "rarity": "10/128"
+          item: "Sanguine matter",
+          quantity: "1",
+          rarity: "10/128",
         },
         {
-          "item": "Emerald bolt tips",
-          "quantity": "10-15",
-          "rarity": "8/128"
+          item: "Emerald bolt tips",
+          quantity: "10-15",
+          rarity: "8/128",
         },
         {
-          "item": "Sapphire bolt tips",
-          "quantity": "10-15",
-          "rarity": "8/128"
+          item: "Sapphire bolt tips",
+          quantity: "10-15",
+          rarity: "8/128",
         },
         {
-          "item": "Ashes",
-          "quantity": "10 (noted)",
-          "rarity": "8/128"
+          item: "Ashes",
+          quantity: "10 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Flax",
-          "quantity": "20-30 (noted)",
-          "rarity": "8/128"
+          item: "Flax",
+          quantity: "20-30 (noted)",
+          rarity: "8/128",
         },
         {
-          "item": "Clean spirit weed",
-          "quantity": "2-3",
-          "rarity": "6/128"
+          item: "Clean spirit weed",
+          quantity: "2-3",
+          rarity: "6/128",
         },
         {
-          "item": "Blood rune",
-          "quantity": "10-15",
-          "rarity": "6/128"
+          item: "Blood rune",
+          quantity: "10-15",
+          rarity: "6/128",
         },
         {
-          "item": "Congealed blood",
-          "quantity": "5",
-          "rarity": "6/128"
+          item: "Congealed blood",
+          quantity: "5",
+          rarity: "6/128",
         },
         {
-          "item": "Dragonstone bracelet",
-          "quantity": "1",
-          "rarity": "3/128"
+          item: "Dragonstone bracelet",
+          quantity: "1",
+          rarity: "3/128",
         },
         {
-          "item": "Rune 2h crossbow",
-          "quantity": "1",
-          "rarity": "3/128"
-        }
+          item: "Rune 2h crossbow",
+          quantity: "1",
+          rarity: "3/128",
+        },
       ],
-      "Members": [
+      Members: [
         {
-          "item": "Long bone",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Long bone",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Curved bone",
-          "quantity": "1",
-          "rarity": "1/5012.5"
+          item: "Curved bone",
+          quantity: "1",
+          rarity: "1/5012.5",
         },
         {
-          "item": "Silverquill's blood-filled cyst",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Silverquill's blood-filled cyst",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Silverquill's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Silverquill's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Silver spines",
       "Sanguine spines",
       "Long bone",
       "Curved bone",
       "Silverquill's blood-filled cyst",
-      "Silverquill's head"
+      "Silverquill's head",
     ],
-    "achievements": [
+    achievements: [
       "Silverquill, the Dreadhog",
       "Hedge Trimmer I",
       "Hedge Trimmer II",
@@ -12384,183 +12368,183 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Hedge Your Bets",
       "Silver the Hedgehog",
       "Needlemouse",
-      "The Whole Hog"
+      "The Whole Hog",
     ],
-    "strategyPage": "Silverquill, the Dreadhog/Strategies",
-    "releaseDate": "23 March 2026"
+    strategyPage: "Silverquill, the Dreadhog/Strategies",
+    releaseDate: "23 March 2026",
   },
   {
-    "id": "solak-guardian-of-the-grove",
-    "name": "Solak, Guardian of the Grove",
-    "wiki": "Solak,_Guardian_of_the_Grove",
-    "image": "Solak,_Guardian_of_the_Grove.png",
-    "level": 7000,
-    "tier": "High",
-    "team": "Solo or group (1-7)",
-    "members": true,
-    "lifepoints": 2000000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "solak-guardian-of-the-grove",
+    name: "Solak, Guardian of the Grove",
+    wiki: "Solak,_Guardian_of_the_Grove",
+    image: "Solak,_Guardian_of_the_Grove.png",
+    level: 7000,
+    tier: "High",
+    team: "Solo or group (1-7)",
+    members: true,
+    lifepoints: 2000000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Torn grimoire page",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Torn grimoire page",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Fragment of anima",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Fragment of anima",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Erethdor's grimoire",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Erethdor's grimoire",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Blightbound crossbow",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Blightbound crossbow",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Off-hand Blightbound crossbow",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Off-hand Blightbound crossbow",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Kwuarm seed",
-          "quantity": "12-18",
-          "rarity": "8/134"
+          item: "Kwuarm seed",
+          quantity: "12-18",
+          rarity: "8/134",
         },
         {
-          "item": "Cadantine seed",
-          "quantity": "12-18",
-          "rarity": "8/134"
+          item: "Cadantine seed",
+          quantity: "12-18",
+          rarity: "8/134",
         },
         {
-          "item": "Irit seed",
-          "quantity": "12-18",
-          "rarity": "8/134"
+          item: "Irit seed",
+          quantity: "12-18",
+          rarity: "8/134",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "20-40",
-          "rarity": "6/134"
+          item: "Primal stone spirit",
+          quantity: "20-40",
+          rarity: "6/134",
         },
         {
-          "item": "Platinum stone spirit",
-          "quantity": "23-36",
-          "rarity": "8/134"
+          item: "Platinum stone spirit",
+          quantity: "23-36",
+          rarity: "8/134",
         },
         {
-          "item": "Elder wood spirit",
-          "quantity": "39-51",
-          "rarity": "5/134"
+          item: "Elder wood spirit",
+          quantity: "39-51",
+          rarity: "5/134",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "32-46",
-          "rarity": "5/134"
+          item: "Eternal magic wood spirit",
+          quantity: "32-46",
+          rarity: "5/134",
         },
         {
-          "item": "Medium bladed rune salvage",
-          "quantity": "30-45 (noted)",
-          "rarity": "9/134"
+          item: "Medium bladed rune salvage",
+          quantity: "30-45 (noted)",
+          rarity: "9/134",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "30-45 (noted)",
-          "rarity": "8/134"
+          item: "Medium spiky rune salvage",
+          quantity: "30-45 (noted)",
+          rarity: "8/134",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "15-25 (noted)",
-          "rarity": "9/134"
+          item: "Wine of Saradomin",
+          quantity: "15-25 (noted)",
+          rarity: "9/134",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "200-250 (noted)",
-          "rarity": "8/134"
+          item: "Crushed nest",
+          quantity: "200-250 (noted)",
+          rarity: "8/134",
         },
         {
-          "item": "Mystic earth staff",
-          "quantity": "30-50 (noted)",
-          "rarity": "8/134"
+          item: "Mystic earth staff",
+          quantity: "30-50 (noted)",
+          rarity: "8/134",
         },
         {
-          "item": "Coins",
-          "quantity": "750000-900000",
-          "rarity": "8/134"
+          item: "Coins",
+          quantity: "750000-900000",
+          rarity: "8/134",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "250-350 (noted)",
-          "rarity": "8/134"
+          item: "Black dragonhide",
+          quantity: "250-350 (noted)",
+          rarity: "8/134",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "125-175",
-          "rarity": "8/134"
+          item: "Onyx bolt tips",
+          quantity: "125-175",
+          rarity: "8/134",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "100-150",
-          "rarity": "8/134"
+          item: "Hydrix bolt tips",
+          quantity: "100-150",
+          rarity: "8/134",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "75-100 (noted)",
-          "rarity": "8/134"
+          item: "Uncut dragonstone",
+          quantity: "75-100 (noted)",
+          rarity: "8/134",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1-2 (noted)",
-          "rarity": "4/134"
+          item: "Uncut onyx",
+          quantity: "1-2 (noted)",
+          rarity: "4/134",
         },
         {
-          "item": "Purple mushroom",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Purple mushroom",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Merethiel's stave",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Merethiel's stave",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Cinderbane gloves",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Cinderbane gloves",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Torn grimoire page",
-          "quantity": "25",
-          "rarity": "1/200"
+          item: "Torn grimoire page",
+          quantity: "25",
+          rarity: "1/200",
         },
         {
-          "item": "Ancient elven ritual shard",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Ancient elven ritual shard",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Imbued bark shard",
-          "quantity": "1",
-          "rarity": "1/1200"
+          item: "Imbued bark shard",
+          quantity: "1",
+          rarity: "1/1200",
         },
         {
-          "item": "Sealed clue scroll (elite)",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Sealed clue scroll (elite)",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Solak's core",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Solak's core",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Blightbound crossbow",
       "Off-hand Blightbound crossbow",
       "Erethdor's grimoire",
@@ -12570,9 +12554,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Torn grimoire page",
       "Ancient elven ritual shard",
       "Imbued bark shard",
-      "Solak's core"
+      "Solak's core",
     ],
-    "achievements": [
+    achievements: [
       "Solak, Guardian of the Grove",
       "Wood Kill Again I",
       "Wood Kill Again II",
@@ -12602,209 +12586,207 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Solak, Guardian of the Grove (unorthodox)",
       "Solly",
       "So-lacking in Drops",
-      "The Apex Predator"
+      "The Apex Predator",
     ],
-    "strategyPage": "Solak, Guardian of the Grove/Strategies",
-    "releaseDate": "29 May 2018"
+    strategyPage: "Solak, Guardian of the Grove/Strategies",
+    releaseDate: "29 May 2018",
   },
   {
-    "id": "taraket-the-necromancer",
-    "name": "Taraket the Necromancer",
-    "wiki": "Taraket_the_Necromancer",
-    "image": "Taraket_the_Necromancer.png",
-    "level": 1200,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 400000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
+    id: "taraket-the-necromancer",
+    name: "Taraket the Necromancer",
+    wiki: "Taraket_the_Necromancer",
+    image: "Taraket_the_Necromancer.png",
+    level: 1200,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 400000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "Kranon's Ancient Journal",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "Kranon's Ancient Journal",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Taraket's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Taraket's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Kranon's Ancient Journal",
-          "quantity": "1",
-          "rarity": "100/1000"
+          item: "Kranon's Ancient Journal",
+          quantity: "1",
+          rarity: "100/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-31",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "10-31",
+          rarity: "100/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "20-50",
-          "rarity": "50/1000"
+          item: "Black stone arrow tips",
+          quantity: "20-50",
+          rarity: "50/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "2",
-          "rarity": "70/1000"
+          item: "Black stone heart",
+          quantity: "2",
+          rarity: "70/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "3",
-          "rarity": "125/1000"
+          item: "Black stone heart",
+          quantity: "3",
+          rarity: "125/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "18-23 (noted)",
-          "rarity": "150/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "18-23 (noted)",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50-55",
-          "rarity": "100/1000"
+          item: "Hydrix bolt tips",
+          quantity: "50-55",
+          rarity: "100/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "150-250",
-          "rarity": "5/1000"
+          item: "Hydrix bolt tips",
+          quantity: "150-250",
+          rarity: "5/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "70-120 (noted)",
-          "rarity": "50/1000"
+          item: "Black dragonhide",
+          quantity: "70-120 (noted)",
+          rarity: "50/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "32-62",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "32-62",
+          rarity: "100/1000",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "28-37 (noted)",
-          "rarity": "150/1000"
-        }
+          item: "Reinforced dragon bones",
+          quantity: "28-37 (noted)",
+          rarity: "150/1000",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Kranon's Ancient Journal",
-          "quantity": "1",
-          "rarity": "100/1000"
+          item: "Kranon's Ancient Journal",
+          quantity: "1",
+          rarity: "100/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "8-21",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "8-21",
+          rarity: "100/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "20-35",
-          "rarity": "50/1000"
+          item: "Black stone arrow tips",
+          quantity: "20-35",
+          rarity: "50/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "2",
-          "rarity": "75/1000"
+          item: "Black stone heart",
+          quantity: "2",
+          rarity: "75/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "3",
-          "rarity": "125/1000"
+          item: "Black stone heart",
+          quantity: "3",
+          rarity: "125/1000",
         },
         {
-          "item": "Huge blunt rune salvage",
-          "quantity": "12-17 (noted)",
-          "rarity": "150/1000"
+          item: "Huge blunt rune salvage",
+          quantity: "12-17 (noted)",
+          rarity: "150/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "30-35",
-          "rarity": "100/1000"
+          item: "Hydrix bolt tips",
+          quantity: "30-35",
+          rarity: "100/1000",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "45-75 (noted)",
-          "rarity": "50/1000"
+          item: "Black dragonhide",
+          quantity: "45-75 (noted)",
+          rarity: "50/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "25-45",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "25-45",
+          rarity: "100/1000",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "20-29 (noted)",
-          "rarity": "150/1000"
-        }
+          item: "Reinforced dragon bones",
+          quantity: "20-29 (noted)",
+          rarity: "150/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Kranon's Ancient Journal",
-          "quantity": "1",
-          "rarity": "100/1000"
+          item: "Kranon's Ancient Journal",
+          quantity: "1",
+          rarity: "100/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "5-10",
-          "rarity": "100/1000"
+          item: "Onyx dust",
+          quantity: "5-10",
+          rarity: "100/1000",
         },
         {
-          "item": "Black stone arrow tips",
-          "quantity": "10-15",
-          "rarity": "200/1000"
+          item: "Black stone arrow tips",
+          quantity: "10-15",
+          rarity: "200/1000",
         },
         {
-          "item": "Black stone heart",
-          "quantity": "1-2",
-          "rarity": "200/1000"
+          item: "Black stone heart",
+          quantity: "1-2",
+          rarity: "200/1000",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "25-30",
-          "rarity": "150/1000"
+          item: "Hydrix bolt tips",
+          quantity: "25-30",
+          rarity: "150/1000",
         },
         {
-          "item": "Ghostly essence",
-          "quantity": "10-30",
-          "rarity": "100/1000"
+          item: "Ghostly essence",
+          quantity: "10-30",
+          rarity: "100/1000",
         },
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "17-26 (noted)",
-          "rarity": "150/1000"
-        }
-      ]
+          item: "Reinforced dragon bones",
+          quantity: "17-26 (noted)",
+          rarity: "150/1000",
+        },
+      ],
     },
-    "uniques": [
-      "Hydrix bolt tips"
-    ],
-    "achievements": [
+    uniques: ["Hydrix bolt tips"],
+    achievements: [
       "Taraket the Necromancer",
       "Reset To Phylactery Settings I",
       "Reset To Phylactery Settings II",
@@ -12826,221 +12808,221 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Tank and Spank",
       "Spooky Scary Skeletons",
       "Of Kraken Ink",
-      "The Shadow Thief"
+      "The Shadow Thief",
     ],
-    "strategyPage": "Taraket the Necromancer/Strategies",
-    "releaseDate": "25 June 2018"
+    strategyPage: "Taraket the Necromancer/Strategies",
+    releaseDate: "25 June 2018",
   },
   {
-    "id": "telos-the-warden",
-    "name": "Telos, the Warden",
-    "wiki": "Telos,_the_Warden",
-    "image": "Telos,_the_Warden.png",
-    "level": 2000,
-    "tier": "High",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 400000,
-    "weakness": "Nothing",
-    "requirements": [
+    id: "telos-the-warden",
+    name: "Telos, the Warden",
+    wiki: "Telos,_the_Warden",
+    image: "Telos,_the_Warden.png",
+    level: 2000,
+    tier: "High",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 400000,
+    weakness: "Nothing",
+    requirements: [
       {
-        "kind": "text",
-        "text": "Ancient sigil"
-      }
+        kind: "text",
+        text: "Ancient sigil",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Fragment of anima",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Fragment of anima",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Coins",
-          "quantity": "225000-25000000",
-          "rarity": "Uncommon"
+          item: "Coins",
+          quantity: "225000-25000000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Light animica stone spirit",
-          "quantity": "18-500",
-          "rarity": "Uncommon"
+          item: "Light animica stone spirit",
+          quantity: "18-500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "53-2500",
-          "rarity": "Uncommon"
+          item: "Black dragonhide",
+          quantity: "53-2500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Blue dragonhide",
-          "quantity": "99-2500",
-          "rarity": "Uncommon"
+          item: "Blue dragonhide",
+          quantity: "99-2500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "13-267",
-          "rarity": "Rare"
+          item: "Wine of Saradomin",
+          quantity: "13-267",
+          rarity: "Rare",
         },
         {
-          "item": "Lantadyme seed",
-          "quantity": "3-68",
-          "rarity": "Uncommon"
+          item: "Lantadyme seed",
+          quantity: "3-68",
+          rarity: "Uncommon",
         },
         {
-          "item": "Toadflax seed",
-          "quantity": "3-20",
-          "rarity": "Uncommon"
+          item: "Toadflax seed",
+          quantity: "3-20",
+          rarity: "Uncommon",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "3-20",
-          "rarity": "Uncommon"
+          item: "Torstol seed",
+          quantity: "3-20",
+          rarity: "Uncommon",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-20",
-          "rarity": "Uncommon"
+          item: "Dwarf weed seed",
+          quantity: "3-20",
+          rarity: "Uncommon",
         },
         {
-          "item": "Water talisman",
-          "quantity": "48-1000",
-          "rarity": "Uncommon"
+          item: "Water talisman",
+          quantity: "48-1000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Crystal key",
-          "quantity": "13-500",
-          "rarity": "Uncommon"
+          item: "Crystal key",
+          quantity: "13-500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Crushed nest",
-          "quantity": "45-1150",
-          "rarity": "Uncommon"
+          item: "Crushed nest",
+          quantity: "45-1150",
+          rarity: "Uncommon",
         },
         {
-          "item": "Luminous energy",
-          "quantity": "1150-23000",
-          "rarity": "Uncommon"
+          item: "Luminous energy",
+          quantity: "1150-23000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Incandescent energy",
-          "quantity": "900-20000",
-          "rarity": "Uncommon"
+          item: "Incandescent energy",
+          quantity: "900-20000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Red dragonhide",
-          "quantity": "92-2500",
-          "rarity": "Uncommon"
+          item: "Red dragonhide",
+          quantity: "92-2500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Tiny blunt rune salvage",
-          "quantity": "68-3000",
-          "rarity": "Uncommon"
+          item: "Tiny blunt rune salvage",
+          quantity: "68-3000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "138-2250",
-          "rarity": "Uncommon"
+          item: "Raw rocktail",
+          quantity: "138-2250",
+          rarity: "Uncommon",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "46-2000",
-          "rarity": "Uncommon"
+          item: "Uncut dragonstone",
+          quantity: "46-2000",
+          rarity: "Uncommon",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1-29",
-          "rarity": "Rare"
+          item: "Uncut onyx",
+          quantity: "1-29",
+          rarity: "Rare",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "107-2550",
-          "rarity": "Uncommon"
+          item: "Onyx bolt tips",
+          quantity: "107-2550",
+          rarity: "Uncommon",
         },
         {
-          "item": "Dragon dart tip",
-          "quantity": "500-11748",
-          "rarity": "Uncommon"
+          item: "Dragon dart tip",
+          quantity: "500-11748",
+          rarity: "Uncommon",
         },
         {
-          "item": "Dragon arrowheads",
-          "quantity": "1137-21500",
-          "rarity": "Uncommon"
+          item: "Dragon arrowheads",
+          quantity: "1137-21500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "65-1500",
-          "rarity": "Uncommon"
+          item: "Battlestaff",
+          quantity: "65-1500",
+          rarity: "Uncommon",
         },
         {
-          "item": "Small bladed rune salvage",
-          "quantity": "30-1100",
-          "rarity": "Uncommon"
+          item: "Small bladed rune salvage",
+          quantity: "30-1100",
+          rarity: "Uncommon",
         },
         {
-          "item": "Orb of corrupted anima",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Orb of corrupted anima",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Orb of volcanic anima",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Orb of volcanic anima",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Orb of pure anima",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Orb of pure anima",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Dormant Seren godbow",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Dormant Seren godbow",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Dormant staff of Sliske",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Dormant staff of Sliske",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Dormant Zaros godsword",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Dormant Zaros godsword",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Reprisal ability codex",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Reprisal ability codex",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Telos' sword",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Telos' sword",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "1–99% enrage": [
         {
-          "item": "Telos' tendril",
-          "quantity": "1",
-          "rarity": "1/1400"
-        }
+          item: "Telos' tendril",
+          quantity: "1",
+          rarity: "1/1400",
+        },
       ],
       "100%+ enrage": [
         {
-          "item": "Telos' tendril",
-          "quantity": "1",
-          "rarity": "1/700"
-        }
-      ]
+          item: "Telos' tendril",
+          quantity: "1",
+          rarity: "1/700",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Seren godbow",
       "Staff of Sliske",
       "Zaros godsword",
       "Wine of Saradomin",
       "Uncut onyx",
       "Telos' sword",
-      "Telos' tendril"
+      "Telos' tendril",
     ],
-    "achievements": [
+    achievements: [
       "Telos",
       "Telos Where It Hurts I",
       "Telos Where It Hurts II",
@@ -13071,324 +13053,324 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Unleash the Font",
       "Reclaiming their Anima",
       "Tess",
-      "Party Anima"
+      "Party Anima",
     ],
-    "strategyPage": "Telos, the Warden/Strategies",
-    "releaseDate": "27 June 2016"
+    strategyPage: "Telos, the Warden/Strategies",
+    releaseDate: "27 June 2016",
   },
   {
-    "id": "the-twin-furies",
-    "name": "The Twin Furies",
-    "wiki": "The_Twin_Furies",
-    "image": "Nymora,_the_Vengeful.png",
-    "level": 1000,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "requirements": [
+    id: "the-twin-furies",
+    name: "The Twin Furies",
+    wiki: "The_Twin_Furies",
+    image: "Nymora,_the_Vengeful.png",
+    level: 1000,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Ranged",
-        "level": 80
-      }
+        kind: "skill",
+        skill: "Ranged",
+        level: 80,
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Seal of the Furies",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Seal of the Furies",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Zamorak)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Zamorak)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Furies",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Furies",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Crest of Zamorak",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Crest of Zamorak",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Blade of Avaryss",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Blade of Avaryss",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Blade of Nymora",
-          "quantity": "1",
-          "rarity": "1/256"
+          item: "Blade of Nymora",
+          quantity: "1",
+          rarity: "1/256",
         },
         {
-          "item": "Zamorakian essence",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Zamorakian essence",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "18-22 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "18-22 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "8-12 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "8-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Zamorak rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zamorak rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Zamorak altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zamorak altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "45-55 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "45-55 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "60000-80000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "60000-80000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-5",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-5",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "150-250 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "150-250 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "18-22 (noted)",
-          "rarity": "8/64"
+          item: "Wine of Zamorak",
+          quantity: "18-22 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Infernal ashes",
-          "quantity": "150-250 (noted)",
-          "rarity": "6/64"
+          item: "Infernal ashes",
+          quantity: "150-250 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "5-10 (noted)",
-          "rarity": "3/64"
+          item: "Large bladed rune salvage",
+          quantity: "5-10 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Avaryss' braid",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Avaryss' braid",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Nymora's braid",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Nymora's braid",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Wings of the Twin Furies",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Wings of the Twin Furies",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Seal of the Furies",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Seal of the Furies",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Zamorak)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Zamorak)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Furies",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Furies",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Crest of Zamorak",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Crest of Zamorak",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Blade of Avaryss",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Blade of Avaryss",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Blade of Nymora",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Blade of Nymora",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Zamorakian essence",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Zamorakian essence",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "21-26 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "21-26 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "9-14 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "9-14 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Zamorak rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zamorak rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Zamorak altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zamorak altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "54-66 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "54-66 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "72000-96000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "72000-96000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-6",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-6",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "180-300 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "180-300 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "21-26 (noted)",
-          "rarity": "8/64"
+          item: "Wine of Zamorak",
+          quantity: "21-26 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Infernal ashes",
-          "quantity": "180-300 (noted)",
-          "rarity": "6/64"
+          item: "Infernal ashes",
+          quantity: "180-300 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large bladed rune salvage",
-          "quantity": "6-12 (noted)",
-          "rarity": "3/64"
+          item: "Large bladed rune salvage",
+          quantity: "6-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Avaryss' braid",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Avaryss' braid",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Nymora's braid",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Nymora's braid",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Wings of the Twin Furies",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Wings of the Twin Furies",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Anima core of Zamorak armour",
       "Blade of Nymora",
       "Blade of Avaryss",
@@ -13398,9 +13380,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Crest of Zamorak",
       "Avaryss' braid",
       "Nymora's braid",
-      "Wings of the Twin Furies"
+      "Wings of the Twin Furies",
     ],
-    "achievements": [
+    achievements: [
       "The Twin Furies",
       "Fast and Furious I",
       "Fast and Furious II",
@@ -13428,196 +13410,196 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Heart of Gielinor",
       "Ava",
       "Nylessa",
-      "Heart to Heart"
+      "Heart to Heart",
     ],
-    "strategyPage": "The Twin Furies/Strategies",
-    "releaseDate": "29 March 2016"
+    strategyPage: "The Twin Furies/Strategies",
+    releaseDate: "29 March 2016",
   },
   {
-    "id": "tzkal-zuk",
-    "name": "TzKal-Zuk",
-    "wiki": "TzKal-Zuk",
-    "image": "TzKal-Zuk.png",
-    "level": 14000,
-    "tier": "High",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 600000,
-    "weakness": "none",
-    "requirements": [],
-    "drops": {
+    id: "tzkal-zuk",
+    name: "TzKal-Zuk",
+    wiki: "TzKal-Zuk",
+    image: "TzKal-Zuk.png",
+    level: 14000,
+    tier: "High",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 600000,
+    weakness: "none",
+    requirements: [],
+    drops: {
       "Normal mode": [
         {
-          "item": "Scripture of Ful",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Scripture of Ful",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "Magma Tempest ability codex",
-          "quantity": "1",
-          "rarity": "1/100"
+          item: "Magma Tempest ability codex",
+          quantity: "1",
+          rarity: "1/100",
         },
         {
-          "item": "TzKal-Zuk's armour piece",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "TzKal-Zuk's armour piece",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Scripture of Ful",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Scripture of Ful",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Magma Tempest ability codex",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Magma Tempest ability codex",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "TzKal-Zuk's armour piece",
-          "quantity": "1",
-          "rarity": "1/300"
-        }
+          item: "TzKal-Zuk's armour piece",
+          quantity: "1",
+          rarity: "1/300",
+        },
       ],
-      "Normal": [
+      Normal: [
         {
-          "item": "Alchemist's key",
-          "quantity": "18, 24",
-          "rarity": "Common"
+          item: "Alchemist's key",
+          quantity: "18, 24",
+          rarity: "Common",
         },
         {
-          "item": "Kwuarm seed",
-          "quantity": "18",
-          "rarity": "Common"
+          item: "Kwuarm seed",
+          quantity: "18",
+          rarity: "Common",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "180, 240",
-          "rarity": "Common"
+          item: "Onyx dust",
+          quantity: "180, 240",
+          rarity: "Common",
         },
         {
-          "item": "Uncut onyx",
-          "quantity": "1",
-          "rarity": "Common"
+          item: "Uncut onyx",
+          quantity: "1",
+          rarity: "Common",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "180, 240",
-          "rarity": "Common"
+          item: "Onyx bolt tips",
+          quantity: "180, 240",
+          rarity: "Common",
         },
         {
-          "item": "Huge bladed orikalkum salvage",
-          "quantity": "24, 36",
-          "rarity": "Common"
+          item: "Huge bladed orikalkum salvage",
+          quantity: "24, 36",
+          rarity: "Common",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "15-25",
-          "rarity": "Common"
+          item: "Eternal magic wood spirit",
+          quantity: "15-25",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Saradomin",
-          "quantity": "28, 36",
-          "rarity": "Common"
+          item: "Wine of Saradomin",
+          quantity: "28, 36",
+          rarity: "Common",
         },
         {
-          "item": "Wine of Zamorak",
-          "quantity": "75, 100",
-          "rarity": "Common"
+          item: "Wine of Zamorak",
+          quantity: "75, 100",
+          rarity: "Common",
         },
         {
-          "item": "Irit seed",
-          "quantity": "18",
-          "rarity": "Common"
+          item: "Irit seed",
+          quantity: "18",
+          rarity: "Common",
         },
         {
-          "item": "Cadantine seed",
-          "quantity": "18",
-          "rarity": "Common"
+          item: "Cadantine seed",
+          quantity: "18",
+          rarity: "Common",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "120, 180",
-          "rarity": "Common"
+          item: "Hydrix bolt tips",
+          quantity: "120, 180",
+          rarity: "Common",
         },
         {
-          "item": "Igneous stone",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Igneous stone",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Obsidian blade",
-          "quantity": "1",
-          "rarity": "1/90"
+          item: "Obsidian blade",
+          quantity: "1",
+          rarity: "1/90",
         },
         {
-          "item": "Magma core",
-          "quantity": "1",
-          "rarity": "1/90"
+          item: "Magma core",
+          quantity: "1",
+          rarity: "1/90",
         },
         {
-          "item": "Ancient hilt",
-          "quantity": "1",
-          "rarity": "1/90"
+          item: "Ancient hilt",
+          quantity: "1",
+          rarity: "1/90",
         },
         {
-          "item": "TzKal-Zuk's helmet",
-          "quantity": "1",
-          "rarity": "1/25"
-        }
+          item: "TzKal-Zuk's helmet",
+          quantity: "1",
+          rarity: "1/25",
+        },
       ],
       "Normal mode,Hard mode": [
         {
-          "item": "Resonant anima of Ful",
-          "quantity": "30-78",
-          "rarity": "Common"
+          item: "Resonant anima of Ful",
+          quantity: "30-78",
+          rarity: "Common",
         },
         {
-          "item": "Resonant anima of Ful (tradeable)",
-          "quantity": "30-78",
-          "rarity": "Common"
+          item: "Resonant anima of Ful (tradeable)",
+          quantity: "30-78",
+          rarity: "Common",
         },
         {
-          "item": "Elder Trove (Ful, T1)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Ful, T1)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Ful, T2)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Ful, T2)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Elder Trove (Ful, T3)",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Elder Trove (Ful, T3)",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/120"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/120",
         },
         {
-          "item": "Chaos die reroll token",
-          "quantity": "1",
-          "rarity": "10/70"
+          item: "Chaos die reroll token",
+          quantity: "1",
+          rarity: "10/70",
         },
         {
-          "item": "Manuscript of Ful",
-          "quantity": "1",
-          "rarity": "Uncommon"
-        }
-      ]
+          item: "Manuscript of Ful",
+          quantity: "1",
+          rarity: "Uncommon",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Ek-ZekKil",
       "Scripture of Ful",
       "Igneous stone",
       "Magma Tempest ability codex",
-      "TzKal-Zuk's armour piece"
+      "TzKal-Zuk's armour piece",
     ],
-    "achievements": [
+    achievements: [
       "TzKal-Zuk",
       "You Zuk I",
       "You Zuk II",
@@ -13647,51 +13629,49 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Ful Metal Alchemist",
       "Bad Exchange Rate",
       "TzKal-Zuk! Ice Cream!",
-      "Could Do with a Few Cushions"
+      "Could Do with a Few Cushions",
     ],
-    "strategyPage": "TzKal-Zuk/Strategies",
-    "releaseDate": "25 October 2021"
+    strategyPage: "TzKal-Zuk/Strategies",
+    releaseDate: "25 October 2021",
   },
   {
-    "id": "tztok-jad",
-    "name": "TzTok-Jad",
-    "wiki": "TzTok-Jad",
-    "image": "TzTok-Jad.png",
-    "level": 702,
-    "tier": "Mid",
-    "team": "Solo-only",
-    "members": true,
-    "lifepoints": 40000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "tztok-jad",
+    name: "TzTok-Jad",
+    wiki: "TzTok-Jad",
+    image: "TzTok-Jad.png",
+    level: 702,
+    tier: "Mid",
+    team: "Solo-only",
+    members: true,
+    lifepoints: 40000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Tokkul",
-          "quantity": "16064",
-          "rarity": "Always"
+          item: "Tokkul",
+          quantity: "16064",
+          rarity: "Always",
         },
         {
-          "item": "Fire cape",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Fire cape",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Tzhaar egg",
-          "quantity": "1",
-          "rarity": ""
+          item: "Tzhaar egg",
+          quantity: "1",
+          rarity: "",
         },
         {
-          "item": "TzTok-Jad's head",
-          "quantity": "1",
-          "rarity": "1/10"
-        }
-      ]
+          item: "TzTok-Jad's head",
+          quantity: "1",
+          rarity: "1/10",
+        },
+      ],
     },
-    "uniques": [
-      "Fire cape"
-    ],
-    "achievements": [
+    uniques: ["Fire cape"],
+    achievements: [
       "TzTok-Jad",
       "Living On a Prayer Switch I",
       "Living On a Prayer Switch II",
@@ -13704,119 +13684,117 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Seeing Lava",
       "I Say a Little Prayer",
       "Heal or No Heal",
-      "First Rule of Fight Caves"
+      "First Rule of Fight Caves",
     ],
-    "strategyPage": "TzTok-Jad/Strategies",
-    "releaseDate": "4 October 2005"
+    strategyPage: "TzTok-Jad/Strategies",
+    releaseDate: "4 October 2005",
   },
   {
-    "id": "verak-lith",
-    "name": "Verak Lith",
-    "wiki": "Verak_Lith",
-    "image": "Verak_Lith.png",
-    "level": 1450,
-    "tier": "High",
-    "team": "Solo or group (1-3)",
-    "members": true,
-    "lifepoints": 600000,
-    "weakness": "none",
-    "requirements": [],
-    "drops": {
+    id: "verak-lith",
+    name: "Verak Lith",
+    wiki: "Verak_Lith",
+    image: "Verak_Lith.png",
+    level: 1450,
+    tier: "High",
+    team: "Solo or group (1-3)",
+    members: true,
+    lifepoints: 600000,
+    weakness: "none",
+    requirements: [],
+    drops: {
       "Story mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "500",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "500",
+          rarity: "Always",
         },
         {
-          "item": "Redacted Dragonkin Research",
-          "quantity": "1",
-          "rarity": "10/100"
-        }
+          item: "Redacted Dragonkin Research",
+          quantity: "1",
+          rarity: "10/100",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Reinforced dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Reinforced dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Dungeoneering token",
-          "quantity": "5000",
-          "rarity": "Always"
+          item: "Dungeoneering token",
+          quantity: "5000",
+          rarity: "Always",
         },
         {
-          "item": "Royal dragonhide",
-          "quantity": "10-15 (noted)",
-          "rarity": "Always"
+          item: "Royal dragonhide",
+          quantity: "10-15 (noted)",
+          rarity: "Always",
         },
         {
-          "item": "Verak Lith's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Verak Lith's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Normal mode (Solo)": [
         {
-          "item": "Greater Fury ability codex",
-          "quantity": "1",
-          "rarity": "1/83"
+          item: "Greater Fury ability codex",
+          quantity: "1",
+          rarity: "1/83",
         },
         {
-          "item": "Redacted Dragonkin Research",
-          "quantity": "1",
-          "rarity": "75/1000"
+          item: "Redacted Dragonkin Research",
+          quantity: "1",
+          rarity: "75/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-30",
-          "rarity": "925/1000"
-        }
+          item: "Onyx dust",
+          quantity: "10-30",
+          rarity: "925/1000",
+        },
       ],
       "Normal mode (Duo)": [
         {
-          "item": "Greater Fury ability codex",
-          "quantity": "1",
-          "rarity": "1/166"
+          item: "Greater Fury ability codex",
+          quantity: "1",
+          rarity: "1/166",
         },
         {
-          "item": "Redacted Dragonkin Research",
-          "quantity": "1",
-          "rarity": "50/1000"
+          item: "Redacted Dragonkin Research",
+          quantity: "1",
+          rarity: "50/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10-19",
-          "rarity": "950/1000"
-        }
+          item: "Onyx dust",
+          quantity: "10-19",
+          rarity: "950/1000",
+        },
       ],
       "Normal mode (Trio)": [
         {
-          "item": "Greater Fury ability codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Greater Fury ability codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Redacted Dragonkin Research",
-          "quantity": "1",
-          "rarity": "42/1000"
+          item: "Redacted Dragonkin Research",
+          quantity: "1",
+          rarity: "42/1000",
         },
         {
-          "item": "Onyx dust",
-          "quantity": "10",
-          "rarity": "958/1000"
-        }
-      ]
+          item: "Onyx dust",
+          quantity: "10",
+          rarity: "958/1000",
+        },
+      ],
     },
-    "uniques": [
-      "Greater Fury ability codex"
-    ],
-    "achievements": [
+    uniques: ["Greater Fury ability codex"],
+    achievements: [
       "Verak Lith",
       "Superiority Complex I",
       "Superiority Complex II",
@@ -13838,119 +13816,116 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "The Fire Outside is Frightful",
       "Don't Let Your Prayers Expire",
       "Dragon Ink",
-      "Dragonkin Swag"
+      "Dragonkin Swag",
     ],
-    "strategyPage": "Verak Lith/Strategies",
-    "releaseDate": "13 August 2018"
+    strategyPage: "Verak Lith/Strategies",
+    releaseDate: "13 August 2018",
   },
   {
-    "id": "vermyx-brood-mother",
-    "name": "Vermyx, Brood Mother",
-    "wiki": "Vermyx,_Brood_Mother",
-    "image": "Vermyx,_Brood_Mother.png",
-    "level": 720,
-    "tier": "High",
-    "team": "Solo or group (1-4)",
-    "members": true,
-    "lifepoints": 400000,
-    "weakness": "Melee",
-    "requirements": [
+    id: "vermyx-brood-mother",
+    name: "Vermyx, Brood Mother",
+    wiki: "Vermyx,_Brood_Mother",
+    image: "Vermyx,_Brood_Mother.png",
+    level: 720,
+    tier: "High",
+    team: "Solo or group (1-4)",
+    members: true,
+    lifepoints: 400000,
+    weakness: "Melee",
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "soul-searching"
-      }
+        kind: "quest",
+        quest: "soul-searching",
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/250"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/250",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Brood Mother",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "The Brood Mother",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Vermyx's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
+          item: "Vermyx's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Divine Rage prayer codex",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Divine Rage prayer codex",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Scripture of Amascut",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Scripture of Amascut",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Sanctum of rebirth relic (common)",
-          "quantity": "9-11",
-          "rarity": "58/100"
+          item: "Sanctum of rebirth relic (common)",
+          quantity: "9-11",
+          rarity: "58/100",
         },
         {
-          "item": "Sanctum of rebirth relic (uncommon)",
-          "quantity": "5",
-          "rarity": "40/100"
+          item: "Sanctum of rebirth relic (uncommon)",
+          quantity: "5",
+          rarity: "40/100",
         },
         {
-          "item": "Sanctum of rebirth relic (rare)",
-          "quantity": "1",
-          "rarity": "2/100"
+          item: "Sanctum of rebirth relic (rare)",
+          quantity: "1",
+          rarity: "2/100",
         },
         {
-          "item": "Manuscript of Amascut",
-          "quantity": "1",
-          "rarity": "1/10"
+          item: "Manuscript of Amascut",
+          quantity: "1",
+          rarity: "1/10",
         },
         {
-          "item": "The Brood Mother",
-          "quantity": "1",
-          "rarity": "1/16"
+          item: "The Brood Mother",
+          quantity: "1",
+          rarity: "1/16",
         },
         {
-          "item": "Vermyx's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
-      ]
+          item: "Vermyx's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
+      ],
     },
-    "uniques": [
-      "Divine Rage prayer codex",
-      "Scripture of Amascut"
-    ],
-    "achievements": [
+    uniques: ["Divine Rage prayer codex", "Scripture of Amascut"],
+    achievements: [
       "Vermyx, Brood Mother",
       "Why the Long Face? I",
       "Why the Long Face? II",
@@ -13977,324 +13952,324 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Vermyx, Brood Mother (perfect)",
       "Vermyx, Brood Mother (HM) (perfect)",
       "Tome Raider",
-      "Birth of a New Devourer"
+      "Birth of a New Devourer",
     ],
-    "strategyPage": "Vermyx, Brood Mother/Strategies",
-    "releaseDate": "22 July 2024"
+    strategyPage: "Vermyx, Brood Mother/Strategies",
+    releaseDate: "22 July 2024",
   },
   {
-    "id": "vindicta-and-gorvek",
-    "name": "Vindicta & Gorvek",
-    "wiki": "Vindicta_&_Gorvek",
-    "image": "Vindicta.png",
-    "level": 1000,
-    "tier": "Mid",
-    "team": "Solo or group",
-    "members": true,
-    "requirements": [
+    id: "vindicta-and-gorvek",
+    name: "Vindicta & Gorvek",
+    wiki: "Vindicta_&_Gorvek",
+    image: "Vindicta.png",
+    level: 1000,
+    tier: "Mid",
+    team: "Solo or group",
+    members: true,
+    requirements: [
       {
-        "kind": "skill",
-        "skill": "Attack",
-        "level": 80
-      }
+        kind: "skill",
+        skill: "Attack",
+        level: 80,
+      },
     ],
-    "drops": {
+    drops: {
       "Normal mode": [
         {
-          "item": "Dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Dragon riders",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Seal of the Dragon riders",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Zaros)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Zaros)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Dragon Riders",
-          "quantity": "1-2",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Dragon Riders",
+          quantity: "1-2",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/255"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/255",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/255"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/255",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/255"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/255",
         },
         {
-          "item": "Crest of Zaros",
-          "quantity": "1",
-          "rarity": "1/255"
+          item: "Crest of Zaros",
+          quantity: "1",
+          rarity: "1/255",
         },
         {
-          "item": "Dragon Rider lance",
-          "quantity": "1",
-          "rarity": "1/255"
+          item: "Dragon Rider lance",
+          quantity: "1",
+          rarity: "1/255",
         },
         {
-          "item": "Zarosian essence",
-          "quantity": "1",
-          "rarity": "1/64"
+          item: "Zarosian essence",
+          quantity: "1",
+          rarity: "1/64",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "15-25",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "15-25",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "15-25",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "15-25",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "18-22 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "18-22 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "8-12 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "8-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Zaros rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zaros rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Zaros altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zaros altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "45-55 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "45-55 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "60000-80000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "60000-80000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-5",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-5",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "150-250 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "150-250 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Dragon bones",
-          "quantity": "150-250 (noted)",
-          "rarity": "8/64"
+          item: "Dragon bones",
+          quantity: "150-250 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "25-35 (noted)",
-          "rarity": "6/64"
+          item: "Black dragonhide",
+          quantity: "25-35 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "8-12 (noted)",
-          "rarity": "3/64"
+          item: "Large plated rune salvage",
+          quantity: "8-12 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Imbued blade slice",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Imbued blade slice",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Glimmering scale",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Glimmering scale",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Gorvek's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Gorvek's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Dragon bones",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Dragon bones",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Seal of the Dragon riders",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Seal of the Dragon riders",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Sigil piece (Zaros)",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Sigil piece (Zaros)",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Unpowered necromantic seal of the Dragon Riders",
-          "quantity": "3",
-          "rarity": "Always"
+          item: "Unpowered necromantic seal of the Dragon Riders",
+          quantity: "3",
+          rarity: "Always",
         },
         {
-          "item": "Dormant anima core helm",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core helm",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core body",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core body",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dormant anima core legs",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dormant anima core legs",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Crest of Zaros",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Crest of Zaros",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Dragon Rider lance",
-          "quantity": "1",
-          "rarity": "1/179"
+          item: "Dragon Rider lance",
+          quantity: "1",
+          rarity: "1/179",
         },
         {
-          "item": "Zarosian essence",
-          "quantity": "1",
-          "rarity": "1/44"
+          item: "Zarosian essence",
+          quantity: "1",
+          rarity: "1/44",
         },
         {
-          "item": "Drakolith stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Drakolith stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Orichalcite stone spirit",
-          "quantity": "18-30",
-          "rarity": "4/64"
+          item: "Orichalcite stone spirit",
+          quantity: "18-30",
+          rarity: "4/64",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Necrite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "18-30",
-          "rarity": "3/64"
+          item: "Phasmatite stone spirit",
+          quantity: "18-30",
+          rarity: "3/64",
         },
         {
-          "item": "Uncut diamond",
-          "quantity": "21-26 (noted)",
-          "rarity": "7/64"
+          item: "Uncut diamond",
+          quantity: "21-26 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "9-14 (noted)",
-          "rarity": "3/64"
+          item: "Uncut dragonstone",
+          quantity: "9-14 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Furniture plans: Zaros rug",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zaros rug",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Furniture plans: Zaros altar",
-          "quantity": "1",
-          "rarity": "Unknown"
+          item: "Furniture plans: Zaros altar",
+          quantity: "1",
+          rarity: "Unknown",
         },
         {
-          "item": "Raw shark",
-          "quantity": "54-66 (noted)",
-          "rarity": "7/64"
+          item: "Raw shark",
+          quantity: "54-66 (noted)",
+          rarity: "7/64",
         },
         {
-          "item": "Coins",
-          "quantity": "72000-96000",
-          "rarity": "6/64"
+          item: "Coins",
+          quantity: "72000-96000",
+          rarity: "6/64",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-6",
-          "rarity": "5/64"
+          item: "Dwarf weed seed",
+          quantity: "3-6",
+          rarity: "5/64",
         },
         {
-          "item": "Magic logs",
-          "quantity": "180-300 (noted)",
-          "rarity": "5/64"
+          item: "Magic logs",
+          quantity: "180-300 (noted)",
+          rarity: "5/64",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "30-42 (noted)",
-          "rarity": "8/64"
+          item: "Black dragonhide",
+          quantity: "30-42 (noted)",
+          rarity: "8/64",
         },
         {
-          "item": "Dragon bones",
-          "quantity": "180-300 (noted)",
-          "rarity": "6/64"
+          item: "Dragon bones",
+          quantity: "180-300 (noted)",
+          rarity: "6/64",
         },
         {
-          "item": "Large plated rune salvage",
-          "quantity": "9-14 (noted)",
-          "rarity": "3/64"
+          item: "Large plated rune salvage",
+          quantity: "9-14 (noted)",
+          rarity: "3/64",
         },
         {
-          "item": "Shark",
-          "quantity": "1-3",
-          "rarity": "6/64"
+          item: "Shark",
+          quantity: "1-3",
+          rarity: "6/64",
         },
         {
-          "item": "Imbued blade slice",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Imbued blade slice",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Glimmering scale",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Glimmering scale",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Gorvek's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Gorvek's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Anima core of Zaros armour",
       "Dragon Rider lance",
       "Dormant anima core helm",
@@ -14303,9 +14278,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Crest of Zaros",
       "Imbued blade slice",
       "Glimmering scale",
-      "Gorvek's head"
+      "Gorvek's head",
     ],
-    "achievements": [
+    achievements: [
       "Vindicta & Gorvek",
       "Vindictive and Vexatious I",
       "Vindictive and Vexatious II",
@@ -14328,202 +14303,202 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Heart of Gielinor",
       "Vindiddy",
       "Rawrvek",
-      "Revenge is Sweet"
+      "Revenge is Sweet",
     ],
-    "strategyPage": "Vindicta & Gorvek/Strategies",
-    "releaseDate": "29 March 2016"
+    strategyPage: "Vindicta & Gorvek/Strategies",
+    releaseDate: "29 March 2016",
   },
   {
-    "id": "vorago",
-    "name": "Vorago",
-    "wiki": "Vorago",
-    "image": "Vorago.png",
-    "level": 10000,
-    "tier": "High",
-    "team": "Solo or group",
-    "members": true,
-    "lifepoints": 250000,
-    "weakness": "None",
-    "requirements": [],
-    "drops": {
+    id: "vorago",
+    name: "Vorago",
+    wiki: "Vorago",
+    image: "Vorago.png",
+    level: 10000,
+    tier: "High",
+    team: "Solo or group",
+    members: true,
+    lifepoints: 250000,
+    weakness: "None",
+    requirements: [],
+    drops: {
       "Normal mode": [
         {
-          "item": "Fragment of anima",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Fragment of anima",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Tectonic energy",
-          "quantity": "2",
-          "rarity": "4/5"
+          item: "Tectonic energy",
+          quantity: "2",
+          rarity: "4/5",
         },
         {
-          "item": "Seismic wand",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Seismic wand",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Seismic singularity",
-          "quantity": "1",
-          "rarity": "1/400"
+          item: "Seismic singularity",
+          quantity: "1",
+          rarity: "1/400",
         },
         {
-          "item": "Ancient summoning stone",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Ancient summoning stone",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Vorago's arm",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Vorago's arm",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Godly grapevine seed",
-          "quantity": "20-33",
-          "rarity": "1/11"
+          item: "Godly grapevine seed",
+          quantity: "20-33",
+          rarity: "1/11",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "105-165 (noted)",
-          "rarity": "1/11"
+          item: "Raw rocktail",
+          quantity: "105-165 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "3-9 (noted)",
-          "rarity": "1/11"
+          item: "Huge plated rune salvage",
+          quantity: "3-9 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "4-7, 6-10",
-          "rarity": "2/11"
+          item: "Torstol seed",
+          quantity: "4-7, 6-10",
+          rarity: "2/11",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "23-33",
-          "rarity": "1/22"
+          item: "Primal stone spirit",
+          quantity: "23-33",
+          rarity: "1/22",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "55-85 (noted)",
-          "rarity": "1/11"
+          item: "Black dragonhide",
+          quantity: "55-85 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "40-75",
-          "rarity": "1/11"
+          item: "Onyx bolts (e)",
+          quantity: "40-75",
+          rarity: "1/11",
         },
         {
-          "item": "Magic logs",
-          "quantity": "105-160 (noted)",
-          "rarity": "1/11"
+          item: "Magic logs",
+          quantity: "105-160 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "26-36",
-          "rarity": "1/22"
+          item: "Eternal magic wood spirit",
+          quantity: "26-36",
+          rarity: "1/22",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50",
-          "rarity": "1/11"
-        }
+          item: "Hydrix bolt tips",
+          quantity: "50",
+          rarity: "1/11",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Fragment of anima",
-          "quantity": "1",
-          "rarity": "Always"
+          item: "Fragment of anima",
+          quantity: "1",
+          rarity: "Always",
         },
         {
-          "item": "Tectonic energy",
-          "quantity": "2",
-          "rarity": "4/5"
+          item: "Tectonic energy",
+          quantity: "2",
+          rarity: "4/5",
         },
         {
-          "item": "Seismic wand",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Seismic wand",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Seismic singularity",
-          "quantity": "1",
-          "rarity": "1/200"
+          item: "Seismic singularity",
+          quantity: "1",
+          rarity: "1/200",
         },
         {
-          "item": "Ancient summoning stone",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Ancient summoning stone",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Ancient artefact",
-          "quantity": "1",
-          "rarity": "1/50"
+          item: "Ancient artefact",
+          quantity: "1",
+          rarity: "1/50",
         },
         {
-          "item": "Vorago's arm",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Vorago's arm",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Godly grapevine seed",
-          "quantity": "40-53",
-          "rarity": "1/11"
+          item: "Godly grapevine seed",
+          quantity: "40-53",
+          rarity: "1/11",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "125-185 (noted)",
-          "rarity": "1/11"
+          item: "Raw rocktail",
+          quantity: "125-185 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "8-12 (noted)",
-          "rarity": "1/11"
+          item: "Huge plated rune salvage",
+          quantity: "8-12 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "6-9, 8-12",
-          "rarity": "2/11"
+          item: "Torstol seed",
+          quantity: "6-9, 8-12",
+          rarity: "2/11",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "29-41",
-          "rarity": "1/22"
+          item: "Primal stone spirit",
+          quantity: "29-41",
+          rarity: "1/22",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "75-115 (noted)",
-          "rarity": "1/11"
+          item: "Black dragonhide",
+          quantity: "75-115 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Onyx bolts (e)",
-          "quantity": "60-95",
-          "rarity": "1/11"
+          item: "Onyx bolts (e)",
+          quantity: "60-95",
+          rarity: "1/11",
         },
         {
-          "item": "Magic logs",
-          "quantity": "135-190 (noted)",
-          "rarity": "1/11"
+          item: "Magic logs",
+          quantity: "135-190 (noted)",
+          rarity: "1/11",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "33-48",
-          "rarity": "1/22"
+          item: "Eternal magic wood spirit",
+          quantity: "33-48",
+          rarity: "1/22",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "50",
-          "rarity": "1/11"
-        }
-      ]
+          item: "Hydrix bolt tips",
+          quantity: "50",
+          rarity: "1/11",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Seismic wand",
       "Seismic singularity",
       "Tectonic energy",
       "Ancient summoning stone",
-      "Vorago's arm"
+      "Vorago's arm",
     ],
-    "achievements": [
+    achievements: [
       "Vorago",
       "Come And Have Vorago I",
       "Come And Have Vorago II",
@@ -14582,213 +14557,213 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Vitalis",
       "Bombi",
       "Hard as a Rock",
-      "Challenging Chat"
+      "Challenging Chat",
     ],
-    "strategyPage": "Vorago/Strategies",
-    "releaseDate": "3 July 2013"
+    strategyPage: "Vorago/Strategies",
+    releaseDate: "3 July 2013",
   },
   {
-    "id": "yakamaru",
-    "name": "Yakamaru",
-    "wiki": "Yakamaru",
-    "image": "Yakamaru.png",
-    "level": 10000,
-    "tier": "High",
-    "team": "Solo or group (1-10)",
-    "members": true,
-    "lifepoints": 1000000,
-    "weakness": "Nothing",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "yakamaru",
+    name: "Yakamaru",
+    wiki: "Yakamaru",
+    image: "Yakamaru.png",
+    level: 10000,
+    tier: "High",
+    team: "Solo or group (1-10)",
+    members: true,
+    lifepoints: 1000000,
+    weakness: "Nothing",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Teci",
-          "quantity": "1000-1750",
-          "rarity": "1/"
+          item: "Teci",
+          quantity: "1000-1750",
+          rarity: "1/",
         },
         {
-          "item": "Achto Primeval robe top",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Primeval robe top",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Achto Primeval robe legs",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Primeval robe legs",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Achto Tempest body",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Tempest body",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Achto Tempest chaps",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Tempest chaps",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Achto Teralith cuirass",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Teralith cuirass",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Achto Teralith leggings",
-          "quantity": "1",
-          "rarity": "1/120"
+          item: "Achto Teralith leggings",
+          quantity: "1",
+          rarity: "1/120",
         },
         {
-          "item": "Mazcab ability codex",
-          "quantity": "1",
-          "rarity": "1/"
+          item: "Mazcab ability codex",
+          quantity: "1",
+          rarity: "1/",
         },
         {
-          "item": "Cooked eeligator",
-          "quantity": "6-10",
-          "rarity": "1/3"
+          item: "Cooked eeligator",
+          quantity: "6-10",
+          rarity: "1/3",
         },
         {
-          "item": "Saradomin brew (4)",
-          "quantity": "6-10",
-          "rarity": "1/3"
+          item: "Saradomin brew (4)",
+          quantity: "6-10",
+          rarity: "1/3",
         },
         {
-          "item": "Super restore (4)",
-          "quantity": "6-10",
-          "rarity": "1/3"
+          item: "Super restore (4)",
+          quantity: "6-10",
+          rarity: "1/3",
         },
         {
-          "item": "Huge plated rune salvage",
-          "quantity": "15-25",
-          "rarity": "1/"
+          item: "Huge plated rune salvage",
+          quantity: "15-25",
+          rarity: "1/",
         },
         {
-          "item": "Medium spiky rune salvage",
-          "quantity": "20-30",
-          "rarity": "1/"
+          item: "Medium spiky rune salvage",
+          quantity: "20-30",
+          rarity: "1/",
         },
         {
-          "item": "Ascendri bolts (e)",
-          "quantity": "25",
-          "rarity": "1/"
+          item: "Ascendri bolts (e)",
+          quantity: "25",
+          rarity: "1/",
         },
         {
-          "item": "Battlestaff",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Battlestaff",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Magic wood spirit",
-          "quantity": "54-66",
-          "rarity": "1/"
+          item: "Magic wood spirit",
+          quantity: "54-66",
+          rarity: "1/",
         },
         {
-          "item": "Black dragonhide",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Black dragonhide",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Water talisman",
-          "quantity": "70-90",
-          "rarity": "1/"
+          item: "Water talisman",
+          quantity: "70-90",
+          rarity: "1/",
         },
         {
-          "item": "Primal stone spirit",
-          "quantity": "25-40",
-          "rarity": "1/"
+          item: "Primal stone spirit",
+          quantity: "25-40",
+          rarity: "1/",
         },
         {
-          "item": "Banite stone spirit",
-          "quantity": "20-30",
-          "rarity": "1/"
+          item: "Banite stone spirit",
+          quantity: "20-30",
+          rarity: "1/",
         },
         {
-          "item": "Necrite stone spirit",
-          "quantity": "25-45",
-          "rarity": "1/"
+          item: "Necrite stone spirit",
+          quantity: "25-45",
+          rarity: "1/",
         },
         {
-          "item": "Phasmatite stone spirit",
-          "quantity": "25-45",
-          "rarity": "1/"
+          item: "Phasmatite stone spirit",
+          quantity: "25-45",
+          rarity: "1/",
         },
         {
-          "item": "Raw shark",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Raw shark",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "100-150",
-          "rarity": "1/"
+          item: "Raw rocktail",
+          quantity: "100-150",
+          rarity: "1/",
         },
         {
-          "item": "Elder wood spirit",
-          "quantity": "35-48",
-          "rarity": "1/"
+          item: "Elder wood spirit",
+          quantity: "35-48",
+          rarity: "1/",
         },
         {
-          "item": "Eternal magic wood spirit",
-          "quantity": "27-38",
-          "rarity": "1/"
+          item: "Eternal magic wood spirit",
+          quantity: "27-38",
+          rarity: "1/",
         },
         {
-          "item": "Uncut dragonstone",
-          "quantity": "23-27",
-          "rarity": "1/"
+          item: "Uncut dragonstone",
+          quantity: "23-27",
+          rarity: "1/",
         },
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "30-35",
-          "rarity": "1/"
+          item: "Hydrix bolt tips",
+          quantity: "30-35",
+          rarity: "1/",
         },
         {
-          "item": "Sirenic scale",
-          "quantity": "2-4",
-          "rarity": "1/"
+          item: "Sirenic scale",
+          quantity: "2-4",
+          rarity: "1/",
         },
         {
-          "item": "Airut bones",
-          "quantity": "60-90",
-          "rarity": "1/"
+          item: "Airut bones",
+          quantity: "60-90",
+          rarity: "1/",
         },
         {
-          "item": "Crystal key",
-          "quantity": "13-17",
-          "rarity": "1/"
+          item: "Crystal key",
+          quantity: "13-17",
+          rarity: "1/",
         },
         {
-          "item": "Small goebie burial charm",
-          "quantity": "1",
-          "rarity": "30/100"
+          item: "Small goebie burial charm",
+          quantity: "1",
+          rarity: "30/100",
         },
         {
-          "item": "Goebie burial charm",
-          "quantity": "1",
-          "rarity": "20/100"
+          item: "Goebie burial charm",
+          quantity: "1",
+          rarity: "20/100",
         },
         {
-          "item": "Large goebie burial charm",
-          "quantity": "1",
-          "rarity": "5/100"
+          item: "Large goebie burial charm",
+          quantity: "1",
+          rarity: "5/100",
         },
         {
-          "item": "Starved ancient effigy",
-          "quantity": "1",
-          "rarity": "1/128"
+          item: "Starved ancient effigy",
+          quantity: "1",
+          rarity: "1/128",
         },
         {
-          "item": "Yakamaru's helmet",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Yakamaru's helmet",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Yakamaru's head",
-          "quantity": "1",
-          "rarity": "1/50"
-        }
-      ]
+          item: "Yakamaru's head",
+          quantity: "1",
+          rarity: "1/50",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Mazcab ability codex",
       "Achto Teralith equipment",
       "Achto Primeval equipment",
@@ -14800,9 +14775,9 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Achto Teralith cuirass",
       "Achto Teralith leggings",
       "Starved ancient effigy",
-      "Yakamaru's helmet"
+      "Yakamaru's helmet",
     ],
-    "achievements": [
+    achievements: [
       "Yakamaru",
       "Yak and Ruin I",
       "Yak and Ruin II",
@@ -14820,176 +14795,176 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Rewind",
       "Yakamaru (duo)",
       "Yakaminu",
-      "Liberated"
+      "Liberated",
     ],
-    "strategyPage": "Yakamaru/Strategies",
-    "releaseDate": "13 June 2015"
+    strategyPage: "Yakamaru/Strategies",
+    releaseDate: "13 June 2015",
   },
   {
-    "id": "zamorak-lord-of-chaos",
-    "name": "Zamorak, Lord of Chaos",
-    "wiki": "Zamorak,_Lord_of_Chaos",
-    "image": "Zamorak,_Lord_of_Chaos.png",
-    "level": 14000,
-    "tier": "High",
-    "team": "Solo or group (1-5)",
-    "members": true,
-    "lifepoints": 300000,
-    "weakness": "none",
-    "requirements": [],
-    "drops": {
-      "Normal": [
+    id: "zamorak-lord-of-chaos",
+    name: "Zamorak, Lord of Chaos",
+    wiki: "Zamorak,_Lord_of_Chaos",
+    image: "Zamorak,_Lord_of_Chaos.png",
+    level: 14000,
+    tier: "High",
+    team: "Solo or group (1-5)",
+    members: true,
+    lifepoints: 300000,
+    weakness: "none",
+    requirements: [],
+    drops: {
+      Normal: [
         {
-          "item": "Hydrix bolt tips",
-          "quantity": "40-60",
-          "rarity": "1/13"
+          item: "Hydrix bolt tips",
+          quantity: "40-60",
+          rarity: "1/13",
         },
         {
-          "item": "Huge bladed rune salvage",
-          "quantity": "5-8",
-          "rarity": "1/13"
+          item: "Huge bladed rune salvage",
+          quantity: "5-8",
+          rarity: "1/13",
         },
         {
-          "item": "Accursed ashes",
-          "quantity": "10-12",
-          "rarity": "1/13"
+          item: "Accursed ashes",
+          quantity: "10-12",
+          rarity: "1/13",
         },
         {
-          "item": "Dark animica stone spirit",
-          "quantity": "60-70",
-          "rarity": "1/13"
+          item: "Dark animica stone spirit",
+          quantity: "60-70",
+          rarity: "1/13",
         },
         {
-          "item": "Onyx bolt tips",
-          "quantity": "50-72",
-          "rarity": "1/13"
+          item: "Onyx bolt tips",
+          quantity: "50-72",
+          rarity: "1/13",
         },
         {
-          "item": "Chaos relic (rare)",
-          "quantity": "1",
-          "rarity": "2/39"
+          item: "Chaos relic (rare)",
+          quantity: "1",
+          rarity: "2/39",
         },
         {
-          "item": "Chaos relic (uncommon)",
-          "quantity": "10-20",
-          "rarity": "1/39"
+          item: "Chaos relic (uncommon)",
+          quantity: "10-20",
+          rarity: "1/39",
         },
         {
-          "item": "Torstol seed",
-          "quantity": "1-2",
-          "rarity": "1/13"
+          item: "Torstol seed",
+          quantity: "1-2",
+          rarity: "1/13",
         },
         {
-          "item": "Raw rocktail",
-          "quantity": "30-45",
-          "rarity": "1/13"
+          item: "Raw rocktail",
+          quantity: "30-45",
+          rarity: "1/13",
         },
         {
-          "item": "Soul rune",
-          "quantity": "100-150",
-          "rarity": "1/13"
+          item: "Soul rune",
+          quantity: "100-150",
+          rarity: "1/13",
         },
         {
-          "item": "Small plated orikalkum salvage",
-          "quantity": "5-8",
-          "rarity": "1/13"
+          item: "Small plated orikalkum salvage",
+          quantity: "5-8",
+          rarity: "1/13",
         },
         {
-          "item": "Infernus pyroclasts",
-          "quantity": "2-5",
-          "rarity": "1/13"
+          item: "Infernus pyroclasts",
+          quantity: "2-5",
+          rarity: "1/13",
         },
         {
-          "item": "Dwarf weed seed",
-          "quantity": "3-4",
-          "rarity": "1/13"
+          item: "Dwarf weed seed",
+          quantity: "3-4",
+          rarity: "1/13",
         },
         {
-          "item": "Blood rune",
-          "quantity": "150-250",
-          "rarity": "1/13"
-        }
+          item: "Blood rune",
+          quantity: "150-250",
+          rarity: "1/13",
+        },
       ],
       "Normal mode,Hard mode": [
         {
-          "item": "Codex of lost knowledge",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Codex of lost knowledge",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Chaos Roar ability codex",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Chaos Roar ability codex",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Vestments of havoc hood",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Vestments of havoc hood",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Vestments of havoc robe top",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Vestments of havoc robe top",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Vestments of havoc robe bottom",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Vestments of havoc robe bottom",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Vestments of havoc boots",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Vestments of havoc boots",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Top of the Last Guardian's bow",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Top of the Last Guardian's bow",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Divine bowstring",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Divine bowstring",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Bottom of the Last Guardian's bow",
-          "quantity": "1",
-          "rarity": "Varies"
-        }
+          item: "Bottom of the Last Guardian's bow",
+          quantity: "1",
+          rarity: "Varies",
+        },
       ],
-      "Solo": [
+      Solo: [
         {
-          "item": "Jewels of Zamorak",
-          "quantity": "1",
-          "rarity": "1/300"
+          item: "Jewels of Zamorak",
+          quantity: "1",
+          rarity: "1/300",
         },
         {
-          "item": "Zamorak's Edict runes",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Zamorak's Edict runes",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
-      "Group": [
+      Group: [
         {
-          "item": "Jewels of Zamorak",
-          "quantity": "1",
-          "rarity": "1/500"
+          item: "Jewels of Zamorak",
+          quantity: "1",
+          rarity: "1/500",
         },
         {
-          "item": "Zamorak's Edict runes",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Zamorak's Edict runes",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Bow of the Last Guardian",
       "Chaos Roar ability codex",
       "Vestments of havoc armour",
       "Codex of lost knowledge",
-      "Jewels of Zamorak"
+      "Jewels of Zamorak",
     ],
-    "achievements": [
+    achievements: [
       "Zamorak, Lord of Chaos",
       "Zamo-whacked I",
       "Zamo-whacked II",
@@ -15025,99 +15000,99 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "Wrath of Chaos (Bronze)",
       "Wrath of Chaos",
       "Zammo the Rak",
-      "Been There, Done That, Got the Z-shirt"
+      "Been There, Done That, Got the Z-shirt",
     ],
-    "strategyPage": "Zamorak, Lord of Chaos/Strategies",
-    "releaseDate": "4 July 2022"
+    strategyPage: "Zamorak, Lord of Chaos/Strategies",
+    releaseDate: "4 July 2022",
   },
   {
-    "id": "zemouregal-and-vorkath",
-    "name": "Zemouregal & Vorkath",
-    "wiki": "Zemouregal_&_Vorkath",
-    "image": "Vorkath.png",
-    "level": 789,
-    "tier": "High",
-    "team": "Solo or group (1-10)",
-    "members": true,
-    "requirements": [
+    id: "zemouregal-and-vorkath",
+    name: "Zemouregal & Vorkath",
+    wiki: "Zemouregal_&_Vorkath",
+    image: "Vorkath.png",
+    level: 789,
+    tier: "High",
+    team: "Solo or group (1-10)",
+    members: true,
+    requirements: [
       {
-        "kind": "quest",
-        "quest": "battle-of-forinthry"
-      }
+        kind: "quest",
+        quest: "battle-of-forinthry",
+      },
     ],
-    "drops": {
-      "Normal": [
+    drops: {
+      Normal: [
         {
-          "item": "Undead dragonhide",
-          "quantity": "4-13",
-          "rarity": "Varies"
+          item: "Undead dragonhide",
+          quantity: "4-13",
+          rarity: "Varies",
         },
         {
-          "item": "Vorkath's spike",
-          "quantity": "4-9",
-          "rarity": "Varies"
+          item: "Vorkath's spike",
+          quantity: "4-9",
+          rarity: "Varies",
         },
         {
-          "item": "Vorkath's scale",
-          "quantity": "1",
-          "rarity": "1/150"
+          item: "Vorkath's scale",
+          quantity: "1",
+          rarity: "1/150",
         },
         {
-          "item": "Invoke Lord of Bones incantation codex",
-          "quantity": "1",
-          "rarity": "Varies"
+          item: "Invoke Lord of Bones incantation codex",
+          quantity: "1",
+          rarity: "Varies",
         },
         {
-          "item": "Zemouregal's nexus",
-          "quantity": "1",
-          "rarity": "Conditional"
-        }
+          item: "Zemouregal's nexus",
+          quantity: "1",
+          rarity: "Conditional",
+        },
       ],
       "Normal mode": [
         {
-          "item": "Vorkath Necromancy weapon override token",
-          "quantity": "1",
-          "rarity": "1/5000"
+          item: "Vorkath Necromancy weapon override token",
+          quantity: "1",
+          rarity: "1/5000",
         },
         {
-          "item": "Vorkath's claw",
-          "quantity": "1",
-          "rarity": "1/2000"
+          item: "Vorkath's claw",
+          quantity: "1",
+          rarity: "1/2000",
         },
         {
-          "item": "Vorkath's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
+          item: "Vorkath's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
       ],
       "Hard mode": [
         {
-          "item": "Vorkath Necromancy weapon override token",
-          "quantity": "1",
-          "rarity": "1/2500"
+          item: "Vorkath Necromancy weapon override token",
+          quantity: "1",
+          rarity: "1/2500",
         },
         {
-          "item": "Vorkath's claw",
-          "quantity": "1",
-          "rarity": "1/1000"
+          item: "Vorkath's claw",
+          quantity: "1",
+          rarity: "1/1000",
         },
         {
-          "item": "Vorkath's head",
-          "quantity": "1",
-          "rarity": "1/500"
-        }
-      ]
+          item: "Vorkath's head",
+          quantity: "1",
+          rarity: "1/500",
+        },
+      ],
     },
-    "uniques": [
+    uniques: [
       "Vorkath's scale",
       "Vorkath's spike",
       "Dracolich armour",
       "Invoke Lord of Bones incantation codex",
       "Vorkath Necromancy weapon override token",
       "Vorkath's claw",
-      "Vorkath's head"
+      "Vorkath's head",
     ],
-    "achievements": [
+    achievements: [
       "Zemouregal & Vorkath",
       "Zemouregal & Vorkath I",
       "Zemouregal & Vorkath II",
@@ -15145,11 +15120,11 @@ export const IMPORTED_BOSSES: BossRecord[] = [
       "The Dragon Really Did Nothing Wrong",
       "Don't Go Ballistic",
       "Vorki",
-      "Wall Gets Knocked Down, I'll Build It Up Again"
+      "Wall Gets Knocked Down, I'll Build It Up Again",
     ],
-    "strategyPage": "Zemouregal & Vorkath/Strategies",
-    "releaseDate": "20 November 2023"
-  }
+    strategyPage: "Zemouregal & Vorkath/Strategies",
+    releaseDate: "20 November 2023",
+  },
 ];
 
 /** Drop and log items whose sprite file isn't "<item>.png" (a Wiki file redirect, resolved). */
@@ -15163,7 +15138,7 @@ export const BOSS_ITEM_IMAGES: Record<string, string> = {
   "Black stone arrow tips": "Black_stone_arrow_tips_5.png",
   "Cadantine seed": "Cadantine_seed_5.png",
   "Ciku seed": "Ciku_seed_5.png",
-  "Coins": "Coins_10000.png",
+  Coins: "Coins_10000.png",
   "Congealed blood": "Congealed_blood_1000.png",
   "Dragon arrowheads": "Dragon_arrowheads_5.png",
   "Dragon bolts (e)": "Dragon_bolts_(e)_5.png",
@@ -15213,7 +15188,7 @@ export const BOSS_ITEM_IMAGES: Record<string, string> = {
   "Steel arrowheads": "Steel_arrowheads_5.png",
   "Strawberry seed": "Strawberry_seed_5.png",
   "Toadflax seed": "Toadflax_seed_5.png",
-  "Tokkul": "Tokkul_25.png",
+  Tokkul: "Tokkul_25.png",
   "Torstol seed": "Torstol_seed_5.png",
   "Warpriest of Armadyl boots": "Warpriest_of_Armadyl_boots_(75).png",
   "Warpriest of Armadyl cape": "Warpriest_of_Armadyl_cape_(75).png",
@@ -15230,9 +15205,10 @@ export const BOSS_ITEM_IMAGES: Record<string, string> = {
   "Warpriest of Saradomin boots": "Warpriest_of_Saradomin_boots_(75).png",
   "Warpriest of Saradomin cape": "Warpriest_of_Saradomin_cape_(75).png",
   "Warpriest of Saradomin cuirass": "Warpriest_of_Saradomin_cuirass_(75).png",
-  "Warpriest of Saradomin gauntlets": "Warpriest_of_Saradomin_gauntlets_(75).png",
+  "Warpriest of Saradomin gauntlets":
+    "Warpriest_of_Saradomin_gauntlets_(75).png",
   "Warpriest of Saradomin greaves": "Warpriest_of_Saradomin_greaves_(75).png",
   "Warpriest of Saradomin helm": "Warpriest_of_Saradomin_helm_(75).png",
   "Watermelon seed": "Watermelon_seed_5.png",
-  "Yew seed": "Yew_seed_5.png"
+  "Yew seed": "Yew_seed_5.png",
 };

@@ -25,9 +25,13 @@
   let open = $state(false);
   let current = $derived(options.find((o) => o.value === value) ?? options[0]);
   // Gold value text marks a filter that is narrowing the page.
-  let narrowed = $derived(marks && options.length > 0 && value !== options[0].value);
+  let narrowed = $derived(
+    marks && options.length > 0 && value !== options[0].value,
+  );
 
-  const items = () => [...list.querySelectorAll<HTMLButtonElement>("[role=option]")];
+  const items = () => [
+    ...list.querySelectorAll<HTMLButtonElement>("[role=option]"),
+  ];
   const close = () => list.hidePopover();
 
   function place(event: ToggleEvent) {
@@ -36,26 +40,42 @@
     const box = trigger.getBoundingClientRect();
     list.style.minWidth = box.width + "px";
     list.style.left =
-      Math.max(8, Math.min(box.left, document.documentElement.clientWidth - 8 - Math.max(box.width, 180))) + "px";
+      Math.max(
+        8,
+        Math.min(
+          box.left,
+          document.documentElement.clientWidth - 8 - Math.max(box.width, 180),
+        ),
+      ) + "px";
     // Open upwards when there is no room below.
     const below = innerHeight - box.bottom;
     const height = Math.min(320, options.length * 34 + 10);
-    list.style.top = (below < height + 12 && box.top > below ? box.top - height - 4 : box.bottom + 4) + "px";
+    list.style.top =
+      (below < height + 12 && box.top > below
+        ? box.top - height - 4
+        : box.bottom + 4) + "px";
   }
   function focusSelected(event: ToggleEvent) {
     if (event.newState !== "open") return;
     // preventScroll: focusing inside the top layer otherwise scrolls the page, which would close the list.
-    (items().find((b) => b.getAttribute("aria-selected") === "true") ?? items()[0])?.focus({ preventScroll: true });
+    (
+      items().find((b) => b.getAttribute("aria-selected") === "true") ??
+      items()[0]
+    )?.focus({ preventScroll: true });
   }
   function keys(event: KeyboardEvent) {
     const all = items();
     const at = all.indexOf(document.activeElement as HTMLButtonElement);
     const next =
-      event.key === "ArrowDown" ? at + 1
-      : event.key === "ArrowUp" ? at - 1
-      : event.key === "Home" ? 0
-      : event.key === "End" ? all.length - 1
-      : null;
+      event.key === "ArrowDown"
+        ? at + 1
+        : event.key === "ArrowUp"
+          ? at - 1
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? all.length - 1
+              : null;
     if (next === null) return;
     event.preventDefault();
     all[(next + all.length) % all.length]?.focus({ preventScroll: true });
@@ -90,7 +110,9 @@
   aria-haspopup="listbox"
   aria-expanded={open}
   aria-label={`${label}: ${current?.label ?? ""}`}
-  ><span class="name" aria-hidden="true">{label}</span><span class="value" aria-hidden="true">{current?.label}</span
+  ><span class="name" aria-hidden="true">{label}</span><span
+    class="value"
+    aria-hidden="true">{current?.label}</span
   ><ChevronDown size={14} aria-hidden="true" /></button
 >
 <div
@@ -107,8 +129,16 @@
 >
   {#each options as option (option.value)}
     {@const selected = option.value === value}
-    <button type="button" role="option" aria-selected={selected} class:selected onclick={() => pick(option.value)}
-      ><span>{option.label}</span>{#if selected}<Check size={14} aria-hidden="true" />{/if}</button
+    <button
+      type="button"
+      role="option"
+      aria-selected={selected}
+      class:selected
+      onclick={() => pick(option.value)}
+      ><span>{option.label}</span>{#if selected}<Check
+          size={14}
+          aria-hidden="true"
+        />{/if}</button
     >
   {/each}
 </div>

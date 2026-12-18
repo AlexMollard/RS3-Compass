@@ -62,7 +62,13 @@ test("ready quest count skips done, started and level-blocked quests", () => {
 
 test("skill spread counts thresholds, takes the median and names every lowest skill", () => {
   assert.deepEqual(
-    skillSpread({ Attack: 99, Thieving: 72, Cooking: 50, Agility: 10, Mining: 10 }),
+    skillSpread({
+      Attack: 99,
+      Thieving: 72,
+      Cooking: 50,
+      Agility: 10,
+      Mining: 10,
+    }),
     {
       atLeast: { 50: 3, 70: 2, 90: 1 },
       median: 50,
@@ -71,20 +77,35 @@ test("skill spread counts thresholds, takes the median and names every lowest sk
   );
   assert.equal(skillSpread({ Attack: 40, Magic: 51 }).median, 45);
   // Invention is left out of the lowest skill, unless it is all there is.
-  assert.deepEqual(skillSpread({ Invention: 1, Attack: 30 }).lowest, { level: 30, skills: ["Attack"] });
-  assert.deepEqual(skillSpread({ Invention: 1 }).lowest, { level: 1, skills: ["Invention"] });
+  assert.deepEqual(skillSpread({ Invention: 1, Attack: 30 }).lowest, {
+    level: 30,
+    skills: ["Attack"],
+  });
+  assert.deepEqual(skillSpread({ Invention: 1 }).lowest, {
+    level: 1,
+    skills: ["Invention"],
+  });
   assert.equal(skillSpread({}), undefined);
   assert.equal(skillSpread(undefined), undefined);
 });
 
 test("player titles give each player their highest-priority lead, else a fallback", async () => {
   const { playerTitles } = await import("../src/lib/groupProgress.ts");
-  const p = ({ rank, xp, qp, runescore = 0, clues = 0, skills = { Thieving: xp } }) => ({
+  const p = ({
+    rank,
+    xp,
+    qp,
+    runescore = 0,
+    clues = 0,
+    skills = { Thieving: xp },
+  }) => ({
     hiscoresLevels: { Attack: 50, Magic: 50 },
     questProgress: { questPoints: qp, records: [] },
     statistics: {
       overall: { rank, xp },
-      skills: Object.fromEntries(Object.entries(skills).map(([s, x]) => [s, { xp: x }])),
+      skills: Object.fromEntries(
+        Object.entries(skills).map(([s, x]) => [s, { xp: x }]),
+      ),
       activities: [
         { name: "RuneScore", score: runescore },
         { name: "Clue Scrolls (easy)", score: clues },
@@ -92,7 +113,13 @@ test("player titles give each player their highest-priority lead, else a fallbac
       ],
     },
   });
-  const best = p({ rank: 10, xp: 100, qp: 300, runescore: 9000, skills: { Attack: 50, Magic: 50 } });
+  const best = p({
+    rank: 10,
+    xp: 100,
+    qp: 300,
+    runescore: 9000,
+    skills: { Attack: 50, Magic: 50 },
+  });
   const grinder = p({ rank: 900, xp: 5000, qp: 100, clues: 5 });
   const titles = playerTitles([best, grinder]);
   assert.equal(titles[0].title, "Best overall");
@@ -106,9 +133,15 @@ test("player titles give each player their highest-priority lead, else a fallbac
   assert.equal(new Set(held).size, held.length);
   // Leading nothing falls back to a specialist title, then to Rising adventurer.
   const third = p({ rank: 950, xp: 80, qp: 10 });
-  assert.equal(playerTitles([best, grinder, third])[2].title, "Thieving specialist");
+  assert.equal(
+    playerTitles([best, grinder, third])[2].title,
+    "Thieving specialist",
+  );
   third.statistics.skills = { Thieving: { xp: 40 }, Attack: { xp: 40 } };
-  assert.equal(playerTitles([best, grinder, third])[2].title, "Rising adventurer");
+  assert.equal(
+    playerTitles([best, grinder, third])[2].title,
+    "Rising adventurer",
+  );
 });
 
 test("top skill share is the biggest skill's part of total XP", () => {
@@ -258,7 +291,11 @@ test("widest gaps rank by XP, keep maxed players with an XP spread and list ever
 test("widest gaps rank a skill by level gap after the XP gaps when a player has no published XP", () => {
   const rows = groupPlayers(group, [
     withXp("Alice", { Mining: 90, Cooking: 20 }, { Cooking: 4_470 }),
-    withXp("Bob", { Mining: 10, Cooking: 19 }, { Mining: 1_154, Cooking: 3_973 }),
+    withXp(
+      "Bob",
+      { Mining: 10, Cooking: 19 },
+      { Mining: 1_154, Cooking: 3_973 },
+    ),
   ]);
   assert.deepEqual(widestGaps(rows, ["Mining", "Cooking"]), [
     {
@@ -290,12 +327,22 @@ test("skill sorts keep game order, put the widest gaps first, or put a player's 
     withXp(
       "Alice",
       { Attack: 99, Mining: 90, Cooking: 50, Fishing: 40 },
-      { Attack: 200_000_000, Mining: 5_346_332, Cooking: 101_333, Fishing: 37_224 },
+      {
+        Attack: 200_000_000,
+        Mining: 5_346_332,
+        Cooking: 101_333,
+        Fishing: 37_224,
+      },
     ),
     withXp(
       "Bob",
       { Attack: 99, Mining: 99, Cooking: 10, Fishing: 40 },
-      { Attack: 13_034_431, Mining: 13_034_431, Cooking: 1_154, Fishing: 37_224 },
+      {
+        Attack: 13_034_431,
+        Mining: 13_034_431,
+        Cooking: 1_154,
+        Fishing: 37_224,
+      },
     ),
     // Cara has no published Cooking XP, so her Cooking deficit counts in levels.
     withXp(
@@ -381,10 +428,13 @@ test("lead split names the skills each player leads alone and those with a share
   const a = player("A", { Mining: 50, Smithing: 40, Cooking: 10 });
   const b = player("B", { Mining: 60, Smithing: 40, Cooking: 1 });
   const c = player("C", { Mining: 60, Smithing: 12, Cooking: 10 });
-  assert.deepEqual(leadSplit([a, b, c], ["Mining", "Smithing", "Cooking", "Fishing"]), {
-    sole: [[], [], []],
-    tied: ["Mining", "Smithing", "Cooking"],
-  });
+  assert.deepEqual(
+    leadSplit([a, b, c], ["Mining", "Smithing", "Cooking", "Fishing"]),
+    {
+      sole: [[], [], []],
+      tied: ["Mining", "Smithing", "Cooking"],
+    },
+  );
   assert.deepEqual(leadSplit([a, b], ["Mining", "Smithing", "Cooking"]), {
     sole: [["Cooking"], ["Mining"]],
     tied: ["Smithing"],
@@ -396,21 +446,40 @@ test("lead split names the skills each player leads alone and those with a share
 });
 
 test("at the same level more XP leads, unless someone's XP is unknown", async () => {
-  const { leadSplit, skillStandings } = await import("../src/lib/groupProgress.ts");
+  const { leadSplit, skillStandings } =
+    await import("../src/lib/groupProgress.ts");
   const withXp = (name, levels, xp) => ({
     ...player(name, levels),
-    statistics: { skills: Object.fromEntries(Object.entries(xp).map(([s, v]) => [s, { xp: v }])) },
+    statistics: {
+      skills: Object.fromEntries(
+        Object.entries(xp).map(([s, v]) => [s, { xp: v }]),
+      ),
+    },
   });
-  const a = withXp("A", { Mining: 99, Cooking: 99 }, { Mining: 14_000_000, Cooking: 200_000_000 });
-  const b = withXp("B", { Mining: 99, Cooking: 99 }, { Mining: 13_100_000, Cooking: 200_000_000 });
+  const a = withXp(
+    "A",
+    { Mining: 99, Cooking: 99 },
+    { Mining: 14_000_000, Cooking: 200_000_000 },
+  );
+  const b = withXp(
+    "B",
+    { Mining: 99, Cooking: 99 },
+    { Mining: 13_100_000, Cooking: 200_000_000 },
+  );
   const c = player("C", { Mining: 99, Cooking: 50 });
   assert.deepEqual(leadSplit([a, b], ["Mining", "Cooking"]), {
     sole: [["Mining"], []],
     tied: ["Cooking"],
   });
   // C's Mining XP is unknown, so the 99s stay tied.
-  assert.deepEqual(leadSplit([a, b, c], ["Mining"]), { sole: [[], [], []], tied: ["Mining"] });
-  const rows = [a, b].map((profile) => ({ member: { name: profile.name }, profile }));
+  assert.deepEqual(leadSplit([a, b, c], ["Mining"]), {
+    sole: [[], [], []],
+    tied: ["Mining"],
+  });
+  const rows = [a, b].map((profile) => ({
+    member: { name: profile.name },
+    profile,
+  }));
   assert.deepEqual(
     skillStandings(rows, "Mining").map((s) => [s.top, s.behind]),
     [
@@ -515,12 +584,22 @@ test("short labels drop a shared prefix only when four letters would clash", asy
 
 test("quest gaps list what each player is missing", async () => {
   const { questGaps } = await import("../src/lib/groupProgress.ts");
-  const TITLES = ["Blood Pact", "Cook's Assistant", "Dragon Slayer", "Druidic Ritual", "Ernest the Chicken"];
+  const TITLES = [
+    "Blood Pact",
+    "Cook's Assistant",
+    "Dragon Slayer",
+    "Druidic Ritual",
+    "Ernest the Chicken",
+  ];
   const quests = (done, started = []) => ({
     questProgress: {
       records: TITLES.map((title) => ({
         title,
-        status: done.includes(title) ? "COMPLETED" : started.includes(title) ? "STARTED" : "NOT_STARTED",
+        status: done.includes(title)
+          ? "COMPLETED"
+          : started.includes(title)
+            ? "STARTED"
+            : "NOT_STARTED",
         questPoints: 1,
         members: false,
         difficulty: 0,
@@ -542,21 +621,32 @@ test("quest gaps list what each player is missing", async () => {
   ]);
   assert.deepEqual(three[2][1].doneBy, [0, 1]);
   // Players without quest data are left out of everyone's comparison.
-  assert.deepEqual(questGaps([a, {}, b]).map(titles), [["Blood Pact"], undefined, ["Dragon Slayer"]]);
+  assert.deepEqual(questGaps([a, {}, b]).map(titles), [
+    ["Blood Pact"],
+    undefined,
+    ["Dragon Slayer"],
+  ]);
   assert.equal(questGaps([a, {}]), undefined);
 });
 
 test("XP by skill keeps the given order, skips zero and totals the rest", () => {
   const profile = {
-    statistics: { overall: {}, skills: { Attack: { xp: 300 }, Mining: { xp: 0 }, Cooking: { xp: 100 } }, activities: [] },
+    statistics: {
+      overall: {},
+      skills: { Attack: { xp: 300 }, Mining: { xp: 0 }, Cooking: { xp: 100 } },
+      activities: [],
+    },
   };
-  assert.deepEqual(xpBySkill(profile, ["Cooking", "Mining", "Attack", "Magic"]), {
-    total: 400,
-    skills: [
-      { skill: "Cooking", xp: 100 },
-      { skill: "Attack", xp: 300 },
-    ],
-  });
+  assert.deepEqual(
+    xpBySkill(profile, ["Cooking", "Mining", "Attack", "Magic"]),
+    {
+      total: 400,
+      skills: [
+        { skill: "Cooking", xp: 100 },
+        { skill: "Attack", xp: 300 },
+      ],
+    },
+  );
   assert.equal(xpBySkill({}, ["Attack"]), undefined);
   assert.equal(xpBySkill(undefined, ["Attack"]), undefined);
 });

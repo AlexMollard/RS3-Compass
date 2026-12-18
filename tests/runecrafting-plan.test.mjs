@@ -32,7 +32,10 @@ const QUESTS = [
   "legacy-of-seergaze",
 ];
 const example = (over = {}) => profile({ completedQuests: QUESTS, ...over });
-const KIT = { pouches: ["small", "medium", "large", "giant"], familiar: "lurker" };
+const KIT = {
+  pouches: ["small", "medium", "large", "giant"],
+  familiar: "lurker",
+};
 const blood = { rune: "Blood", have: 4200, want: 20000 };
 const astral = { rune: "Astral", have: 2000, want: 10000 };
 const soul = { rune: "Soul", have: 300, want: 5000 };
@@ -61,27 +64,46 @@ test("worked example 1: trips, craft-now choice and unlock steps", () => {
   assert.ok(pouch.reqs.some((r) => r.text.includes("90")));
   const soulStep = find("altar");
   assert.equal(soulStep.name, "Soul altar");
-  assert.equal(soulStep.reqs.find((r) => r.text === "'Phite Club").state, "unmet");
+  assert.equal(
+    soulStep.reqs.find((r) => r.text === "'Phite Club").state,
+    "unmet",
+  );
   assert.equal(soulStep.reqs.find((r) => r.text.includes("90")).state, "unmet");
 });
 
 test("unlock next skips multiplier levels above 110", () => {
   const kit = { ...KIT, stock: [blood, soul, astral] };
-  const multipliers = unlockNext(example(), kit, 82).filter((s) => s.track === "multiplier");
+  const multipliers = unlockNext(example(), kit, 82).filter(
+    (s) => s.track === "multiplier",
+  );
   assert.deepEqual(multipliers, []);
 });
 
 test("the altar unlock step is Cosmic without Lost City", () => {
-  const p = example({ completedQuests: QUESTS.filter((q) => q !== "lost-city") });
-  assert.equal(unlockNext(p, KIT, 82).find((s) => s.track === "altar").name, "Cosmic altar");
+  const p = example({
+    completedQuests: QUESTS.filter((q) => q !== "lost-city"),
+  });
+  assert.equal(
+    unlockNext(p, KIT, 82).find((s) => s.track === "altar").name,
+    "Cosmic altar",
+  );
 });
 
 test("a level-110 player with every quest done sees no altar step, and Savvy copy shows the percentage", () => {
-  const p = example({ levels: { Runecrafting: 110 }, completedQuests: [...QUESTS, "phite-club"] });
+  const p = example({
+    levels: { Runecrafting: 110 },
+    completedQuests: [...QUESTS, "phite-club"],
+  });
   const steps = unlockNext(p, KIT, 82);
-  assert.equal(steps.find((s) => s.track === "savvy").name, "Savvy Runecrafting +275%");
+  assert.equal(
+    steps.find((s) => s.track === "savvy").name,
+    "Savvy Runecrafting +275%",
+  );
   const done = unlockNext(p, KIT, 110);
-  assert.equal(done.find((s) => s.track === "altar"), undefined);
+  assert.equal(
+    done.find((s) => s.track === "altar"),
+    undefined,
+  );
   const time = steps.find((s) => s.name === "Time altar");
   assert.equal(time.track, "milestone");
   assert.ok(time.reqs.some((r) => r.state === "check"));
@@ -112,7 +134,11 @@ test("worked example 3: an empty kit carries 28 and has no stock", () => {
 });
 
 test("target reached needs nothing", () => {
-  const plan = planStock(example(), KIT, 82, { rune: "Blood", have: 25000, want: 20000 });
+  const plan = planStock(example(), KIT, 82, {
+    rune: "Blood",
+    have: 25000,
+    want: 20000,
+  });
   assert.deepEqual([plan.remaining, plan.essence, plan.trips], [0, 0, 0]);
 });
 
@@ -133,14 +159,29 @@ test("a trip counts only the kit the player can use", () => {
 });
 
 test("familiar and infinity outfit add capacity", () => {
-  assert.equal(essencePerTrip({ familiar: "titan", infinityOutfit: true }), 28 + 20 + 12);
+  assert.equal(
+    essencePerTrip({ familiar: "titan", infinityOutfit: true }),
+    28 + 20 + 12,
+  );
 });
 
 test("unknown quests stay unknown, not unmet", () => {
   const p = profile({ questImportStatus: "service-unavailable" });
   assert.equal(questState(p, "phite-club"), "unknown");
-  assert.equal(questState(profile({ questImportStatus: "available" }), "phite-club"), "unmet");
-  assert.equal(questState(profile({ completedQuests: ["phite-club"], questImportStatus: "service-unavailable" }), "phite-club"), "met");
+  assert.equal(
+    questState(profile({ questImportStatus: "available" }), "phite-club"),
+    "unmet",
+  );
+  assert.equal(
+    questState(
+      profile({
+        completedQuests: ["phite-club"],
+        questImportStatus: "service-unavailable",
+      }),
+      "phite-club",
+    ),
+    "met",
+  );
 });
 
 test("a level that is not recorded returns needsLevel", () => {
@@ -174,7 +215,12 @@ test("essenceSources puts met sources before unmet ones", () => {
 });
 
 test("Fastest keeps a reachable Abyss altar when the next band's altar is still locked", () => {
-  const fastest = (lvl) => craftNow(example({ kind: "Regular account", levels: { Runecrafting: lvl } }), {}, lvl).xp.method;
+  const fastest = (lvl) =>
+    craftNow(
+      example({ kind: "Regular account", levels: { Runecrafting: lvl } }),
+      {},
+      lvl,
+    ).xp.method;
   assert.equal(fastest(90).id, "abyss-75-90");
   assert.equal(fastest(100).altar, "Blood");
   assert.equal(fastest(76).altar, "Death");
@@ -186,5 +232,8 @@ test("an attuner method needs the attuner", () => {
   const p = example({ levels: { Runecrafting: 105 } });
   const fast = { xpRule: "fastest" };
   assert.notEqual(craftNow(p, fast, 105).xp.method.id, "runic-attuner");
-  assert.equal(craftNow(p, { ...fast, attuner: true }, 105).xp.method.id, "runic-attuner");
+  assert.equal(
+    craftNow(p, { ...fast, attuner: true }, 105).xp.method.id,
+    "runic-attuner",
+  );
 });

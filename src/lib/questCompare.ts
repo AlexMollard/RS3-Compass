@@ -15,7 +15,9 @@ export interface QuestLine {
 }
 
 /** Every quest in any compared player's log, by title; undefined unless two players publish quest data. */
-export function questLines(profiles: readonly (Profile | undefined)[]): QuestLine[] | undefined {
+export function questLines(
+  profiles: readonly (Profile | undefined)[],
+): QuestLine[] | undefined {
   const logs = profiles.map((p) => p?.questProgress?.records);
   if (logs.filter(Boolean).length < 2) return undefined;
   const byKey = new Map<string, QuestLine>();
@@ -37,24 +39,33 @@ export function questLines(profiles: readonly (Profile | undefined)[]): QuestLin
       if (r.status === "COMPLETED") line.doneBy.push(i);
     }
   });
-  return [...byKey.values()].sort((x, y) => x.title.localeCompare(y.title, "en"));
+  return [...byKey.values()].sort((x, y) =>
+    x.title.localeCompare(y.title, "en"),
+  );
 }
 
 export type OverlapSet = "all" | "some" | "none";
 
 /** Which overlap segment a quest falls in, counting only players with quest data. */
-export function overlapOf(line: QuestLine, withData: readonly number[]): OverlapSet {
+export function overlapOf(
+  line: QuestLine,
+  withData: readonly number[],
+): OverlapSet {
   const done = line.doneBy.filter((i) => withData.includes(i)).length;
   return done === 0 ? "none" : done === withData.length ? "all" : "some";
 }
 
-export function overlapCounts(lines: readonly QuestLine[], withData: readonly number[]) {
+export function overlapCounts(
+  lines: readonly QuestLine[],
+  withData: readonly number[],
+) {
   const counts: Record<OverlapSet, number> = { all: 0, some: 0, none: 0 };
   for (const line of lines) counts[overlapOf(line, withData)]++;
   return counts;
 }
 
-const canStart = (s: MemberQuestState) => s.kind === "ready" || s.kind === "started";
+const canStart = (s: MemberQuestState) =>
+  s.kind === "ready" || s.kind === "started";
 
 export interface Waiting {
   line: QuestLine;
@@ -77,11 +88,16 @@ export function togetherQuests(
   lines.forEach((line, q) => {
     if (line.doneBy.length) return;
     const mine = withData.map((i) => states[q][i]);
-    if (mine.some((s) => !s || s.kind === "unknown" || s.kind === "done")) return;
+    if (mine.some((s) => !s || s.kind === "unknown" || s.kind === "done"))
+      return;
     const blocked = withData.filter((_, k) => mine[k]!.kind === "blocked");
     if (!blocked.length) ready.push(line);
     else if (blocked.length === 1 && withData.length > 1)
-      waiting.push({ line, player: blocked[0], state: states[q][blocked[0]] as Waiting["state"] });
+      waiting.push({
+        line,
+        player: blocked[0],
+        state: states[q][blocked[0]] as Waiting["state"],
+      });
   });
   const byQp = (x: QuestLine, y: QuestLine) =>
     y.questPoints - x.questPoints || x.title.localeCompare(y.title, "en");
@@ -99,14 +115,36 @@ export function guideQuests(
   return lines
     .flatMap((line, q) => {
       if (!line.doneBy.length) return [];
-      const ready = withData.filter((i) => !line.doneBy.includes(i) && states[q][i] && canStart(states[q][i]!));
-      return ready.length ? [{ line, doers: line.doneBy.filter((i) => withData.includes(i)), ready }] : [];
+      const ready = withData.filter(
+        (i) =>
+          !line.doneBy.includes(i) && states[q][i] && canStart(states[q][i]!),
+      );
+      return ready.length
+        ? [
+            {
+              line,
+              doers: line.doneBy.filter((i) => withData.includes(i)),
+              ready,
+            },
+          ]
+        : [];
     })
-    .sort((x, y) => y.line.questPoints - x.line.questPoints || x.line.title.localeCompare(y.line.title, "en"));
+    .sort(
+      (x, y) =>
+        y.line.questPoints - x.line.questPoints ||
+        x.line.title.localeCompare(y.line.title, "en"),
+    );
 }
 
 export type NextStep =
-  | { kind: "skill"; skill: string; from: number; to: number; opens: string[]; questPoints: number }
+  | {
+      kind: "skill";
+      skill: string;
+      from: number;
+      to: number;
+      opens: string[];
+      questPoints: number;
+    }
   | { kind: "quest"; name: string; opens: string[]; questPoints: number };
 
 /**
@@ -116,12 +154,23 @@ export type NextStep =
  * single blocker.
  */
 export function bestNextStep(
-  rows: readonly { title: string; questPoints: number; state: MemberQuestState }[],
+  rows: readonly {
+    title: string;
+    questPoints: number;
+    state: MemberQuestState;
+  }[],
 ): NextStep | undefined {
-  const bySkill = new Map<string, { have: number; need: number; title: string; questPoints: number }[]>();
+  const bySkill = new Map<
+    string,
+    { have: number; need: number; title: string; questPoints: number }[]
+  >();
   const byQuest = new Map<string, { title: string; questPoints: number }[]>();
   for (const { title, questPoints, state } of rows) {
-    if (state.kind !== "blocked" || state.levels.length + state.quests.length !== 1) continue;
+    if (
+      state.kind !== "blocked" ||
+      state.levels.length + state.quests.length !== 1
+    )
+      continue;
     const [level] = state.levels;
     if (level) {
       const list = bySkill.get(level.skill) ?? [];
@@ -158,7 +207,10 @@ export function bestNextStep(
       questPoints: list.reduce((sum, r) => sum + r.questPoints, 0),
     });
   candidates.sort(
-    (x, y) => y.opens.length - x.opens.length || x.levels - y.levels || y.questPoints - x.questPoints,
+    (x, y) =>
+      y.opens.length - x.opens.length ||
+      x.levels - y.levels ||
+      y.questPoints - x.questPoints,
   );
   if (!candidates.length) return undefined;
   const { levels: _, ...best } = candidates[0];
@@ -175,12 +227,24 @@ export interface QuestFilters {
   sort: QuestSort;
 }
 
-export const DIFFICULTIES = ["Novice", "Intermediate", "Experienced", "Master", "Grandmaster", "Special"];
+export const DIFFICULTIES = [
+  "Novice",
+  "Intermediate",
+  "Experienced",
+  "Master",
+  "Grandmaster",
+  "Special",
+];
 
 /** Narrows and orders quests by the toolbar's search, filters and sort. */
 export function filterQuests<T>(
   items: readonly T[],
-  pick: (item: T) => { title: string; questPoints: number; members: boolean; difficulty?: string },
+  pick: (item: T) => {
+    title: string;
+    questPoints: number;
+    members: boolean;
+    difficulty?: string;
+  },
   f: QuestFilters,
 ): T[] {
   const needle = f.search.trim().toLowerCase();
@@ -199,7 +263,8 @@ export function filterQuests<T>(
       const b = pick(y);
       const byName = a.title.localeCompare(b.title, "en");
       if (f.sort === "name") return byName;
-      if (f.sort === "difficulty") return rank(b.difficulty) - rank(a.difficulty) || byName;
+      if (f.sort === "difficulty")
+        return rank(b.difficulty) - rank(a.difficulty) || byName;
       return b.questPoints - a.questPoints || byName;
     });
 }

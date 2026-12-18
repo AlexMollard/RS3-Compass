@@ -24,7 +24,10 @@ test("a quest line lists its series in Wiki order, matching wiki names with spac
 
 test("a series with only one known quest is not a line", () => {
   const quests = [{ id: "a", wiki: "Solo" }];
-  assert.equal(questLine(quests[0], quests, { Solo: { name: "Solo", order: 1 } }), undefined);
+  assert.equal(
+    questLine(quests[0], quests, { Solo: { name: "Solo", order: 1 } }),
+    undefined,
+  );
 });
 
 test("Plague's End sits last in the imported Elf series", () => {

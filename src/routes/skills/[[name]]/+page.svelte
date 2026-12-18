@@ -4,4 +4,6 @@
   import SkillsIndex from "../../../lib/pages/SkillsIndex.svelte";
 </script>
 
-{#if page.params.name}<SkillPage selectedSkill={page.params.name} />{:else}<SkillsIndex />{/if}
+{#if page.params.name}<SkillPage
+    selectedSkill={page.params.name}
+  />{:else}<SkillsIndex />{/if}

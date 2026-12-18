@@ -496,7 +496,9 @@ test("the Ironman Hiscores decide whether a ranked player is an Ironman", async 
   assert.equal(failed.calls.length, 4);
   const unranked = await lookup(200, false);
   assert.equal(unranked.ironman, undefined);
-  assert.ok(!unranked.calls.some((path) => path.startsWith("/m=hiscore_ironman/")));
+  assert.ok(
+    !unranked.calls.some((path) => path.startsWith("/m=hiscore_ironman/")),
+  );
 });
 
 test("every upstream request names its source and carries its own timeout", async () => {
@@ -507,15 +509,36 @@ test("every upstream request names its source and carries its own timeout", asyn
     return all(url);
   });
   await service.lookup("Example");
-  assert.deepEqual(
-    requests.map((r) => [r.path, r.init.headers]).sort(),
+  assert.deepEqual(requests.map((r) => [r.path, r.init.headers]).sort(), [
     [
-      ["/m=adventurers-log/api/v1/playerEvents/Example", { accept: "application/json", "user-agent": "RS3 Compass public player lookup" }],
-      ["/m=adventurers-log/api/v1/playerQuests/Example", { accept: "application/json", "user-agent": "RS3 Compass public player lookup" }],
-      ["/m=hiscore/index_lite.json", { accept: "application/json", "user-agent": "RS3 Compass public Hiscores lookup" }],
-      ["/m=hiscore_ironman/index_lite.json", { accept: "application/json", "user-agent": "RS3 Compass public Hiscores lookup" }],
+      "/m=adventurers-log/api/v1/playerEvents/Example",
+      {
+        accept: "application/json",
+        "user-agent": "RS3 Compass public player lookup",
+      },
     ],
-  );
+    [
+      "/m=adventurers-log/api/v1/playerQuests/Example",
+      {
+        accept: "application/json",
+        "user-agent": "RS3 Compass public player lookup",
+      },
+    ],
+    [
+      "/m=hiscore/index_lite.json",
+      {
+        accept: "application/json",
+        "user-agent": "RS3 Compass public Hiscores lookup",
+      },
+    ],
+    [
+      "/m=hiscore_ironman/index_lite.json",
+      {
+        accept: "application/json",
+        "user-agent": "RS3 Compass public Hiscores lookup",
+      },
+    ],
+  ]);
   const signals = requests.map((r) => r.init.signal);
   assert.ok(signals.every((s) => s instanceof AbortSignal && !s.aborted));
   assert.equal(new Set(signals).size, signals.length);
@@ -531,7 +554,10 @@ test("only a temporary source failure shortens the player cache", () => {
     events,
   });
   assert.equal(playerCacheMs(player("available", ok, ok)), PLAYER_CACHE_MS);
-  assert.equal(playerCacheMs(player("not-found", hidden, hidden)), PLAYER_CACHE_MS);
+  assert.equal(
+    playerCacheMs(player("not-found", hidden, hidden)),
+    PLAYER_CACHE_MS,
+  );
   for (const transient of [
     player("service-unavailable", ok, ok),
     player("available", down, ok),

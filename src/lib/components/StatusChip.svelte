@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { Check, CircleAlert, Info, Minus, TriangleAlert } from "@lucide/svelte";
+  import {
+    Check,
+    CircleAlert,
+    Info,
+    Minus,
+    TriangleAlert,
+  } from "@lucide/svelte";
   import GameArt from "./GameArt.svelte";
   let {
     tone = "neutral",
@@ -22,7 +28,10 @@
 </script>
 
 <span class="status-chip status-{tone}"
-  ><Icon size={14} aria-hidden="true" />{#if image}<GameArt file={image} size={16} />{/if}{label}</span
+  ><Icon size={14} aria-hidden="true" />{#if image}<GameArt
+      file={image}
+      size={16}
+    />{/if}{label}</span
 >
 
 <style>

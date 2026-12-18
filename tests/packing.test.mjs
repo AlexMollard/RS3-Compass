@@ -4,7 +4,10 @@ import { packKey } from "../src/lib/packing.ts";
 
 test("packKey joins the task and supply line with a double colon", () => {
   assert.equal(packKey("cooks-assistant", "Egg"), "cooks-assistant::Egg");
-  assert.equal(packKey("train-Mining", "Bronze pickaxe"), "train-Mining::Bronze pickaxe");
+  assert.equal(
+    packKey("train-Mining", "Bronze pickaxe"),
+    "train-Mining::Bronze pickaxe",
+  );
 });
 
 test("packKey keeps the line verbatim, including colons and empty parts", () => {

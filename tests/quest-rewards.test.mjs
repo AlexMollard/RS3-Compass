@@ -10,7 +10,11 @@ import {
   rewardTileArt,
 } from "../src/lib/questRewards.ts";
 import { QUESTS } from "../src/data.ts";
-import { QUEST_MUSIC, REWARD_LINKS, REWARD_REFERENCES } from "../src/questsImported.ts";
+import {
+  QUEST_MUSIC,
+  REWARD_LINKS,
+  REWARD_REFERENCES,
+} from "../src/questsImported.ts";
 
 test("reward lines sort into quest points, experience, unlocks and items", () => {
   assert.deepEqual(
@@ -51,14 +55,24 @@ test("experience splits fixed skill XP from lamps", () => {
   });
   assert.deepEqual(
     lamps.map((l) => [l.skill, l.xp]),
-    [[undefined, undefined], ["Magic", 250]],
+    [
+      [undefined, undefined],
+      ["Magic", 250],
+    ],
   );
 });
 
 test("hand-written quests show their quest points in the quest point chip", () => {
-  const points = { "cooks-assistant": "1", "swept-away": "2", "waterfall-quest": "1", "tree-gnome-village": "2" };
+  const points = {
+    "cooks-assistant": "1",
+    "swept-away": "2",
+    "waterfall-quest": "1",
+    "tree-gnome-village": "2",
+  };
   for (const [id, n] of Object.entries(points)) {
-    const chip = rewardSummary(QUESTS.find((q) => q.id === id).rewards).find((c) => c.group === "questPoints");
+    const chip = rewardSummary(QUESTS.find((q) => q.id === id).rewards).find(
+      (c) => c.group === "questPoints",
+    );
     assert.equal(chip?.text, `${n} quest point${n === "1" ? "" : "s"}`, id);
   }
 });
@@ -69,10 +83,22 @@ test("a bracket that restates a skill's XP is not counted twice", () => {
     "375,000 Divination XP (25,000 Divination XP is awarded each time)",
     "500 Thieving XP (and 300 Agility XP)",
   ]);
-  assert.deepEqual(Object.fromEntries(fixed), { Defence: 8500, Divination: 375000, Thieving: 500, Agility: 300 });
+  assert.deepEqual(Object.fromEntries(fixed), {
+    Defence: 8500,
+    Divination: 375000,
+    Thieving: 500,
+    Agility: 300,
+  });
   const xpFor = (id) =>
-    Object.fromEntries(experienceRewards(groupRewards(QUESTS.find((q) => q.id === id).rewards).experience).fixed);
-  assert.deepEqual(xpFor("elemental-workshop-iii"), { Smithing: 8500, Defence: 8500 });
+    Object.fromEntries(
+      experienceRewards(
+        groupRewards(QUESTS.find((q) => q.id === id).rewards).experience,
+      ).fixed,
+    );
+  assert.deepEqual(xpFor("elemental-workshop-iii"), {
+    Smithing: 8500,
+    Defence: 8500,
+  });
   assert.deepEqual(xpFor("the-restless-ghost"), {});
 });
 
@@ -112,16 +138,26 @@ test("a lamp with no amount keeps the Wiki's own words", () => {
   assert.deepEqual(medium, { title: "Medium XP lamp" });
   assert.deepEqual(huge, { title: "3 huge XP lamps" });
   assert.deepEqual(plain, { title: "lamp" });
-  const [list] = experienceRewards(["500 Prayer, 1,000 Agility and 1,500 combat XP lamps"]).lamps.map(lampLabel);
-  assert.deepEqual(list, { title: "500 Prayer, 1,000 Agility and 1,500 combat XP lamps" });
-  const [sized] = experienceRewards(["25,000 Mining XP lamp (requires level 65 Mining)"]).lamps.map(lampLabel);
-  assert.deepEqual(sized, { title: "Mining lamp", detail: "25,000 XP · needs level 65" });
+  const [list] = experienceRewards([
+    "500 Prayer, 1,000 Agility and 1,500 combat XP lamps",
+  ]).lamps.map(lampLabel);
+  assert.deepEqual(list, {
+    title: "500 Prayer, 1,000 Agility and 1,500 combat XP lamps",
+  });
+  const [sized] = experienceRewards([
+    "25,000 Mining XP lamp (requires level 65 Mining)",
+  ]).lamps.map(lampLabel);
+  assert.deepEqual(sized, {
+    title: "Mining lamp",
+    detail: "25,000 XP · needs level 65",
+  });
   const [choice] = experienceRewards([
     "1 large combat XP lamp in one of the following skills: Attack, Strength or Prayer",
   ]).lamps.map(lampLabel);
   assert.deepEqual(choice, {
     title: "Lamp · your choice of skill",
-    detail: "1 large combat XP lamp in one of the following skills: Attack, Strength or Prayer",
+    detail:
+      "1 large combat XP lamp in one of the following skills: Attack, Strength or Prayer",
   });
 });
 
@@ -155,7 +191,11 @@ test("lamp XP never counts as fixed XP (Secrets of Amberfell)", () => {
     { choice: true, options: "Attack, Strength or Summoning", level: 30 },
   );
   assert.equal(
-    rewardSummary(["3 quest points", "Construction XP lamp (requires level 30 Construction; grants 2,500 Construction XP)", "Two XP lamps"])[1].text,
+    rewardSummary([
+      "3 quest points",
+      "Construction XP lamp (requires level 30 Construction; grants 2,500 Construction XP)",
+      "Two XP lamps",
+    ])[1].text,
     "3 XP lamps",
   );
 });
@@ -174,19 +214,34 @@ test("the summary shows every reward group, not just quest points", () => {
         text: "Pirate's treasure casket containing 450 coins, an emerald and a gold ring",
         more: 0,
       },
-      { group: "unlocks", text: "Access to paid banana plantation work", more: 0 },
+      {
+        group: "unlocks",
+        text: "Access to paid banana plantation work",
+        more: 0,
+      },
     ],
   );
   assert.deepEqual(
-    rewardSummary(["1 quest point", "13,750 Attack XP", "Wolfbane dagger", "1,200 coins"]),
+    rewardSummary([
+      "1 quest point",
+      "13,750 Attack XP",
+      "Wolfbane dagger",
+      "1,200 coins",
+    ]),
     [
       { group: "questPoints", text: "1 quest point", more: 0 },
-      { group: "experience", text: "13,750 Attack XP", more: 0, skill: "Attack" },
+      {
+        group: "experience",
+        text: "13,750 Attack XP",
+        more: 0,
+        skill: "Attack",
+      },
       { group: "items", text: "Wolfbane dagger", more: 1 },
     ],
   );
   assert.equal(
-    rewardSummary(["100 Cooking XP and 150 Thieving XP", "Two XP lamps"])[0].text,
+    rewardSummary(["100 Cooking XP and 150 Thieving XP", "Two XP lamps"])[0]
+      .text,
     "250 XP in 2 skills + 2 XP lamps",
   );
 });
@@ -210,22 +265,58 @@ test("reward tiles use the item sprite, else a title, else the first linked kind
     }),
     { image: "Ring_of_charos.png" },
   );
-  assert.deepEqual(art("Access to the course", "unlocks", { course: "Werewolf Agility Course" }), { icon: "place" });
-  assert.deepEqual(art("Ability to use Ancient Magicks", "unlocks", { "Ancient Magicks": "Ancient Magicks" }), { icon: "spell" });
-  assert.deepEqual(art("Body Parts", "unlocks", { "Body Parts": "Body Parts" }), { icon: "music" });
-  assert.deepEqual(art("Buy from Eblis", "items", { Eblis: "Eblis" }), { icon: "npc" });
-  assert.deepEqual(art("The of the Elves title", "unlocks", { "of the Elves": "Titles" }), { icon: "title" });
-  assert.deepEqual(art("The Yt'Haar- title", "unlocks", undefined), { icon: "title" });
+  assert.deepEqual(
+    art("Access to the course", "unlocks", {
+      course: "Werewolf Agility Course",
+    }),
+    { icon: "place" },
+  );
+  assert.deepEqual(
+    art("Ability to use Ancient Magicks", "unlocks", {
+      "Ancient Magicks": "Ancient Magicks",
+    }),
+    { icon: "spell" },
+  );
+  assert.deepEqual(
+    art("Body Parts", "unlocks", { "Body Parts": "Body Parts" }),
+    { icon: "music" },
+  );
+  assert.deepEqual(art("Buy from Eblis", "items", { Eblis: "Eblis" }), {
+    icon: "npc",
+  });
+  assert.deepEqual(
+    art("The of the Elves title", "unlocks", { "of the Elves": "Titles" }),
+    { icon: "title" },
+  );
+  assert.deepEqual(art("The Yt'Haar- title", "unlocks", undefined), {
+    icon: "title",
+  });
   // "other" pages are skipped for a later linked kind, then fall back to the group's icon.
-  assert.deepEqual(art("floor styles for Eblis", "unlocks", { "floor styles": "Build mode", Eblis: "Eblis" }), { icon: "npc" });
-  assert.deepEqual(art("floor styles", "unlocks", { "floor styles": "Build mode" }), { icon: "unlock" });
-  assert.deepEqual(art("The set", "items", { set: "Trahaearn exoskeleton set" }), { icon: "item" });
+  assert.deepEqual(
+    art("floor styles for Eblis", "unlocks", {
+      "floor styles": "Build mode",
+      Eblis: "Eblis",
+    }),
+    { icon: "npc" },
+  );
+  assert.deepEqual(
+    art("floor styles", "unlocks", { "floor styles": "Build mode" }),
+    { icon: "unlock" },
+  );
+  assert.deepEqual(
+    art("The set", "items", { set: "Trahaearn exoskeleton set" }),
+    { icon: "item" },
+  );
   assert.deepEqual(art("500 coins", "items", undefined), { icon: "item" });
 });
 
 test("reward line references link without inline art and map kinds onto GameText's", () => {
   const references = rewardLineReferences(
-    { "Ring of charos": "Ring of charos", "Experiment cave": "Experiment cave", Eblis: "Eblis" },
+    {
+      "Ring of charos": "Ring of charos",
+      "Experiment cave": "Experiment cave",
+      Eblis: "Eblis",
+    },
     {
       "Ring of charos": { kind: "item", image: "Ring_of_charos.png" },
       "Experiment cave": { kind: "place" },
@@ -245,26 +336,67 @@ test("reward line references link without inline art and map kinds onto GameText
 test("imported reward links classify the Wiki pages they point at", () => {
   const linksOf = (id, line) => {
     const quest = QUESTS.find((q) => q.id === id);
-    return REWARD_LINKS[id][quest.rewards.findIndex((text) => text.startsWith(line))];
+    return REWARD_LINKS[id][
+      quest.rewards.findIndex((text) => text.startsWith(line))
+    ];
   };
-  const fenkenstrain = linksOf("creature-of-fenkenstrain", "The Ring of charos");
+  const fenkenstrain = linksOf(
+    "creature-of-fenkenstrain",
+    "The Ring of charos",
+  );
   assert.equal(fenkenstrain["Ring of charos"], "Ring of charos");
-  assert.deepEqual(REWARD_REFERENCES["Ring of charos"], { kind: "item", image: "Ring_of_charos.png" });
-  assert.equal(REWARD_REFERENCES[linksOf("creature-of-fenkenstrain", "Access to the Experiment cave")["Experiment cave"]].kind, "place");
-  assert.equal(REWARD_REFERENCES[linksOf("desert-treasure", "Ability to use Ancient Magicks")["Ancient Magicks"]].kind, "spell");
-  assert.equal(REWARD_REFERENCES[linksOf("plagues-end", "Access to the city")["Prifddinas"]].kind, "place");
-  assert.ok(QUESTS.find((q) => q.id === "plagues-end").rewards.includes("The of the Elves title"));
-  assert.equal(REWARD_REFERENCES[linksOf("plagues-end", "The of the Elves title")["of the Elves"]].kind, "title");
+  assert.deepEqual(REWARD_REFERENCES["Ring of charos"], {
+    kind: "item",
+    image: "Ring_of_charos.png",
+  });
+  assert.equal(
+    REWARD_REFERENCES[
+      linksOf("creature-of-fenkenstrain", "Access to the Experiment cave")[
+        "Experiment cave"
+      ]
+    ].kind,
+    "place",
+  );
+  assert.equal(
+    REWARD_REFERENCES[
+      linksOf("desert-treasure", "Ability to use Ancient Magicks")[
+        "Ancient Magicks"
+      ]
+    ].kind,
+    "spell",
+  );
+  assert.equal(
+    REWARD_REFERENCES[
+      linksOf("plagues-end", "Access to the city")["Prifddinas"]
+    ].kind,
+    "place",
+  );
+  assert.ok(
+    QUESTS.find((q) => q.id === "plagues-end").rewards.includes(
+      "The of the Elves title",
+    ),
+  );
+  assert.equal(
+    REWARD_REFERENCES[
+      linksOf("plagues-end", "The of the Elves title")["of the Elves"]
+    ].kind,
+    "title",
+  );
   assert.deepEqual(QUEST_MUSIC["creature-of-fenkenstrain"], ["Body Parts"]);
   // Every linked page is in the shared table.
   for (const lines of Object.values(REWARD_LINKS))
     for (const links of Object.values(lines))
-      for (const page of Object.values(links)) assert.ok(REWARD_REFERENCES[page], page);
+      for (const page of Object.values(links))
+        assert.ok(REWARD_REFERENCES[page], page);
 });
 
 test("every catalogue reward lands in exactly one group", () => {
   for (const quest of QUESTS) {
     const groups = groupRewards(quest.rewards);
-    assert.equal(Object.values(groups).flat().length, quest.rewards.length, quest.id);
+    assert.equal(
+      Object.values(groups).flat().length,
+      quest.rewards.length,
+      quest.id,
+    );
   }
 });

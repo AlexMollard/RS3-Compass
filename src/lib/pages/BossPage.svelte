@@ -6,7 +6,13 @@
   import { BOSSES, bossById, bossUniques } from "../../bosses";
   import { QUESTS } from "../../data";
   import { wikiHref } from "../../wiki";
-  import { TIER_STATS, bossStatus, defaultDropVersion, ladderPosition, meetsTier } from "../bossLadder";
+  import {
+    TIER_STATS,
+    bossStatus,
+    defaultDropVersion,
+    ladderPosition,
+    meetsTier,
+  } from "../bossLadder";
   import { lootRows, lootSummary, type Prices } from "../bossLoot";
   import { bossLogProgress, toggleCollected } from "../collectionLog";
   import { activeProfile, getCompass } from "../compassContext";
@@ -30,7 +36,10 @@
     members: "neutral",
     unknown: "neutral",
   } as const;
-  const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+  const compact = new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
 
   let profile = $derived(activeProfile($saved));
   // The route 404s an unknown id, so this always finds the boss.
@@ -46,7 +55,11 @@
   let nextOnLadder = $derived(position.next);
   let status = $derived(bossStatus(profile, boss));
   // Badges are for exceptions only: a missing requirement or a members-only boss on an F2P profile.
-  let blocked = $derived(status.kind === "quest" || status.kind === "skill" || status.kind === "members");
+  let blocked = $derived(
+    status.kind === "quest" ||
+      status.kind === "skill" ||
+      status.kind === "members",
+  );
   let log = $derived(bossLogProgress(profile, boss, bossUniques));
   let recorded = $derived(Object.keys(profile.levels).length > 0);
   let levelsOk = $derived(recorded && meetsTier(profile.levels, boss.tier));
@@ -64,11 +77,19 @@
   let priceKey = $derived(`${boss.id}|${version}`);
 
   // One request per boss and visible version; a late answer for another boss or version is dropped.
-  let priced = $state<{ key: string; prices: Prices | undefined; failed: boolean }>();
+  let priced = $state<{
+    key: string;
+    prices: Prices | undefined;
+    failed: boolean;
+  }>();
   $effect(() => {
     const key = priceKey;
     const names = [
-      ...new Set([...drops.map((d) => d.item), ...bossUniques(boss)].filter((item) => item !== "Coins")),
+      ...new Set(
+        [...drops.map((d) => d.item), ...bossUniques(boss)].filter(
+          (item) => item !== "Coins",
+        ),
+      ),
     ];
     if (untrack(() => priced?.key) === key) return;
     priced = undefined;
@@ -77,7 +98,10 @@
       priced = { key, prices, failed };
     };
     if (!names.length) finish(undefined, false);
-    else void fetchPrices(names).then((prices) => finish(prices, prices === undefined));
+    else
+      void fetchPrices(names).then((prices) =>
+        finish(prices, prices === undefined),
+      );
   });
   let current = $derived(priced?.key === priceKey ? priced : undefined);
   let priceState = $derived<"loading" | "failed" | "ready">(
@@ -100,11 +124,17 @@
     title={boss.name}
     subtitle={`${boss.tier} tier · level ${boss.level} · ${boss.team}${at >= 0 ? ` · step ${at + 1} of ${position.list.length}` : ""}`}
   >
-    {#snippet trailing()}<a class="crumb" href="/bossing">‹ Boss ladder</a>{/snippet}
+    {#snippet trailing()}<a class="crumb" href="/bossing">‹ Boss ladder</a
+      >{/snippet}
     {#snippet tabs()}
       <nav class="boss-tabs" aria-label="Boss sections">
-        <a href={bossPath(boss.id)} data-sveltekit-noscroll aria-current={tab === "loot" ? "page" : undefined}
-          >Loot &amp; collection log<span class="num">{log.got} / {log.total}</span></a
+        <a
+          href={bossPath(boss.id)}
+          data-sveltekit-noscroll
+          aria-current={tab === "loot" ? "page" : undefined}
+          >Loot &amp; collection log<span class="num"
+            >{log.got} / {log.total}</span
+          ></a
         ><a
           href="{bossPath(boss.id)}?tab=guide"
           data-sveltekit-noscroll
@@ -114,7 +144,11 @@
           data-sveltekit-noscroll
           aria-current={tab === "achievements" ? "page" : undefined}
           >Achievements<span class="num">{boss.achievements.length}</span></a
-        ><a class="tab-wiki" href={wikiHref(boss.wiki)} target="_blank" rel="noopener noreferrer"
+        ><a
+          class="tab-wiki"
+          href={wikiHref(boss.wiki)}
+          target="_blank"
+          rel="noopener noreferrer"
           >Wiki page <ExternalLink size={13} aria-hidden="true" /></a
         >
       </nav>
@@ -127,15 +161,24 @@
       href={wikiHref(boss.wiki)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={boss.name + " on RuneScape Wiki"}><FallbackArt file={boss.image} size={220} thumbnail className="hero-art" /></a
+      aria-label={boss.name + " on RuneScape Wiki"}
+      ><FallbackArt
+        file={boss.image}
+        size={220}
+        thumbnail
+        className="hero-art"
+      /></a
     >
     <div class="boss-hero-copy">
       <h2>Why fight it</h2>
       <ul class="why">
         {#if guide}<li>{guide.why}</li>{/if}
         {#if priceState === "ready" && rows.length}<li>
-            <strong class="num">{summary.unrated > 0 ? "at least " : ""}~{compact.format(summary.average).toLowerCase()} gp</strong> average loot per kill at today's
-            GE prices
+            <strong class="num"
+              >{summary.unrated > 0 ? "at least " : ""}~{compact
+                .format(summary.average)
+                .toLowerCase()} gp</strong
+            > average loot per kill at today's GE prices
           </li>{/if}
         {#if boss.achievements.length}<li>
             {boss.achievements.length}
@@ -143,37 +186,57 @@
           </li>{/if}
       </ul>
       {#if boss.lifepoints || boss.weakness}<p class="meta">
-          {#if boss.lifepoints}{boss.lifepoints.toLocaleString("en")} life points{/if}{#if boss.lifepoints && boss.weakness}{" · "}{/if}{#if boss.weakness}Weakness: {boss.weakness.toLowerCase()}{/if}
+          {#if boss.lifepoints}{boss.lifepoints.toLocaleString("en")} life points{/if}{#if boss.lifepoints && boss.weakness}{" · "}{/if}{#if boss.weakness}Weakness:
+            {boss.weakness.toLowerCase()}{/if}
         </p>{/if}
     </div>
     <aside class="ready" aria-labelledby="ready-title">
       <h2 id="ready-title">Ready to fight?</h2>
       {#if blocked}<div class="ready-status">
-          {#if status.kind === "quest" && status.quest}<a href={questPath(status.quest)}
+          {#if status.kind === "quest" && status.quest}<a
+              href={questPath(status.quest)}
               ><StatusChip tone={TONES[status.kind]} label={status.text} /></a
-            >{:else}<StatusChip tone={TONES[status.kind]} label={status.text} />{/if}
+            >{:else}<StatusChip
+              tone={TONES[status.kind]}
+              label={status.text}
+            />{/if}
         </div>{/if}
       <div class="dl">
         <span>Recommended stats</span>
         <span class:warn={recorded && !levelsOk}
-          >{recorded ? `${TIER_STATS[boss.tier]}+ combat stats` : "Levels not recorded"}</span
+          >{recorded
+            ? `${TIER_STATS[boss.tier]}+ combat stats`
+            : "Levels not recorded"}</span
         >
       </div>
       <div class="dl">
         <span>Requirements</span>
-        {#if !boss.requirements.length}<span>None</span>{:else}<ul class="req-list">
+        {#if !boss.requirements.length}<span>None</span>{:else}<ul
+            class="req-list"
+          >
             {#each boss.requirements as req, i (i)}<li>
-                {#if req.kind === "quest"}<a href={questPath(req.quest)}>{questName(req.quest)}</a
-                  >{profile.completedQuests.includes(req.quest) ? " ✓" : ""}{:else if req.kind === "skill"}{req.level}
+                {#if req.kind === "quest"}<a href={questPath(req.quest)}
+                    >{questName(req.quest)}</a
+                  >{profile.completedQuests.includes(req.quest)
+                    ? " ✓"
+                    : ""}{:else if req.kind === "skill"}{req.level}
                   {req.skill}{:else}{req.text}{/if}
               </li>{/each}
           </ul>{/if}
       </div>
       <div class="dl">
-        <span>Bring</span><span>{guide ? guide.bring.join(", ") : "Guide coming"}</span>
+        <span>Bring</span><span
+          >{guide ? guide.bring.join(", ") : "Guide coming"}</span
+        >
       </div>
-      {#if guide}<div class="dl"><span>Get there</span><span>{guide.getThere}</span></div>{/if}
-      <a class="btn btn-primary strategy" href={strategyHref} target="_blank" rel="noopener noreferrer"
+      {#if guide}<div class="dl">
+          <span>Get there</span><span>{guide.getThere}</span>
+        </div>{/if}
+      <a
+        class="btn btn-primary strategy"
+        href={strategyHref}
+        target="_blank"
+        rel="noopener noreferrer"
         >{boss.strategyPage ? "Wiki strategy ↗" : "Boss page on the Wiki ↗"}</a
       >
     </aside>
@@ -189,20 +252,29 @@
       prices={current?.prices}
       {priceState}
       onToggle={toggle}
-    />{:else if tab === "guide"}<BossGuide {boss} {profile} {guide} {strategyHref} next={nextOnLadder} />{:else}<section
-      class="flat-section"
-      aria-labelledby="achievements-title"
-    >
+    />{:else if tab === "guide"}<BossGuide
+      {boss}
+      {profile}
+      {guide}
+      {strategyHref}
+      next={nextOnLadder}
+    />{:else}<section class="flat-section" aria-labelledby="achievements-title">
       <header>
         <h2 id="achievements-title">Achievements</h2>
         <span class="meta">{boss.achievements.length}</span>
       </header>
       {#if boss.achievements.length}<ul class="achievements">
           {#each boss.achievements as name (name)}<li>
-              <a href={wikiHref(name)} target="_blank" rel="noopener noreferrer">{name}</a>
+              <a href={wikiHref(name)} target="_blank" rel="noopener noreferrer"
+                >{name}</a
+              >
             </li>{/each}
-        </ul>{:else}<p class="note">The Wiki lists no achievements for this boss.</p>{/if}
-      <p class="note">Jagex doesn't expose achievement progress, so these link to the Wiki.</p>
+        </ul>{:else}<p class="note">
+          The Wiki lists no achievements for this boss.
+        </p>{/if}
+      <p class="note">
+        Jagex doesn't expose achievement progress, so these link to the Wiki.
+      </p>
     </section>{/if}
 </div>
 

@@ -36,7 +36,8 @@ export function meanQuantity(quantity: string): number | undefined {
   if (whole !== undefined) return whole;
   // Otherwise a comma-separated list of alternatives: average them.
   const values = q.split(",").map(numOrRange);
-  if (values.length < 2 || values.some((v) => v === undefined)) return undefined;
+  if (values.length < 2 || values.some((v) => v === undefined))
+    return undefined;
   return (values as number[]).reduce((s, v) => s + v, 0) / values.length;
 }
 
@@ -58,7 +59,9 @@ export function lootRows(
   // Array.prototype.sort is stable: unpriced rows keep their original order.
   return rows.sort((a, b) => {
     if (a.perKill === undefined || b.perKill === undefined) {
-      return (a.perKill === undefined ? 1 : 0) - (b.perKill === undefined ? 1 : 0);
+      return (
+        (a.perKill === undefined ? 1 : 0) - (b.perKill === undefined ? 1 : 0)
+      );
     }
     return b.perKill - a.perKill;
   });

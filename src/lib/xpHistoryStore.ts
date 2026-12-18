@@ -1,6 +1,12 @@
 import { writable } from "svelte/store";
 import { keyOf } from "./playerName.ts";
-import { addPoint, isHistory, takePoint, type XpPoint, type XpProfile } from "./xpProgress.ts";
+import {
+  addPoint,
+  isHistory,
+  takePoint,
+  type XpPoint,
+  type XpProfile,
+} from "./xpProgress.ts";
 
 const KEY = "rs3-compass-xp-history-v1";
 

@@ -348,12 +348,21 @@ const namedGear = [
   "Rune hatchet",
   "Dragon hatchet",
   "Dragon mattock",
-].map((name) => ({ name, wiki: name, image: `${name.replaceAll(" ", "_")}.png` }));
+].map((name) => ({
+  name,
+  wiki: name,
+  image: `${name.replaceAll(" ", "_")}.png`,
+}));
 
 // Inventory images come from each named recipe input's Wiki infobox.
 export const EQUIPMENT_MATERIALS = [
   ...namedGear,
-  { name: "Bane arrow", wiki: "Bane arrow", image: "Bane_arrow_5.png", aliases: ["bane arrows"] },
+  {
+    name: "Bane arrow",
+    wiki: "Bane arrow",
+    image: "Bane_arrow_5.png",
+    aliases: ["bane arrows"],
+  },
   { name: "Fire cape", wiki: "Fire cape", image: "Fire_cape.png" },
   {
     name: "Headless arrow",

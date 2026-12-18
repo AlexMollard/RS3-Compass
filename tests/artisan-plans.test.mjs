@@ -14,7 +14,11 @@ test("Cooking, Woodcutting, Fletching and Firemaking stages are contiguous to th
     assert.equal(stages[0].from, 1, name);
     assert.equal(stages.at(-1).to, maxLevel, name);
     stages.forEach((s, i) => i && assert.equal(s.from, stages[i - 1].to, name));
-    for (const s of stages) assert.ok(availableTrainingOptions(s, "f2p").length, `${name} ${s.from} has no free method`);
+    for (const s of stages)
+      assert.ok(
+        availableTrainingOptions(s, "f2p").length,
+        `${name} ${s.from} has no free method`,
+      );
   }
 });
 
@@ -40,7 +44,9 @@ test("Fletching makes longbows at the Wiki levels and broad arrows are the Ironm
   assert.deepEqual(at("Fletching", 5), ["longbow"]);
   assert.deepEqual(at("Fletching", 15), ["oak-longbow"]);
   assert.deepEqual(at("Fletching", 45, "f2p"), ["maple-longbow"]);
-  const broad = skill("Fletching").stages[8].options.find((o) => o.id === "broad-arrows");
+  const broad = skill("Fletching").stages[8].options.find(
+    (o) => o.id === "broad-arrows",
+  );
   assert.equal(broad.account, "ironman");
   assert.ok(at("Fletching", 56, "f2p").includes("acadia-longbow"));
 });
@@ -55,10 +61,13 @@ test("Firemaking burns magic logs for free players and teak from 35", () => {
 test("Option ids stay unique across every skill", () => {
   const mine = ["Cooking", "Woodcutting", "Fletching", "Firemaking"];
   const owners = new Map();
-  for (const s of SKILLS) for (const st of s.stages) for (const o of st.options) {
-    const set = owners.get(o.id) ?? new Set();
-    owners.set(o.id, set.add(s.name));
-  }
+  for (const s of SKILLS)
+    for (const st of s.stages)
+      for (const o of st.options) {
+        const set = owners.get(o.id) ?? new Set();
+        owners.set(o.id, set.add(s.name));
+      }
   for (const [id, set] of owners)
-    if (mine.some((n) => set.has(n))) assert.equal(set.size, 1, `${id} shared by ${[...set]}`);
+    if (mine.some((n) => set.has(n)))
+      assert.equal(set.size, 1, `${id} shared by ${[...set]}`);
 });

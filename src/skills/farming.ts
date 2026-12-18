@@ -4,7 +4,13 @@ import { option, pin, stage } from "./optionKit.ts";
 
 const TRAINING = "Farming training";
 const IRON = "Ironman Mode/Guide/Farming";
-const treePatch = pin("Taverley tree patch", "Tree patch", 2885, 3463, "Members");
+const treePatch = pin(
+  "Taverley tree patch",
+  "Tree patch",
+  2885,
+  3463,
+  "Members",
+);
 
 const potatoes = option({
   id: "potatoes",
@@ -92,12 +98,7 @@ const nemi = option({
   src: [IRON],
 });
 
-const tree = (
-  id: string,
-  name: string,
-  level: number,
-  xp: string,
-) =>
+const tree = (id: string, name: string, level: number, xp: string) =>
   option({
     id,
     title: `${name} tree runs`,

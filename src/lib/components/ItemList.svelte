@@ -33,7 +33,9 @@
           for={id + "-" + index}
           aria-hidden="true"
           title={"Toggle packed: " + item}
-        ></label><span><GameText text={item} references={references?.get(item)} /></span>
+        ></label><span
+          ><GameText text={item} references={references?.get(item)} /></span
+        >
       </div>{/each}
   </div>{:else}<ul class="plain-list">
     {#each items as item (item)}<li>

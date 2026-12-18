@@ -25,7 +25,9 @@
   const load = (): RecapStore | undefined => {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
-      return raw && typeof raw.visitStart === "number" && raw.players ? raw : undefined;
+      return raw && typeof raw.visitStart === "number" && raw.players
+        ? raw
+        : undefined;
     } catch {
       return undefined;
     }
@@ -62,9 +64,14 @@
     store
       ? players.map((p) => {
           const base = store!.players[keyOf(p.name)]?.base;
-          const titles = new Map((p.questProgress?.records ?? []).map((q) => [q.id, q.title]));
+          const titles = new Map(
+            (p.questProgress?.records ?? []).map((q) => [q.id, q.title]),
+          );
           const r = diffPlayer(p.name, base, p);
-          return { ...r, questNames: r.quests.map((id) => titles.get(id) ?? id) };
+          return {
+            ...r,
+            questNames: r.quests.map((id) => titles.get(id) ?? id),
+          };
         })
       : [],
   );
@@ -116,12 +123,23 @@
             <strong class="who">{r.name}</strong>
             <span class="what">
               {#if r.levels.length}
-                <span>{cut(r.levels.map((l) => `${l.skill} ${l.from}→${l.to}`)).join(", ")}</span>
+                <span
+                  >{cut(
+                    r.levels.map((l) => `${l.skill} ${l.from}→${l.to}`),
+                  ).join(", ")}</span
+                >
               {/if}
               {#if r.xp}<span>+{shortXp(r.xp)} XP</span>{/if}
-              {#if r.questNames.length}<span>{cut(r.questNames, 2).join(", ")}</span>{/if}
+              {#if r.questNames.length}<span
+                  >{cut(r.questNames, 2).join(", ")}</span
+                >{/if}
               {#if r.kills.length}
-                <span>{cut(r.kills.map((k) => `${k.name} ×${k.count}`), 2).join(", ")}</span>
+                <span
+                  >{cut(
+                    r.kills.map((k) => `${k.name} ×${k.count}`),
+                    2,
+                  ).join(", ")}</span
+                >
               {/if}
               {#if r.drops.length}<span>{cut(r.drops, 2).join(", ")}</span>{/if}
             </span>
@@ -137,7 +155,9 @@
         First look recorded for {firsts.map((r) => r.name).join(", ")}
       </p>
     {/if}
-    {#if since && (changed.length || quiet.length)}<p class="meta">Last looked {since}</p>{/if}
+    {#if since && (changed.length || quiet.length)}<p class="meta">
+        Last looked {since}
+      </p>{/if}
   {/if}
 {/snippet}
 

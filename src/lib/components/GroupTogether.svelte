@@ -5,7 +5,12 @@
   import { QUESTS, skillByName } from "../../data";
   import { bossPath, questPath } from "../navigation";
   import { playerColour } from "../playerColours";
-  import { bossesTogether, questsTogether, type Short, type TogetherMember } from "../groupTogether";
+  import {
+    bossesTogether,
+    questsTogether,
+    type Short,
+    type TogetherMember,
+  } from "../groupTogether";
   import FallbackArt from "./FallbackArt.svelte";
   import GameArt from "./GameArt.svelte";
 
@@ -16,11 +21,14 @@
   let bosses = $derived(bossesTogether(members, BOSSES));
   let quests = $derived(questsTogether(members, QUESTS));
   let more = $state<Record<string, boolean>>({});
-  const cut = <T,>(key: string, list: T[]) => (more[key] ? list : list.slice(0, LIMIT));
-  const colour = (name: string) => playerColour(members.findIndex((m) => m.name === name));
+  const cut = <T,>(key: string, list: T[]) =>
+    more[key] ? list : list.slice(0, LIMIT);
+  const colour = (name: string) =>
+    playerColour(members.findIndex((m) => m.name === name));
   /** "70 Prayer" or "Prayer 2/5": the skill to draw an icon for, when there is one. */
   const skillOf = (need: string) => {
-    const name = need.match(/^\d+ (.+)$/)?.[1] ?? need.match(/^([A-Za-z]+) \d+\/\d+/)?.[1];
+    const name =
+      need.match(/^\d+ (.+)$/)?.[1] ?? need.match(/^([A-Za-z]+) \d+\/\d+/)?.[1];
     return name && skillByName(name) ? skillByName(name)!.icon : undefined;
   };
   const best = (boss: BossRecord) => bossUniques(boss)[0];
@@ -39,7 +47,8 @@
     {#each list as s (s.name)}
       {@const icon = skillOf(s.need)}
       <li>
-        <span class="dot" style:background={colour(s.name)} aria-hidden="true"></span>
+        <span class="dot" style:background={colour(s.name)} aria-hidden="true"
+        ></span>
         <span class="who">{s.name}</span>
         <span class="needs">
           {#if icon}<GameArt file={icon} size={16} />{/if}{s.need}
@@ -50,7 +59,9 @@
 {/snippet}
 
 {#if loaded < members.length}
-  <p class="empty-state">Load every member to see what the group can do together.</p>
+  <p class="empty-state">
+    Load every member to see what the group can do together.
+  </p>
 {:else}
   <div class="together">
     <section class="flat-section" aria-label="Bosses">
@@ -68,7 +79,12 @@
                   <span class="name">{boss.name}</span>
                   <span class="meta">Level {boss.level} · {boss.tier}</span>
                 </span>
-                {#if best(boss)}<FallbackArt file={itemImage(best(boss))} size={24} icon={Package} className="item" />{/if}
+                {#if best(boss)}<FallbackArt
+                    file={itemImage(best(boss))}
+                    size={24}
+                    icon={Package}
+                    className="item"
+                  />{/if}
               </a>
             </li>
           {/each}
@@ -106,7 +122,12 @@
           {#each cut("ready", quests.ready) as quest (quest.id)}
             <li>
               <a class="tile" href={questPath(quest.id)}>
-                <FallbackArt file={quest.icon} size={32} icon={ScrollText} className="art" />
+                <FallbackArt
+                  file={quest.icon}
+                  size={32}
+                  icon={ScrollText}
+                  className="art"
+                />
                 <span class="text">
                   <span class="name">{quest.name}</span>
                   <span class="meta">{quest.difficulty} · {quest.length}</span>
@@ -124,7 +145,12 @@
           {#each cut("blocked", quests.blocked) as { quest, short } (quest.id)}
             <li class="card">
               <a class="tile" href={questPath(quest.id)}>
-                <FallbackArt file={quest.icon} size={32} icon={ScrollText} className="art" />
+                <FallbackArt
+                  file={quest.icon}
+                  size={32}
+                  icon={ScrollText}
+                  className="art"
+                />
                 <span class="text">
                   <span class="name">{quest.name}</span>
                   <span class="meta">{quest.difficulty} · {quest.length}</span>

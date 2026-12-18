@@ -19,9 +19,15 @@ test("isSyncBusy is true only while a refresh is queued or running", () => {
 });
 
 test("snapshotFetchedAt prefers the public lookup time over the legacy Hiscores time", () => {
-  assert.equal(snapshotFetchedAt({ publicFetchedAt: 5, hiscoresFetchedAt: 3 }), 5);
+  assert.equal(
+    snapshotFetchedAt({ publicFetchedAt: 5, hiscoresFetchedAt: 3 }),
+    5,
+  );
   assert.equal(snapshotFetchedAt({ hiscoresFetchedAt: 3 }), 3);
-  assert.equal(snapshotFetchedAt({ publicFetchedAt: 0, hiscoresFetchedAt: 3 }), 0);
+  assert.equal(
+    snapshotFetchedAt({ publicFetchedAt: 0, hiscoresFetchedAt: 3 }),
+    0,
+  );
   assert.equal(snapshotFetchedAt({}), undefined);
   assert.equal(snapshotFetchedAt(undefined), undefined);
 });
@@ -37,7 +43,10 @@ test("hasTransientFailure flags only service outages, not private or missing sou
   });
   assert.equal(hasTransientFailure(player("available", ok, ok)), false);
   assert.equal(hasTransientFailure(player("not-found", hidden, hidden)), false);
-  assert.equal(hasTransientFailure(player("service-unavailable", ok, ok)), true);
+  assert.equal(
+    hasTransientFailure(player("service-unavailable", ok, ok)),
+    true,
+  );
   assert.equal(hasTransientFailure(player("available", down, hidden)), true);
   assert.equal(hasTransientFailure(player("available", hidden, down)), true);
 });
@@ -135,7 +144,10 @@ test("isSnapshotStale follows the stale rule", () => {
     isSnapshotStale(hiscores({ questImportStatus: "private-or-unavailable" })),
     false,
   );
-  assert.equal(isSnapshotStale({ source: "sample" }, { state: "error" }), false);
+  assert.equal(
+    isSnapshotStale({ source: "sample" }, { state: "error" }),
+    false,
+  );
 });
 
 test("rateLimitNotice is a calm slowed notice with no retry button", () => {

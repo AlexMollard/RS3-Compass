@@ -47,7 +47,9 @@ test("the map puts every earlier quest left of the quest that needs it, with no 
   const spots = new Set([...layout.nodes.values()].map((n) => `${n.x},${n.y}`));
   assert.equal(spots.size, quests.length);
   for (const n of layout.nodes.values()) {
-    assert.ok(n.x + CARD.width <= layout.width && n.y + CARD.height <= layout.height);
+    assert.ok(
+      n.x + CARD.width <= layout.width && n.y + CARD.height <= layout.height,
+    );
   }
 });
 
@@ -68,19 +70,37 @@ test("Plague's End's path covers its whole quest chain from the real catalogue",
   const all = columns.flat();
   assert.equal(columns.at(-1)[0], "plagues-end");
   assert.equal(all.length - 1, earlierQuests("plagues-end", QUESTS).size);
-  for (const id of ["within-the-light", "making-history", "catapult-construction"])
+  for (const id of [
+    "within-the-light",
+    "making-history",
+    "catapult-construction",
+  ])
     assert.ok(all.includes(id), id);
 });
 
 test("an umbrella quest's path includes every one of its subquests", () => {
-  for (const umbrella of QUESTS.filter((q) => QUESTS.some((s) => s.name.startsWith(q.name + ": ")))) {
+  for (const umbrella of QUESTS.filter((q) =>
+    QUESTS.some((s) => s.name.startsWith(q.name + ": ")),
+  )) {
     const earlier = earlierQuests(umbrella.id, QUESTS);
-    const missing = QUESTS.filter((s) => s.name.startsWith(umbrella.name + ": ") && !earlier.has(s.id));
-    assert.deepEqual(missing.map((s) => s.id), [], umbrella.id);
+    const missing = QUESTS.filter(
+      (s) => s.name.startsWith(umbrella.name + ": ") && !earlier.has(s.id),
+    );
+    assert.deepEqual(
+      missing.map((s) => s.id),
+      [],
+      umbrella.id,
+    );
   }
   const rfd = pathColumns("recipe-for-disaster", QUESTS).flat();
-  assert.equal(rfd.filter((id) => id.startsWith("recipe-for-disaster-")).length, 10);
+  assert.equal(
+    rfd.filter((id) => id.startsWith("recipe-for-disaster-")).length,
+    10,
+  );
   // Jagex awards Recipe for Disaster's quest points on its subquests, not the umbrella.
   const umbrella = QUESTS.find((q) => q.id === "recipe-for-disaster");
-  assert.equal(umbrella.rewards.some((line) => /^\d+ quest points?/.test(line)), false);
+  assert.equal(
+    umbrella.rewards.some((line) => /^\d+ quest points?/.test(line)),
+    false,
+  );
 });

@@ -35,10 +35,14 @@
   let needle = $derived(query.trim().toLowerCase());
   let rows = $derived(
     (needle ? everyBoss : route).filter(
-      (b) => (tier === "all" || b.tier === tier) && b.name.toLowerCase().includes(needle),
+      (b) =>
+        (tier === "all" || b.tier === tier) &&
+        b.name.toLowerCase().includes(needle),
     ),
   );
-  let hiddenMembers = $derived(!!needle && profile.mode === "f2p" && rows.some((b) => b.members));
+  let hiddenMembers = $derived(
+    !!needle && profile.mode === "f2p" && rows.some((b) => b.members),
+  );
 
   function open() {
     query = "";
@@ -56,31 +60,46 @@
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       active = (active + step + rows.length) % Math.max(rows.length, 1);
-      dialog.querySelector(`#${uid}-row-${active}`)?.scrollIntoView({ block: "nearest" });
+      dialog
+        .querySelector(`#${uid}-row-${active}`)
+        ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" && rows[active]) {
       event.preventDefault();
       choose(rows[active].id);
     }
   }
   $effect(() => {
-    void needle, tier;
+    (void needle, tier);
     active = 0;
   });
 </script>
 
 {#snippet highlighted(text: string)}
   {@const at = needle ? text.toLowerCase().indexOf(needle) : -1}
-  {#if at < 0}{text}{:else}{text.slice(0, at)}<mark>{text.slice(at, at + needle.length)}</mark
+  {#if at < 0}{text}{:else}{text.slice(0, at)}<mark
+      >{text.slice(at, at + needle.length)}</mark
     >{text.slice(at + needle.length)}{/if}
 {/snippet}
 
-<button type="button" class="finder-trigger" aria-haspopup="dialog" onclick={open}
-  ><Search size={16} /><span class="finder-trigger-label">Boss log · find a boss</span><span
-    class="finder-trigger-count">{position ? `${position} of ${route.length}` : `${route.length} bosses`}</span
+<button
+  type="button"
+  class="finder-trigger"
+  aria-haspopup="dialog"
+  onclick={open}
+  ><Search size={16} /><span class="finder-trigger-label"
+    >Boss log · find a boss</span
+  ><span class="finder-trigger-count"
+    >{position
+      ? `${position} of ${route.length}`
+      : `${route.length} bosses`}</span
   ></button
 >
 
-<dialog class="app-dialog boss-finder" bind:this={dialog} aria-label="Find a boss">
+<dialog
+  class="app-dialog boss-finder"
+  bind:this={dialog}
+  aria-label="Find a boss"
+>
   <div class="finder-bar">
     <Search size={18} aria-hidden="true" />
     <input
@@ -94,8 +113,10 @@
       autocomplete="off"
       spellcheck="false"
     />
-    <kbd>Esc</kbd><IconButton framed={false} label="Close boss search" onclick={() => dialog.close()}
-      ><X size={18} /></IconButton
+    <kbd>Esc</kbd><IconButton
+      framed={false}
+      label="Close boss search"
+      onclick={() => dialog.close()}><X size={18} /></IconButton
     >
   </div>
   <div class="finder-filters">
@@ -116,7 +137,9 @@
   </div>
   <ul class="finder-list" id={uid + "-list"} role="listbox" aria-label="Bosses">
     <li class="finder-group" role="presentation">
-      {needle ? `${rows.length} ${rows.length === 1 ? "match" : "matches"} · ladder order` : "Ladder order"}
+      {needle
+        ? `${rows.length} ${rows.length === 1 ? "match" : "matches"} · ladder order`
+        : "Ladder order"}
     </li>
     {#each rows as b, index (b.id)}<li role="presentation">
         <button
@@ -128,25 +151,27 @@
           class:active={index === active}
           onclick={() => choose(b.id)}
           onmousemove={() => (active = index)}
-          ><FallbackArt file={b.image} size={28} className="finder-art" /><span class="finder-text"
+          ><FallbackArt file={b.image} size={28} className="finder-art" /><span
+            class="finder-text"
             ><strong>{@render highlighted(b.name)}</strong><small
-              >{b.tier} tier · Level {b.level}{b.members ? " · Members" : " · F2P"}{b.id === current?.id
-                ? " · open now"
-                : ""}</small
+              >{b.tier} tier · Level {b.level}{b.members
+                ? " · Members"
+                : " · F2P"}{b.id === current?.id ? " · open now" : ""}</small
             ></span
           ></button
         >
       </li>{/each}
-    {#if !rows.length}<li class="finder-empty" role="presentation">No bosses match.</li>{/if}
+    {#if !rows.length}<li class="finder-empty" role="presentation">
+        No bosses match.
+      </li>{/if}
   </ul>
   {#if hiddenMembers}<p class="finder-note">
-      <Info size={16} aria-hidden="true" />You are planning in F2P. Members bosses show in search; switch
-      to Members planning to fight them.
+      <Info size={16} aria-hidden="true" />You are planning in F2P. Members
+      bosses show in search; switch to Members planning to fight them.
     </p>{/if}
   <div class="finder-foot" aria-hidden="true">
-    <span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span
-      ><kbd>Esc</kbd> close</span
-    >
+    <span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span
+    ><span><kbd>Esc</kbd> close</span>
   </div>
 </dialog>
 
@@ -164,7 +189,9 @@
     border: 1px solid var(--edge);
     border-radius: 4px;
     color: var(--text);
-    font: 600 var(--font-ui) / 1.3 "IBM Plex Sans", sans-serif;
+    font:
+      600 var(--font-ui) / 1.3 "IBM Plex Sans",
+      sans-serif;
     cursor: pointer;
   }
   .finder-trigger:hover {
@@ -216,10 +243,14 @@
     border: 0;
     outline: none;
     color: var(--text);
-    font: 16px/22px "IBM Plex Sans", sans-serif;
+    font:
+      16px/22px "IBM Plex Sans",
+      sans-serif;
   }
   kbd {
-    font: 600 11px "IBM Plex Sans", sans-serif;
+    font:
+      600 11px "IBM Plex Sans",
+      sans-serif;
     color: var(--muted);
     border: 1px solid var(--edge);
     border-radius: 3px;

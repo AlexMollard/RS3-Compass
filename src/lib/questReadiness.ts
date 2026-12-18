@@ -50,7 +50,10 @@ export function questReadiness(
  * required level met (an unrecorded level counts as met); "levels" is short only on levels.
  */
 export function questStartStatus(
-  quest: Pick<QuestRecord, "id" | "requirements" | "supplies" | "questRequirements">,
+  quest: Pick<
+    QuestRecord,
+    "id" | "requirements" | "supplies" | "questRequirements"
+  >,
   profile: Pick<Profile, "levels" | "packed">,
   completed: ReadonlySet<string>,
 ): QuestStatus {
@@ -70,12 +73,14 @@ export function questStartMessage(s: {
   supplies: number;
 }): string {
   if (s.complete) return "Marked complete in Compass.";
-  if (s.membersOnly) return "Members quest. Switch to Members planning to play it.";
+  if (s.membersOnly)
+    return "Members quest. Switch to Members planning to play it.";
   if (s.levelsShort > 0)
     return `${s.levelsShort} level ${s.levelsShort === 1 ? "check is" : "checks are"} below target.`;
   if (s.earlierLeft > 0)
     return `${s.earlierLeft} earlier quest${s.earlierLeft === 1 ? "" : "s"} to finish first.`;
-  if (s.packed < s.supplies) return `${s.packed} of ${s.supplies} items packed.`;
+  if (s.packed < s.supplies)
+    return `${s.packed} of ${s.supplies} items packed.`;
   return "Ready to start. Follow the walkthrough on the Wiki.";
 }
 
@@ -85,7 +90,12 @@ export function closeToUnlocking(
   within = 5,
   limit = 4,
 ): { quest: QuestRecord; skill: string; have: number; need: number }[] {
-  const found: { quest: QuestRecord; skill: string; have: number; need: number }[] = [];
+  const found: {
+    quest: QuestRecord;
+    skill: string;
+    have: number;
+    need: number;
+  }[] = [];
   for (const quest of quests) {
     if (profile.completedQuests.includes(quest.id)) continue;
     for (const { skill, level: need, recommended } of quest.requirements) {
@@ -96,5 +106,7 @@ export function closeToUnlocking(
     }
   }
   // Array.prototype.sort is stable, so ties keep quest order
-  return found.sort((a, b) => a.need - a.have - (b.need - b.have)).slice(0, limit);
+  return found
+    .sort((a, b) => a.need - a.have - (b.need - b.have))
+    .slice(0, limit);
 }

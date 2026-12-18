@@ -119,8 +119,7 @@
       const previousRange =
         p.trainingRanges?.[skill.name] ?? trainingStage(skill, p)?.from;
       const previousMethod =
-        p.trainingMethods?.[skill.name] ??
-        trainingMethod(skill, p, range)?.id;
+        p.trainingMethods?.[skill.name] ?? trainingMethod(skill, p, range)?.id;
       const changed =
         previousRange !== range.from || previousMethod !== selected.id;
       return {
@@ -290,7 +289,8 @@
           >
             <header>
               <h2 id="bring-title">Bring</h2>
-              <span class="meta">{packedItems.length} of {supplies.length}</span>
+              <span class="meta">{packedItems.length} of {supplies.length}</span
+              >
             </header>
             <ItemList
               items={supplies}

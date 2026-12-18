@@ -5,7 +5,8 @@ import { leadSplit, statStandings, widestGaps } from "./groupProgress.ts";
 import { playerColour } from "./playerColours.ts";
 import type { CardModel, CardRow } from "./shareImage.ts";
 
-const full = (n: number | undefined) => (n === undefined ? "–" : n.toLocaleString("en"));
+const full = (n: number | undefined) =>
+  n === undefined ? "–" : n.toLocaleString("en");
 const SKILL_NAMES = SKILLS.map((s) => s.name);
 const skillIcon = (skill: string) => skillByName(skill)?.icon ?? `${skill}.png`;
 /** Wiki art for the headline rows. */
@@ -19,7 +20,11 @@ const ART = {
 } as const;
 const withIcon = (row: CardRow, icon: string): CardRow => ({ ...row, icon });
 const today = () =>
-  new Date().toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
+  new Date().toLocaleDateString("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 
 /** A row whose best value (highest, or lowest when `lower`) is drawn in the accent colour. */
 function stat(
@@ -38,15 +43,24 @@ function stat(
 }
 
 /** Each value against the best one, 0..1; `floor` is a minimum denominator (99 for levels). */
-function fractions(values: (number | undefined)[], lower = false, floor = 0): number[] {
+function fractions(
+  values: (number | undefined)[],
+  lower = false,
+  floor = 0,
+): number[] {
   const known = values.filter((v): v is number => !!v);
   const best = lower ? Math.min(...known) : Math.max(floor, ...known);
-  return values.map((v) => (!v || !known.length ? 0 : lower ? best / v : v / best));
+  return values.map((v) =>
+    !v || !known.length ? 0 : lower ? best / v : v / best,
+  );
 }
 
 /** Compared players' headline stats, skill leads and widest gaps. */
 export function compareCard(profiles: readonly Profile[]): CardModel {
-  const players = profiles.map((p, i) => ({ name: p.name, colour: playerColour(i) }));
+  const players = profiles.map((p, i) => ({
+    name: p.name,
+    colour: playerColour(i),
+  }));
   const lead = leadSplit(profiles, SKILL_NAMES);
   const gaps = widestGaps(
     profiles.map((profile) => ({ member: { name: profile.name }, profile })),
@@ -58,10 +72,39 @@ export function compareCard(profiles: readonly Profile[]): CardModel {
       title: "Headline",
       big: true,
       rows: [
-        withIcon(stat("Overall rank", profiles.map((p) => p.statistics?.overall.rank), (n) => "#" + full(n), true), ART.rank),
-        withIcon(stat("Total level", profiles.map((p) => p.statistics?.overall.level), full), ART.level),
-        withIcon(stat("Quest points", profiles.map((p) => p.questProgress?.questPoints), full), ART.quests),
-        withIcon(stat("Total XP", profiles.map((p) => p.statistics?.overall.xp), full), ART.xp),
+        withIcon(
+          stat(
+            "Overall rank",
+            profiles.map((p) => p.statistics?.overall.rank),
+            (n) => "#" + full(n),
+            true,
+          ),
+          ART.rank,
+        ),
+        withIcon(
+          stat(
+            "Total level",
+            profiles.map((p) => p.statistics?.overall.level),
+            full,
+          ),
+          ART.level,
+        ),
+        withIcon(
+          stat(
+            "Quest points",
+            profiles.map((p) => p.questProgress?.questPoints),
+            full,
+          ),
+          ART.quests,
+        ),
+        withIcon(
+          stat(
+            "Total XP",
+            profiles.map((p) => p.statistics?.overall.xp),
+            full,
+          ),
+          ART.xp,
+        ),
       ],
     },
   ];
@@ -75,7 +118,11 @@ export function compareCard(profiles: readonly Profile[]): CardModel {
           heads: lead.sole.map((s) => (s ? String(s.length) : "–")),
           cells: lead.sole.map((s) => s?.join(", ") ?? ""),
           icons: lead.sole.map((s) => (s ?? []).map(skillIcon)),
-          best: lead.sole.map((s) => !!s?.length && s.length === Math.max(...lead.sole.map((x) => x?.length ?? 0))),
+          best: lead.sole.map(
+            (s) =>
+              !!s?.length &&
+              s.length === Math.max(...lead.sole.map((x) => x?.length ?? 0)),
+          ),
         },
       ],
     });
@@ -83,7 +130,9 @@ export function compareCard(profiles: readonly Profile[]): CardModel {
     sections.push({
       title: "Widest gaps",
       rows: gaps.map((gap) => {
-        const levels = profiles.map((p) => gap.players.find((g) => g.name === p.name)?.level);
+        const levels = profiles.map(
+          (p) => gap.players.find((g) => g.name === p.name)?.level,
+        );
         return {
           label: gap.skill,
           icon: skillIcon(gap.skill),
@@ -117,8 +166,11 @@ export function activityCard(
     ),
   );
   // Equal values (all zero included) tie, so nobody is highlighted.
-  const count = (label: string, pick: (d: (typeof sums)[number]) => number, show: (n: number) => string = full): CardRow =>
-    stat(label, sums.map(pick), (n) => (n ? show(n) : "0"));
+  const count = (
+    label: string,
+    pick: (d: (typeof sums)[number]) => number,
+    show: (n: number) => string = full,
+  ): CardRow => stat(label, sums.map(pick), (n) => (n ? show(n) : "0"));
   const period = PERIODS.find((p) => p.days === days)?.label ?? `${days} days`;
   return {
     title: "Activity",
@@ -129,11 +181,26 @@ export function activityCard(
         title: "Summary",
         big: true,
         rows: [
-          withIcon(count("Levels gained", (d) => d.levels), ART.level),
-          withIcon(count("XP gained", (d) => d.xp, shortXp), ART.xp),
-          withIcon(count("Boss kills", (d) => d.kills), ART.boss),
-          withIcon(count("Drops", (d) => d.drops.length), ART.drops),
-          withIcon(count("Quests", (d) => d.quests), ART.quests),
+          withIcon(
+            count("Levels gained", (d) => d.levels),
+            ART.level,
+          ),
+          withIcon(
+            count("XP gained", (d) => d.xp, shortXp),
+            ART.xp,
+          ),
+          withIcon(
+            count("Boss kills", (d) => d.kills),
+            ART.boss,
+          ),
+          withIcon(
+            count("Drops", (d) => d.drops.length),
+            ART.drops,
+          ),
+          withIcon(
+            count("Quests", (d) => d.quests),
+            ART.quests,
+          ),
         ],
       },
     ],

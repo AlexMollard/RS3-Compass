@@ -4,7 +4,10 @@ const W = "https://runescape.wiki/w/";
 const GUIDE = W + "Thieving_training";
 const IRON = W + "Ironman_Mode/Guide/Thieving";
 type Opt = Partial<TrainingOption> &
-  Pick<TrainingOption, "id" | "title" | "wiki" | "image" | "method" | "benefit">;
+  Pick<
+    TrainingOption,
+    "id" | "title" | "wiki" | "image" | "method" | "benefit"
+  >;
 // Every option here was checked against the Thieving training guide and the target's own Wiki page.
 const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   members: true,
@@ -23,7 +26,13 @@ const stage = (
   members = true,
 ) => ({ from, to, title, members, supplies: [] as string[], options });
 type Plane = 0 | 1 | 2 | 3;
-const pin = (label: string, wiki: string, x: number, y: number, plane: Plane = 0) => ({
+const pin = (
+  label: string,
+  wiki: string,
+  x: number,
+  y: number,
+  plane: Plane = 0,
+) => ({
   label,
   wiki,
   map: { x, y, plane, mapId: 28 },
@@ -37,7 +46,8 @@ const quests = option("Quests/Experience_rewards", [IRON], {
   wiki: "Ironman Mode/Guide/Thieving",
   image: "Thieving-icon.png",
   account: "ironman",
-  locationNote: "No fixed spot: these are quest rewards. Put any lamp on Thieving.",
+  locationNote:
+    "No fixed spot: these are quest rewards. Put any lamp on Thieving.",
   requirements: [
     "5 Thieving for Buyers and Cellars",
     "Plague City for Biohazard",
@@ -74,7 +84,8 @@ const farmers = option("Farmer", [], {
   locations: ["Lumbridge"],
   sites: [pin("Farmer at Seth Groats' farm", "Farmer", 3227, 3292)],
   requirements: ["10 Thieving"],
-  method: "Pickpocket the farmer at Seth Groats' farm north of Lumbridge and bank the seeds.",
+  method:
+    "Pickpocket the farmer at Seth Groats' farm north of Lumbridge and bank the seeds.",
   benefit: "About 17,800 XP an hour. Seeds are useful for Farming.",
   risks: STUN,
   supplies: FOOD,
@@ -165,7 +176,14 @@ const druids = option("Druid_(Garden_of_Kharid)", [], {
   wiki: "Druid (Garden of Kharid)",
   image: "Druid_(Garden_of_Kharid,_1).png",
   locations: ["Al Kharid"],
-  sites: [pin("Druid in the Garden of Kharid", "Druid (Garden of Kharid)", 3313, 3305)],
+  sites: [
+    pin(
+      "Druid in the Garden of Kharid",
+      "Druid (Garden of Kharid)",
+      3313,
+      3305,
+    ),
+  ],
   requirements: ["42 Thieving"],
   method: "Pickpocket the druids in the Garden of Kharid.",
   benefit: "About 47,800 XP an hour, with seeds in the loot.",
@@ -192,7 +210,9 @@ const marketeers = option("Menaphite_marketeer", [], {
   wiki: "Menaphite marketeer",
   image: "Menaphite_marketeer.png",
   locations: ["Menaphos market"],
-  sites: [pin("Merchant district marketeer", "Menaphite marketeer", 3233, 2787)],
+  sites: [
+    pin("Merchant district marketeer", "Menaphite marketeer", 3233, 2787),
+  ],
   requirements: ["46 Thieving", "The Jack of Spades (partial)"],
   method: "Pickpocket marketeers in the Menaphos Merchant district.",
   benefit:
@@ -206,7 +226,14 @@ const trainees = option("Trainee_archaeologist", [], {
   wiki: "Trainee archaeologist",
   image: "Trainee_archaeologist_(male).png",
   locations: ["Archaeology Guild"],
-  sites: [pin("Trainee archaeologist by the Exam Centre", "Trainee archaeologist", 3380, 3379)],
+  sites: [
+    pin(
+      "Trainee archaeologist by the Exam Centre",
+      "Trainee archaeologist",
+      3380,
+      3379,
+    ),
+  ],
   requirements: ["50 Thieving"],
   method:
     "Pickpocket the trainee archaeologists near the dig sites. Their loot (soil, materials, artefacts) fills the inventory without a Thieving cape.",
@@ -220,7 +247,14 @@ const bandits = option("Bandit_(Kharidian_Desert_Bandit_Camp)", [], {
   wiki: "Bandit (Kharidian Desert Bandit Camp)",
   image: "Bandit.png",
   locations: ["Kharidian Desert"],
-  sites: [pin("Bandit at the Bandit Camp", "Bandit (Kharidian Desert Bandit Camp)", 3157, 2986)],
+  sites: [
+    pin(
+      "Bandit at the Bandit Camp",
+      "Bandit (Kharidian Desert Bandit Camp)",
+      3157,
+      2986,
+    ),
+  ],
   requirements: ["53 Thieving"],
   method:
     "Pickpocket the bandits in the Kharidian Desert Bandit Camp. The Pollnivneach bandits need 55.",
@@ -234,7 +268,9 @@ const knights = option("Knight_of_Ardougne", [], {
   wiki: "Knight of Ardougne",
   image: "Knight_of_Ardougne.png",
   locations: ["Ardougne"],
-  sites: [pin("Knight of Ardougne in the market", "Knight of Ardougne", 2652, 3318)],
+  sites: [
+    pin("Knight of Ardougne in the market", "Knight of Ardougne", 2652, 3318),
+  ],
   requirements: ["55 Thieving"],
   method:
     "Pickpocket the knights in Ardougne market. The medium Ardougne achievements give a success boost, and the hard and elite ones apply it everywhere. Pollnivneach bandits are an equal alternative.",
@@ -248,7 +284,8 @@ const feud = option("The_Feud", [IRON], {
   wiki: "The Feud",
   image: "Thieving-icon.png",
   account: "ironman",
-  locationNote: "No fixed spot: this is a quest reward. Put the lamp on Thieving.",
+  locationNote:
+    "No fixed spot: this is a quest reward. Put the lamp on Thieving.",
   requirements: ["30 Thieving"],
   method: "Complete The Feud for 15,000 Thieving XP.",
   benefit: "Takes you from level 30 to 37 with no pickpocketing.",
@@ -286,7 +323,10 @@ const misthalin = safe(
   "safecracking",
   "Misthalin safecracking",
   "Lumbridge",
-  [safePin("Lumbridge upstairs safe", 3229, 3238, 1), safePin("Draynor Manor safe", 3104, 3362, 0)],
+  [
+    safePin("Lumbridge upstairs safe", 3229, 3238, 1),
+    safePin("Draynor Manor safe", 3104, 3362, 0),
+  ],
   [
     "62 Thieving",
     "A Guild of Our Own (miniquest) to use the stethoscope and loot bag",

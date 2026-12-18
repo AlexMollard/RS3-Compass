@@ -197,7 +197,8 @@ export const LOCATIONS: Record<string, LocationRecord> = {
     members: true,
     summary:
       "Random islands reached by voyage from The Arc; some have golden bamboo trees.",
-    access: "Impressing the Locals to reach The Arc, and Flag Fall to claim an island.",
+    access:
+      "Impressing the Locals to reach The Arc, and Flag Fall to claim an island.",
   },
   "Crystal trees": {
     name: "Crystal trees",
@@ -206,7 +207,8 @@ export const LOCATIONS: Record<string, LocationRecord> = {
     members: true,
     summary:
       "One crystal tree is active at a time and the active tree moves every two hours.",
-    access: "94 Woodcutting. Use Look at on an inactive tree to find the active one.",
+    access:
+      "94 Woodcutting. Use Look at on an inactive tree to find the active one.",
   },
   ...CORE_LOCATIONS,
   ...COMBAT_LOCATIONS,

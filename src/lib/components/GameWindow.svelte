@@ -18,7 +18,10 @@
   } = $props();
 </script>
 
-<section class="tool-window {className}" aria-label={variant === "plain" ? title : undefined}>
+<section
+  class="tool-window {className}"
+  aria-label={variant === "plain" ? title : undefined}
+>
   {#if variant === "window"}
     <header class="window-title">
       {#if icon}<GameArt file={icon} />{/if}

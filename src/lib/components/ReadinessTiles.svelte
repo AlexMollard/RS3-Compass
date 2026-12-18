@@ -53,8 +53,9 @@
       ></svelte:element
     >
   {/each}
-  {#if anchors?.start}<a class="readiness-tile readiness-start" href={anchors.start}
-      ><span class="cap">Start</span><strong>Map</strong></a
+  {#if anchors?.start}<a
+      class="readiness-tile readiness-start"
+      href={anchors.start}><span class="cap">Start</span><strong>Map</strong></a
     >{/if}
 </div>
 

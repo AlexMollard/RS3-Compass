@@ -26,7 +26,10 @@
 
 <section class="next-up {className}">
   {#if picture || image}<div class="next-up-picture">
-      {#if picture}{@render picture()}{:else if image}<GameArt file={image} size={48} />{/if}
+      {#if picture}{@render picture()}{:else if image}<GameArt
+          file={image}
+          size={48}
+        />{/if}
     </div>{/if}
   <div class="next-up-text">
     <h2>{title}</h2>

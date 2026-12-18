@@ -67,9 +67,7 @@ export function addPoint(history: XpPoint[], point: XpPoint): XpPoint[] {
 function baseline(history: XpPoint[], since: number) {
   let base: XpPoint | undefined;
   for (const p of history) if (p.t <= since) base = p;
-  return base
-    ? { base, covers: true }
-    : { base: history[0], covers: false };
+  return base ? { base, covers: true } : { base: history[0], covers: false };
 }
 
 export interface Gain {
@@ -93,7 +91,10 @@ export function gainSince(history: XpPoint[], since: number): Gain | undefined {
     if (gained > 0) skills[skill] = gained;
   }
   return {
-    total: Math.max(0, latest.xp.Overall - (base.xp.Overall ?? latest.xp.Overall)),
+    total: Math.max(
+      0,
+      latest.xp.Overall - (base.xp.Overall ?? latest.xp.Overall),
+    ),
     skills,
     from: base.t,
     covers,

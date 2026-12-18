@@ -5,7 +5,12 @@
   import { BOSS_GUIDES } from "../../bossGuides";
   import { BOSSES, bossById, bossUniques, itemImage } from "../../bosses";
   import type { BossRecord, BossTier } from "../../bossTypes";
-  import { TIER_STATS, bossStatus, stageOf, visibleBosses } from "../bossLadder";
+  import {
+    TIER_STATS,
+    bossStatus,
+    stageOf,
+    visibleBosses,
+  } from "../bossLadder";
   import {
     bossLogProgress,
     isAutoCollected,
@@ -26,15 +31,24 @@
 
   let profile = $derived(activeProfile($saved));
   let f2p = $derived(profile.mode === "f2p");
-  let iron = $derived(profile.kind === "Solo Ironman" || profile.kind === "Group Ironman");
+  let iron = $derived(
+    profile.kind === "Solo Ironman" || profile.kind === "Group Ironman",
+  );
   let visible = $derived(visibleBosses(profile, BOSSES));
   let rank = $derived(new Map(visible.map((b, i) => [b.id, i + 1])));
-  let status = $derived(new Map(visible.map((b) => [b.id, bossStatus(profile, b)])));
-  let progress = $derived(new Map(visible.map((b) => [b.id, bossLogProgress(profile, b, bossUniques)])));
+  let status = $derived(
+    new Map(visible.map((b) => [b.id, bossStatus(profile, b)])),
+  );
+  let progress = $derived(
+    new Map(
+      visible.map((b) => [b.id, bossLogProgress(profile, b, bossUniques)]),
+    ),
+  );
 
   /** The open view lives in ?view= so a link can open straight to it. */
   let view = $derived(
-    ["all", "log"].find((v) => v === page.url.searchParams.get("view")) ?? "ladder",
+    ["all", "log"].find((v) => v === page.url.searchParams.get("view")) ??
+      "ladder",
   );
   function selectView(next: string) {
     const url = new URL(page.url.href);
@@ -58,29 +72,38 @@
     ),
   );
   let stages = $derived(
-    TIERS.map((tier) => ({ tier, bosses: rows.filter((b) => b.tier === tier) })).filter(
-      (s) => s.bosses.length,
-    ),
+    TIERS.map((tier) => ({
+      tier,
+      bosses: rows.filter((b) => b.tier === tier),
+    })).filter((s) => s.bosses.length),
   );
 
   let logBosses = $derived(
     visible
       .map((boss) => ({
         boss,
-        items: bossUniques(boss).map((item) => ({ item, key: logKey(boss.id, item) })),
+        items: bossUniques(boss).map((item) => ({
+          item,
+          key: logKey(boss.id, item),
+        })),
       }))
       .filter((entry) => entry.items.length),
   );
   let logTotal = $derived(logBosses.reduce((n, e) => n + e.items.length, 0));
   let logGot = $derived(
-    logBosses.reduce((n, e) => n + e.items.filter((i) => isCollected(profile, i.key)).length, 0),
+    logBosses.reduce(
+      (n, e) => n + e.items.filter((i) => isCollected(profile, i.key)).length,
+      0,
+    ),
   );
   let shownLog = $derived(
     missingOnly
       ? logBosses
           .map((e) => ({
             ...e,
-            items: e.items.filter((i) => !isCollected(profile, i.key) || kept.includes(i.key)),
+            items: e.items.filter(
+              (i) => !isCollected(profile, i.key) || kept.includes(i.key),
+            ),
           }))
           .filter((e) => e.items.length)
       : logBosses,
@@ -95,7 +118,9 @@
         return boss && rest.length ? [{ key, boss, item: rest.join(":") }] : [];
       }),
   );
-  let ironList = $derived(visible.filter((b) => BOSS_GUIDES[b.id]?.ironman).slice(0, 4));
+  let ironList = $derived(
+    visible.filter((b) => BOSS_GUIDES[b.id]?.ironman).slice(0, 4),
+  );
 
   function toggle(key: string) {
     if (missingOnly && !kept.includes(key)) kept = [...kept, key];
@@ -158,54 +183,91 @@
         <div class="section-head">
           <h2 id="boss-list-title">Collection log</h2>
           <label class="check"
-            ><input type="checkbox" bind:checked={missingOnly} onchange={() => (kept = [])} />Missing only</label
+            ><input
+              type="checkbox"
+              bind:checked={missingOnly}
+              onchange={() => (kept = [])}
+            />Missing only</label
           >
         </div>
         {#if shownLog.length}<div class="log-groups">
-            {#each shownLog as entry (entry.boss.id)}<section class="log-group" aria-label={entry.boss.name}>
+            {#each shownLog as entry (entry.boss.id)}<section
+                class="log-group"
+                aria-label={entry.boss.name}
+              >
                 <h3>
                   <a href={bossPath(entry.boss.id)}>{entry.boss.name}</a>
                   <small class="num"
-                    >{progress.get(entry.boss.id)?.got ?? 0} / {progress.get(entry.boss.id)?.total ?? 0}</small
+                    >{progress.get(entry.boss.id)?.got ?? 0} / {progress.get(
+                      entry.boss.id,
+                    )?.total ?? 0}</small
                   >
                 </h3>
                 <ul class="log-grid">
                   {#each entry.items as tile (tile.key)}<li>
-                      <label class="log-tile" class:got={isCollected(profile, tile.key)}
+                      <label
+                        class="log-tile"
+                        class:got={isCollected(profile, tile.key)}
                         ><input
                           type="checkbox"
                           checked={isCollected(profile, tile.key)}
                           onchange={() => toggle(tile.key)}
-                        /><FallbackArt file={itemImage(tile.item)} size={20} icon={Package} className="tile-art" /><span
-                          >{tile.item}{#if isAutoCollected(profile, tile.key)}<small>auto from activity</small
+                        /><FallbackArt
+                          file={itemImage(tile.item)}
+                          size={20}
+                          icon={Package}
+                          className="tile-art"
+                        /><span
+                          >{tile.item}{#if isAutoCollected(profile, tile.key)}<small
+                              >auto from activity</small
                             >{/if}</span
                         ></label
                       >
                     </li>{/each}
                 </ul>
               </section>{/each}
-          </div>{:else if missingOnly}<p class="empty">Every unique is ticked.</p>{/if}
+          </div>{:else if missingOnly}<p class="empty">
+            Every unique is ticked.
+          </p>{/if}
       {:else}
         <div class="section-head">
-          <h2 id="boss-list-title">{view === "all" ? "All bosses" : "Ladder"}</h2>
+          <h2 id="boss-list-title">
+            {view === "all" ? "All bosses" : "Ladder"}
+          </h2>
           <div class="filters" role="group" aria-label="Filters">
-            <label class="check"><input type="checkbox" bind:checked={readyOnly} />Ready now</label>
-            <label class="check"><input type="checkbox" bind:checked={soloOnly} />Solo</label>
-            {#if !f2p}<label class="check"><input type="checkbox" bind:checked={f2pOnly} />F2P only</label>{/if}
+            <label class="check"
+              ><input type="checkbox" bind:checked={readyOnly} />Ready now</label
+            >
+            <label class="check"
+              ><input type="checkbox" bind:checked={soloOnly} />Solo</label
+            >
+            {#if !f2p}<label class="check"
+                ><input type="checkbox" bind:checked={f2pOnly} />F2P only</label
+              >{/if}
           </div>
           <details class="how">
             <summary>How it's ordered</summary>
             <p>
-              Bosses are ordered by the Wiki's PvM tier, then boss level. Each is checked against your levels
-              and the quests you've completed. Drops are ticked by hand, or automatically when your activity
-              log shows one.
+              Bosses are ordered by the Wiki's PvM tier, then boss level. Each
+              is checked against your levels and the quests you've completed.
+              Drops are ticked by hand, or automatically when your activity log
+              shows one.
             </p>
           </details>
         </div>
-        {#if !rows.length}<p class="empty">No bosses match these filters.</p>{:else if view === "all" || f2p}
-          {@render bossTable(rows, view === "all" ? "All bosses" : "Free-to-play bosses")}
+        {#if !rows.length}<p class="empty">
+            No bosses match these filters.
+          </p>{:else if view === "all" || f2p}
+          {@render bossTable(
+            rows,
+            view === "all" ? "All bosses" : "Free-to-play bosses",
+          )}
         {:else}{#each stages as stage (stage.tier)}<div class="stage">
-              <h3>{stageOf(stage.tier)}<span class="meta">{stage.tier} tier · around {TIER_STATS[stage.tier]} combat stats</span></h3>
+              <h3>
+                {stageOf(stage.tier)}<span class="meta"
+                  >{stage.tier} tier · around {TIER_STATS[stage.tier]} combat stats</span
+                >
+              </h3>
               {@render bossTable(stage.bosses, stageOf(stage.tier))}
             </div>{/each}{/if}
       {/if}
@@ -215,15 +277,23 @@
       <section class="side-section" aria-labelledby="log-summary-title">
         <h2 id="log-summary-title">Collection log</h2>
         <div class="big num">{logGot} <span>of {logTotal} uniques</span></div>
-        <div class="track"><div style:width="{logTotal ? (logGot / logTotal) * 100 : 0}%"></div></div>
+        <div class="track">
+          <div style:width="{logTotal ? (logGot / logTotal) * 100 : 0}%"></div>
+        </div>
         {#if recent.length}<p class="meta latest">Latest</p>
           <ul class="recent">
             {#each recent as r (r.key)}<li>
-                <FallbackArt file={itemImage(r.item)} size={32} icon={Package} className="recent-art" />
+                <FallbackArt
+                  file={itemImage(r.item)}
+                  size={32}
+                  icon={Package}
+                  className="recent-art"
+                />
                 <span
                   ><span>{r.item}</span>
                   <small
-                    ><a href={bossPath(r.boss.id)}>{r.boss.name}</a>{isAutoCollected(profile, r.key)
+                    ><a href={bossPath(r.boss.id)}>{r.boss.name}</a
+                    >{isAutoCollected(profile, r.key)
                       ? " · auto from activity"
                       : ""}</small
                   ></span
@@ -232,12 +302,19 @@
           </ul>{:else}<p class="empty">Nothing ticked yet.</p>{/if}
       </section>
 
-      {#if iron && ironList.length}<section class="side-section" aria-labelledby="iron-title">
+      {#if iron && ironList.length}<section
+          class="side-section"
+          aria-labelledby="iron-title"
+        >
           <h2 id="iron-title">Ironman</h2>
           <ul class="iron-list">
             {#each ironList as boss (boss.id)}<li>
                 <a href="{bossPath(boss.id)}?tab=guide">{boss.name}</a>
-                <small>{BOSS_GUIDES[boss.id].ironman!.gives.slice(0, 2).join(", ")}</small>
+                <small
+                  >{BOSS_GUIDES[boss.id]
+                    .ironman!.gives.slice(0, 2)
+                    .join(", ")}</small
+                >
               </li>{/each}
           </ul>
         </section>{/if}

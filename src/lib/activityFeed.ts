@@ -248,8 +248,23 @@ export function groupActivity(
       else {
         const item =
           foldKind === "xp"
-            ? { kind: "xp" as const, key: row.key, playerId: row.playerId, playerName: row.playerName, rows: [row], runs: [] }
-            : { kind: "kills" as const, key: row.key, playerId: row.playerId, playerName: row.playerName, rows: [row], kills: [], total: 0 };
+            ? {
+                kind: "xp" as const,
+                key: row.key,
+                playerId: row.playerId,
+                playerName: row.playerName,
+                rows: [row],
+                runs: [],
+              }
+            : {
+                kind: "kills" as const,
+                key: row.key,
+                playerId: row.playerId,
+                playerName: row.playerName,
+                rows: [row],
+                kills: [],
+                total: 0,
+              };
         folded.set(foldKey, item);
         day.items.push(item);
       }

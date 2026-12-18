@@ -25,14 +25,24 @@ test("every listed product exists in the plans with a level", () => {
   const found = artisanProducts(SKILLS);
   for (const [skill, ids] of Object.entries(PRODUCT_IDS))
     for (const id of ids)
-      assert.ok(found.some((p) => p.skill === skill && p.id === id), `${skill} ${id}`);
+      assert.ok(
+        found.some((p) => p.skill === skill && p.id === id),
+        `${skill} ${id}`,
+      );
   const overload = found.find((p) => p.id === "overload");
   assert.equal(overload.level, 96);
   assert.equal(overload.skill, "Herblore");
 });
 
 test("makers: best is the highest able member, others show their gap", () => {
-  const product = { skill: "Herblore", id: "overload", title: "Overloads", level: 96, wiki: "", image: "" };
+  const product = {
+    skill: "Herblore",
+    id: "overload",
+    title: "Overloads",
+    level: 96,
+    wiki: "",
+    image: "",
+  };
   const r = productMakers(product, [
     player("Low", { Herblore: 80 }),
     player("Mid", { Herblore: 96 }),
@@ -42,20 +52,45 @@ test("makers: best is the highest able member, others show their gap", () => {
   assert.deepEqual(r.best, ["Top"]);
   assert.deepEqual(
     r.makers.map((m) => [m.name, m.short]),
-    [["Top", 0], ["Mid", 0], ["Low", 16], ["Hidden", undefined]],
+    [
+      ["Top", 0],
+      ["Mid", 0],
+      ["Low", 16],
+      ["Hidden", undefined],
+    ],
   );
 });
 
 test("makers: nobody able gives no best and nearest first", () => {
-  const product = { skill: "Herblore", id: "x", title: "X", level: 50, wiki: "", image: "" };
-  const r = productMakers(product, [player("A", { Herblore: 10 }), player("B", { Herblore: 40 })]);
+  const product = {
+    skill: "Herblore",
+    id: "x",
+    title: "X",
+    level: 50,
+    wiki: "",
+    image: "",
+  };
+  const r = productMakers(product, [
+    player("A", { Herblore: 10 }),
+    player("B", { Herblore: 40 }),
+  ]);
   assert.deepEqual(r.best, []);
   assert.equal(r.makers[0].name, "B");
 });
 
 test("tied top members are all best", () => {
-  const product = { skill: "Cooking", id: "x", title: "X", level: 1, wiki: "", image: "" };
-  const r = productMakers(product, [player("A", { Cooking: 50 }), player("B", { Cooking: 50 })]);
+  const product = {
+    skill: "Cooking",
+    id: "x",
+    title: "X",
+    level: 1,
+    wiki: "",
+    image: "",
+  };
+  const r = productMakers(product, [
+    player("A", { Cooking: 50 }),
+    player("B", { Cooking: 50 }),
+  ]);
   assert.deepEqual(r.best.sort(), ["A", "B"]);
 });
 

@@ -1,17 +1,15 @@
 <script lang="ts">
   import { Activity, Package, ScrollText, Swords } from "@lucide/svelte";
   import Button from "./Button.svelte";
-  import {
-    PERIODS,
-    digest,
-    periodStart,
-    shortXp,
-  } from "../activityDigest";
+  import { PERIODS, digest, periodStart, shortXp } from "../activityDigest";
   import type { ActivityRow } from "../activityFeed";
   import { fetchPrices } from "../priceClient";
   import type { Prices } from "../bossLoot";
   import { BOSS_ITEM_IMAGES } from "../../bossesImported";
-  import { activityWikiLookup, type ActivityWikiArticle } from "../activityWiki";
+  import {
+    activityWikiLookup,
+    type ActivityWikiArticle,
+  } from "../activityWiki";
   import { wikiImage } from "../../wiki";
   import { QUESTS, skillByName } from "../../data";
   import GameArt from "./GameArt.svelte";
@@ -27,7 +25,9 @@
     days: number;
   } = $props();
   const instance = $props.id();
-  const questIds = new Map(QUESTS.map((q) => [q.name.toLocaleLowerCase("en"), q.id]));
+  const questIds = new Map(
+    QUESTS.map((q) => [q.name.toLocaleLowerCase("en"), q.id]),
+  );
   const questIdByName = (name: string) =>
     questIds.get(name.replaceAll("’", "'").toLocaleLowerCase("en"));
   // Several players: say whose level or quest each row is.
@@ -85,16 +85,40 @@
 
 <section class="digest" aria-label="Summary">
   <dl class="stats">
-      <div><dt>XP gained</dt><dd>{summary.xp ? shortXp(summary.xp) : "–"}</dd></div>
-      <div><dt>Boss kills</dt><dd>{summary.kills}</dd></div>
-      <div><dt>Drops</dt><dd>{summary.drops.length}</dd></div>
-      {#if dropValue}<div><dt>Drop value</dt><dd class="gold">{shortXp(dropValue)}</dd></div>{/if}
-      {#if summary.quests}<div><dt>Quests</dt><dd>{summary.quests}</dd></div>{/if}
-      {#if summary.levels}<div><dt>Levels</dt><dd>{summary.levels}</dd></div>{/if}
-      <div><dt>Active days</dt><dd>{summary.activeDays}</dd></div>
+    <div>
+      <dt>XP gained</dt>
+      <dd>{summary.xp ? shortXp(summary.xp) : "–"}</dd>
+    </div>
+    <div>
+      <dt>Boss kills</dt>
+      <dd>{summary.kills}</dd>
+    </div>
+    <div>
+      <dt>Drops</dt>
+      <dd>{summary.drops.length}</dd>
+    </div>
+    {#if dropValue}<div>
+        <dt>Drop value</dt>
+        <dd class="gold">{shortXp(dropValue)}</dd>
+      </div>{/if}
+    {#if summary.quests}<div>
+        <dt>Quests</dt>
+        <dd>{summary.quests}</dd>
+      </div>{/if}
+    {#if summary.levels}<div>
+        <dt>Levels</dt>
+        <dd>{summary.levels}</dd>
+      </div>{/if}
+    <div>
+      <dt>Active days</dt>
+      <dd>{summary.activeDays}</dd>
+    </div>
   </dl>
   {#if !summary.events}
-    <p class="meta">Nothing in the {label(days).toLowerCase()} window. Jagex returns each player's latest 20 events.</p>
+    <p class="meta">
+      Nothing in the {label(days).toLowerCase()} window. Jagex returns each player's
+      latest 20 events.
+    </p>
   {:else if summary.skills.length || summary.levelUps.length || summary.bosses.length || summary.questList.length || summary.drops.length}
     <div class="cols">
       {#if summary.skills.length}<section aria-labelledby={instance + "-xp"}>
@@ -103,12 +127,26 @@
             {#each cut(summary.skills) as skill (skill.skill)}
               {@const icon = skillByName(skill.skill)?.icon}
               <li>
-                <span class="tile">{#if icon}<GameArt file={icon} size={24} />{:else}<Activity size={18} />{/if}</span>
+                <span class="tile"
+                  >{#if icon}<GameArt file={icon} size={24} />{:else}<Activity
+                      size={18}
+                    />{/if}</span
+                >
                 <div class="grow">
-                  <div class="line"><span>{skill.skill}</span><span class="num">{skill.gain ? "+" + shortXp(skill.gain) : ""}</span></div>
                   <div class="line">
-                    {#if skill.gain}<span class="bar"><i style:width="{(skill.gain / top) * 100}%"></i></span>{/if}
-                    <span class="meta">{skill.gain ? `${shortXp(skill.from)} → ${shortXp(skill.to)}` : `reached ${shortXp(skill.to)} XP`}</span>
+                    <span>{skill.skill}</span><span class="num"
+                      >{skill.gain ? "+" + shortXp(skill.gain) : ""}</span
+                    >
+                  </div>
+                  <div class="line">
+                    {#if skill.gain}<span class="bar"
+                        ><i style:width="{(skill.gain / top) * 100}%"></i></span
+                      >{/if}
+                    <span class="meta"
+                      >{skill.gain
+                        ? `${shortXp(skill.from)} → ${shortXp(skill.to)}`
+                        : `reached ${shortXp(skill.to)} XP`}</span
+                    >
                   </div>
                 </div>
               </li>
@@ -116,42 +154,80 @@
           </ul>
         </section>{/if}
       {#if summary.levelUps.length}<section aria-labelledby={instance + "-lvl"}>
-          <header><h2 id={instance + "-lvl"}>Levels</h2><span class="meta">{summary.levels} gained</span></header>
+          <header>
+            <h2 id={instance + "-lvl"}>Levels</h2>
+            <span class="meta">{summary.levels} gained</span>
+          </header>
           <ul>
             {#each cut(summary.levelUps) as gain (gain.playerId + gain.skill)}
               {@const icon = skillByName(gain.skill)?.icon}
-              {@const reached = gain.to == null ? "" : gain.from !== gain.to ? `${gain.from! - 1} → ${gain.to}` : `Level ${gain.to}`}
+              {@const reached =
+                gain.to == null
+                  ? ""
+                  : gain.from !== gain.to
+                    ? `${gain.from! - 1} → ${gain.to}`
+                    : `Level ${gain.to}`}
               <li>
-                <span class="tile">{#if icon}<GameArt file={icon} size={24} />{:else}<Activity size={18} />{/if}</span>
+                <span class="tile"
+                  >{#if icon}<GameArt file={icon} size={24} />{:else}<Activity
+                      size={18}
+                    />{/if}</span
+                >
                 <div class="grow">
-                  <div class="line"><span>{gain.skill}</span><span class="num">+{gain.gained}</span></div>
-                  {#if multi || reached}<div class="meta">{[multi ? gain.playerName : "", reached].filter(Boolean).join(" · ")}</div>{/if}
+                  <div class="line">
+                    <span>{gain.skill}</span><span class="num"
+                      >+{gain.gained}</span
+                    >
+                  </div>
+                  {#if multi || reached}<div class="meta">
+                      {[multi ? gain.playerName : "", reached]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </div>{/if}
                 </div>
               </li>
             {/each}
           </ul>
         </section>{/if}
       {#if summary.bosses.length}<section aria-labelledby={instance + "-boss"}>
-          <header><h2 id={instance + "-boss"}>Bosses</h2><span class="meta">{summary.kills} kills</span></header>
+          <header>
+            <h2 id={instance + "-boss"}>Bosses</h2>
+            <span class="meta">{summary.kills} kills</span>
+          </header>
           <ul>
             {#each cut(summary.bosses) as tally (tally.name)}
               <li>
-                <span class="tile">{#if tally.boss?.image}<GameArt file={tally.boss.image} size={28} />{:else}<Swords size={18} />{/if}</span>
-                {#if tally.boss}<a class="grow" href={`/bossing/${tally.boss.id}`}>{tally.name}</a>{:else}<span class="grow">{tally.name}</span>{/if}
+                <span class="tile"
+                  >{#if tally.boss?.image}<GameArt
+                      file={tally.boss.image}
+                      size={28}
+                    />{:else}<Swords size={18} />{/if}</span
+                >
+                {#if tally.boss}<a
+                    class="grow"
+                    href={`/bossing/${tally.boss.id}`}>{tally.name}</a
+                  >{:else}<span class="grow">{tally.name}</span>{/if}
                 <span class="num">{tally.kills}</span>
               </li>
             {/each}
           </ul>
         </section>{/if}
-      {#if summary.questList.length}<section aria-labelledby={instance + "-quest"}>
-          <header><h2 id={instance + "-quest"}>Quests</h2><span class="meta">{summary.quests} completed</span></header>
+      {#if summary.questList.length}<section
+          aria-labelledby={instance + "-quest"}
+        >
+          <header>
+            <h2 id={instance + "-quest"}>Quests</h2>
+            <span class="meta">{summary.quests} completed</span>
+          </header>
           <ul>
             {#each cut(summary.questList) as quest (quest.row.key)}
               {@const id = questIdByName(quest.name)}
               <li>
                 <span class="tile"><ScrollText size={18} /></span>
                 <div class="grow">
-                  {#if id}<a href={`/quests/${id}`}>{quest.name}</a>{:else}<div>{quest.name}</div>{/if}
+                  {#if id}<a href={`/quests/${id}`}>{quest.name}</a>{:else}<div>
+                      {quest.name}
+                    </div>{/if}
                   {#if multi}<div class="meta">{quest.row.playerName}</div>{/if}
                 </div>
               </li>
@@ -159,24 +235,49 @@
           </ul>
         </section>{/if}
       {#if summary.drops.length}<section aria-labelledby={instance + "-drop"}>
-          <header><h2 id={instance + "-drop"}>Drops</h2><span class="meta">Grand Exchange price</span></header>
+          <header>
+            <h2 id={instance + "-drop"}>Drops</h2>
+            <span class="meta">Grand Exchange price</span>
+          </header>
           <ul>
             {#each cut(summary.drops) as drop (drop.row.key)}
               {@const price = priceOf(drop.name)}
               {@const art = artFor(drop.name)}
               <li>
-                <span class="tile">{#if art}<img src={art} alt="" width="28" height="28" loading="lazy" decoding="async" />{:else}<Package size={18} />{/if}</span>
+                <span class="tile"
+                  >{#if art}<img
+                      src={art}
+                      alt=""
+                      width="28"
+                      height="28"
+                      loading="lazy"
+                      decoding="async"
+                    />{:else}<Package size={18} />{/if}</span
+                >
                 <div class="grow">
                   <div>{itemName(drop.name)}</div>
-                  <div class="meta">{drop.rare ? "Rare drop · " : ""}{new Date(drop.row.event.date).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</div>
+                  <div class="meta">
+                    {drop.rare ? "Rare drop · " : ""}{new Date(
+                      drop.row.event.date,
+                    ).toLocaleDateString(undefined, {
+                      weekday: "short",
+                      day: "numeric",
+                      month: "short",
+                    })}
+                  </div>
                 </div>
-                <span class="num" class:gold={drop.rare}>{price ? shortXp(price) : ""}</span>
+                <span class="num" class:gold={drop.rare}
+                  >{price ? shortXp(price) : ""}</span
+                >
               </li>
             {/each}
           </ul>
         </section>{/if}
     </div>
-    {#if longest > CAP}<Button variant="quiet" aria-expanded={expanded} onclick={() => (expanded = !expanded)}
+    {#if longest > CAP}<Button
+        variant="quiet"
+        aria-expanded={expanded}
+        onclick={() => (expanded = !expanded)}
         >{expanded ? "Show fewer" : "Show everything"}</Button
       >{/if}
   {/if}

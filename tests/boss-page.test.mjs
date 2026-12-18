@@ -21,7 +21,10 @@ test("displayRarity cleans broken wiki rarity text", () => {
   assert.equal(displayRarity("Very rare<!--1/320"), "Very rare");
   assert.equal(displayRarity("1/512"), "1/512");
   assert.equal(
-    firstRarity({ drops: { Normal: [{ item: "Pet", quantity: "1", rarity: "1/" }] } }, "Pet"),
+    firstRarity(
+      { drops: { Normal: [{ item: "Pet", quantity: "1", rarity: "1/" }] } },
+      "Pet",
+    ),
     "Unknown",
   );
 });
@@ -44,7 +47,10 @@ test("firstRarity reads the first version that lists the item", () => {
 
 test("statedTier reads the first tier in a setup line", () => {
   assert.equal(statedTier("Tier 70+ weapon, tier 65+ armour"), 70);
-  assert.equal(statedTier("Blue or green dragonhide with rune crossbows"), undefined);
+  assert.equal(
+    statedTier("Blue or green dragonhide with rune crossbows"),
+    undefined,
+  );
 });
 
 test("setupGear picks the best imported item per slot up to the stated tier", () => {
@@ -61,7 +67,10 @@ test("setupGear still builds a kit at the top tier", () => {
   for (const style of ["melee", "ranged", "magic"]) {
     const kit = setupGear(style, "Tier 99 weapon and armour", true);
     assert.ok(kit.length > 0, style);
-    assert.ok(kit.some((item) => item.tier >= 90), style);
+    assert.ok(
+      kit.some((item) => item.tier >= 90),
+      style,
+    );
   }
 });
 
@@ -75,7 +84,11 @@ test("setupGear never exceeds a lower stated tier", () => {
 test("setupGear shows no hand items beside a two-handed weapon", () => {
   const kit = setupGear("melee", "Tier 70 weapon", true);
   assert.ok(kit.some((item) => item.slot === "2h"));
-  assert.ok(!kit.some((item) => item.slot === "weapon" || item.slot === "off-hand weapon"));
+  assert.ok(
+    !kit.some(
+      (item) => item.slot === "weapon" || item.slot === "off-hand weapon",
+    ),
+  );
 });
 
 test("setupGear gives no icons when the line states no tier", () => {
@@ -88,10 +101,20 @@ test("setupGear kits hold no lucky, golden or Starfury promotion item", () => {
       for (const members of [true, false]) {
         const kit = setupGear(style, `Tier ${tier} weapon and armour`, members);
         const context = `${style} ${tier} ${members ? "members" : "f2p"}`;
-        assert.deepEqual(kit.filter((i) => /^(Lucky|Golden|Starfury) /.test(i.name)).map((i) => i.name), [], context);
+        assert.deepEqual(
+          kit
+            .filter((i) => /^(Lucky|Golden|Starfury) /.test(i.name))
+            .map((i) => i.name),
+          [],
+          context,
+        );
       }
   // Lucky Bandos boots tied Bandos boots at tier 70 and won on name order before.
-  assert.ok(setupGear("melee", "Tier 70 armour", true).some((i) => i.name === "Bandos boots"));
+  assert.ok(
+    setupGear("melee", "Tier 70 armour", true).some(
+      (i) => i.name === "Bandos boots",
+    ),
+  );
 });
 
 test("setupGear never gives free accounts members gear", () => {

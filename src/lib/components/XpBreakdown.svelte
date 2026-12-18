@@ -28,18 +28,25 @@
     { name: "Elite", colour: "var(--hue-violet)" },
   ];
   const colourOf = (skill: string) =>
-    CATEGORIES.find((c) => c.name === skillByName(skill)?.category)?.colour ?? "var(--faint)";
+    CATEGORIES.find((c) => c.name === skillByName(skill)?.category)?.colour ??
+    "var(--faint)";
   // Grouped by category so colours run in blocks, game order within each.
   const ORDER = CATEGORIES.flatMap((c) =>
     SKILL_GAME_ORDER.filter((s) => skillByName(s)?.category === c.name),
   );
 
-  let rows = $derived(players.map((p) => ({ player: p, xp: xpBySkill(p.profile, ORDER) })));
-  let profiles = $derived(players.flatMap((p) => (p.profile ? [p.profile] : [])));
+  let rows = $derived(
+    players.map((p) => ({ player: p, xp: xpBySkill(p.profile, ORDER) })),
+  );
+  let profiles = $derived(
+    players.flatMap((p) => (p.profile ? [p.profile] : [])),
+  );
   let leads = $derived(leadSplit(profiles, SKILL_GAME_ORDER));
   /** Skills this player alone leads (level, then XP); undefined without published levels. */
   const ledBy = (player: ComparedPlayer) =>
-    player.profile ? leads.sole[profiles.indexOf(player.profile)]?.length : undefined;
+    player.profile
+      ? leads.sole[profiles.indexOf(player.profile)]?.length
+      : undefined;
   let ranked = $derived(profiles.filter((p) => p.hiscoresLevels).length);
   /** Which player's lead list is open, by row index. */
   let open = $state<number>();
@@ -52,13 +59,23 @@
     const lit = new Set(ledSkills(players[open]));
     return (row: number) => (open === row ? lit : new Set<string>());
   });
-  let active = $state<{ row: number; skill: string; xp: number; share: number }>();
+  let active = $state<{
+    row: number;
+    skill: string;
+    xp: number;
+    share: number;
+  }>();
 
   /** Arrow keys move along one bar, so each bar is a single tab stop. */
   function move(event: KeyboardEvent) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     const current = event.target as HTMLElement;
-    const next = step === 1 ? current.nextElementSibling : step === -1 ? current.previousElementSibling : undefined;
+    const next =
+      step === 1
+        ? current.nextElementSibling
+        : step === -1
+          ? current.previousElementSibling
+          : undefined;
     if (!(next instanceof HTMLElement)) return;
     event.preventDefault();
     next.focus();
@@ -74,8 +91,14 @@
   <ul {id} class="skill-list" aria-label={`Skills ${player.member.name} leads`}>
     {#each skills as skill (skill)}
       <li>
-        <button type="button" class="skill-chip" onclick={() => openTraining(player, skill)}
-          ><GameArt file={skillByName(skill)?.icon ?? `${skill}.png`} size={18} />{skill}</button
+        <button
+          type="button"
+          class="skill-chip"
+          onclick={() => openTraining(player, skill)}
+          ><GameArt
+            file={skillByName(skill)?.icon ?? `${skill}.png`}
+            size={18}
+          />{skill}</button
         >
       </li>
     {/each}
@@ -87,7 +110,9 @@
     <div class="key">
       <ul class="legend" aria-label="Skill categories">
         {#each CATEGORIES as c (c.name)}
-          <li><span class="swatch" style:background={c.colour}></span>{c.name}</li>
+          <li>
+            <span class="swatch" style:background={c.colour}></span>{c.name}
+          </li>
         {/each}
       </ul>
     </div>
@@ -95,7 +120,9 @@
       {@const led = ledBy(player)}
       <div class="row">
         <div class="head">
-          <span class="name" style:--player={playerColour(row)}>{player.member.name}</span>
+          <span class="name" style:--player={playerColour(row)}
+            >{player.member.name}</span
+          >
           {#if ranked >= 2 && led !== undefined}<button
               type="button"
               class="count-button"
@@ -106,8 +133,8 @@
             >{/if}
           {#if xp}
             <span class="total" title={fullFormat.format(xp.total) + " XP"}
-              ><span class="long">{fullFormat.format(xp.total)}</span><span class="short"
-                >{compact(xp.total)}</span
+              ><span class="long">{fullFormat.format(xp.total)}</span><span
+                class="short">{compact(xp.total)}</span
               > XP</span
             >
           {/if}
@@ -125,12 +152,15 @@
                 class="segment"
                 style:flex-grow={s.xp}
                 style:background={colourOf(s.skill)}
-                class:dim={highlighted !== undefined && !highlighted(row).has(s.skill)}
+                class:dim={highlighted !== undefined &&
+                  !highlighted(row).has(s.skill)}
                 tabindex={i === 0 ? 0 : -1}
                 title={`${s.skill}: ${fullFormat.format(s.xp)} XP`}
                 aria-label={`${s.skill}: ${fullFormat.format(s.xp)} XP, ${share.toFixed(1)}% of ${player.member.name}'s total`}
-                onmouseenter={() => (active = { row, skill: s.skill, xp: s.xp, share })}
-                onfocus={() => (active = { row, skill: s.skill, xp: s.xp, share })}
+                onmouseenter={() =>
+                  (active = { row, skill: s.skill, xp: s.xp, share })}
+                onfocus={() =>
+                  (active = { row, skill: s.skill, xp: s.xp, share })}
                 onmouseleave={() => (active = undefined)}
                 onblur={() => (active = undefined)}
                 onkeydown={move}
@@ -140,7 +170,9 @@
           </div>
           <p class="readout" aria-hidden="true">
             {#if active?.row === row}<strong>{active.skill}</strong>
-              {fullFormat.format(active.xp)} XP · {active.share.toFixed(1)}%{:else}Top:
+              {fullFormat.format(active.xp)} XP · {active.share.toFixed(
+                1,
+              )}%{:else}Top:
               {xp.skills
                 .toSorted((a, b) => b.xp - a.xp)
                 .slice(0, 3)
@@ -150,7 +182,11 @@
         {:else}
           <p class="none">No XP data</p>
         {/if}
-        {#if open === row}{@render skillList("lead-list-" + row, ledSkills(player), player)}{/if}
+        {#if open === row}{@render skillList(
+            "lead-list-" + row,
+            ledSkills(player),
+            player,
+          )}{/if}
       </div>
     {/each}
   </div>

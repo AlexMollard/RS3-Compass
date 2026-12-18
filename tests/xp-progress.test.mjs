@@ -52,7 +52,8 @@ test("addPoint merges refreshes under an hour apart", () => {
 
 test("addPoint prunes beyond the keep window but keeps a baseline, and caps size", () => {
   let h = [];
-  for (let i = 0; i < 10; i++) h = addPoint(h, { t: i * 10 * DAY, xp: { Overall: i } });
+  for (let i = 0; i < 10; i++)
+    h = addPoint(h, { t: i * 10 * DAY, xp: { Overall: i } });
   assert.ok(h[0].t <= 90 * DAY - 45 * DAY);
   assert.ok(h.length < 10);
   let big = [];
@@ -101,13 +102,19 @@ test("overtakes forecasts the soonest pass per pair and skips thin data", () => 
   // gap 200, closing 100-50=50/day -> 4 days
   assert.equal(mining.days, 4);
   assert.equal(list.filter((o) => o.chaser === "Fast").length, 1);
-  assert.deepEqual(overtakes([fast, { name: "New", history: [pt(0, 9, 9)] }], NOW), []);
+  assert.deepEqual(
+    overtakes([fast, { name: "New", history: [pt(0, 9, 9)] }], NOW),
+    [],
+  );
   assert.ok(slow);
 });
 
 test("overtakes drops forecasts beyond 90 days", () => {
   const a = { name: "A", history: [pt(4, 0, 0), pt(0, 4, 4)] };
-  const b = { name: "B", history: [pt(4, 0, 10_000_000), pt(0, 0, 10_000_000)] };
+  const b = {
+    name: "B",
+    history: [pt(4, 0, 10_000_000), pt(0, 0, 10_000_000)],
+  };
   assert.deepEqual(overtakes([a, b], NOW), []);
 });
 

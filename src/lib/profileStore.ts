@@ -33,7 +33,11 @@ function validNecromancy(n: unknown): boolean {
   if (!isRecord(n)) return false;
   const tier = (v: unknown) =>
     v === undefined ||
-    (typeof v === "number" && Number.isInteger(v) && v >= 10 && v <= 90 && v % 10 === 0);
+    (typeof v === "number" &&
+      Number.isInteger(v) &&
+      v >= 10 &&
+      v <= 90 &&
+      v % 10 === 0);
   return (
     tier(n.weaponTier) &&
     tier(n.robeTier) &&
@@ -50,22 +54,49 @@ function validNecromancy(n: unknown): boolean {
 
 // Literal lists keep the guide data out of the main chunk; tests/runecrafting-guide.test.mjs pins them to the guide.
 export const RUNECRAFTING_RUNES = [
-  "Air", "Mind", "Water", "Earth", "Fire", "Body", "Cosmic", "Chaos", "Astral", "Nature",
-  "Law", "Death", "Blood", "Soul", "Time", "Spirit", "Bone", "Flesh", "Miasma",
+  "Air",
+  "Mind",
+  "Water",
+  "Earth",
+  "Fire",
+  "Body",
+  "Cosmic",
+  "Chaos",
+  "Astral",
+  "Nature",
+  "Law",
+  "Death",
+  "Blood",
+  "Soul",
+  "Time",
+  "Spirit",
+  "Bone",
+  "Flesh",
+  "Miasma",
 ] as const;
-export const RUNECRAFTING_POUCHES = ["small", "medium", "large", "giant", "massive", "expansive"] as const;
+export const RUNECRAFTING_POUCHES = [
+  "small",
+  "medium",
+  "large",
+  "giant",
+  "massive",
+  "expansive",
+] as const;
 export const RUNECRAFTING_FAMILIARS = ["parasite", "lurker", "titan"] as const;
 const MAX_STOCK_ROWS = 30;
 const MAX_RUNES = 100_000_000;
 const isCount = (n: unknown) =>
   typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= MAX_RUNES;
-const isOneOf = (list: readonly string[], v: unknown) => typeof v === "string" && list.includes(v);
+const isOneOf = (list: readonly string[], v: unknown) =>
+  typeof v === "string" && list.includes(v);
 
 export function isRunecraftingKit(value: unknown): boolean {
   if (!isRecord(value)) return false;
   const { xpRule, pouches, familiar, infinityOutfit, attuner, stock } = value;
   return (
-    (xpRule === undefined || xpRule === "save-essence" || xpRule === "fastest") &&
+    (xpRule === undefined ||
+      xpRule === "save-essence" ||
+      xpRule === "fastest") &&
     (pouches === undefined ||
       (Array.isArray(pouches) &&
         pouches.every((id) => isOneOf(RUNECRAFTING_POUCHES, id)) &&
@@ -512,7 +543,8 @@ export function createCompassController(): CompassController {
           };
           profile.activeTask = nextQuest(profile)?.id ?? "train-Mining";
         }
-        if (sourceData.eventLog) profile = mergeAutoTicks(profile, BOSSES, bossUniques);
+        if (sourceData.eventLog)
+          profile = mergeAutoTicks(profile, BOSSES, bossUniques);
         return {
           ...current,
           welcomed: options?.select !== false ? true : current.welcomed,

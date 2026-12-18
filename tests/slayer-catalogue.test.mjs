@@ -26,8 +26,14 @@ const master = (wiki) => {
 };
 
 test("every master on the Wiki table is present", () => {
-  assert.deepEqual(SLAYER_MASTERS.map((m) => m.wiki), WIKI_MASTERS);
-  assert.equal(new Set(SLAYER_MASTERS.map((m) => m.id)).size, SLAYER_MASTERS.length);
+  assert.deepEqual(
+    SLAYER_MASTERS.map((m) => m.wiki),
+    WIKI_MASTERS,
+  );
+  assert.equal(
+    new Set(SLAYER_MASTERS.map((m) => m.id)).size,
+    SLAYER_MASTERS.length,
+  );
 });
 
 test("Turael and Jacquelyn are free; Vannaka is members", () => {
@@ -37,8 +43,18 @@ test("Turael and Jacquelyn are free; Vannaka is members", () => {
 });
 
 test("master requirements match the Wiki table", () => {
-  assert.deepEqual([master("Kuradal").combat, master("Kuradal").slayer], [110, 75]);
-  assert.deepEqual([master("Morvran").combat, master("Morvran").slayer, master("Morvran").quests], [120, 85, ["plagues-end"]]);
+  assert.deepEqual(
+    [master("Kuradal").combat, master("Kuradal").slayer],
+    [110, 75],
+  );
+  assert.deepEqual(
+    [
+      master("Morvran").combat,
+      master("Morvran").slayer,
+      master("Morvran").quests,
+    ],
+    [120, 85, ["plagues-end"]],
+  );
 });
 
 test("unmatched master requirements are kept as text", () => {
@@ -46,21 +62,33 @@ test("unmatched master requirements are kept as text", () => {
 });
 
 test("combat level requirements are imported", () => {
-  const find = (m, name) => SLAYER_TASKS.find((t) => t.master === m && t.name === name);
+  const find = (m, name) =>
+    SLAYER_TASKS.find((t) => t.master === m && t.name === name);
   assert.equal(find("morvran", "Edimmu").combat, 110);
   assert.equal(find("vannaka", "Mogres").combat, 35);
-  assert.deepEqual(SLAYER_TASKS.filter((t) => t.requirements.text.some((s) => /^Combat level/.test(s))).map((t) => t.id), []);
+  assert.deepEqual(
+    SLAYER_TASKS.filter((t) =>
+      t.requirements.text.some((s) => /^Combat level/.test(s)),
+    ).map((t) => t.id),
+    [],
+  );
 });
 
 test("no free task is above the F2P Slayer cap of 5", () => {
   const bad = SLAYER_TASKS.filter((t) => !t.members && t.slayer > 5);
-  assert.deepEqual(bad.map((t) => `${t.master}/${t.id}`), []);
+  assert.deepEqual(
+    bad.map((t) => `${t.master}/${t.id}`),
+    [],
+  );
 });
 
 test("every task's master exists, and every quest ID exists in QUESTS", () => {
   const masters = new Set(SLAYER_MASTERS.map((m) => m.id));
   const quests = new Set(QUESTS.map((q) => q.id));
-  assert.deepEqual(SLAYER_TASKS.filter((t) => !masters.has(t.master)).map((t) => t.id), []);
+  assert.deepEqual(
+    SLAYER_TASKS.filter((t) => !masters.has(t.master)).map((t) => t.id),
+    [],
+  );
   const badQuests = [
     ...SLAYER_MASTERS.flatMap((m) => m.quests),
     ...SLAYER_TASKS.flatMap((t) => t.requirements.quests),
@@ -70,25 +98,44 @@ test("every task's master exists, and every quest ID exists in QUESTS", () => {
 
 test("there are no duplicate task IDs per master", () => {
   const keys = SLAYER_TASKS.map((t) => `${t.master}/${t.id}`);
-  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), []);
+  assert.deepEqual(
+    keys.filter((k, i) => keys.indexOf(k) !== i),
+    [],
+  );
 });
 
 test("every task has a sane amount, weight, Slayer level and requirements", () => {
   const bad = SLAYER_TASKS.filter(
     (t) =>
-      !(Number.isInteger(t.amount[0]) && t.amount[0] >= 1 && t.amount[0] <= t.amount[1]) ||
-      !(t.weight === undefined || (Number.isInteger(t.weight) && t.weight >= 0)) ||
+      !(
+        Number.isInteger(t.amount[0]) &&
+        t.amount[0] >= 1 &&
+        t.amount[0] <= t.amount[1]
+      ) ||
+      !(
+        t.weight === undefined ||
+        (Number.isInteger(t.weight) && t.weight >= 0)
+      ) ||
       !(t.slayer >= 1 && t.slayer <= 120) ||
-      !t.requirements.levels.every((l) => isSkillName(l.skill) && l.level >= 1 && l.level <= 120) ||
+      !t.requirements.levels.every(
+        (l) => isSkillName(l.skill) && l.level >= 1 && l.level <= 120,
+      ) ||
       t.requirements.text.some((s) => /\[\[|\]\]|\{\{|<ref/.test(s)),
   );
-  assert.deepEqual(bad.map((t) => `${t.master}/${t.id}`), []);
+  assert.deepEqual(
+    bad.map((t) => `${t.master}/${t.id}`),
+    [],
+  );
 });
 
 test("every master has tasks, and members masters only members tasks", () => {
   for (const m of SLAYER_MASTERS) {
     const tasks = SLAYER_TASKS.filter((t) => t.master === m.id);
     assert.ok(tasks.length > 0, `${m.wiki} has tasks`);
-    if (m.members) assert.ok(tasks.every((t) => t.members), `${m.wiki}'s tasks are members`);
+    if (m.members)
+      assert.ok(
+        tasks.every((t) => t.members),
+        `${m.wiki}'s tasks are members`,
+      );
   }
 });

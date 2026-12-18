@@ -4,7 +4,20 @@ import type { ImportedItem } from "../equipmentTypes.ts";
 import { selectGear } from "../gearSelection.ts";
 import { RS3_SKILL_NAMES } from "../skillNames.ts";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 /** A guide's "2026-11" stamp as "Nov 2026"; anything else is shown as written. */
 export function checkedLabel(checked: string): string {
@@ -23,7 +36,10 @@ export function displayRarity(rarity: string): string {
 }
 
 /** The item's rarity in the first drop-table version that lists it. */
-export function firstRarity(boss: BossRecord, item: string): string | undefined {
+export function firstRarity(
+  boss: BossRecord,
+  item: string,
+): string | undefined {
   for (const drops of Object.values(boss.drops)) {
     const drop = drops.find((d) => d.item === item);
     if (drop) return displayRarity(drop.rarity);
@@ -64,9 +80,16 @@ export function setupGear(
 ): ImportedItem[] {
   const tier = statedTier(text);
   if (tier === undefined) return [];
-  const rows = selectGear({ class: style, profile: referenceProfile(members), maxTier: tier });
+  const rows = selectGear({
+    class: style,
+    profile: referenceProfile(members),
+    maxTier: tier,
+  });
   const twoHanded = rows.some((row) => row.row === "2h" && row.best);
   return rows
-    .filter((row) => !(twoHanded && (row.row === "main hand" || row.row === "off hand")))
+    .filter(
+      (row) =>
+        !(twoHanded && (row.row === "main hand" || row.row === "off hand")),
+    )
     .flatMap((row) => (row.best ? [row.best.item] : []));
 }

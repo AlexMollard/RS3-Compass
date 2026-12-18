@@ -24,7 +24,9 @@
   // Badges are for exceptions only: a missing requirement or a members-only boss on an F2P profile.
   const BLOCKED = { quest: "warn", skill: "warn", members: "neutral" } as const;
   let blocked = $derived(
-    status.kind === "quest" || status.kind === "skill" || status.kind === "members"
+    status.kind === "quest" ||
+      status.kind === "skill" ||
+      status.kind === "members"
       ? BLOCKED[status.kind]
       : undefined,
   );
@@ -37,7 +39,9 @@
     <div class="cell-art">
       <FallbackArt file={boss.image} size={24} className="row-art" />
       <a href={bossPath(boss.id)}>{boss.name}</a>
-      {#if blocked}{#if status.kind === "quest" && status.quest}<a class="status-link" href={questPath(status.quest)}
+      {#if blocked}{#if status.kind === "quest" && status.quest}<a
+            class="status-link"
+            href={questPath(status.quest)}
             ><StatusChip tone={blocked} label={status.text} /></a
           >{:else}<StatusChip tone={blocked} label={status.text} />{/if}{/if}
     </div>
@@ -45,10 +49,17 @@
   <td class="num">{boss.level}</td>
   <td>
     {#if best}<div class="cell-art">
-        <FallbackArt file={itemImage(best)} size={20} icon={Package} className="item-art" />{best}
+        <FallbackArt
+          file={itemImage(best)}
+          size={20}
+          icon={Package}
+          className="item-art"
+        />{best}
       </div>{:else}—{/if}
   </td>
-  <td class="num" class:complete={total > 0 && got === total}>{got} / {total}</td>
+  <td class="num" class:complete={total > 0 && got === total}
+    >{got} / {total}</td
+  >
 </tr>
 
 <style>

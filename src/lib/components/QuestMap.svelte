@@ -46,7 +46,9 @@
   let ty = $state(0);
 
   let fitScale = $derived(
-    width && height ? Math.min(width / layout.width, height / layout.height) * 0.96 : 0.3,
+    width && height
+      ? Math.min(width / layout.width, height / layout.height) * 0.96
+      : 0.3,
   );
   let min = $derived(Math.min(0.25, fitScale));
   let dots = $derived(scale < DOTS);
@@ -107,7 +109,11 @@
   }
   $effect(() => () => cancelAnimationFrame(frame));
 
-  function centreOn(id: string | undefined, s = Math.max(target.scale, 1), instant = false) {
+  function centreOn(
+    id: string | undefined,
+    s = Math.max(target.scale, 1),
+    instant = false,
+  ) {
     const node = id ? layout.nodes.get(id) : undefined;
     if (!node) return fit(instant);
     const next = clamp(s);
@@ -125,7 +131,12 @@
       ty: (height - layout.height * s) / 2,
     });
   }
-  function zoomAt(factor: number, cx = width / 2, cy = height / 2, instant = false) {
+  function zoomAt(
+    factor: number,
+    cx = width / 2,
+    cy = height / 2,
+    instant = false,
+  ) {
     const from = instant ? { scale, tx, ty } : target;
     const next = clamp(from.scale * factor);
     (instant ? jumpTo : animateTo)({
@@ -163,7 +174,11 @@
       if (e.ctrlKey || e.metaKey) {
         // A mouse notch (~100px) zooms ~18%; trackpad pinch sends small deltas and stays fine-grained.
         const notch = Math.max(-50, Math.min(50, dy));
-        zoomAt(Math.exp(-notch * 0.004), e.clientX - box.left, e.clientY - box.top);
+        zoomAt(
+          Math.exp(-notch * 0.004),
+          e.clientX - box.left,
+          e.clientY - box.top,
+        );
       } else if (e.shiftKey) panBy(-dy, 0);
       else panBy(-e.deltaX * unit, -dy);
     };
@@ -173,12 +188,22 @@
 
   // Drag to move with one pointer, pinch with two. A drag never counts as a click.
   const pointers = new Map<number, { x: number; y: number }>();
-  let drag = $state<{ x: number; y: number; tx: number; ty: number; moved: boolean }>();
+  let drag = $state<{
+    x: number;
+    y: number;
+    tx: number;
+    ty: number;
+    moved: boolean;
+  }>();
   let pinch: { distance: number; scale: number } | undefined;
   let swallowClick = false;
   const spread = () => {
     const [a, b] = [...pointers.values()];
-    return { distance: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
+    return {
+      distance: Math.hypot(a.x - b.x, a.y - b.y),
+      cx: (a.x + b.x) / 2,
+      cy: (a.y + b.y) / 2,
+    };
   };
   function onPointerDown(e: PointerEvent) {
     if (e.button !== 0 && e.button !== 1) return;
@@ -194,7 +219,12 @@
     if (pinch && pointers.size === 2) {
       const { distance, cx, cy } = spread();
       const box = viewport!.getBoundingClientRect();
-      zoomAt((pinch.scale * (distance / pinch.distance)) / scale, cx - box.left, cy - box.top, true);
+      zoomAt(
+        (pinch.scale * (distance / pinch.distance)) / scale,
+        cx - box.left,
+        cy - box.top,
+        true,
+      );
       swallowClick = true;
       return;
     }
@@ -241,7 +271,8 @@
   }
 
   function onMini(e: PointerEvent) {
-    if (e.type === "pointerdown") (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    if (e.type === "pointerdown")
+      (e.currentTarget as Element).setPointerCapture(e.pointerId);
     else if (!(e.buttons & 1)) return;
     const box = (e.currentTarget as Element).getBoundingClientRect();
     const x = (e.clientX - box.left) / miniScale;
@@ -288,7 +319,12 @@
             style:left="{t.x}px"
             style:width="{t.width}px">{tierLabel(t.tier)}</span
           >{/each}{/if}
-      <svg class="map-lines" width={layout.width} height={layout.height} aria-hidden="true">
+      <svg
+        class="map-lines"
+        width={layout.width}
+        height={layout.height}
+        aria-hidden="true"
+      >
         <path class="line" d={edges.plain} />
         <path class="line gold" d={edges.gold} />
       </svg>
@@ -318,37 +354,54 @@
             onclick={() => onSelect(q.id)}
             ondblclick={() => void goto(questPath(q.id))}
             >{#if !dots}<span class="mark" aria-hidden="true"
-                >{#if s === "done"}<svg viewBox="0 0 24 24" width="12" height="12"
-                    ><path d="m5 12 5 5 9-10" /></svg
-                  >{:else if s === "ready" || s === "levels"}<span class="ready-dot {s}"></span>{:else}<Lock
-                    size={11}
-                  />{/if}</span
+                >{#if s === "done"}<svg
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"><path d="m5 12 5 5 9-10" /></svg
+                  >{:else if s === "ready" || s === "levels"}<span
+                    class="ready-dot {s}"
+                  ></span>{:else}<Lock size={11} />{/if}</span
               ><span class="name">{shortQuestName(q.name)}</span>{/if}</button
           >{/if}
       {/each}
     </div>
 
-    <p class="map-hint">Drag to move · Ctrl+scroll or pinch to zoom · Double-click to open</p>
+    <p class="map-hint">
+      Drag to move · Ctrl+scroll or pinch to zoom · Double-click to open
+    </p>
 
     <div class="map-toolbar" role="toolbar" aria-label="Map controls">
-      <button type="button" aria-label="Zoom out" title="Zoom out (−)" onclick={() => zoomAt(0.8)}
-        ><Minus size={16} /></button
+      <button
+        type="button"
+        aria-label="Zoom out"
+        title="Zoom out (−)"
+        onclick={() => zoomAt(0.8)}><Minus size={16} /></button
       >
       <button
         type="button"
         class="zoom-level"
         title="Reset to 100% (0)"
         aria-label="Zoom {Math.round(scale * 100)}%, reset to 100%"
-        onclick={() => zoomAt(1 / target.scale)}>{Math.round(scale * 100)}%</button
+        onclick={() => zoomAt(1 / target.scale)}
+        >{Math.round(scale * 100)}%</button
       >
-      <button type="button" aria-label="Zoom in" title="Zoom in (+)" onclick={() => zoomAt(1.25)}
-        ><Plus size={16} /></button
+      <button
+        type="button"
+        aria-label="Zoom in"
+        title="Zoom in (+)"
+        onclick={() => zoomAt(1.25)}><Plus size={16} /></button
       >
       <span class="sep" aria-hidden="true"></span>
-      <button type="button" class="wide" title="Fit all (Shift+1)" onclick={() => fit()}
-        ><Maximize size={15} />Fit all</button
+      <button
+        type="button"
+        class="wide"
+        title="Fit all (Shift+1)"
+        onclick={() => fit()}><Maximize size={15} />Fit all</button
       >
-      {#if goal}<button type="button" class="wide gold" onclick={() => centreOn(goal)}
+      {#if goal}<button
+          type="button"
+          class="wide gold"
+          onclick={() => centreOn(goal)}
           ><Crosshair size={15} />Go to goal</button
         >{/if}
     </div>

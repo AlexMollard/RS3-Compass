@@ -39,7 +39,8 @@ const level5: TrainingOption = {
   members: true,
   locations: ["Invention Guild"],
   sites: [],
-  locationNote: "Level the gear wherever you fight; disassemble it from your backpack.",
+  locationNote:
+    "Level the gear wherever you fight; disassemble it from your backpack.",
   method:
     "At level 4, discover maximum item level 5. Augment two tier 70 to 75 combat items, use them in combat to item level 5, then disassemble them. Two augmented black salamanders are the cheapest pair; they need harralander tar as ammo.",
   benefit:
@@ -82,7 +83,8 @@ const tools: TrainingOption = {
   locationNote: "Use the tool at its own skill's training method.",
   method:
     "At level 22, research augmented tools. Level a fishing rod-o-matic, pyro-matic or hammer-tron while you train the skill, then disassemble it; keep expensive tools for siphons. Skilling tools count as tier 70.",
-  benefit: "Trains Invention while you train another skill, at a lower rate than combat.",
+  benefit:
+    "Trains Invention while you train another skill, at a lower rate than combat.",
   requirements: ["22 Invention", ...UNLOCK],
   ...checked("Augmentor", "Fishing_rod-o-matic"),
   sources: [GUIDE, IRON, W + "Augmentor"],
@@ -96,7 +98,8 @@ const level10: TrainingOption = {
   members: true,
   locations: ["Invention Guild"],
   sites: [],
-  locationNote: "Level the gear wherever you fight; disassemble it from your backpack.",
+  locationNote:
+    "Level the gear wherever you fight; disassemble it from your backpack.",
   method:
     "At level 27, discover maximum item level 10. Level cheap augmented gear to 10 and disassemble it; this gives the most experience from a disassembly.",
   benefit:
@@ -184,8 +187,13 @@ const ancient: TrainingOption = {
   benefit:
     "The fastest Invention experience: 32,200 experience from one gizmo filled with nine timeworn components. It needs no combat.",
   requirements: ["85 Invention", "'Ancient gizmos' blueprint", ...UNLOCK],
-  risks: "Extremely expensive. Timeworn components come from disassembling high-level Archaeology artefacts.",
-  supplies: ["Timeworn components", "Ancient weapon gizmo shell", "Extreme invention potion"],
+  risks:
+    "Extremely expensive. Timeworn components come from disassembling high-level Archaeology artefacts.",
+  supplies: [
+    "Timeworn components",
+    "Ancient weapon gizmo shell",
+    "Extreme invention potion",
+  ],
   sources: [GUIDE, W + "Ancient_Invention", W + "Timeworn_components"],
   checked: "2026-12-15",
 };
@@ -213,7 +221,11 @@ export const INVENTION: SkillRecord = {
   stages: [
     stage(1, 4, "Tutorial and discoveries", [tutorial]),
     stage(4, 27, "Augmented gear to item level 5", [level5, tears, tools]),
-    stage(27, 60, "Siphons at item level 9 or 12", [siphon, level10, shattered]),
+    stage(27, 60, "Siphons at item level 9 or 12", [
+      siphon,
+      level10,
+      shattered,
+    ]),
     stage(60, 85, "Siphons, the mechanised siphon and Shattered Worlds", [
       siphon,
       mechanised,

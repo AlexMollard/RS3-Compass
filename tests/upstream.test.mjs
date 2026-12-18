@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { UPSTREAM_TIMEOUT_MS, upstreamInit } from "../src/lib/server/upstream.ts";
+import {
+  UPSTREAM_TIMEOUT_MS,
+  upstreamInit,
+} from "../src/lib/server/upstream.ts";
 
 test("upstreamInit sends the accept type and user agent verbatim", () => {
   assert.deepEqual(upstreamInit("text/html", "RS3 Compass test").headers, {

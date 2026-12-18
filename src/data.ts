@@ -66,7 +66,9 @@ export interface Profile {
   /** The player's Runecrafting kit and rune stock; same shape as RunecraftingKit in runecraftingPlan.ts. */
   runecrafting?: {
     xpRule?: "save-essence" | "fastest";
-    pouches?: ("small" | "medium" | "large" | "giant" | "massive" | "expansive")[];
+    pouches?: (
+      "small" | "medium" | "large" | "giant" | "massive" | "expansive"
+    )[];
     familiar?: "parasite" | "lurker" | "titan";
     infinityOutfit?: boolean;
     attuner?: boolean;
@@ -575,7 +577,9 @@ export function trainingMethod(
   stage = trainingStage(skill, profile),
   selectedId = profile.trainingMethods?.[skill.name],
 ) {
-  const options = stage ? availableTrainingOptions(stage, profile.mode, profile.kind) : [];
+  const options = stage
+    ? availableTrainingOptions(stage, profile.mode, profile.kind)
+    : [];
   return options.find((option) => option.id === selectedId) ?? options[0];
 }
 
