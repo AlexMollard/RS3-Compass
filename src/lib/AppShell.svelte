@@ -49,6 +49,14 @@
   import { startVisibleRefresh } from "./visibleRefresh";
   import IconButton from "./components/IconButton.svelte";
   import ThemePicker from "./components/ThemePicker.svelte";
+  import {
+    applyMove,
+    collectProgress,
+    isOldSite,
+    moveUrl,
+    NEW_SITE,
+    readMove,
+  } from "./siteMove";
   import "./shell.css";
 
   let { children }: { children: Snippet } = $props();
@@ -277,6 +285,24 @@
     lookupKind = "Regular account";
     lookupMode = mode;
     void lookup(name);
+  }
+  let oldSite = $state(false);
+  let incoming = $state<Record<string, string>>();
+  const clearMoveHash = () =>
+    history.replaceState(history.state, "", location.pathname + location.search);
+  onMount(async () => {
+    oldSite = isOldSite(location.hostname);
+    if (!location.hash.startsWith("#move=")) return;
+    incoming = await readMove(location.hash);
+    if (!incoming) clearMoveHash();
+  });
+  async function moveProgress() {
+    location.assign(await moveUrl(collectProgress(localStorage)));
+  }
+  function acceptMove() {
+    applyMove(localStorage, incoming!);
+    clearMoveHash();
+    location.reload();
   }
   onMount(() => {
     shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
@@ -522,6 +548,34 @@
             </div>
             <Button onclick={controller.exportProgress}
               ><ArrowDownToLine size={16} /> Export progress</Button
+            >
+          </div>{/if}
+        {#if oldSite}<div class="notice storage-alert" role="alert">
+            <div>
+              <strong>RS3 Compass has moved to {new URL(NEW_SITE).host}.</strong>
+              <p>
+                This address closes in April 2027. Progress is saved per
+                address, so bring yours along in one click.
+              </p>
+            </div>
+            <Button variant="primary" onclick={moveProgress}
+              >Move my progress</Button
+            >
+          </div>{/if}
+        {#if incoming}<div class="notice storage-alert" role="alert">
+            <div>
+              <strong>Bring your progress over from the old address?</strong>
+              <p>
+                This replaces any Compass progress already saved in this
+                browser here.
+              </p>
+            </div>
+            <Button variant="primary" onclick={acceptMove}>Move progress</Button
+            ><Button
+              onclick={() => {
+                incoming = undefined;
+                clearMoveHash();
+              }}>Not now</Button
             >
           </div>{/if}
         {#if sourceNotice}<SourceBanner
