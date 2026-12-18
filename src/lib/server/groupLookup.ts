@@ -1,4 +1,3 @@
-import { parse } from "parse5";
 import { isGroupLookup, normalizeGroupQuery } from "../groupData.ts";
 import type { GroupLookup, GroupQuery } from "../groupTypes.ts";
 import { isRecord, isSafeInteger } from "../guards.ts";
@@ -17,16 +16,15 @@ const MAX_IN_FLIGHT = 8;
 const MAX_PER_MINUTE = 60;
 const MAX_HTML = 2_000_000;
 
-type Node = {
-  nodeName: string;
-  value?: string;
-  attrs?: { name: string; value: string }[];
-  childNodes?: Node[];
-  parentNode?: Node;
+/** A tag and where the text before it sits in the scanned body. */
+type Tag = {
+  close: boolean;
+  name: string;
+  attrs?: Map<string, string>;
+  textStart: number;
+  textEnd: number;
 };
 type RecordValue = Record<string, unknown>;
-const attr = (node: Node, name: string) =>
-  node.attrs?.find((item) => item.name === name)?.value;
 const sameName = (a: string, b: string) =>
   a.trim().replace(/ +/g, " ").toLocaleLowerCase("en") ===
   b.trim().replace(/ +/g, " ").toLocaleLowerCase("en");
@@ -58,37 +56,110 @@ const notFound = () =>
     404,
   );
 
-function nodes(root: Node): Node[] {
-  const result: Node[] = [];
-  const stack = [root];
-  while (stack.length) {
-    const node = stack.pop()!;
-    result.push(node);
-    if (result.length > 100_000) throw unavailable();
-    if (node.childNodes)
-      for (let i = node.childNodes.length - 1; i >= 0; i--)
-        stack.push(node.childNodes[i]);
+// Scripts, styles, SVGs and member accordions are ~85% of a group page and hold nothing read here.
+const SKIPPED =
+  /<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<svg\b[\s\S]*?<\/svg\s*>|<details\b[\s\S]*?<\/details\s*>|<!--[\s\S]*?-->/gi;
+const TAG = /<(\/?)([a-z][a-z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
+const ATTR =
+  /([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  quot: '"',
+  apos: "'",
+  lt: "<",
+  gt: ">",
+  nbsp: "\u00a0",
+};
+const decode = (value: string) =>
+  value.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, name: string) => {
+    if (name[0] !== "#") return ENTITIES[name.toLowerCase()] ?? entity;
+    const hex = name[1] === "x" || name[1] === "X";
+    const code = parseInt(name.slice(hex ? 2 : 1), hex ? 16 : 10);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+  });
+
+/**
+ * The page's tags in order. A small scanner rather than a full HTML parser:
+ * these pages are React output, which quotes every attribute, and each reader
+ * below fails closed on anything unexpected.
+ */
+function scan(html: string): { body: string; tags: Tag[] } {
+  if (html.length > MAX_HTML) throw unavailable();
+  const body = html.replace(SKIPPED, "");
+  const tags: Tag[] = [];
+  let textStart = 0;
+  for (const match of body.matchAll(TAG)) {
+    if (tags.length >= 100_000) throw unavailable();
+    const name = match[2].toLowerCase();
+    let attrs: Map<string, string> | undefined;
+    // Only links, images and role attributes are read, so other tags skip the attribute pass.
+    if (name === "a" || name === "img" || /role/i.test(match[3])) {
+      attrs = new Map();
+      for (const [, key, double, single, bare] of match[3].matchAll(ATTR)) {
+        const lower = key.toLowerCase();
+        if (!attrs.has(lower))
+          attrs.set(lower, decode(double ?? single ?? bare ?? ""));
+      }
+    }
+    tags.push({
+      close: match[1] === "/",
+      name,
+      attrs,
+      textStart,
+      textEnd: match.index,
+    });
+    textStart = match.index + match[0].length;
+  }
+  return { body, tags };
+}
+
+/** The text of each cell, for every element with role="row" whose direct children have role="cell". */
+function rows({ body, tags }: { body: string; tags: Tag[] }): string[][] {
+  const result: string[][] = [];
+  const open: { cells?: string[]; cell?: number; tag: string }[] = [];
+  // Open cells with their depth in `open`, outermost first: text belongs to all of them.
+  const cells: { depth: number; cells: string[]; cell: number }[] = [];
+  for (const tag of tags) {
+    if (cells.length && tag.textEnd > tag.textStart) {
+      const text = decode(body.slice(tag.textStart, tag.textEnd));
+      for (const open of cells) open.cells[open.cell] += text;
+    }
+    if (tag.close) {
+      const at = open.findLastIndex((element) => element.tag === tag.name);
+      if (at >= 0) open.length = at;
+      while (cells.length && cells.at(-1)!.depth >= open.length) cells.pop();
+    } else if (!VOID.has(tag.name)) {
+      const parent = open.at(-1);
+      const role = tag.attrs?.get("role");
+      if (role === "row") {
+        const row: string[] = [];
+        result.push(row);
+        open.push({ cells: row, tag: tag.name });
+      } else if (role === "cell" && parent?.cells && parent.cell === undefined) {
+        parent.cells.push("");
+        const cell = { cells: parent.cells, cell: parent.cells.length - 1 };
+        cells.push({ depth: open.length, ...cell });
+        open.push({ ...cell, tag: tag.name });
+      } else open.push({ tag: tag.name });
+    }
   }
   return result;
 }
-
-function document(html: string): Node {
-  if (html.length > MAX_HTML) throw unavailable();
-  // Scripts, SVGs and member accordions are ~85% of a group page and hold nothing read here; skipping them cuts parse CPU ~3x.
-  return parse(
-    html.replace(
-      /<script\b[\s\S]*?<\/script\s*>|<svg\b[\s\S]*?<\/svg\s*>|<details\b[\s\S]*?<\/details\s*>/gi,
-      "",
-    ),
-  ) as unknown as Node;
-}
-
-const text = (node: Node): string =>
-  node.nodeName === "#text"
-    ? (node.value ?? "")
-    : node.nodeName === "script" || node.nodeName === "style"
-      ? ""
-      : (node.childNodes ?? []).map(text).join("");
+const VOID = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
+]);
 const integer = (value: string) =>
   /^\d{1,3}(,\d{3})*$|^\d+$/.test(value.trim())
     ? Number(value.trim().replace(/,/g, ""))
@@ -101,8 +172,9 @@ export function parseGroupSearch(
   isCompetitive: boolean,
 ): string {
   const prefix = `/hiscores/group-ironman/${isCompetitive ? "competitive" : "regular"}/group/`;
-  const names = nodes(document(html)).flatMap((node) => {
-    const href = node.nodeName === "a" ? attr(node, "href") : undefined;
+  const names = scan(html).tags.flatMap((tag) => {
+    const href =
+      tag.name === "a" && !tag.close ? tag.attrs?.get("href") : undefined;
     if (!href?.startsWith(prefix)) return [];
     try {
       return [decodeURIComponent(href.slice(prefix.length))];
@@ -123,28 +195,19 @@ export function parseGroupPage(html: string): {
   totalXp: number;
   members: { name: string }[];
 } {
-  const all = nodes(document(html));
-  const overall = all.filter((node) => {
-    if (attr(node, "role") !== "row") return false;
-    const cells = (node.childNodes ?? []).filter(
-      (cell) => attr(cell, "role") === "cell",
-    );
-    return cells.length === 4 && text(cells[1]).trim() === "Overall";
-  });
-  const images = all.filter((node) => {
-    if (node.nodeName !== "img" || !attr(node, "src")?.includes("/m=avatar-rs/"))
-      return false;
-    // Member accordions repeat avatars; the roster is the header outside those details.
-    for (let parent = node.parentNode; parent; parent = parent.parentNode)
-      if (parent.nodeName === "details") return false;
-    return true;
+  const page = scan(html);
+  const overall = rows(page).filter(
+    (cells) => cells.length === 4 && cells[1].trim() === "Overall",
+  );
+  // Member accordions repeat avatars; scan drops those details, leaving the roster in the header.
+  const images = page.tags.flatMap((tag) => {
+    const attrs = tag.name === "img" ? tag.attrs : undefined;
+    return attrs?.get("src")?.includes("/m=avatar-rs/") ? [attrs] : [];
   });
   // A name not written exactly as RuneScape has it renders the page shell without scores.
   if (overall.length !== 1 || images.length < 1 || images.length > 5)
     throw unavailable();
-  const [rank, , totalLevel, totalXp] = (overall[0].childNodes ?? [])
-    .filter((cell) => attr(cell, "role") === "cell")
-    .map((cell) => integer(text(cell)));
+  const [rank, , totalLevel, totalXp] = overall[0].map(integer);
   if (
     !isSafeInteger(rank, 1) ||
     !isSafeInteger(totalLevel, 1) ||
@@ -153,11 +216,11 @@ export function parseGroupPage(html: string): {
     throw unavailable();
   const names = new Set<string>();
   const members = images.map((image) => {
-    const alt = attr(image, "alt");
+    const alt = image.get("alt");
     if (!alt) throw unavailable();
     let parsedName: string;
     try {
-      const url = new URL(attr(image, "src")!);
+      const url = new URL(image.get("src")!);
       if (
         url.origin !== "https://secure.runescape.com" ||
         !url.pathname.startsWith("/m=avatar-rs/") ||

@@ -73,6 +73,18 @@ test("script and SVG bodies around the content do not change the parsed group", 
   assert.deepEqual(parseGroupPage(noise(page())), parseGroupPage(page()));
 });
 
+test("the scanner reads quoted attributes, entities and row boundaries like a browser", () => {
+  const href = (value) => `<a data-note="a>b" href="/hiscores/group-ironman/competitive/group/${value}">x</a>`;
+  assert.equal(parseGroupSearch(`<div>${href("R&amp;D")}<!-- ${href("r&amp;d")} --></div>`, "r&d", true), "R&D");
+  const later = `<div role="table"><div role="row"><div role="cell">9</div><div role="cell">Attack</div><div role="cell">99</div><div role="cell">1</div></div></div>`;
+  assert.deepEqual(parseGroupPage(page() + later), parseGroupPage(page()));
+  // A second Overall row is ambiguous, so the page fails closed.
+  assert.throws(
+    () => parseGroupPage(page() + later.replace("Attack", "Overall")),
+    (error) => error instanceof GroupLookupError && error.status === 502,
+  );
+});
+
 test("an empty search is not found; malformed or mismatched sources fail closed", () => {
   assert.throws(
     () => parseGroupSearch(search([]), "ironmanies", true),
