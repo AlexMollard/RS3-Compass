@@ -1,6 +1,10 @@
 import { error } from "@sveltejs/kit";
-import { bossById } from "../../../bosses.ts";
-import type { PageLoad } from "./$types";
+import { BOSSES, bossById } from "../../../bosses.ts";
+import type { EntryGenerator, PageLoad } from "./$types";
+
+// Known bosses are prebuilt; "auto" keeps the server route so unknown ids still get a 404.
+export const prerender = "auto";
+export const entries: EntryGenerator = () => BOSSES.map(({ id }) => ({ id }));
 
 // An unknown boss id is a 404, never another boss.
 export const load: PageLoad = ({ params }) => {
