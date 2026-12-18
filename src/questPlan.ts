@@ -244,10 +244,65 @@ export const SOLO_SECTIONS: PlanSection[] = [
         "Buyers and Cellars",
         "Thieves' Guild and its training dummy.",
       ),
+    ],
+  },
+  {
+    id: "recipe-for-disaster",
+    icon: "Recipe_for_Disaster_icon.png",
+    title: "Recipe for Disaster",
+    why: "Ten chapters, played one at a time. Another Cook's Quest opens the Culinaromancer's Chest and its gloves 1; each council member freed, in any order, unlocks the next tier, and the finale unlocks gloves 10, the best hybrid gloves. Two chapters and the finale wait on group quests.",
+    quests: [
       q(
-        "recipe-for-disaster",
-        "Recipe for Disaster",
-        "Culinaromancer's Chest gloves, up to Barrows gloves; about 55,000 XP plus a 20,000 XP lamp. Early chapters are solo; the full set needs these group quests.",
+        "recipe-for-disaster-another-cooks-quest",
+        "Recipe for Disaster: Another Cook's Quest",
+        "Opens the Culinaromancer's Chest; Culinaromancer's gloves 1.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-the-goblin-generals",
+        "Recipe for Disaster: Freeing the Goblin Generals",
+        "1,000 XP each in Cooking, Farming and Crafting.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-the-mountain-dwarf",
+        "Recipe for Disaster: Freeing the Mountain Dwarf",
+        "1,000 XP each in Slayer and Cooking.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-pirate-pete",
+        "Recipe for Disaster: Freeing Pirate Pete",
+        "1,000 XP each in Cooking, Crafting, Fishing and Smithing; crab diving at Mogre Camp.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-the-lumbridge-sage",
+        "Recipe for Disaster: Freeing the Lumbridge Sage",
+        "2,500 XP each in Cooking and Magic.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-skrach-uglogwee",
+        "Recipe for Disaster: Freeing Skrach Uglogwee",
+        "1,500 XP each in Woodcutting, Cooking, Crafting and Ranged; Karamja to Feldip Hills boat.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-evil-dave",
+        "Recipe for Disaster: Freeing Evil Dave",
+        "7,000 Cooking XP; hellrats, a hellcat and spicy stews.",
+      ),
+      q(
+        "recipe-for-disaster-freeing-sir-amik-varze",
+        "Recipe for Disaster: Freeing Sir Amik Varze",
+        "4,000 XP each in Cooking and Constitution; the Evil Chicken's Lair black dragons.",
+        ["lost-city"],
+      ),
+      q(
+        "recipe-for-disaster-freeing-king-awowogei",
+        "Recipe for Disaster: Freeing King Awowogei",
+        "10,000 XP each in Cooking and Agility; Ape Atoll Teleport.",
+        ["monkey-madness"],
+      ),
+      q(
+        "recipe-for-disaster-defeating-the-culinaromancer",
+        "Recipe for Disaster: Defeating the Culinaromancer",
+        "20,000 XP lamp for a skill above 50; Culinaromancer's gloves 10 and the full chest.",
         ["lost-city", "monkey-madness", "desert-treasure"],
       ),
     ],
