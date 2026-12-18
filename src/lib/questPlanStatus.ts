@@ -6,8 +6,10 @@ import { questTitleKey } from "./playerProgress.ts";
 export interface Blockers {
   /** Published levels below a required level; unpublished levels are not counted. */
   levels: { skill: string; have: number; need: number }[];
-  /** Names of earlier quests Jagex does not list as completed. */
+  /** Names of unfinished earlier quests to do next: none of them waits on another one listed. */
   quests: string[];
+  /** Unfinished earlier quests that wait on one in `quests`; absent when there are none. */
+  later?: string[];
 }
 
 export type MemberQuestState =
@@ -52,14 +54,35 @@ export function memberQuestState(
     return levels.length
       ? { kind: "blocked", levels, quests: [] }
       : { kind: "ready" };
-  const quests = (quest?.questRequirements ?? []).flatMap((id) => {
+  const missing = (quest?.questRequirements ?? []).filter((id) => {
     const earlier = questsById.get(id);
-    if (!earlier) return [];
-    return byTitle.get(questTitleKey(earlier.name))?.status === "COMPLETED"
-      ? []
-      : [earlier.name];
+    return (
+      earlier &&
+      byTitle.get(questTitleKey(earlier.name))?.status !== "COMPLETED"
+    );
   });
-  return { kind: "blocked", levels, quests };
+  // A missing quest that needs another missing one waits behind it, so it is listed as later.
+  const waits = (id: string) => {
+    const tree = requirementTree(id, questsById);
+    return missing.some((other) => other !== id && tree.has(other));
+  };
+  const name = (id: string) => questsById.get(id)!.name;
+  const later = missing.filter(waits).map(name);
+  const quests = missing.filter((id) => !waits(id)).map(name);
+  return { kind: "blocked", levels, quests, ...(later.length ? { later } : {}) };
+}
+
+function requirementTree(
+  id: string,
+  questsById: ReadonlyMap<string, QuestRecord>,
+  seen = new Set<string>(),
+): Set<string> {
+  for (const r of questsById.get(id)?.questRequirements ?? [])
+    if (!seen.has(r)) {
+      seen.add(r);
+      requirementTree(r, questsById, seen);
+    }
+  return seen;
 }
 
 /**

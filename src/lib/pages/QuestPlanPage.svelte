@@ -306,8 +306,9 @@
   {/each}
 {/snippet}
 
-{#snippet reasons(state: MemberQuestState)}
+{#snippet reasons(state: MemberQuestState, rowTitle: string)}
   {#if state.kind === "blocked"}
+    {@const series = rowTitle.match(/^[^:]+: /)?.[0]}
     <span class="reqs">
       {#each state.levels as level (level.skill)}
         <span
@@ -325,9 +326,16 @@
           ><GameArt
             file={BY_NAME.get(name)?.icon ?? "Quest.png"}
             size={18}
-          />{name}</a
+          />{series && name.startsWith(series)
+            ? name.slice(series.length)
+            : name}</a
         >
       {/each}
+      {#if state.later}
+        <span class="req" title={"Then: " + state.later.join(", ")}
+          >+{state.later.length} after</span
+        >
+      {/if}
       {#if !state.levels.length && !state.quests.length}
         <span class="req">Jagex says requirements not met</span>
       {/if}
@@ -794,7 +802,7 @@
                         <td>
                           <div class="cell state-{s.kind}">
                             {#if s.kind === "blocked"}
-                              {@render reasons(s)}
+                              {@render reasons(s, plan.title)}
                             {:else}
                               {@render badge(s, 14)}<span
                                 >{STATE_LABEL[s.kind]}</span

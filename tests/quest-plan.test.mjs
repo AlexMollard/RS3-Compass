@@ -113,6 +113,24 @@ test("a blocked player lists published levels short and earlier quests not done"
   assert.match(blockerText(state), new RegExp(`^${need.skill} `));
 });
 
+test("a blocked player sees the quests to do next, and the ones waiting behind them as later", () => {
+  const finale = byId.get("recipe-for-disaster-defeating-the-culinaromancer");
+  const state = memberQuestState(
+    { id: finale.id, title: finale.name },
+    finale,
+    profile([record(finale.name, "NOT_STARTED")]),
+    byId,
+  );
+  assert.deepEqual(state.quests, [
+    "Recipe for Disaster: Another Cook's Quest",
+    "Desert Treasure",
+    "Horror from the Deep",
+  ]);
+  // Every council chapter waits on Another Cook's Quest.
+  assert.equal(state.later.length, 8);
+  assert.ok(state.later.includes("Recipe for Disaster: Freeing Evil Dave"));
+});
+
 test("private or missing quest data is unknown, never zero", () => {
   assert.equal(
     memberQuestState(plan, plagueEnd, undefined, byId).kind,
