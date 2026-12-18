@@ -66,6 +66,13 @@ test("the search, the group page and the scores page produce group data", () => 
   });
 });
 
+test("script and SVG bodies around the content do not change the parsed group", () => {
+  const noise = (html) =>
+    `<script>self.__next_f.push(["</div><a href=\\"x\\">"])</script><SCRIPT type="x">a</SCRIPT >${html}<svg><path d="M0"/></svg><script>b</script>`;
+  assert.equal(parseGroupSearch(noise(search(["iron", "IronManies"])), "ironmanies", true), "IronManies");
+  assert.deepEqual(parseGroupPage(noise(page())), parseGroupPage(page()));
+});
+
 test("an empty search is not found; malformed or mismatched sources fail closed", () => {
   assert.throws(
     () => parseGroupSearch(search([]), "ironmanies", true),

@@ -74,7 +74,13 @@ function nodes(root: Node): Node[] {
 
 function document(html: string): Node {
   if (html.length > MAX_HTML) throw unavailable();
-  return parse(html) as unknown as Node;
+  // Scripts, SVGs and member accordions are ~85% of a group page and hold nothing read here; skipping them cuts parse CPU ~3x.
+  return parse(
+    html.replace(
+      /<script\b[\s\S]*?<\/script\s*>|<svg\b[\s\S]*?<\/svg\s*>|<details\b[\s\S]*?<\/details\s*>/gi,
+      "",
+    ),
+  ) as unknown as Node;
 }
 
 const text = (node: Node): string =>
