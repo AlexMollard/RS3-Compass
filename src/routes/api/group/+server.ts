@@ -9,9 +9,7 @@ import {
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   let client: string | undefined;
   try {
-    // adapter-node reports the socket peer unless ADDRESS_HEADER (and XFF_DEPTH)
-    // are set; on Deno Deploy they may be needed to see real client IPs rather
-    // than the proxy's. It throws when they do not match the request.
+    // On Cloudflare this is the visitor's IP from cf-connecting-ip, which Cloudflare sets.
     client = getClientAddress();
   } catch {
     // Without an address, only the shared upstream budget applies.

@@ -5,7 +5,7 @@
 
 **Keep up with your RuneScape 3 group: who levelled, who's ahead, and what you can do together.**
 
-[Open the app](https://rs3-compass.mollard.deno.net/) · [Compare players](https://rs3-compass.mollard.deno.net/compare) · [Group Ironman](https://rs3-compass.mollard.deno.net/groups) · [Activity](https://rs3-compass.mollard.deno.net/activity)
+[Open the app](https://rs3-compass.alexmollard.workers.dev/) · [Compare players](https://rs3-compass.alexmollard.workers.dev/compare) · [Group Ironman](https://rs3-compass.alexmollard.workers.dev/groups) · [Activity](https://rs3-compass.alexmollard.workers.dev/activity)
 
 </div>
 
@@ -24,7 +24,7 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 ### Keep up with the group
 
 - **Since you last looked:** on your first visit of a session, a recap shows each player's level-ups, XP, quests, boss kills and drops since your last visit.
-- **[Activity](https://rs3-compass.mollard.deno.net/activity):** see what everyone did, in four views:
+- **[Activity](https://rs3-compass.alexmollard.workers.dev/activity):** see what everyone did, in four views:
   - a summary of the chosen period;
   - a calendar;
   - progress, meaning XP gained over time and who is on pace to overtake whom;
@@ -33,7 +33,7 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 
 ### Compare players
 
-- **[Compare](https://rs3-compass.mollard.deno.net/compare):** put two or three players side by side.
+- **[Compare](https://rs3-compass.alexmollard.workers.dev/compare):** put two or three players side by side.
   - **Head to head:** rank, total level, quest points and total XP.
   - **Titles:** each player earns up to two titles that nobody else holds, such as *Best overall*, *Master gatherer* or *Quest juggler*.
   - **Skills table:** leads are decided by XP, with the widest gaps easy to find.
@@ -42,18 +42,18 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 
 ### Plan as a Group Ironman team
 
-- **[Group Ironman](https://rs3-compass.mollard.deno.net/groups):** load an official group roster by name.
+- **[Group Ironman](https://rs3-compass.alexmollard.workers.dev/groups):** load an official group roster by name.
   - **Skills:** a shared skill grid for the whole group.
   - **Together:** bosses and quests the whole group can do now, plus near misses showing who is short and by how much.
   - **Who can make it:** for crafted products, which member has the levels to make each one.
-- **[Group quests](https://rs3-compass.mollard.deno.net/group-quests):** the group's quest plan. It shows which quests wait on everyone, who is holding each one up, and the solo quests worth doing early.
+- **[Group quests](https://rs3-compass.alexmollard.workers.dev/group-quests):** the group's quest plan. It shows which quests wait on everyone, who is holding each one up, and the solo quests worth doing early.
 
 ### Plan your own account
 
 - **Your route:** the home screen shows your next quest on a progression route, with level checks, a packing list, the danger and where to start.
-- **[Quests](https://rs3-compass.mollard.deno.net/quests):** prepare for any quest. Covers all 54 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
-- **[Skills](https://rs3-compass.mollard.deno.net/skills):** training plans for all 29 skills, with methods, equipment and locations by level.
-- **[Bossing](https://rs3-compass.mollard.deno.net/bossing):** a boss ladder, every boss, and your collection log.
+- **[Quests](https://rs3-compass.alexmollard.workers.dev/quests):** prepare for any quest. Covers all 54 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
+- **[Skills](https://rs3-compass.alexmollard.workers.dev/skills):** training plans for all 29 skills, with methods, equipment and locations by level.
+- **[Bossing](https://rs3-compass.alexmollard.workers.dev/bossing):** a boss ladder, every boss, and your collection log.
 
 Switch between **F2P and Members** planning per player. The toggle doesn't change the account's real membership.
 
@@ -87,7 +87,7 @@ Compass has no accounts, shared storage, task claiming or view into private inve
 
 ## Run locally
 
-**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · Leaflet · Deno Deploy with the Node adapter. Requires **Node 22.12+ or 24 LTS**.
+**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · Leaflet · Cloudflare Workers with the Cloudflare adapter. Requires **Node 22.12+ or 24 LTS**.
 
 ```sh
 npm ci
@@ -104,7 +104,7 @@ npm run build
 
 To refresh everything imported from the Wiki (quests, bosses, equipment, Necromancy and Slayer), run `npm run import:wiki`. It reruns each importer in dependency order, rewrites the `src/*Imported.ts` files and prints which ones changed. It never overrides the hand-written data, such as the quests in `src/quests*.ts`. Review the diff and run the tests before committing.
 
-Deno serves `build/index.js` at **[rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/)**. Player lookups need the server, so a static host such as GitHub Pages can't run the app on its own.
+Cloudflare Workers serves the app at **[rs3-compass.alexmollard.workers.dev](https://rs3-compass.alexmollard.workers.dev/)**. Every page is prerendered and served as a static asset; only the `/api/*` lookups run in the Worker. Pushes to `main` deploy through Cloudflare Workers Builds. To deploy by hand, run `npm run deploy` after `npx wrangler login`. The old address, rs3-compass.mollard.deno.net, offers a one-click move of saved progress until Deno Deploy shuts down in April 2027.
 
 ## Credits
 

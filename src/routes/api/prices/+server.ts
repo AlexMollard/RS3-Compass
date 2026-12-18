@@ -9,7 +9,7 @@ import {
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   let client: string | undefined;
   try {
-    // See api/player/+server.ts: this throws when ADDRESS_HEADER does not match.
+    // See api/player/+server.ts.
     client = getClientAddress();
   } catch {
     // Without an address, only the cache and the shared upstream budget protect us.
