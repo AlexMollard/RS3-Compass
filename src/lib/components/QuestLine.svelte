@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Check } from "@lucide/svelte";
-  import type { QuestRecord } from "../../data";
+  import { QUESTS, type QuestRecord } from "../../data";
   import { questPath } from "../navigation";
   import GameArt from "./GameArt.svelte";
 
@@ -15,47 +15,65 @@
     current: QuestRecord;
     completed: readonly string[];
   } = $props();
+  const nameOf = new Map(QUESTS.map((q) => [q.id, q.name]));
+  let inLine = $derived(new Set(quests.map((q) => q.id)));
   let count = $derived(quests.filter((q) => completed.includes(q.id)).length);
-  let track = $state<HTMLOListElement>();
+  let part = $derived(quests.findIndex((q) => q.id === current.id) + 1);
 
-  function status(q: QuestRecord): {
-    label: string;
-    tone: "here" | "done" | "ready" | "wait";
-  } {
-    if (q.id === current.id) return { label: "This quest", tone: "here" };
+  type Tone = "here" | "done" | "ready" | "wait";
+  // "After X" names an unfinished earlier quest in this storyline, "Also needs X" one outside it.
+  function status(q: QuestRecord): { label: string; tone: Tone } {
+    if (q.id === current.id) return { label: "You are here", tone: "here" };
     if (completed.includes(q.id)) return { label: "Done", tone: "done" };
     const left = q.questRequirements.filter(
-      (id) => !completed.includes(id),
-    ).length;
-    return left
-      ? {
-          label: `${left} earlier ${left === 1 ? "quest" : "quests"} first`,
-          tone: "wait",
-        }
-      : { label: "Can start", tone: "ready" };
+      (id) => nameOf.has(id) && !completed.includes(id),
+    );
+    if (!left.length) return { label: "Can start now", tone: "ready" };
+    const mine = left.filter((id) => inLine.has(id));
+    const names = mine.length ? mine : left;
+    const more = names.length > 1 ? ` and ${names.length - 1} more` : "";
+    return {
+      label: `${mine.length ? "After" : "Also needs"} ${nameOf.get(names[0])}${more}`,
+      tone: "wait",
+    };
   }
-
-  // Long storylines scroll sideways: bring this quest into view without moving the page.
-  $effect(() => {
-    const here = track?.querySelector<HTMLElement>("li.here");
-    if (track && here)
-      track.scrollLeft =
-        here.offsetLeft - (track.clientWidth - here.offsetWidth) / 2;
-  });
+  let rows = $derived(quests.map((q) => ({ q, s: status(q) })));
+  let ready = $derived(rows.filter((r) => r.s.tone === "ready"));
+  let next = $derived(ready[0]?.q);
 </script>
 
-<section class="flat-section quest-line" aria-labelledby="quest-line-title">
+<section class="quest-line" aria-labelledby="quest-line-title">
   <header>
-    <h2 id="quest-line-title">{name} storyline</h2>
-    <span class="meta">{count} of {quests.length} done</span>
-    <span class="progress" aria-hidden="true"
-      ><i style:width="{(count / quests.length) * 100}%"></i></span
-    >
+    <div class="title">
+      <span class="eyebrow"
+        >Storyline{#if part} · part {part} of {quests.length}{/if}</span
+      >
+      <h2 id="quest-line-title">{name}</h2>
+    </div>
+    <div class="progress-block">
+      <div class="progress-text">
+        <span>{count} of {quests.length} done</span>
+        {#if ready.length}<span class="faint"
+            >{ready.length} you can start now</span
+          >{/if}
+      </div>
+      <span class="progress" aria-hidden="true">
+        {#each rows as { q, s } (q.id)}<i class={s.tone}></i>{/each}
+      </span>
+    </div>
+    {#if next}<a class="next" href={questPath(next.id)}>
+        <span class="tile"><GameArt file={next.icon} size={24} /></span>
+        <span class="next-text"
+          ><small>Next up</small><strong>{next.name} ›</strong></span
+        >
+      </a>{/if}
   </header>
-  <ol bind:this={track} aria-label={`${name} storyline, in order`}>
-    {#each quests as q, index (q.id)}
-      {@const s = status(q)}
-      <li class={s.tone} class:complete={completed.includes(q.id)}>
+  <ol aria-label={`${name} storyline, in order`}>
+    {#each rows as { q, s }, index (q.id)}
+      {@const nextDone =
+        s.tone === "done" &&
+        completed.includes(quests[index + 1]?.id ?? "")}
+      <li class={s.tone} class:rail-done={nextDone}>
         <span class="node" aria-hidden="true"
           >{#if s.tone === "done"}<Check
               size={11}
@@ -66,11 +84,9 @@
           href={questPath(q.id)}
           aria-current={s.tone === "here" ? "page" : undefined}
         >
-          <span class="tile"><GameArt file={q.icon} size={24} /></span>
-          <span class="text">
-            <strong>{q.name}</strong>
-            <small class="state">{s.label}</small>
-          </span>
+          <span class="tile"><GameArt file={q.icon} size={28} /></span>
+          <strong>{q.name}</strong>
+          <small>{s.label}</small>
         </a>
       </li>
     {/each}
@@ -78,57 +94,135 @@
 </section>
 
 <style>
+  .quest-line {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 32px;
+    padding: 36px 32px 40px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--deep);
+  }
   header {
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px 32px;
+  }
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .eyebrow {
+    font: 500 var(--font-caption) / 1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  h2 {
+    margin: 0;
+    font: 600 24px / 1.15 var(--font-title);
+    color: var(--text);
+  }
+  .progress-block {
+    display: flex;
+    flex: 1 1 240px;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 420px;
+    padding-bottom: 4px;
+  }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
     gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .faint {
+    color: var(--faint);
   }
   .progress {
-    flex: 0 1 160px;
-    align-self: center;
-    height: 4px;
-    margin-left: auto;
-    border-radius: 1px;
-    background: var(--raised);
-    overflow: hidden;
+    display: flex;
+    gap: 3px;
   }
   .progress > i {
-    display: block;
-    height: 100%;
+    flex: 1;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--raised);
+  }
+  .progress > .done {
     background: var(--good);
   }
+  .progress > .here {
+    background: var(--acc);
+  }
+  .progress > .ready {
+    box-shadow: inset 0 0 0 1px var(--acct);
+    background: transparent;
+  }
+  .next {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin-left: auto;
+    padding: 0 18px 0 8px;
+    border: 1px solid var(--acc);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--acc) 8%, transparent);
+    color: var(--acct);
+  }
+  .next:hover {
+    background: color-mix(in srgb, var(--acc) 16%, transparent);
+  }
+  .next-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .next-text small {
+    font: 400 11px / 1.4 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .next-text strong {
+    font-weight: 500;
+  }
   ol {
+    --cols: 7;
     display: grid;
-    grid-auto-columns: minmax(176px, 1fr);
-    grid-auto-flow: column;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 24px 12px;
     margin: 0;
-    padding: 12px 0 8px;
+    padding: 0;
     list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
   }
   li {
     position: relative;
-    padding: 22px 16px 0 0;
-    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding-top: 34px;
   }
-  /* The rail: each item draws its own stretch, so done ones turn green up to where you are. */
+  /* The rail: each item draws its own stretch into the gap, green between two done quests. */
   li::before {
     content: "";
     position: absolute;
-    top: 9px;
+    top: 11px;
     left: 0;
-    right: 0;
+    right: -12px;
     height: 2px;
     background: var(--line-strong);
   }
+  li.rail-done::before {
+    background: var(--good);
+  }
+  li:nth-child(7n)::before,
   li:last-child::before {
     right: auto;
-    width: 20px;
-  }
-  li.complete::before {
-    background: var(--good);
+    width: 24px;
   }
   .node {
     position: absolute;
@@ -136,14 +230,14 @@
     left: 0;
     display: grid;
     place-items: center;
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     box-sizing: border-box;
     border: 1px solid var(--line-strong);
     border-radius: 50%;
-    background: var(--bg);
+    background: var(--deep);
     color: var(--muted);
-    font: 500 10px / 1 var(--font-mono);
+    font: 500 11px / 1 var(--font-mono);
   }
   .done .node {
     border-color: var(--good);
@@ -161,43 +255,62 @@
   }
   a {
     display: flex;
+    flex: 1;
+    flex-direction: column;
     gap: 10px;
-    align-items: flex-start;
+    min-height: 150px;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
     color: var(--text);
     text-decoration: none;
+  }
+  a:hover {
+    background: var(--raised);
+  }
+  .done a {
+    background: transparent;
+    border-color: var(--line);
+  }
+  .ready a {
+    border-color: var(--line-strong);
+    background: var(--card);
+  }
+  .here a {
+    border-color: var(--acc);
+    background: var(--card);
   }
   .tile {
     display: grid;
     flex: none;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    box-sizing: border-box;
-    border: 1px solid transparent;
+    width: 38px;
+    height: 38px;
     border-radius: 3px;
     background: var(--raised);
   }
   .tile :global(img) {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
   }
-  .here .tile {
-    border-color: var(--acc);
+  .next .tile {
+    width: 34px;
+    height: 34px;
   }
-  .text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
+  .next .tile :global(img) {
+    width: 24px;
+    height: 24px;
+  }
+  .done .tile :global(img) {
+    opacity: 0.7;
   }
   strong {
     font-weight: 500;
     line-height: 1.3;
     text-wrap: pretty;
-  }
-  a:hover strong {
-    color: var(--acct);
   }
   .done strong {
     color: var(--muted);
@@ -206,19 +319,49 @@
     color: var(--acct);
   }
   small {
-    font: 400 var(--font-caption) / 1.4 var(--font-mono);
-    color: var(--faint);
-  }
-  .state {
+    margin-top: auto;
+    font-size: var(--font-caption);
+    line-height: 1.35;
     color: var(--muted);
   }
-  .here .state {
-    color: var(--acct);
-  }
-  .done .state {
+  .done small {
     color: var(--good);
   }
-  .ready .state {
-    color: var(--text);
+  .here small,
+  .ready small {
+    color: var(--acct);
+  }
+
+  /* Fewer columns on narrower pages: move the end-of-row rail stop with them. */
+  @container quest (max-width: 980px) {
+    ol {
+      --cols: 4;
+    }
+    li:nth-child(7n)::before {
+      right: -12px;
+      width: auto;
+    }
+    li:nth-child(4n)::before,
+    li:last-child::before {
+      right: auto;
+      width: 24px;
+    }
+  }
+  @container quest (max-width: 560px) {
+    .quest-line {
+      padding: 24px 16px 28px;
+    }
+    ol {
+      --cols: 2;
+    }
+    li:nth-child(4n)::before {
+      right: -12px;
+      width: auto;
+    }
+    li:nth-child(2n)::before,
+    li:last-child::before {
+      right: auto;
+      width: 24px;
+    }
   }
 </style>

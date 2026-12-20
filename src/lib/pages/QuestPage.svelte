@@ -32,6 +32,8 @@
   import { questLine } from "../questLine";
   import { findPlayerQuest } from "../playerProgress";
   import { earlierQuests } from "../questMap";
+  import { questStartStatus } from "../questReadiness";
+  import { firstToDo } from "../questTree";
   import { levelStatus } from "../levelStatus";
   import {
     experienceRewards,
@@ -51,6 +53,7 @@
   import PageHeading from "../components/PageHeading.svelte";
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import QuestLine from "../components/QuestLine.svelte";
+  import QuestTree from "../components/QuestTree.svelte";
   import WorldMap from "../components/WorldMap.svelte";
 
   let { selectedId = "" }: { selectedId?: string } = $props();
@@ -88,6 +91,7 @@
   );
   let start = $derived(quest.start);
   let startLocation = $derived(LOCATIONS[start.location]);
+  let line = $derived(questLine(quest, QUESTS));
   let subtitle = $derived(
     [
       quest.members ? "Members" : "F2P",
@@ -99,6 +103,9 @@
         : "",
       quest.difficulty,
       quest.length !== "None" && quest.length !== "Unknown" ? quest.length : "",
+      line
+        ? `Part ${line.quests.findIndex((q) => q.id === quest.id) + 1} of ${line.name}`
+        : "",
       complete ? "Completed" : "",
     ]
       .filter(Boolean)
@@ -133,12 +140,22 @@
     tone: "ok" | "gap" | "info";
   };
   let combat = $derived(QUEST_COMBAT[quest.id]);
-  let prerequisites = $derived(
-    quest.questRequirements.map((id) =>
-      QUESTS.find((entry) => entry.id === id)!,
+  const questById = new Map(QUESTS.map((q) => [q.id, q]));
+  let completedSet = $derived(new Set(profile.completedQuests));
+  let earlier = $derived(earlierQuests(quest.id, QUESTS));
+  let earlierLeft = $derived(
+    [...earlier].filter((id) => !completedSet.has(id)).length,
+  );
+  // The earlier quest to do next, preferring one whose levels are met too.
+  let startWith = $derived(
+    firstToDo(
+      quest.id,
+      QUESTS,
+      completedSet,
+      (id) =>
+        questStartStatus(questById.get(id)!, profile, completedSet) === "ready",
     ),
   );
-  let allEarlier = $derived(earlierQuests(quest.id, QUESTS).size);
   // The highest-level required fight, the one worth preparing food and gear for.
   let toughest = $derived(
     (combat?.required ?? []).reduce<
@@ -187,19 +204,6 @@
               : "gap",
       });
     }
-    for (const q of prerequisites) {
-      const done = profile.completedQuests.includes(q.id);
-      rows.push({
-        kind: "quest",
-        label: q.name,
-        href: questPath(q.id),
-        art: q.icon,
-        needed: "Done",
-        you: done ? "Done" : "Not done",
-        verdict: done ? "Met" : "Finish it first",
-        tone: done ? "ok" : "gap",
-      });
-    }
     return rows;
   });
   let myCombat = $derived(combatLevel(profile.levels));
@@ -238,11 +242,56 @@
     complete
       ? "Already done"
       : gaps
-        ? `${gaps} ${gaps === 1 ? "gap" : "gaps"} to close first`
+        ? `${gaps} ${gaps === 1 ? "level" : "levels"} short`
         : unrecorded
-          ? `${unrecorded} ${unrecorded === 1 ? "level" : "levels"} not recorded`
-          : "Yes",
+          ? `${unrecorded} not recorded`
+          : "All met",
   );
+  // The one-line answer under the heading: what stands between you and this quest.
+  let levelGaps = $derived(
+    quest.requirements.filter(
+      (r) =>
+        !r.recommended &&
+        levelStatus(profile.levels[r.skill], r.level) === "below",
+    ),
+  );
+  let summary = $derived.by(() => {
+    if (locked)
+      return {
+        tone: "gap",
+        label: "Members only",
+        text: "Switch to Members planning to play it.",
+      };
+    const train = levelGaps.length
+      ? levelGaps.length > 2
+        ? `train ${levelGaps.length} skills`
+        : "train " +
+          levelGaps
+            .map((r) => `${r.skill} ${profile.levels[r.skill]} → ${r.level}`)
+            .join(" and ")
+      : "";
+    const finish = earlierLeft
+      ? `finish ${earlierLeft} earlier ${earlierLeft === 1 ? "quest" : "quests"}`
+      : "";
+    const todo = [train, finish].filter(Boolean).join(" and ");
+    if (todo)
+      return {
+        tone: "gap",
+        label: "Not ready yet",
+        text: todo[0].toUpperCase() + todo.slice(1) + ".",
+      };
+    return unrecorded
+      ? {
+          tone: "info",
+          label: "Check your levels",
+          text: `Every earlier quest is done, but ${unrecorded} ${unrecorded === 1 ? "level isn't" : "levels aren't"} recorded.`,
+        }
+      : {
+          tone: "ok",
+          label: "Ready",
+          text: "Every level and earlier quest is done. Follow the walkthrough.",
+        };
+  });
 
   // What you get
   let groups = $derived(groupRewards(quest.rewards));
@@ -264,10 +313,32 @@
   );
   let music = $derived(QUEST_MUSIC[quest.id] ?? []);
   let unlockedBosses = $derived(bossesUnlockedBy(quest.id));
+  // XP lines that are really items (a book, a skilling set) sit with the items.
+  let rewardItems = $derived([...otherXpLines, ...groups.items]);
+  let rewardUnlocks = $derived(groups.unlocks);
+  let rewardCount = $derived(
+    groups.questPoints.length +
+      experience.fixed.size +
+      experience.lamps.length +
+      rewardItems.length +
+      rewardUnlocks.length +
+      unlockedBosses.length +
+      music.length,
+  );
+  /** Wiki reward lines longer than this start clamped to three lines. */
+  const LONG_REWARD = 140;
+  let openRewards = $state<string[]>([]);
+  $effect.pre(() => {
+    void quest.id;
+    openRewards = [];
+  });
+  const toggleReward = (entry: string) =>
+    (openRewards = openRewards.includes(entry)
+      ? openRewards.filter((e) => e !== entry)
+      : [...openRewards, entry]);
   let unlockedQuests = $derived(
     QUESTS.filter((q) => q.questRequirements.includes(quest.id)),
   );
-  let line = $derived(questLine(quest, QUESTS));
   const skillIcon = (name: string) =>
     skillByName(name)?.icon ?? "Skills_icon.png";
   /** "61 → 64" when the player's XP is known (Hiscores), so the reward reads in their levels. */
@@ -366,6 +437,9 @@
 
 <div class="quest-page page-enter">
   <PageHeading id="quest-title" title={quest.name} {subtitle}>
+    {#snippet leading()}<span class="quest-icon"
+        ><GameArt file={quest.icon} size={40} /></span
+      >{/snippet}
     {#snippet trailing()}
       <div class="quest-actions">
         <a
@@ -397,48 +471,30 @@
       >
     </p>{/if}
   <p class="quest-why"><GameText text={quest.why} /></p>
+  {#if !complete}<div class="summary tone-{summary.tone}">
+      <span class="summary-label">{summary.label}</span>
+      <span class="summary-text">{summary.text}</span>
+      {#if startWith && earlierLeft}{@const first = questById.get(startWith)!}<a
+          class="summary-start"
+          href={questPath(first.id)}
+          ><GameArt file={first.icon} size={22} />Start with {first.name} ›</a
+        >{/if}
+    </div>{/if}
+  {#if start.access || quest.preparationNotes?.length}<ul class="notes">
+      {#if start.access}<li>{start.access}</li>{/if}
+      {#each quest.preparationNotes ?? [] as note (note)}<li>
+          <GameText text={note} />
+        </li>{/each}
+    </ul>{/if}
 
   <div class="quest-layout">
     <div class="quest-main">
-      <section class="flat-section" aria-labelledby="needs-title">
-        <header>
-          <h2 id="needs-title">Can you do it?</h2>
-          <span class="verdict" class:gap={gaps > 0}>{verdict}</span>
-        </header>
-        {#if needs.length}<table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Needs</th>
-                <th scope="col" class="num">Needed</th>
-                <th scope="col" class="num">You</th>
-                <th scope="col">For you</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each needs as need (need.kind + need.label + need.note)}
-                <tr>
-                  <td>{@render needCell(need)}</td>
-                  <td class="num">{need.needed}</td>
-                  <td class="num">{need.you}</td>
-                  <td class="tone-{need.tone}">{need.verdict}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>{:else}<p class="cap">
-            No skill levels or earlier quests needed.
-          </p>{/if}
-        {#if start.access}<p class="cap">{start.access}</p>{/if}
-        {#if allEarlier > prerequisites.length}<a
-            class="cap-link"
-            href="/quests?goal={encodeURIComponent(quest.id)}&view=path"
-            >All {allEarlier} earlier quests on the quest map ›</a
-          >{/if}
-        {#if quest.preparationNotes?.length}<ul class="notes">
-            {#each quest.preparationNotes as note (note)}<li>
-                <GameText text={note} />
-              </li>{/each}
-          </ul>{/if}
-      </section>
+      {#if earlier.size}<QuestTree
+          goal={quest}
+          quests={QUESTS}
+          {profile}
+          {startWith}
+        />{/if}
 
       {#if fights.length || combat?.notes.length}<section
           class="flat-section"
@@ -474,6 +530,35 @@
     </div>
 
     <aside class="quest-side">
+      <section class="flat-section" aria-labelledby="needs-title">
+        <header>
+          <h2 id="needs-title">Your levels</h2>
+          {#if needs.length}<span class="verdict" class:gap={gaps > 0}
+              >{verdict}</span
+            >{/if}
+        </header>
+        {#if needs.length}<table class="data-table levels">
+            <thead>
+              <tr>
+                <th scope="col">Needs</th>
+                <th scope="col" class="num">Needed</th>
+                <th scope="col" class="num">You</th>
+                <th scope="col">For you</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each needs as need (need.kind + need.label + need.note)}
+                <tr>
+                  <td>{@render needCell(need)}</td>
+                  <td class="num">{need.needed}</td>
+                  <td class="num">{need.you}</td>
+                  <td class="tone-{need.tone}">{need.verdict}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>{:else}<p class="cap">No skill levels needed.</p>{/if}
+      </section>
+
       <section class="flat-section" aria-labelledby="start-title">
         <header><h2 id="start-title">Start</h2></header>
         <div class="start-who">
@@ -497,111 +582,6 @@
         <div class="start-map">
           <WorldMap point={start.map} label={start.npc} />
         </div>
-      </section>
-
-      <section class="flat-section" aria-labelledby="rewards-title">
-        <header><h2 id="rewards-title">What you get</h2></header>
-        <ul class="gains">
-          {#each groups.questPoints as qp (qp)}<li>
-              <span class="tile"><GameArt file="Quest.png" size={24} /></span>
-              <span class="gain-text"
-                ><small>Quest points</small><span><GameText text={qp} /></span
-                ></span
-              >
-            </li>{/each}
-          {#each [...experience.fixed] as [skill, amount] (skill)}
-            {@const gain = levelGain(skill, amount)}
-            <li>
-              <span class="tile"
-                ><GameArt file={skillIcon(skill)} size={24} /></span
-              >
-              <span class="gain-text"
-                ><small>{skill} XP</small><span class="num-text"
-                  >+{amount.toLocaleString("en")}</span
-                ></span
-              >
-              {#if gain}<span class="gain-side">{gain}</span>{/if}
-            </li>
-          {/each}
-          {#each experience.lamps as lamp, index (index)}
-            {@const label = lampLabel(lamp)}
-            <li>
-              <span class="tile"
-                ><GameArt
-                  file={lamp.skill ? skillIcon(lamp.skill) : "Antique_lamp.png"}
-                  size={24}
-                /></span
-              >
-              <span class="gain-text"
-                ><small
-                  >{lamp.count > 1 ? lamp.count + " XP lamps" : "XP lamp"} · claim
-                  it yourself</small
-                ><span>{label.detail ?? label.title}</span></span
-              >
-            </li>
-          {/each}
-          {#each otherXpLines as entry (entry)}<li>
-              <span class="tile"
-                ><GameArt file="Antique_lamp.png" size={24} /></span
-              >
-              <span class="gain-text"
-                ><small>Experience</small><span><GameText text={entry} /></span
-                ></span
-              >
-            </li>{/each}
-          {#each [...groups.items.map((l) => [l, "items"] as const), ...groups.unlocks.map((l) => [l, "unlocks"] as const)] as [entry, group] (entry)}
-            {@const links = rewardLinks.get(entry)}
-            {@const art = rewardTileArt(entry, group, links, REWARD_REFERENCES)}
-            <li>
-              <span class="tile"
-                >{#if "image" in art}<GameArt
-                    file={art.image}
-                    size={24}
-                  />{:else}{@const Icon = REWARD_ICON[art.icon]}<Icon
-                    size={18}
-                    aria-hidden="true"
-                  />{/if}</span
-              >
-              <span class="gain-text"
-                ><small>{group === "items" ? "Item" : "Unlock"}</small><span
-                  >{#if links}<GameText
-                      text={entry}
-                      references={rewardLineReferences(
-                        links,
-                        REWARD_REFERENCES,
-                      )}
-                      images={false}
-                    />{:else}<GameText text={entry} />{/if}</span
-                ></span
-              >
-            </li>
-          {/each}
-          {#each unlockedBosses as boss (boss.id)}<li>
-              <span class="tile"><LockOpen size={18} aria-hidden="true" /></span
-              >
-              <span class="gain-text"
-                ><small>Boss</small><a href={bossPath(boss.id)}>{boss.name}</a
-                ></span
-              >
-            </li>{/each}
-          {#if music.length}<li>
-              <span class="tile"
-                ><EighthNotes size={18} aria-hidden="true" /></span
-              >
-              <span class="gain-text"
-                ><small
-                  >Music · {music.length}
-                  {music.length === 1 ? "track" : "tracks"}</small
-                ><span
-                  >{#each music as track, index (track)}{#if index}{", "}{/if}<a
-                      href={wikiHref(track)}
-                      target="_blank"
-                      rel="noopener noreferrer">{musicTrackName(track)}</a
-                    >{/each}</span
-                ></span
-              >
-            </li>{/if}
-        </ul>
       </section>
 
       {#if unlockedQuests.length}<section
@@ -675,6 +655,149 @@
     </aside>
   </div>
 
+  {#snippet rewardRow(entry: string, group: "items" | "unlocks")}
+    {@const links = rewardLinks.get(entry)}
+    {@const art = rewardTileArt(entry, group, links, REWARD_REFERENCES)}
+    {@const long = entry.length > LONG_REWARD}
+    {@const open = openRewards.includes(entry)}
+    <li class="reward-row">
+      <span class="tile"
+        >{#if "image" in art}<GameArt
+            file={art.image}
+            size={24}
+          />{:else}{@const Icon = REWARD_ICON[art.icon]}<Icon
+            size={18}
+            aria-hidden="true"
+          />{/if}</span
+      >
+      <span class="gain-text"
+        ><span
+          ><span class="reward-copy" class:clamped={long && !open}
+            >{#if links}<GameText
+                text={entry}
+                references={rewardLineReferences(links, REWARD_REFERENCES)}
+                images={false}
+              />{:else}<GameText text={entry} />{/if}</span
+          ></span
+        >{#if long}<button
+            type="button"
+            class="read-more"
+            aria-expanded={open}
+            onclick={() => toggleReward(entry)}
+            >{open ? "Show less" : "Read more"}</button
+          >{/if}</span
+      >
+    </li>
+  {/snippet}
+  {#if rewardCount}<section
+      class="flat-section rewards"
+      aria-labelledby="rewards-title"
+    >
+      <header>
+        <h2 id="rewards-title">What you get</h2>
+        <span class="meta"
+          >{rewardCount} {rewardCount === 1 ? "reward" : "rewards"}</span
+        >
+      </header>
+      {#if groups.questPoints.length || experience.fixed.size || experience.lamps.length}<ul
+          class="reward-totals"
+        >
+          {#each groups.questPoints as qp (qp)}<li>
+              <span class="tile"><GameArt file="Quest.png" size={24} /></span>
+              <span class="gain-text"
+                ><small>Quest points</small><span class="total-value"
+                  ><GameText text={qp} /></span
+                ></span
+              >
+            </li>{/each}
+          {#each [...experience.fixed] as [skill, amount] (skill)}
+            {@const gain = levelGain(skill, amount)}
+            <li>
+              <span class="tile"
+                ><GameArt file={skillIcon(skill)} size={24} /></span
+              >
+              <span class="gain-text"
+                ><small>{skill} XP{gain ? ` · ${gain}` : ""}</small><span
+                  class="total-value num-text"
+                  >+{amount.toLocaleString("en")}</span
+                ></span
+              >
+            </li>
+          {/each}
+          {#each experience.lamps as lamp, index (index)}
+            {@const label = lampLabel(lamp)}
+            <li>
+              <span class="tile"
+                ><GameArt
+                  file={lamp.skill ? skillIcon(lamp.skill) : "Antique_lamp.png"}
+                  size={24}
+                /></span
+              >
+              <span class="gain-text"
+                ><small
+                  >{lamp.count > 1 ? lamp.count + " XP lamps" : "XP lamp"} · claim
+                  it yourself</small
+                ><span class="total-value">{label.detail ?? label.title}</span
+                ></span
+              >
+            </li>
+          {/each}
+        </ul>{/if}
+      {#if rewardItems.length || rewardUnlocks.length || unlockedBosses.length || music.length}<div
+          class="reward-groups"
+        >
+          {#if rewardItems.length}<div class="reward-group">
+              <h3>Items <span>{rewardItems.length}</span></h3>
+              <ul class="gains">
+                {#each rewardItems as entry (entry)}{@render rewardRow(
+                    entry,
+                    "items",
+                  )}{/each}
+              </ul>
+            </div>{/if}
+          {#if rewardUnlocks.length || unlockedBosses.length}<div
+              class="reward-group"
+            >
+              <h3>
+                Unlocks <span>{rewardUnlocks.length + unlockedBosses.length}</span>
+              </h3>
+              <ul class="gains">
+                {#each rewardUnlocks as entry (entry)}{@render rewardRow(
+                    entry,
+                    "unlocks",
+                  )}{/each}
+                {#each unlockedBosses as boss (boss.id)}<li>
+                    <span class="tile"
+                      ><LockOpen size={18} aria-hidden="true" /></span
+                    >
+                    <span class="gain-text"
+                      ><small>Boss</small><a href={bossPath(boss.id)}
+                        >{boss.name}</a
+                      ></span
+                    >
+                  </li>{/each}
+              </ul>
+            </div>{/if}
+          {#if music.length}<div class="reward-group">
+              <h3>Music <span>{music.length}</span></h3>
+              <ul class="gains">
+                {#each music as track (track)}<li>
+                    <span class="tile"
+                      ><EighthNotes size={18} aria-hidden="true" /></span
+                    >
+                    <span class="gain-text"
+                      ><a
+                        href={wikiHref(track)}
+                        target="_blank"
+                        rel="noopener noreferrer">{musicTrackName(track)}</a
+                      ></span
+                    >
+                  </li>{/each}
+              </ul>
+            </div>{/if}
+        </div>{/if}
+    </section>{/if}
+
   {#if line}<QuestLine
       name={line.name}
       quests={line.quests}
@@ -689,9 +812,75 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
   }
   .quest-page :global(.utility-heading) {
+    align-items: center;
     margin-bottom: 0;
+  }
+  .quest-page :global(.utility-heading-text) {
+    flex: 1;
+  }
+  .quest-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+  }
+  .quest-icon :global(img) {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+  }
+  .summary-label {
+    padding: 3px 8px;
+    border-radius: 2px;
+    font: 500 12px / 1.4 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 14%, transparent);
+  }
+  .summary.tone-ok .summary-label {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 14%, transparent);
+  }
+  .summary.tone-info .summary-label {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 14%, transparent);
+  }
+  .summary-text {
+    font-size: 15px;
+  }
+  .summary-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    color: var(--acct);
+  }
+  .summary-start :global(img) {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .summary-start:hover {
+    color: var(--text);
   }
   .cap {
     margin: 0;
@@ -729,15 +918,16 @@
 
   .quest-layout {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+    gap: 72px;
     align-items: start;
+    margin-top: 24px;
   }
   .quest-main,
   .quest-side {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
     min-width: 0;
   }
   .flat-section {
@@ -775,10 +965,6 @@
   }
   .cell-art small {
     margin-left: 2px;
-  }
-  .cap-link {
-    font-size: var(--font-caption);
-    color: var(--acct);
   }
   .notes {
     margin: 0;
@@ -920,11 +1106,87 @@
   .gain-side.ready {
     color: var(--good);
   }
-
+  .rewards {
+    gap: 20px;
+    margin-top: 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .reward-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reward-totals li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+  }
+  .total-value {
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+  .reward-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .reward-group {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .reward-group h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font: 500 11px / 1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .reward-group .gains li {
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+  .reward-copy {
+    line-height: 1.5;
+  }
+  /* Its parent is a flex item, so the clamp box sits one level down to keep -webkit-box. */
+  .reward-copy.clamped {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .read-more {
+    align-self: flex-start;
+    min-height: 28px;
+    padding: 0;
+    font-size: var(--font-caption);
+    color: var(--acct);
+  }
+  .read-more:hover {
+    color: var(--text);
+  }
   @container quest (max-width: 900px) {
     .quest-layout {
       grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
+      gap: 40px;
+    }
+    .summary-start {
+      margin-left: 0;
     }
   }
   @media (max-width: 760px) {

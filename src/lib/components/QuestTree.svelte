@@ -1,0 +1,368 @@
+<script lang="ts">
+  import { Check, ChevronRight } from "@lucide/svelte";
+  import type { Profile, QuestRecord } from "../../data";
+  import { levelStatus } from "../levelStatus";
+  import { questPath } from "../navigation";
+  import { questStartStatus } from "../questReadiness";
+  import { prerequisiteTree } from "../questTree";
+  import GameArt from "./GameArt.svelte";
+
+  let {
+    goal,
+    quests,
+    profile,
+    startWith,
+  }: {
+    goal: QuestRecord;
+    quests: readonly QuestRecord[];
+    profile: Pick<Profile, "levels" | "packed" | "completedQuests">;
+    /** The earlier quest to do first (firstToDo), which gets the Start here button. */
+    startWith?: string;
+  } = $props();
+
+  let byId = $derived(new Map(quests.map((q) => [q.id, q])));
+  let completed = $derived(new Set(profile.completedQuests));
+  let rows = $derived(prerequisiteTree(goal.id, quests));
+  // Finished branches start folded; a long tree starts with only what the goal needs directly.
+  let folded = $state<Set<number>>(new Set());
+  $effect.pre(() => {
+    const big = rows.length > 24;
+    folded = new Set(
+      rows.flatMap((r, i) =>
+        r.parent && i > 0 && (completed.has(r.id) || big) ? [i] : [],
+      ),
+    );
+  });
+  let visible = $derived.by(() => {
+    const out: number[] = [];
+    let hideBelow = Infinity;
+    rows.forEach((row, i) => {
+      if (row.depth > hideBelow) return;
+      hideBelow = folded.has(i) ? row.depth : Infinity;
+      out.push(i);
+    });
+    return out;
+  });
+  let earlier = $derived(new Set(rows.slice(1).map((r) => r.id)));
+  let done = $derived([...earlier].filter((id) => completed.has(id)).length);
+
+  function toggle(i: number) {
+    const next = new Set(folded);
+    if (!next.delete(i)) next.add(i);
+    folded = next;
+  }
+
+  /** The biggest required level the player is short on, as "Herblore 37 · you 34". */
+  function levelGap(q: QuestRecord): string | undefined {
+    let worst: { text: string; by: number } | undefined;
+    for (const r of q.requirements) {
+      const have = profile.levels[r.skill];
+      if (r.recommended || levelStatus(have, r.level) !== "below") continue;
+      const by = r.level - have!;
+      if (!worst || by > worst.by)
+        worst = { text: `${r.skill} ${r.level} · you ${have}`, by };
+    }
+    return worst?.text;
+  }
+
+  function forYou(q: QuestRecord): {
+    text: string;
+    tone: "done" | "gap" | "ready" | "wait" | "here";
+  } {
+    if (completed.has(q.id)) return { text: "Done", tone: "done" };
+    const gap = levelGap(q);
+    if (q.id === goal.id)
+      return gap ? { text: gap, tone: "gap" } : { text: "This quest", tone: "here" };
+    const status = questStartStatus(q, profile, completed);
+    if (status === "ready") return { text: "Can start", tone: "ready" };
+    if (status === "levels" && gap) return { text: gap, tone: "gap" };
+    const left = q.questRequirements.filter(
+      (id) => byId.has(id) && !completed.has(id),
+    );
+    const first = byId.get(left[0])?.name ?? "earlier quests";
+    return {
+      text:
+        left.length > 1 ? `After ${first} and ${left.length - 1} more` : `After ${first}`,
+      tone: "wait",
+    };
+  }
+</script>
+
+<section class="flat-section quest-tree" aria-labelledby="tree-title">
+  <header>
+    <h2 id="tree-title">Earlier quests</h2>
+    <span class="meta">{done} of {earlier.size} done</span>
+    <a
+      class="map-link"
+      href="/quests?goal={encodeURIComponent(goal.id)}&view=path"
+      >See on the quest map ›</a
+    >
+  </header>
+  <div class="head" aria-hidden="true">
+    <span>Quest</span><span>Difficulty · length</span><span>For you</span>
+  </div>
+  <ul aria-label={`Quests needed before ${goal.name}`}>
+    {#each visible as i (i)}
+      {@const row = rows[i]}
+      {@const q = byId.get(row.id)!}
+      {@const you = forYou(q)}
+      {@const start = !row.repeat && q.id === startWith}
+      <li class="row tone-{you.tone}" class:goal={i === 0}>
+        <span class="quest">
+          {#each row.through as through, d (d)}<span
+              class="guide"
+              class:through
+              aria-hidden="true"
+            ></span>{/each}
+          {#if row.depth}<span
+              class="guide elbow"
+              class:last={row.last}
+              aria-hidden="true"
+            ></span>{/if}
+          {#if row.parent && i > 0}<button
+              type="button"
+              class="fold"
+              aria-expanded={!folded.has(i)}
+              aria-label={`${folded.has(i) ? "Show" : "Hide"} quests needed for ${q.name}`}
+              onclick={() => toggle(i)}
+              ><ChevronRight size={14} aria-hidden="true" /></button
+            >{:else if i > 0}<span class="fold" aria-hidden="true"></span>{/if}
+          <span class="tile"
+            ><GameArt file={q.icon} size={24} /><span
+              class="badge"
+              aria-hidden="true"
+              >{#if you.tone === "done"}<Check
+                  size={10}
+                  strokeWidth={3.5}
+                />{/if}</span
+            ></span
+          >
+          <span class="name">
+            <a href={questPath(q.id)} aria-current={i === 0 ? "page" : undefined}
+              >{q.name}</a
+            >
+            {#if row.repeat}<small>Listed above</small>{/if}
+          </span>
+        </span>
+        <span class="diff"
+          ><span>{q.difficulty}</span>{#if q.length !== "None" && q.length !== "Unknown"}<small
+              >{q.length}</small
+            >{/if}</span
+        >
+        <span class="you"
+          >{#if start}<a class="start" href={questPath(q.id)}>Start here ›</a
+            >{:else}{you.text}{/if}</span
+        >
+      </li>
+    {/each}
+  </ul>
+</section>
+
+<style>
+  header .map-link {
+    margin-left: auto;
+    font-size: var(--font-caption);
+    color: var(--acct);
+  }
+  .head,
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px 190px;
+    column-gap: 16px;
+    padding: 0 8px;
+  }
+  .head {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font: 500 11px / 1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    align-items: center;
+    min-height: 54px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .row:hover {
+    background: var(--card);
+  }
+  .quest {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+  }
+  /* Guide lines: one 20px column per depth, the last one an elbow into this row. */
+  .guide {
+    position: relative;
+    flex: none;
+    align-self: stretch;
+    width: 20px;
+  }
+  .guide.through::before,
+  .elbow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 9px;
+    width: 1px;
+    background: var(--edge);
+  }
+  .elbow.last::before {
+    bottom: 50%;
+  }
+  .elbow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    width: 11px;
+    height: 1px;
+    background: var(--edge);
+  }
+  .fold {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: -2px;
+    border-radius: 3px;
+    color: var(--muted);
+  }
+  .fold:hover {
+    color: var(--text);
+    background: var(--raised);
+  }
+  .fold :global(svg) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .fold[aria-expanded="true"] :global(svg) {
+    transform: rotate(90deg);
+  }
+  .tile {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: 0 12px 0 4px;
+    border-radius: 3px;
+    background: var(--raised);
+  }
+  .tile :global(img) {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .badge {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    display: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    color: var(--deep);
+  }
+  .tone-done .badge {
+    display: grid;
+    background: var(--good);
+  }
+  .tone-ready .badge,
+  .tone-gap .badge {
+    display: grid;
+    background: var(--acc);
+  }
+  .tone-gap .badge {
+    background: var(--warn);
+  }
+  .tone-done .tile :global(img) {
+    opacity: 0.6;
+  }
+  .goal .tile {
+    box-shadow: inset 0 0 0 1px var(--acc);
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    padding: 8px 0;
+  }
+  .name a {
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .name a:hover,
+  .goal .name a {
+    color: var(--acct);
+  }
+  .tone-done .name a {
+    color: var(--muted);
+  }
+  .name small {
+    font-size: var(--font-caption);
+    color: var(--faint);
+  }
+  .diff {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .diff small {
+    font: 400 11px / 1.4 var(--font-mono);
+    color: var(--faint);
+  }
+  .you {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tone-done .you {
+    color: var(--good);
+  }
+  .tone-gap .you {
+    color: var(--warn);
+  }
+  .tone-ready .you,
+  .tone-here .you {
+    color: var(--acct);
+  }
+  .start {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--acc);
+    border-radius: 3px;
+    color: var(--acct);
+  }
+  .start:hover {
+    background: color-mix(in srgb, var(--acc) 12%, transparent);
+  }
+  @container quest (max-width: 640px) {
+    .head,
+    .row {
+      grid-template-columns: minmax(0, 1fr) 130px;
+    }
+    .head span:nth-child(2),
+    .diff {
+      display: none;
+    }
+  }
+</style>
