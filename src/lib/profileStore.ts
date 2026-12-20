@@ -13,7 +13,6 @@ import { clearRememberedPlayer, rememberPlayer } from "./rememberedPlayer.ts";
 import {
   isFetchedAt,
   isHiscoresImportStatus,
-  isPlayerEvents,
   isPlayerImportStatus,
   isPlayerStatistics,
   isQuestProgress,
@@ -25,6 +24,7 @@ import { isGroupLookup } from "./groupData.ts";
 import { isRecord, isSkillLevel, isSkillLevelMap } from "./guards.ts";
 import { BOSSES, bossUniques } from "../bosses.ts";
 import { mergeAutoTicks } from "./collectionLog.ts";
+import { isEventLog, mergeEventLog } from "./eventLog.ts";
 
 const KEY = "rs3-compass-design-v1";
 export const MAX_SOULS = 1_000_000;
@@ -150,9 +150,7 @@ function validProfile(value: unknown): value is Profile {
       (isQuestProgress(p.questProgress) &&
         isFetchedAt(p.questProgress.fetchedAt))) &&
     (p.eventLog === undefined ||
-      (!!p.eventLog &&
-        isPlayerEvents(p.eventLog.events) &&
-        isFetchedAt(p.eventLog.fetchedAt))) &&
+      (isEventLog(p.eventLog) && isFetchedAt(p.eventLog.fetchedAt))) &&
     (p.trainingRanges === undefined ||
       (isRecord(p.trainingRanges) &&
         Object.values(p.trainingRanges).every((n) => isSkillLevel(n)))) &&
@@ -456,7 +454,6 @@ export function createCompassController(): CompassController {
         | "hiscoresFetchedAt"
         | "publicFetchedAt"
         | "questProgress"
-        | "eventLog"
         | "questImportStatus"
         | "eventImportStatus"
       > = {
@@ -483,14 +480,6 @@ export function createCompassController(): CompassController {
                 records: player.quests.records,
                 questPoints: player.quests.questPoints,
                 maxQuestPoints: player.quests.maxQuestPoints,
-                fetchedAt: player.fetchedAt,
-              },
-            }
-          : {}),
-        ...(player.events.status === "available"
-          ? {
-              eventLog: {
-                events: player.events.events,
                 fetchedAt: player.fetchedAt,
               },
             }
@@ -543,8 +532,22 @@ export function createCompassController(): CompassController {
           };
           profile.activeTask = nextQuest(profile)?.id ?? "train-Mining";
         }
-        if (sourceData.eventLog)
+        const eventLog = mergeEventLog(
+          existing?.eventLog,
+          player.events.status === "available"
+            ? player.events.events
+            : undefined,
+          player.fetchedAt,
+          // Only alongside a readable log: never invent activity for a private one.
+          player.hiscoresImportStatus === "available" &&
+            player.events.status === "available"
+            ? { before: existing?.hiscoresLevels, after: player.levels }
+            : undefined,
+        );
+        if (eventLog !== existing?.eventLog) {
+          profile = { ...profile, eventLog };
           profile = mergeAutoTicks(profile, BOSSES, bossUniques);
+        }
         return {
           ...current,
           welcomed: options?.select !== false ? true : current.welcomed,

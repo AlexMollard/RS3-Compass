@@ -55,7 +55,8 @@ export function matchBoss(jagexName: string): BossRecord | undefined {
 export function parseKill(event: PlayerEvent): Kill | undefined {
   if (!event.type.startsWith("rs_plog_npc_kill")) return undefined;
   // A first kill has no number: "I killed  Telos."
-  const match = /^I killed\s+(?:(\d+|an?)\s+)?(.+?)\.?$/i.exec(
+  // Jagex writes a single kill as "I killed the King Black Dragon."
+  const match = /^I killed\s+(?:(\d+|an?)\s+)?(?:the\s+)?(.+?)\.?$/i.exec(
     event.text.trim(),
   );
   if (!match) return undefined;

@@ -151,7 +151,11 @@ test("independent Platform refresh failures preserve last good snapshots and loc
     "Solo Ironman",
     "f2p",
   );
-  assert.deepEqual(current(restored).eventLog, { events: [], fetchedAt: 5678 });
+  // An empty read keeps what was seen before; it only moves the read time.
+  assert.deepEqual(current(restored).eventLog, {
+    events: after.eventLog.events,
+    fetchedAt: 5678,
+  });
   assert.equal(current(restored).eventImportStatus, "available");
   assert.deepEqual(current(restored).notes, before.notes);
 });

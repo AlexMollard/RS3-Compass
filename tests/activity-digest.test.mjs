@@ -70,6 +70,13 @@ test("parses Jagex milestone and kill lines", () => {
     parseKill(kill("I killed  Telos.", "x")).boss?.id,
     "telos-the-warden",
   );
+  // A single kill reads "the King Black Dragon"; it must tally with "3 King Black Dragons".
+  const single = parseKill(kill("I killed the King Black Dragon.", "x"));
+  assert.deepEqual(
+    [single.name, single.count],
+    [parseKill(kill("I killed 3 King Black Dragons.", "x")).name, 1],
+  );
+  assert.equal(single.name, "King Black Dragon");
   assert.equal(matchBoss("(Hard mode) Gregorovics")?.name, "Gregorovic");
   assert.equal(matchBoss("Magisters")?.name, "The Magister");
   assert.equal(matchBoss("Not A Boss"), undefined);

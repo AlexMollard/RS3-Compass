@@ -83,7 +83,12 @@ export interface Profile {
   eventImportStatus?: PlayerImportStatus;
   statistics?: PlayerStatistics & { fetchedAt: number };
   questProgress?: PlayerQuestProgress & { fetchedAt: number };
-  eventLog?: { events: PlayerEvent[]; fetchedAt: number };
+  /** Every event seen across refreshes, not only Jagex's latest 20; see eventLog.ts. */
+  eventLog?: {
+    events: PlayerEvent[];
+    fetchedAt: number;
+    gaps?: { after: string; before: string }[];
+  };
   /** Collection log keys `boss:<bossId>:<item>` the player has ticked. */
   collected?: string[];
   /** Keys ever auto-ticked from the activity log, so they're never re-added. */

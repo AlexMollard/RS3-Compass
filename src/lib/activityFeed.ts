@@ -8,6 +8,8 @@ export interface ActivitySource {
   events?: PlayerEvent[];
   fetchedAt?: number;
   status?: PlayerImportStatus;
+  /** Stretches where Jagex's 20-event window moved past unseen events. */
+  gaps?: { after: string; before: string }[];
 }
 
 export interface ActivityRow {
@@ -18,14 +20,14 @@ export interface ActivityRow {
   category: string;
 }
 
-/** Snapshots contain at most the latest 20 events, not a complete history. */
+/** Saved logs hold every event seen across refreshes, which can still have gaps. */
 export function mergeActivity(
   sources: readonly ActivitySource[],
 ): ActivityRow[] {
   const seen = new Set<string>();
   const rows: ActivityRow[] = [];
   for (const source of sources) {
-    for (const event of (source.events ?? []).slice(0, 20)) {
+    for (const event of source.events ?? []) {
       const key = JSON.stringify([
         source.playerId,
         event.date,

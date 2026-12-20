@@ -19,6 +19,7 @@
     type ActivitySource,
   } from "../activityFeed";
   import { shortXp, type Kill } from "../activityDigest";
+  import { INFERRED_LEVELUP } from "../eventLog";
   import { Activity, Star, Swords } from "@lucide/svelte";
   import { wikiImage } from "../../wiki";
   import { relativeTime } from "../relativeTime";
@@ -213,6 +214,16 @@
   {#if resolving}<p class="source" role="status">
       Resolving Wiki artwork…
     </p>{/if}
+  {#each scopedSources as source (source.playerId)}
+    {#each source.gaps ?? [] as gap (gap.after + gap.before)}
+      <p class="source gap">
+        {showNames ? `${source.name}: some` : "Some"} events between {date(
+          gap.after,
+        )} and {date(gap.before)} may be missing. Jagex shares only the 20 newest,
+        and more happened before Compass refreshed.
+      </p>
+    {/each}
+  {/each}
   {#if visible.length}
     {#each days as day (day.key)}
       <svelte:element this={framed ? "h3" : "h4"} class="day"
@@ -250,7 +261,12 @@
                     </li>
                   {/each}
                 </ul>
-                {@render meta(newest, newest.category)}
+                {@render meta(
+                  newest,
+                  item.rows.some((r) => r.event.type === INFERRED_LEVELUP)
+                    ? `${newest.category} · some from Hiscores`
+                    : newest.category,
+                )}
               </div>
             </li>
           {:else if item.kind === "xp"}
@@ -384,8 +400,10 @@
       <summary>About this log</summary>
       <p class="source">
         Jagex returns each player's latest 20 events, and Jagex and Compass can
-        each cache them for up to 10 minutes. The log shows what happened, not
-        what a player holds now.
+        each cache them for up to 10 minutes. Compass keeps every event it has
+        seen, and adds level-ups the Hiscores show but the log missed, dated
+        when Compass noticed them. The log shows what happened, not what a
+        player holds now.
       </p>
     </details>
   {/if}
@@ -412,7 +430,13 @@
   {@const when = Date.parse(row.event.date)}
   {@const level = levelUp(row.event)?.level}
   <div class="meta">
-    <span>{label ?? (level ? `Level ${level}` : row.category)}</span>
+    <span
+      >{label ??
+        (level
+          ? `Level ${level}`
+          : row.category)}{#if !label && row.event.type === INFERRED_LEVELUP}
+        · from Hiscores{/if}</span
+    >
     <time datetime={row.event.date} title={date(row.event.date)}
       >{Number.isNaN(when)
         ? date(row.event.date)

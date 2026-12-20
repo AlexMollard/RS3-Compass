@@ -62,6 +62,7 @@
       name: p.name,
       events: p.eventLog?.events,
       fetchedAt: p.eventLog?.fetchedAt,
+      gaps: p.eventLog?.gaps,
       status: p.eventImportStatus,
     })),
   );
