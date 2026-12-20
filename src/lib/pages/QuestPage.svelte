@@ -812,9 +812,6 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
-    width: 100%;
-    max-width: 1280px;
-    margin-inline: auto;
   }
   .quest-page :global(.utility-heading) {
     align-items: center;
@@ -918,7 +915,7 @@
 
   .quest-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+    grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
     gap: 72px;
     align-items: start;
     margin-top: 24px;

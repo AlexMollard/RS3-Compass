@@ -253,7 +253,7 @@
     border-color: var(--acc);
     color: var(--acct);
   }
-  a {
+  li a {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -267,7 +267,7 @@
     color: var(--text);
     text-decoration: none;
   }
-  a:hover {
+  li a:hover {
     background: var(--raised);
   }
   .done a {
@@ -318,7 +318,7 @@
   .here strong {
     color: var(--acct);
   }
-  small {
+  li small {
     margin-top: auto;
     font-size: var(--font-caption);
     line-height: 1.35;

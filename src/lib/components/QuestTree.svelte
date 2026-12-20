@@ -148,11 +148,11 @@
             >{:else if i > 0}<span class="fold" aria-hidden="true"></span>{/if}
           <span class="tile"
             ><GameArt file={q.icon} size={24} /><span
-              class="badge"
+              class="status-badge"
               aria-hidden="true"
               >{#if you.tone === "done"}<Check
                   size={10}
-                  strokeWidth={3.5}
+                  strokeWidth={3}
                 />{/if}</span
             ></span
           >
@@ -309,29 +309,29 @@
     height: 24px;
     object-fit: contain;
   }
-  .badge {
+  .status-badge {
     position: absolute;
-    right: -5px;
-    bottom: -5px;
+    right: -6px;
+    bottom: -6px;
     display: none;
     place-items: center;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     box-sizing: border-box;
     border: 2px solid var(--bg);
     border-radius: 50%;
     color: var(--deep);
   }
-  .tone-done .badge {
+  .tone-done .status-badge {
     display: grid;
     background: var(--good);
   }
-  .tone-ready .badge,
-  .tone-gap .badge {
+  .tone-ready .status-badge,
+  .tone-gap .status-badge {
     display: grid;
     background: var(--acc);
   }
-  .tone-gap .badge {
+  .tone-gap .status-badge {
     background: var(--warn);
   }
   .tone-done .tile :global(img) {
