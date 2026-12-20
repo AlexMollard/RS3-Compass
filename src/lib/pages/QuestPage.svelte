@@ -391,6 +391,11 @@
       </div>
     {/snippet}
   </PageHeading>
+  {#if complete}<p class="done-banner">
+      <Check size={18} aria-hidden="true" /><span
+        ><strong>Done</strong> · {profile.name} has finished this quest.</span
+      >
+    </p>{/if}
   <p class="quest-why"><GameText text={quest.why} /></p>
 
   <div class="quest-layout">
@@ -692,6 +697,20 @@
     margin: 0;
     font-size: var(--font-caption);
     color: var(--muted);
+  }
+  .done-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -12px 0 0;
+    padding: 10px 14px;
+    border: 1px solid color-mix(in srgb, var(--good) 40%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--good) 15%, transparent);
+    color: var(--good);
+  }
+  .done-banner + .quest-why {
+    margin-top: 0;
   }
   .quest-why {
     margin: -12px 0 0;
