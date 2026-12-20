@@ -30,6 +30,7 @@
   } from "../../necromancyView";
   import { wikiHref } from "../../wiki";
   import { getCompass } from "../compassContext";
+  import { questPath } from "../navigation";
   import { MAX_SOULS } from "../profileStore";
   import Button from "./Button.svelte";
   import CheckedSources from "./CheckedSources.svelte";
@@ -911,13 +912,13 @@
 
       {#snippet lockedRitual(heading: string, ritual: Ritual)}
         {@const gate = RITUAL_QUESTS[ritual.name]}
+        {@const gateQuest = gate && questsById.get(gate.quest)}
         <h4>{heading}</h4>
         {@render ritualCard([ritual])}
         <p class="cap">
-          Needs Necromancy {ritual.level}{#if gate}{" "}and {@render wikiLink(
-              questsById.get(gate.quest)?.wiki ?? gate.quest,
-              questsById.get(gate.quest)?.name ?? gate.quest,
-            )}.
+          Needs Necromancy {ritual.level}{#if gate}{" "}and {#if gateQuest}<a
+                href={questPath(gateQuest.id)}>{gateQuest.name}</a
+              >{:else}{@render wikiLink(gate.quest, gate.quest)}{/if}.
             <CheckedSources
               checked={gate.checked}
               sources={gate.sources}

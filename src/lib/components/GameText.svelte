@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tokenizeGameText, type GameTextReference } from "../gameText";
   import { wikiHref, wikiImage } from "../../wiki";
+  import { questPath } from "../navigation";
   let {
     text,
     references,
@@ -17,7 +18,17 @@
 </script>
 
 <span class="game-text"
-  >{#each segments as segment}{#if segment.reference}<a
+  >{#each segments as segment}{#if segment.reference?.questId}<a
+        class="wiki-ref"
+        data-reference-kind="quest"
+        href={questPath(segment.reference.questId)}
+        >{#if images && segment.reference.image}<img
+            src={wikiImage(segment.reference.image)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />{/if}<span>{segment.text}</span></a
+      >{:else if segment.reference}<a
         class="wiki-ref"
         data-reference-kind={segment.reference.kind}
         href={segment.reference.search

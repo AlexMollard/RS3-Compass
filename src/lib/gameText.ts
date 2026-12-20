@@ -22,6 +22,8 @@ export interface GameTextReference {
   search?: boolean;
   aliases?: string[];
   kind: "item" | "quest" | "skill" | "place" | "reference";
+  /** A catalogued quest's id: links go to its quest page instead of the Wiki. */
+  questId?: string;
 }
 
 const items: ItemReference[] = [
@@ -229,6 +231,7 @@ const references: GameTextReference[] = [
   ...QUESTS.map((quest) => ({
     name: quest.name,
     wiki: quest.wiki,
+    questId: quest.id,
     aliases: [
       quest.name.replaceAll("'", "’"),
       quest.name.replace(/\s+\((?:miniquest|saga)\)$/, ""),

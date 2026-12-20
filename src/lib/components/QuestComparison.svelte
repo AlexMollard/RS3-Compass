@@ -13,7 +13,6 @@
     type Profile,
     type QuestRecord,
   } from "../../data";
-  import { QUICK_GUIDES } from "../../questsImported";
   import { wikiHref } from "../../wiki";
   import { questTitleKey } from "../playerProgress";
   import { questGaps, type QuestGap } from "../groupProgress";
@@ -38,7 +37,7 @@
     type QuestSort,
   } from "../questCompare";
   import { playerColour } from "../playerColours";
-  import { skillPath } from "../navigation";
+  import { questPath, skillPath } from "../navigation";
   import { xpForLevel } from "../xpLevels";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import FilterSelect from "./FilterSelect.svelte";
@@ -56,19 +55,18 @@
   const TOGETHER_LIMIT = 3;
   const GUIDE_LIMIT = 6;
   const TABLE_LIMIT = 40;
-  const QUEST_PAGES = new Map(
-    QUESTS.map((q) => [questTitleKey(q.name), q.wiki]),
-  );
-  /** A Hiscores quest title's Wiki quick guide, or its Wiki page when it has none. */
-  function questGuide(title: string) {
-    const page = QUEST_PAGES.get(questTitleKey(title)) ?? title;
-    return wikiHref(
-      QUICK_GUIDES.has(page.replaceAll(" ", "_"))
-        ? page + "/Quick guide"
-        : page,
-    );
-  }
   const CATALOGUE = new Map(QUESTS.map((q) => [questTitleKey(q.name), q]));
+  /** A Hiscores quest title's quest page; the Wiki only for quests the app has no page for. */
+  function questLinkProps(title: string) {
+    const quest = CATALOGUE.get(questTitleKey(title));
+    return quest
+      ? { href: questPath(quest.id) }
+      : {
+          href: wikiHref(title),
+          target: "_blank",
+          rel: "noopener noreferrer",
+        };
+  }
   const BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
   const catalogued = (title: string) => CATALOGUE.get(questTitleKey(title));
   const skillIcon = (skill: string) =>
@@ -242,10 +240,7 @@
   }
 </script>
 
-{#snippet questLink(title: string)}<a
-    href={questGuide(title)}
-    target="_blank"
-    rel="noopener noreferrer">{title}</a
+{#snippet questLink(title: string)}<a {...questLinkProps(title)}>{title}</a
   >{/snippet}
 
 {#snippet blockers(state: Blockers)}
@@ -581,20 +576,15 @@
                       file={catalogued(step.name)?.icon ?? "Quest.png"}
                       size={18}
                     />
-                    <a
-                      class="step-name"
-                      href={questGuide(step.name)}
-                      target="_blank"
-                      rel="noopener noreferrer">Finish {step.name}</a
+                    <a class="step-name" {...questLinkProps(step.name)}
+                      >Finish {step.name}</a
                     >
                   {/if}
                   {#if cost}<span class="qp step-cost">{cost}</span>{/if}
                 </div>
                 <div class="step-opens">
                   {#each step.opens.slice(0, 4) as title (title)}<a
-                      href={questGuide(title)}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...questLinkProps(title)}
                       {title}
                       aria-label={title}
                       ><GameArt
