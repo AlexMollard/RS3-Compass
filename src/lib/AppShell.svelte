@@ -298,7 +298,8 @@
       location.pathname + location.search,
     );
   onMount(async () => {
-    oldSite = isOldSite(location.hostname);
+    // shortcut: no move banner while Deno is still the main site; drop the MODE check to send people to Cloudflare.
+    oldSite = import.meta.env.MODE !== "deno" && isOldSite(location.hostname);
     if (!location.hash.startsWith("#move=")) return;
     incoming = await readMove(location.hash);
     if (!incoming) clearMoveHash();

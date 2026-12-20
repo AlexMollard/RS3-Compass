@@ -1,8 +1,13 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
-import adapter from "@sveltejs/adapter-cloudflare";
+import cloudflare from "@sveltejs/adapter-cloudflare";
+import node from "@sveltejs/adapter-node";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({
-  plugins: [tailwindcss(), sveltekit({ adapter: adapter() })],
-});
+// `vite build --mode deno` (npm run build:deno) builds for Deno Deploy; every other build targets Cloudflare.
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    tailwindcss(),
+    sveltekit({ adapter: mode === "deno" ? node() : cloudflare() }),
+  ],
+}));

@@ -7,9 +7,10 @@
     "dev": "vite --host 127.0.0.1",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "build": "npm run check && vite build",
+    "build:deno": "npm run check && vite build --mode deno",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "import:wiki": "node --experimental-strip-types scripts/import-quests.mjs && node --experimental-strip-types scripts/import-bosses.mjs && node --experimental-strip-types scripts/import-equipment.mjs && node --experimental-strip-types scripts/import-necromancy.mjs && node --experimental-strip-types scripts/import-slayer.mjs && git diff --stat -- src",
-    "format": "prettier --write src tests vite.config.ts tsconfig.json package.json wrangler.jsonc",
+    "format": "prettier --write src tests vite.config.ts tsconfig.json package.json wrangler.jsonc deno.json",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@opentelemetry/api": "1.10.0",
     "@sveltejs/adapter-cloudflare": "8.0.4",
+    "@sveltejs/adapter-node": "6.0.1",
     "@sveltejs/kit": "3.1.1",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
     "@tailwindcss/vite": "4.3.4",

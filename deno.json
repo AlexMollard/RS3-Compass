@@ -1,0 +1,11 @@
+{
+  "nodeModulesDir": "manual",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build:deno",
+    "runtime": {
+      "type": "dynamic",
+      "entrypoint": "./build/index.js"
+    }
+  }
+}

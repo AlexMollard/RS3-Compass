@@ -9,7 +9,8 @@ import {
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   let client: string | undefined;
   try {
-    // On Cloudflare this is the visitor's IP from cf-connecting-ip, which Cloudflare sets.
+    // On Cloudflare this is the visitor's IP from cf-connecting-ip. On Deno (adapter-node) it is
+    // the socket peer, or ADDRESS_HEADER when set (it throws if a request lacks that header).
     client = getClientAddress();
   } catch {
     // Without an address, only the shared upstream budget applies.
