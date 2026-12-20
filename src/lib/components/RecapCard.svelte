@@ -151,8 +151,8 @@
       <p class="meta">No change: {quiet.map((r) => r.name).join(", ")}</p>
     {/if}
     {#if firsts.length}
-      <p class="meta">
-        First look recorded for {firsts.map((r) => r.name).join(", ")}
+      <p>
+        First look for {firsts.length} player{firsts.length === 1 ? "" : "s"}
       </p>
     {/if}
     {#if since && (changed.length || quiet.length)}<p class="meta">

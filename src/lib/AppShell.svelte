@@ -5,6 +5,7 @@
   import { afterNavigate, beforeNavigate, goto } from "$app/navigation";
   import {
     ArrowDownToLine,
+    ArrowUpFromLine,
     ArrowUpRight,
     ChevronDown,
     ChevronUp,
@@ -49,9 +50,10 @@
   import { startVisibleRefresh } from "./visibleRefresh";
   import IconButton from "./components/IconButton.svelte";
   import ThemePicker from "./components/ThemePicker.svelte";
+  import { parseExport } from "./profileStore";
+  import { backUpProgress, collectProgress } from "./progressKeys";
   import {
     applyMove,
-    collectProgress,
     isOldSite,
     moveUrl,
     NEW_SITE,
@@ -66,6 +68,7 @@
     ready = controller.ready,
     compact = controller.compact,
     notice = controller.notice,
+    unreadable = controller.unreadableSave,
     sync = controller.syncState;
   const TITLES: Record<RouteId, string> = {
     home: "Your route",
@@ -289,7 +292,11 @@
   let oldSite = $state(false);
   let incoming = $state<Record<string, string>>();
   const clearMoveHash = () =>
-    history.replaceState(history.state, "", location.pathname + location.search);
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search,
+    );
   onMount(async () => {
     oldSite = isOldSite(location.hostname);
     if (!location.hash.startsWith("#move=")) return;
@@ -297,12 +304,42 @@
     if (!incoming) clearMoveHash();
   });
   async function moveProgress() {
-    location.assign(await moveUrl(collectProgress(localStorage)));
+    try {
+      location.assign(await moveUrl(collectProgress(localStorage)));
+    } catch {
+      controller.notify(
+        "Your progress is too large to move by link. Use Export instead.",
+      );
+    }
   }
   function acceptMove() {
-    applyMove(localStorage, incoming!);
+    try {
+      backUpProgress(localStorage, Object.keys(collectProgress(localStorage)));
+      applyMove(localStorage, incoming!);
+    } catch {
+      controller.notify(
+        "Could not back up your current progress, so nothing was replaced.",
+      );
+      return;
+    }
     clearMoveHash();
     location.reload();
+  }
+  let importInput: HTMLInputElement;
+  async function importFile() {
+    const file = importInput.files?.[0];
+    importInput.value = "";
+    if (!file) return;
+    const text = await file.text().catch(() => "");
+    if (!parseExport(text))
+      return controller.notify("That file isn't a Compass progress export.");
+    if (
+      !confirm(
+        `Replace the progress saved in this browser with ${file.name}? The current progress is backed up first.`,
+      )
+    )
+      return;
+    if (controller.importProgress(text)) location.reload();
   }
   onMount(() => {
     shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
@@ -508,6 +545,12 @@
                 closePlayerMenu();
                 controller.exportProgress();
               }}><ArrowDownToLine size={15} />Export progress</button
+            ><button
+              class="menu-item"
+              onclick={() => {
+                closePlayerMenu();
+                importInput.click();
+              }}><ArrowUpFromLine size={15} />Import progress</button
             >
             <div class="menu-themes">
               <span>Theme</span><ThemePicker />
@@ -541,7 +584,26 @@
         bind:this={main}
         tabindex="-1"
       >
-        {#if $storageError}<div class="notice storage-alert" role="alert">
+        {#if $unreadable !== undefined}<div
+            class="notice storage-alert"
+            role="alert"
+          >
+            <div>
+              <strong>Saved progress could not be read.</strong>
+              <p>
+                Nothing is being saved. Download the saved text or import an
+                export. Start fresh backs it up first.
+              </p>
+            </div>
+            <Button onclick={controller.downloadUnreadableSave}
+              ><ArrowDownToLine size={16} /> Download saved text</Button
+            ><Button onclick={() => importInput.click()}
+              ><ArrowUpFromLine size={16} /> Import progress</Button
+            ><Button variant="primary" onclick={controller.startFresh}
+              >Start fresh</Button
+            >
+          </div>
+        {:else if $storageError}<div class="notice storage-alert" role="alert">
             <div>
               <strong>Your latest changes are not saved.</strong>
               <p>Export your progress before closing this tab.</p>
@@ -552,7 +614,8 @@
           </div>{/if}
         {#if oldSite}<div class="notice storage-alert" role="alert">
             <div>
-              <strong>RS3 Compass has moved to {new URL(NEW_SITE).host}.</strong>
+              <strong>RS3 Compass has moved to {new URL(NEW_SITE).host}.</strong
+              >
               <p>
                 This address closes in April 2027. Progress is saved per
                 address, so bring yours along in one click.
@@ -566,8 +629,8 @@
             <div>
               <strong>Bring your progress over from the old address?</strong>
               <p>
-                This replaces any Compass progress already saved in this
-                browser here.
+                This replaces any Compass progress already saved in this browser
+                here.
               </p>
             </div>
             <Button variant="primary" onclick={acceptMove}>Move progress</Button
@@ -669,8 +732,17 @@
     </dialog>
   </div>
   <RecapCard screen />
+  <input
+    type="file"
+    accept="application/json"
+    hidden
+    bind:this={importInput}
+    onchange={importFile}
+  />
   {#if $notice}<div class="toast" role="status">
-      <Info size={17} />{$notice}
+      <Info size={17} />{$notice.message}{#if $notice.action}<Button
+          onclick={$notice.action.run}>{$notice.action.label}</Button
+        >{/if}
     </div>{/if}
   <dialog
     class="app-dialog search-dialog"
@@ -780,7 +852,7 @@
     <div class="search-foot">
       <span><kbd>Enter</kbd> open in Compass</span><span
         ><kbd>Esc</kbd> close</span
-      ><span class="search-count"
+      ><span class="search-count" aria-live="polite"
         >{questMatches.length + skillMatches.length} results</span
       >
     </div>
@@ -879,7 +951,8 @@
           maxlength="12"
           autocomplete="off"
           bind:value={lookupName}
-          disabled={lookupLoading}
+          readonly={lookupLoading}
+          aria-busy={lookupLoading}
         /></label
       >
       <label class="lookup-field"

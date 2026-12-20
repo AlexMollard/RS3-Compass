@@ -6,6 +6,8 @@
     RefreshCw,
     Trash2,
   } from "@lucide/svelte";
+  import { goto } from "$app/navigation";
+  import { page } from "$app/state";
   import { getCompass, getPlayerActions } from "../compassContext";
   import {
     ACCOUNT_KINDS,
@@ -35,8 +37,18 @@
   const actions = getPlayerActions();
   const saved = controller.state;
   const sync = controller.syncState;
-  let search = $state("");
-  let scope = $state("all");
+  const initial = page.url.searchParams;
+  let search = $state(initial.get("q") ?? "");
+  let scope = $state(
+    ["public", "sample"].find((v) => v === initial.get("show")) ?? "all",
+  );
+  function setUrl(next: { q?: string; show?: string }) {
+    const url = new URL(page.url.href);
+    for (const [key, value] of Object.entries(next))
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    void goto(url, { replace: true, reset: false });
+  }
   let newName = $state("");
   let removing = $state<string | null>(null);
   let expanded = $state<Record<string, boolean>>({});
@@ -112,13 +124,36 @@
       Math.max(8, document.documentElement.clientWidth - box.right) + "px";
   }
   const closeMenu = (id: string) => document.getElementById(id)?.hidePopover();
+  /** A popover does not move focus in by itself; Escape and light dismiss return it to the trigger. */
+  function focusFirstItem(event: ToggleEvent) {
+    if (event.newState === "open")
+      (event.currentTarget as HTMLElement)
+        .querySelector<HTMLElement>("button:not(:disabled), a")
+        ?.focus();
+  }
+  // The safe choice gets focus, so a stray Enter keeps the player.
+  function focusKeep(node: HTMLElement) {
+    node.querySelector<HTMLElement>("button:last-of-type")?.focus();
+  }
+  function refreshFromMenu(player: Player) {
+    void controller.refreshPlayers([player.id]);
+    const status = $sync[player.id];
+    if (status?.state !== "idle" || !status.nextRefreshAt) return;
+    const fetched = snapshotFetchedAt(player);
+    controller.notify(
+      `${player.name} is up to date${fetched == null ? "" : ` (read ${relativeTime(fetched)})`}. Jagex can be asked again after ${new Date(status.nextRefreshAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`,
+    );
+  }
 </script>
 
 <div class="player-tools">
   <SearchField
     className="player-search"
     value={search}
-    onChange={(value) => (search = value)}
+    onChange={(value) => {
+      search = value;
+      setUrl({ q: value.trim() });
+    }}
     label="Find a saved player"
     placeholder="Find a player"
   />
@@ -126,7 +161,10 @@
     {#each scopes as [value, label] (value)}<button
         type="button"
         aria-pressed={scope === value}
-        onclick={() => (scope = value)}>{label} {counts[value]}</button
+        onclick={() => {
+          scope = value;
+          setUrl({ show: value === "all" ? undefined : value });
+        }}>{label} {counts[value]}</button
       >{/each}
   </div>
 </div>
@@ -203,7 +241,6 @@
             class="icon-btn"
             id={menuId + "-btn"}
             popovertarget={menuId}
-            aria-haspopup="menu"
             aria-label={"More for " + player.name}
             ><Ellipsis size={18} /></button
           >
@@ -221,29 +258,26 @@
             class="player-menu row-menu"
             id={menuId}
             popover
-            role="menu"
             onbeforetoggle={(event) => placeMenu(event, menuId + "-btn")}
+            ontoggle={focusFirstItem}
           >
             {#if isPublic}<button
                 class="menu-item"
-                role="menuitem"
                 disabled={busy}
                 onclick={() => {
                   closeMenu(menuId);
-                  void controller.refreshPlayers([player.id]);
+                  refreshFromMenu(player);
                 }}
                 ><RefreshCw size={15} />{busy
                   ? "Refreshing…"
                   : "Refresh"}</button
               ><a
                 class="menu-item"
-                role="menuitem"
                 href={"/activity?player=" + encodeURIComponent(player.id)}
                 onclick={() => closeMenu(menuId)}
                 ><Activity size={15} />Activity</a
               >{/if}<button
               class="menu-item danger"
-              role="menuitem"
               onclick={() => {
                 closeMenu(menuId);
                 removing = player.id;
@@ -252,10 +286,14 @@
           </div>
         </div>
 
-        {#if removing === player.id}<div class="removal">
+        {#if status?.state === "error" && !open}<p class="note error-note">
+            {status.message}
+          </p>{/if}
+
+        {#if removing === player.id}<div class="removal" use:focusKeep>
             <p role="alert">
-              Remove {player.name} and their local notes, packing and plans? This
-              cannot be undone. Export anything you want to keep first.
+              Remove {player.name} and their local notes, packing and plans? You can
+              undo this for a few seconds afterwards.
             </p>
             <div class="removal-actions">
               <Button
@@ -264,7 +302,12 @@
                   controller.removePlayer(player.id);
                   removing = null;
                 }}>Remove from this device</Button
-              ><Button onclick={() => (removing = null)}>Keep player</Button>
+              ><Button
+                onclick={() => {
+                  removing = null;
+                  document.getElementById(menuId + "-btn")?.focus();
+                }}>Keep player</Button
+              >
             </div>
           </div>{/if}
 
@@ -468,6 +511,7 @@
     border-bottom: 1px solid var(--line);
   }
   .player-row > .removal,
+  .player-row > .error-note,
   .player-row > .row-panel {
     grid-column: 1 / -1;
   }

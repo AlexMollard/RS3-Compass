@@ -81,6 +81,10 @@ export interface Profile {
   publicFetchedAt?: number;
   questImportStatus?: PlayerImportStatus;
   eventImportStatus?: PlayerImportStatus;
+  /** What the last lookup proved: Jagex serves the Adventurer's Log events only to members. Never changes `mode`. */
+  jagexMembership?: "members" | "f2p";
+  /** The `jagexMembership` value the player chose to stop being reminded about. */
+  jagexMembershipDismissed?: "members" | "f2p";
   statistics?: PlayerStatistics & { fetchedAt: number };
   questProgress?: PlayerQuestProgress & { fetchedAt: number };
   /** Every event seen across refreshes, not only Jagex's latest 20; see eventLog.ts. */

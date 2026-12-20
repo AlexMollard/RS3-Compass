@@ -129,29 +129,31 @@
 </script>
 
 {#snippet bossTable(list: BossRecord[], caption: string)}
-  <table class="data-table ladder">
-    <caption class="sr-only">{caption}</caption>
-    <thead>
-      <tr>
-        <th scope="col">#</th>
-        <th scope="col">Boss</th>
-        <th scope="col" class="num">Level</th>
-        <th scope="col">Best drop</th>
-        <th scope="col" class="num">Log</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each list as boss (boss.id)}
-        <BossRow
-          {boss}
-          rank={rank.get(boss.id) ?? 0}
-          status={status.get(boss.id)!}
-          got={progress.get(boss.id)?.got ?? 0}
-          total={progress.get(boss.id)?.total ?? 0}
-        />
-      {/each}
-    </tbody>
-  </table>
+  <div class="table-wrap">
+    <table class="data-table ladder">
+      <caption class="sr-only">{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Boss</th>
+          <th scope="col" class="num">Level</th>
+          <th scope="col">Best drop</th>
+          <th scope="col" class="num">Log</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each list as boss (boss.id)}
+          <BossRow
+            {boss}
+            rank={rank.get(boss.id) ?? 0}
+            status={status.get(boss.id)!}
+            got={progress.get(boss.id)?.got ?? 0}
+            total={progress.get(boss.id)?.total ?? 0}
+          />
+        {/each}
+      </tbody>
+    </table>
+  </div>
 {/snippet}
 
 <div class="bossing-home page-enter">
@@ -402,8 +404,18 @@
     font: 500 15px/20px var(--font-sans);
     color: var(--text);
   }
+  .table-wrap {
+    overflow-x: auto;
+  }
   .ladder :global(.num) {
     white-space: nowrap;
+  }
+  /* Keep the boss icon on the name's line; the name wraps instead. */
+  .data-table.ladder :global(.cell-art) {
+    flex-wrap: nowrap;
+  }
+  .ladder :global(.row-art) {
+    flex: none;
   }
   .bossing-side {
     display: flex;

@@ -7,7 +7,13 @@ import {
   nextQuest,
   type Profile,
 } from "../data.ts";
-import type { CompassController, SavedState } from "./compassContext";
+import type { CompassController, Notice, SavedState } from "./compassContext";
+import {
+  BACKUP_SUFFIX,
+  PROGRESS_KEY,
+  backUpProgress,
+  collectProgress,
+} from "./progressKeys.ts";
 import { playerKey, publicProfileId } from "./playerName.ts";
 import { clearRememberedPlayer, rememberPlayer } from "./rememberedPlayer.ts";
 import {
@@ -133,6 +139,9 @@ function validProfile(value: unknown): value is Profile {
       (typeof p.hiscoresFetchedAt === "number" &&
         Number.isFinite(p.hiscoresFetchedAt) &&
         p.hiscoresFetchedAt >= 0)) &&
+    [p.jagexMembership, p.jagexMembershipDismissed].every(
+      (m) => m === undefined || m === "members" || m === "f2p",
+    ) &&
     (p.publicFetchedAt === undefined || isFetchedAt(p.publicFetchedAt)) &&
     (p.hiscoresImportStatus === undefined ||
       isHiscoresImportStatus(p.hiscoresImportStatus)) &&
@@ -183,12 +192,14 @@ function validProfile(value: unknown): value is Profile {
 
 /** The saved state in `raw`, or undefined when it is not a supported, valid save. */
 function parseSaved(raw: string): SavedState | undefined {
-  let saved: unknown;
   try {
-    saved = JSON.parse(raw);
+    return validSaved(JSON.parse(raw));
   } catch {
     return undefined;
   }
+}
+
+function validSaved(saved: unknown): SavedState | undefined {
   if (!saved || typeof saved !== "object") return undefined;
   const s = saved as SavedState;
   if (
@@ -208,6 +219,64 @@ function parseSaved(raw: string): SavedState | undefined {
   return undefined;
 }
 
+const EXPORT_FORMAT = "rs3-compass-design-preview";
+const MAX_IMPORT_KEYS = 500;
+const MAX_IMPORT_BYTES = 5_000_000;
+
+/**
+ * The progress in an export file's text, or undefined when it is not one.
+ * The file is untrusted: everything is checked here, before anything is written.
+ * Files from before `storage` and `activeId` existed still import.
+ */
+export function parseExport(
+  text: string,
+): { saved: SavedState; extras: Record<string, string> } | undefined {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  if (!isRecord(data) || data.format !== EXPORT_FORMAT || data.version !== 1)
+    return undefined;
+  const first = Array.isArray(data.profiles) ? data.profiles[0] : undefined;
+  const saved = validSaved({
+    version: 1,
+    activeId: data.activeId ?? (isRecord(first) ? first.id : ""),
+    profiles: data.profiles,
+    groups: data.groups,
+  });
+  if (!saved) return undefined;
+  const extras: Record<string, string> = {};
+  if (data.storage !== undefined) {
+    if (!isRecord(data.storage)) return undefined;
+    const entries = Object.entries(data.storage);
+    if (
+      entries.length > MAX_IMPORT_KEYS ||
+      !entries.every(
+        ([key, value]) =>
+          key !== KEY && PROGRESS_KEY.test(key) && typeof value === "string",
+      ) ||
+      entries.reduce((sum, [, value]) => sum + (value as string).length, 0) >
+        MAX_IMPORT_BYTES
+    )
+      return undefined;
+    Object.assign(extras, data.storage);
+  }
+  return { saved, extras };
+}
+
+function download(filename: string, text: string) {
+  const url = URL.createObjectURL(
+    new Blob([text], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function rememberSelection(profile: Profile) {
   if (typeof document === "undefined") return;
   if (profile.source === "hiscores") rememberPlayer(profile.name);
@@ -224,7 +293,8 @@ export function createCompassController(): CompassController {
   const storageError = writable(false),
     ready = writable(false),
     compact = writable(false),
-    notice = writable("");
+    unreadableSave = writable<string | undefined>(undefined),
+    notice = writable<Notice | undefined>(undefined);
   let unsubscribe: (() => void) | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let initialized = false;
@@ -263,14 +333,32 @@ export function createCompassController(): CompassController {
       controller.addPlayer(player, target.kind, target.mode, { select: false });
     },
   });
-  function notify(message: string) {
-    notice.set(message);
+  function notify(message: string, action?: Notice["action"]) {
+    notice.set({ message, action });
     clearTimeout(timer);
-    timer = setTimeout(() => notice.set(""), 4500);
+    // A toast with a button stays long enough to reach it.
+    timer = setTimeout(() => notice.set(undefined), action ? 8000 : 4500);
+  }
+  function startSaving() {
+    unsubscribe = state.subscribe((saved) => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        storageError.set(false);
+      } catch {
+        storageError.set(true);
+      }
+    });
+    if (typeof window !== "undefined") {
+      storageTarget = window;
+      storageTarget.addEventListener("storage", onStorage);
+    }
+    if (typeof document !== "undefined")
+      document.addEventListener?.("visibilitychange", synchronizer.wake);
   }
   const controller: CompassController = {
     state,
     storageError,
+    unreadableSave,
     ready,
     compact,
     notice,
@@ -356,6 +444,8 @@ export function createCompassController(): CompassController {
         if (raw) {
           const saved = parseSaved(raw);
           if (!saved) {
+            // Keep the text untouched; saving stays off until startFresh().
+            unreadableSave.set(raw);
             storageError.set(true);
             ready.set(true);
             return;
@@ -369,21 +459,52 @@ export function createCompassController(): CompassController {
         ready.set(true);
         return;
       }
-      unsubscribe = state.subscribe((saved) => {
-        try {
-          localStorage.setItem(KEY, JSON.stringify(saved));
-          storageError.set(false);
-        } catch {
-          storageError.set(true);
-        }
-      });
-      if (typeof window !== "undefined") {
-        storageTarget = window;
-        storageTarget.addEventListener("storage", onStorage);
-      }
-      if (typeof document !== "undefined")
-        document.addEventListener?.("visibilitychange", synchronizer.wake);
+      startSaving();
       ready.set(true);
+    },
+    downloadUnreadableSave() {
+      const raw = get(unreadableSave);
+      if (raw !== undefined) download("rs3-compass-unreadable-save.txt", raw);
+    },
+    startFresh() {
+      const raw = get(unreadableSave);
+      if (raw === undefined) return;
+      try {
+        localStorage.setItem(KEY + BACKUP_SUFFIX, raw);
+      } catch {
+        notify("Could not back up the saved progress, so it was kept as is.");
+        return;
+      }
+      unreadableSave.set(undefined);
+      storageError.set(false);
+      startSaving();
+    },
+    importProgress(text) {
+      const parsed = parseExport(text);
+      if (!parsed) return false;
+      const { saved, extras } = parsed;
+      const keys = [KEY, ...Object.keys(extras)];
+      const before = new Map(keys.map((k) => [k, localStorage.getItem(k)]));
+      try {
+        backUpProgress(localStorage, keys);
+        for (const [key, value] of Object.entries(extras))
+          localStorage.setItem(key, value);
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch {
+        // Out of space part-way: put back what was there, so nothing is half-imported.
+        for (const [key, value] of before)
+          try {
+            if (value === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+          } catch {
+            // The backup keys still hold the earlier values.
+          }
+        notify("Could not save that file in this browser.");
+        return false;
+      }
+      // So a save from this tab before the reload cannot write the old state back.
+      state.set(saved);
+      return true;
     },
     destroy() {
       unsubscribe?.();
@@ -456,7 +577,14 @@ export function createCompassController(): CompassController {
         | "questProgress"
         | "questImportStatus"
         | "eventImportStatus"
+        | "jagexMembership"
       > = {
+        // Only members get the event list, so a readable one proves membership.
+        ...(player.events.status === "available"
+          ? { jagexMembership: "members" as const }
+          : player.events.reason === "not-member"
+            ? { jagexMembership: "f2p" as const }
+            : {}),
         publicFetchedAt: player.fetchedAt,
         hiscoresImportStatus: player.hiscoresImportStatus,
         ...(player.hiscoresImportStatus === "available"
@@ -567,9 +695,11 @@ export function createCompassController(): CompassController {
       synchronizer.cancel(id);
       let selectionChanged = false;
       let selected: Profile | undefined;
+      let removed: { profile: Profile; index: number } | undefined;
       state.update((current) => {
-        if (!current.profiles.some((profile) => profile.id === id))
-          return current;
+        const index = current.profiles.findIndex((p) => p.id === id);
+        if (index < 0) return current;
+        removed = { profile: current.profiles[index], index };
         const profiles = current.profiles.filter(
           (profile) => profile.id !== id,
         );
@@ -585,32 +715,52 @@ export function createCompassController(): CompassController {
         if (selected) rememberSelection(selected);
         else if (typeof document !== "undefined") clearRememberedPlayer();
       }
+      if (!removed) return;
+      const { profile, index } = removed;
+      notify(`Removed ${profile.name}.`, {
+        label: "Undo",
+        run() {
+          if (get(state).profiles.some((p) => p.id === id)) return;
+          state.update((current) => {
+            const profiles = [...current.profiles];
+            profiles.splice(Math.min(index, profiles.length), 0, profile);
+            return {
+              ...current,
+              profiles,
+              activeId:
+                selectionChanged || !current.activeId ? id : current.activeId,
+            };
+          });
+          if (selectionChanged) rememberSelection(profile);
+          notice.set(undefined);
+        },
+      });
     },
     exportProgress() {
-      const url = URL.createObjectURL(
-        new Blob(
-          [
-            JSON.stringify(
-              {
-                format: "rs3-compass-design-preview",
-                version: 1,
-                profiles: get(state).profiles,
-                ...(get(state).groups?.length
-                  ? { groups: get(state).groups }
-                  : {}),
-              },
-              null,
-              2,
-            ),
-          ],
-          { type: "application/json" },
+      // The main save comes from live state; the rest (XP history, quest goals, theme...) from storage.
+      let stored: Record<string, string> = {};
+      try {
+        stored = collectProgress(localStorage);
+      } catch {
+        // Storage blocked: export what is in memory.
+      }
+      const { [KEY]: _own, ...storage } = stored;
+      const { activeId, profiles, groups } = get(state);
+      download(
+        "rs3-compass-design-preview.json",
+        JSON.stringify(
+          {
+            format: EXPORT_FORMAT,
+            version: 1,
+            activeId,
+            profiles,
+            ...(groups?.length ? { groups } : {}),
+            ...(Object.keys(storage).length ? { storage } : {}),
+          },
+          null,
+          2,
         ),
       );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "rs3-compass-design-preview.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
     },
   };
   return controller;

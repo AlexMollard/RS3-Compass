@@ -2,26 +2,17 @@
 // Browser storage belongs to one address, so the old site packs it into the new
 // address's #fragment, which browsers never send to a server.
 // shortcut: remove with the old-site banner once Deno Deploy shuts down (April 2027).
+import { PROGRESS_KEY, collectProgress } from "./progressKeys.ts";
 
 export const NEW_SITE = "https://rs3-compass.alexmollard.workers.dev";
 const PREFIX = "#move=";
-// Profiles, XP history, recaps, theme, view choices and per-player quest goals.
-const KEY = /^(rs3-compass[\w.-]*|compass\.[\w.-]+)$/;
+const KEY = PROGRESS_KEY;
 const MAX_BYTES = 5_000_000;
 const MAX_KEYS = 500;
 
 export const isOldSite = (hostname: string) => hostname.endsWith(".deno.net");
 
-/** Every Compass entry in this browser's storage. */
-export function collectProgress(storage: Storage): Record<string, string> {
-  const result: Record<string, string> = {};
-  for (let i = 0; i < storage.length; i++) {
-    const key = storage.key(i);
-    const value = key === null ? null : storage.getItem(key);
-    if (key && value !== null && KEY.test(key)) result[key] = value;
-  }
-  return result;
-}
+export { collectProgress };
 
 /** The stream's output, or undefined once it passes `limit` bytes (a decompression bomb). */
 async function pipe(
@@ -50,7 +41,9 @@ async function pipe(
 }
 
 /** The new site's address carrying this progress. */
-export async function moveUrl(progress: Record<string, string>): Promise<string> {
+export async function moveUrl(
+  progress: Record<string, string>,
+): Promise<string> {
   const packed = (await pipe(
     new TextEncoder().encode(JSON.stringify(progress)),
     new CompressionStream("deflate-raw"),
@@ -59,7 +52,10 @@ export async function moveUrl(progress: Record<string, string>): Promise<string>
   let binary = "";
   for (let i = 0; i < packed.length; i += 0x8000)
     binary += String.fromCharCode(...packed.subarray(i, i + 0x8000));
-  const base64 = btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  const base64 = btoa(binary)
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
   return `${NEW_SITE}/${PREFIX}${base64}`;
 }
 
@@ -73,17 +69,27 @@ export async function readMove(
 ): Promise<Record<string, string> | undefined> {
   if (!hash.startsWith(PREFIX)) return undefined;
   try {
-    const base64 = hash.slice(PREFIX.length).replaceAll("-", "+").replaceAll("_", "/");
+    const base64 = hash
+      .slice(PREFIX.length)
+      .replaceAll("-", "+")
+      .replaceAll("_", "/");
     const packed = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-    const bytes = await pipe(packed, new DecompressionStream("deflate-raw"), MAX_BYTES);
+    const bytes = await pipe(
+      packed,
+      new DecompressionStream("deflate-raw"),
+      MAX_BYTES,
+    );
     if (!bytes) return undefined;
     const data: unknown = JSON.parse(new TextDecoder().decode(bytes));
-    if (!data || typeof data !== "object" || Array.isArray(data)) return undefined;
+    if (!data || typeof data !== "object" || Array.isArray(data))
+      return undefined;
     const entries = Object.entries(data);
     if (
       entries.length === 0 ||
       entries.length > MAX_KEYS ||
-      !entries.every(([key, value]) => KEY.test(key) && typeof value === "string")
+      !entries.every(
+        ([key, value]) => KEY.test(key) && typeof value === "string",
+      )
     )
       return undefined;
     return Object.fromEntries(entries) as Record<string, string>;
@@ -94,6 +100,8 @@ export async function readMove(
 
 /** Replaces this browser's Compass entries with the moved ones. */
 export function applyMove(storage: Storage, progress: Record<string, string>) {
-  for (const key of Object.keys(collectProgress(storage))) storage.removeItem(key);
-  for (const [key, value] of Object.entries(progress)) storage.setItem(key, value);
+  for (const key of Object.keys(collectProgress(storage)))
+    storage.removeItem(key);
+  for (const [key, value] of Object.entries(progress))
+    storage.setItem(key, value);
 }

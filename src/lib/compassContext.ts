@@ -26,13 +26,20 @@ export interface SavedState {
 export const activeProfile = (state: SavedState): Profile =>
   state.profiles.find((p) => p.id === state.activeId) ?? state.profiles[0];
 
+export interface Notice {
+  message: string;
+  action?: { label: string; run: () => void };
+}
+
 export interface CompassController {
   state: Writable<SavedState>;
   storageError: Writable<boolean>;
+  /** The raw saved text when it could not be read; saving stays off until `startFresh`. */
+  unreadableSave: Writable<string | undefined>;
   ready: Writable<boolean>;
   compact: Writable<boolean>;
-  notice: Writable<string>;
-  notify(message: string): void;
+  notice: Writable<Notice | undefined>;
+  notify(message: string, action?: Notice["action"]): void;
   syncState: Writable<Record<string, PlayerSyncStatus>>;
   refreshPlayers(
     ids?: readonly string[],
@@ -61,6 +68,15 @@ export interface CompassController {
   ): void;
   removePlayer(id: string): void;
   exportProgress(): void;
+  /**
+   * Replaces this browser's saved progress with an export file's text after
+   * backing up what it replaces. False (and nothing changed) if the text is not
+   * a Compass export. The caller reloads on success.
+   */
+  importProgress(text: string): boolean;
+  downloadUnreadableSave(): void;
+  /** Backs up the unreadable save, then turns saving on with the current (sample) state. */
+  startFresh(): void;
 }
 
 export const [getCompass, setCompass] = createContext<CompassController>();

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
+  import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import { getCompass, getPlayerActions } from "../compassContext";
   import { keyOf } from "../playerName";
@@ -29,8 +30,16 @@
   const actions = getPlayerActions();
   const saved = controller.state;
   const sync = controller.syncState;
-  let groupFilter = $state("all");
-  let playerFilter = $state("all");
+  // Filters live in the URL so refresh, Back and shared links keep them.
+  let groupFilter = $derived(page.url.searchParams.get("group") ?? "all");
+  let playerFilter = $derived(page.url.searchParams.get("player") ?? "all");
+  function setUrl(next: Record<string, string | undefined>) {
+    const url = new URL(page.url.href);
+    for (const [key, value] of Object.entries(next))
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    void goto(url, { replace: true, reset: false });
+  }
   let mounted = $state(false);
   let groups = $derived($saved.groups ?? []);
   let selectedGroup = $derived(
@@ -84,7 +93,13 @@
         : sources.filter((s) => s.playerId === selectedPlayer),
     ),
   );
-  let period = $state<number>();
+  let period = $derived.by(() => {
+    const n = Number(page.url.searchParams.get("period"));
+    return PERIODS.some((p) => p.days === n) &&
+      page.url.searchParams.has("period")
+      ? n
+      : undefined;
+  });
   let days = $derived(period ?? defaultPeriod(rows, now));
   let lanePlayers = $derived(
     sources
@@ -112,7 +127,9 @@
     if (mounted)
       recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
   });
-  let tab = $state<Tab>("summary");
+  let tab = $derived<Tab>(
+    (page.url.searchParams.get("tab") as Tab | null) ?? "summary",
+  );
   let tabs = $derived([
     { value: "summary", label: "Summary" },
     { value: "calendar", label: "Calendar" },
@@ -198,12 +215,6 @@
       return { tone: "bad", label: "Event service unavailable" };
     return { tone: "neutral", label: "Not loaded yet" };
   }
-  $effect(() => {
-    groupFilter = page.url.searchParams.get("group") ?? "all";
-  });
-  $effect(() => {
-    playerFilter = page.url.searchParams.get("player") ?? "all";
-  });
   function refresh(staleOnly = true) {
     if (document.visibilityState !== "hidden" && sourceIds.length)
       void controller.refreshPlayers(sourceIds, {
@@ -240,10 +251,11 @@
               { value: "all", label: "Everyone saved" },
               ...groups.map((g) => ({ value: String(g.id), label: g.name })),
             ]}
-            onChange={(value) => {
-              groupFilter = value;
-              playerFilter = "all";
-            }}
+            onChange={(value) =>
+              setUrl({
+                group: value === "all" ? undefined : value,
+                player: undefined,
+              })}
           />{/if}
         {#if playerChoices.length > 1}<FilterSelect
             label="Player"
@@ -252,7 +264,8 @@
               { value: "all", label: "All players" },
               ...playerChoices.map((p) => ({ value: p.id, label: p.name })),
             ]}
-            onChange={(value) => (playerFilter = value)}
+            onChange={(value) =>
+              setUrl({ player: value === "all" ? undefined : value })}
           />{/if}
         {#if rows.length}<FilterSelect
             label="Period"
@@ -262,7 +275,7 @@
               value: String(p.days),
               label: p.days ? `Last ${p.label}` : p.label,
             }))}
-            onChange={(value) => (period = Number(value))}
+            onChange={(value) => setUrl({ period: value })}
           />{/if}
         <Button
           onclick={() => refresh(false)}
@@ -280,7 +293,8 @@
       label="Activity views"
       items={tabs}
       value={shownTab}
-      onChange={(value) => (tab = value as Tab)}
+      onChange={(value) =>
+        setUrl({ tab: value === "summary" ? undefined : value })}
     />{/snippet}
   {#if selectedGroup && profiles.length < selectedGroup.members.length}<p
       class="source"
@@ -298,7 +312,7 @@
         {now}
         span={Math.max(7, days)}
         onPlayer={lanePlayers.length > 1
-          ? (id) => (playerFilter = id)
+          ? (id) => setUrl({ player: id })
           : undefined}
       />{/if}
     {#if shownTab === "progress"}<ActivityProgress

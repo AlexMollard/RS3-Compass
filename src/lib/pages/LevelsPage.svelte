@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
+  import { beforeNavigate, goto } from "$app/navigation";
   import { ChevronLeft } from "@lucide/svelte";
   import { skillByName } from "../../data";
   import { SKILL_GAME_ORDER } from "../../skillNames";
@@ -48,6 +48,16 @@
     if (change.to === null) return `${change.skill} now unknown`;
     return `${change.skill} ${change.from} → ${change.to}`;
   }
+  // Saving clears the draft before it navigates, so a saved page never asks.
+  beforeNavigate(({ cancel, type }) => {
+    // Closing the tab is handled by the beforeunload guard below.
+    if (
+      type !== "leave" &&
+      changes.length &&
+      !confirm("Leave without saving your level changes?")
+    )
+      cancel();
+  });
   function leave() {
     draft = { id: "", values: {} };
     void goto("/");
@@ -65,6 +75,12 @@
     leave();
   }
 </script>
+
+<svelte:window
+  onbeforeunload={(event) => {
+    if (changes.length) event.preventDefault();
+  }}
+/>
 
 <form
   class="levels-page page-enter"

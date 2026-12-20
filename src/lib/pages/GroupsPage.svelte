@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
+  import { goto } from "$app/navigation";
+  import { page } from "$app/state";
   import { SKILLS } from "../../data";
   import { getCompass } from "../compassContext";
   import { fetchGroup } from "../groupClient";
@@ -36,7 +38,15 @@
   let name = $state("");
   let size = $state<GroupSize>(2);
   let competitive = $state(false);
-  let selectedId = $state("");
+  // Selected group and view live in the URL so refresh, Back and links keep them.
+  let selectedId = $derived(page.url.searchParams.get("group") ?? "");
+  function setUrl(next: { group?: string; view?: string }) {
+    const url = new URL(page.url.href);
+    for (const [key, value] of Object.entries(next))
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    void goto(url, { replace: true, reset: false });
+  }
   let lookupError = $state("");
   let loading = $state(false);
   let adding = $state(false);
@@ -45,7 +55,7 @@
   let failures = $state<Record<number, string>>({});
   let removing = $state<number | null>(null);
   let mounted = $state(false);
-  let view = $state("skills");
+  let view = $derived(page.url.searchParams.get("view") ?? "skills");
   let request: AbortController | undefined;
   const attempted = new Map<number, number>();
   let groups = $derived($saved.groups ?? []);
@@ -92,7 +102,7 @@
       );
       if (current.signal.aborted || request !== current) return;
       controller.saveGroup(found);
-      selectedId = String(found.id);
+      setUrl({ group: String(found.id) });
       adding = false;
       request = undefined;
       loading = false;
@@ -149,7 +159,7 @@
           "This name now identifies a different group. Add it separately to keep the old snapshot distinct.",
         );
       controller.saveGroup(found, target.id);
-      if (selectedId === String(target.id)) selectedId = String(found.id);
+      if (selectedId === String(target.id)) setUrl({ group: String(found.id) });
       failures[found.id] = "";
       messages[found.id] = "Group snapshot loaded.";
       const known = new Set(target.members.map((m) => playerKey(m.name)));
@@ -269,7 +279,7 @@
           }))}
           onChange={(value) => {
             cancelLookup();
-            selectedId = value;
+            setUrl({ group: value });
             removing = null;
           }}
         />
@@ -450,7 +460,8 @@
         { value: "together", label: "Together" },
         { value: "makers", label: "Who can make it" },
       ]}
-      onChange={(value) => (view = value)}
+      onChange={(value) =>
+        setUrl({ view: value === "skills" ? undefined : value })}
     />
     {#if view === "together"}<GroupTogether
         members={members.map((m) => ({
@@ -485,7 +496,7 @@
               const id = group!.id;
               cancelLookup();
               controller.removeGroup(id);
-              selectedId = "";
+              setUrl({ group: undefined });
               removing = null;
             }}>Remove group</Button
           ><Button onclick={() => (removing = null)}>Keep group</Button>

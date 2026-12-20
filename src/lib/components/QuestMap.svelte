@@ -36,7 +36,7 @@
   const MAX = 2;
   /** Below this zoom the named cards fold into dots. */
   const DOTS = 0.6;
-  const MINI = 200;
+  const MINI = 130;
 
   let viewport = $state<HTMLDivElement>();
   let width = $state(0);
@@ -52,7 +52,7 @@
   );
   let min = $derived(Math.min(0.25, fitScale));
   let dots = $derived(scale < DOTS);
-  let miniScale = $derived(Math.min(MINI / layout.width, 150 / layout.height));
+  let miniScale = $derived(Math.min(MINI / layout.width, 90 / layout.height));
 
   let edges = $derived.by(() => {
     const plain: string[] = [];
@@ -158,7 +158,9 @@
     // The first placement is instant; a goal picked later glides there.
     const first = placedFor === null;
     placedFor = spot;
-    centreOn(spot, 1, first);
+    // With no goal and nothing to start next, open readable at the start of the map, not zoomed out to fit.
+    if (!spot) jumpTo({ scale: clamp(1), tx: 16, ty: 16 });
+    else centreOn(spot, 1, first);
   });
 
   // Plain wheel moves the map; Ctrl/Cmd+wheel and trackpad pinch zoom around the pointer.

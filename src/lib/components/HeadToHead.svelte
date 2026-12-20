@@ -267,16 +267,16 @@
             <div class="strip-head" aria-hidden="true">
               <span>Skill levels</span>
               <span class="readout"
-                >{readout[profile.id] ?? "Hover a cell"}</span
+                >{readout[profile.id] ?? "Select a skill"}</span
               >
             </div>
-            <!-- Pointer-only readout; the strip's label carries the summary for screen readers. -->
+            <!-- Each cell is a button, so the readout works by pointer, focus and tap. -->
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div
               onpointerleave={() => delete readout[profile.id]}
               class="strip"
               style:--skills={SKILL_GAME_ORDER.length}
-              role="img"
+              role="group"
               aria-label={s
                 ? `Skill levels: ${s.atLeast[SPREAD_THRESHOLDS[0]]} at ${SPREAD_THRESHOLDS[0]}+, ${s.atLeast[HIGH]} at ${HIGH}+, ${s.atLeast[TOP]} at ${TOP}+`
                 : "No published skill levels"}
@@ -287,14 +287,16 @@
                   level === undefined
                     ? `${skill}: not published`
                     : `${skill} ${level}`}
-                <!-- svelte-ignore a11y_click_events_have_key_events -->
-                <span
+                <button
+                  type="button"
                   title={text}
+                  aria-label={text}
                   class:on={readout[profile.id] === text}
                   style:background={band(level)?.colour}
                   onpointerenter={() => (readout[profile.id] = text)}
+                  onfocus={() => (readout[profile.id] = text)}
                   onclick={() => (readout[profile.id] = text)}
-                ></span>
+                ></button>
               {/each}
             </div>
           {/if}
@@ -592,12 +594,15 @@
     gap: 1px;
     height: 12px;
   }
-  .strip span {
+  .strip button {
+    min-width: 0;
+    padding: 0;
+    border: 0;
     border-radius: 1px;
     background: var(--raised);
-    cursor: default;
+    cursor: pointer;
   }
-  .strip span.on {
+  .strip button.on {
     outline: 1px solid var(--text);
     outline-offset: 1px;
   }

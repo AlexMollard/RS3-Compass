@@ -225,8 +225,8 @@
   {/each}
 
   {#if quiet.length}<p class="meta">No change: {quiet.join(", ")}</p>{/if}
-  {#if firsts.length}<p class="meta">
-      First look recorded for {firsts.join(", ")}
+  {#if firsts.length}<p>
+      First look for {firsts.length} player{firsts.length === 1 ? "" : "s"}
     </p>{/if}
 
   <footer>

@@ -11,6 +11,7 @@
   import { activeProfile, getCompass } from "../compassContext";
   import { questPath, skillPath } from "../navigation";
   import { closeToUnlocking, questReadiness } from "../questReadiness";
+  import Button from "../components/Button.svelte";
   import SkillGrid from "../components/SkillGrid.svelte";
   import GameText from "../components/GameText.svelte";
   import GameArt from "../components/GameArt.svelte";
@@ -51,6 +52,13 @@
   let totalLevel = $derived(
     SKILLS.reduce((sum, s) => sum + (profile.levels[s.name] ?? 0), 0),
   );
+  let membershipHint = $derived(
+    profile.jagexMembership &&
+      profile.jagexMembership !== profile.mode &&
+      profile.jagexMembershipDismissed !== profile.jagexMembership
+      ? profile.jagexMembership
+      : undefined,
+  );
   const kindOf = (q: QuestRecord) => kindLabel[q.kind ?? "quest"];
   const skillIcon = (name: string) => skillByName(name)?.icon;
 </script>
@@ -61,6 +69,27 @@
       title={next ? "Your route" : "Your route is complete"}
       subtitle={`${profile.mode === "f2p" ? "F2P" : "Members"} route · ${complete} / ${quests.length}`}
     />
+
+    {#if membershipHint}
+      <div class="notice storage-alert">
+        <p>
+          Jagex shows {profile.name} as {membershipHint === "members"
+            ? "a member"
+            : "free-to-play"}.
+        </p>
+        <Button
+          onclick={() =>
+            controller.updateProfile((p) => ({ ...p, mode: membershipHint }))}
+          >Switch to {membershipHint === "members" ? "members" : "F2P"} route</Button
+        ><Button
+          onclick={() =>
+            controller.updateProfile((p) => ({
+              ...p,
+              jagexMembershipDismissed: membershipHint,
+            }))}>Dismiss</Button
+        >
+      </div>
+    {/if}
 
     {#if next && readiness}
       {@const start = next.start}
