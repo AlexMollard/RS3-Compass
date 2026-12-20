@@ -30,6 +30,7 @@
   import { bossPath, questPath, skillPath } from "../navigation";
   import { packKey } from "../packing";
   import { questLine } from "../questLine";
+  import { findPlayerQuest } from "../playerProgress";
   import { earlierQuests } from "../questMap";
   import { levelStatus } from "../levelStatus";
   import {
@@ -48,6 +49,7 @@
   import GameText from "../components/GameText.svelte";
   import ItemList from "../components/ItemList.svelte";
   import PageHeading from "../components/PageHeading.svelte";
+  import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import QuestLine from "../components/QuestLine.svelte";
   import WorldMap from "../components/WorldMap.svelte";
 
@@ -70,6 +72,15 @@
   let quest = $derived(QUESTS.find((q) => q.id === selectedId) ?? QUESTS[1]);
   let locked = $derived(quest.members && profile.mode === "f2p");
   let complete = $derived(profile.completedQuests.includes(quest.id));
+  // Saved players who finished or started this quest; started is only known from Jagex's quest log.
+  let playersOnQuest = $derived(
+    $saved.profiles.flatMap((p) => {
+      const status = findPlayerQuest(p, quest)?.status;
+      if (status === "COMPLETED" || p.completedQuests.includes(quest.id))
+        return [{ profile: p, done: true }];
+      return status === "STARTED" ? [{ profile: p, done: false }] : [];
+    }),
+  );
   let wikiKey = $derived(quest.wiki.replaceAll(" ", "_"));
   let quickGuide = $derived(QUICK_GUIDES.has(wikiKey));
   let guidePage = $derived(
@@ -618,6 +629,39 @@
                     : left
                       ? `${left} more ${left === 1 ? "quest" : "quests"} first`
                       : "Can start"}</span
+                >
+              </li>
+            {/each}
+          </ul>
+        </section>{/if}
+
+      {#if playersOnQuest.length}<section
+          class="flat-section"
+          aria-labelledby="players-title"
+        >
+          <header>
+            <h2 id="players-title">Saved players</h2>
+            <span class="meta"
+              >{playersOnQuest.filter((p) => p.done).length} done · {playersOnQuest.filter(
+                (p) => !p.done,
+              ).length} started</span
+            >
+          </header>
+          <ul class="gains">
+            {#each playersOnQuest as { profile: p, done } (p.id)}
+              <li>
+                <span class="tile"
+                  >{#if p.source === "hiscores"}<PlayerPortrait
+                      name={p.name}
+                      size={32}
+                    />{:else}<GameArt
+                      file="Group_Ironman_helm.png"
+                      size={24}
+                    />{/if}</span
+                >
+                <span class="gain-text"><span>{p.name}</span></span>
+                <span class="gain-side" class:ready={done}
+                  >{done ? "Done" : "Started"}</span
                 >
               </li>
             {/each}
