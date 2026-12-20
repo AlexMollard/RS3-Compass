@@ -80,7 +80,7 @@ export const NAV_GROUPS: {
         id: "group-quests",
         label: "Group quests",
         href: "/group-quests",
-        image: "Quest_list_icon.png",
+        image: "Group_Ironman_helm.png",
       },
       {
         id: "compare",
