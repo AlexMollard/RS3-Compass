@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { firstToDo, prerequisiteTree } from "../src/lib/questTree.ts";
+import {
+  finishedBranches,
+  firstToDo,
+  prerequisiteTree,
+} from "../src/lib/questTree.ts";
 import { QUESTS } from "../src/data.ts";
 
 const q = (id, ...questRequirements) => ({ id, questRequirements });
@@ -68,4 +72,16 @@ test("The Mighty Fall's real tree reaches Fishing Contest through Land of the Go
   assert.equal(ids[0], "the-mighty-fall");
   assert.ok(ids.includes("land-of-the-goblins"));
   assert.ok(ids.includes("fishing-contest"));
+});
+
+test("finishedBranches folds only branches with nothing left to do", () => {
+  const rows = prerequisiteTree("goal", SMALL);
+  const at = (id) => rows.findIndex((r) => r.id === id && !r.repeat);
+  // a's branch has d unfinished, so only b (whose shared c is done) folds.
+  assert.deepEqual(finishedBranches(rows, new Set(["a", "b", "c"])), [at("b")]);
+  assert.deepEqual(
+    finishedBranches(rows, new Set(["a", "b", "c", "d"])).sort(),
+    [at("a"), at("b")].filter((i) => rows[i].parent).sort(),
+  );
+  assert.deepEqual(finishedBranches(rows, new Set()), []);
 });

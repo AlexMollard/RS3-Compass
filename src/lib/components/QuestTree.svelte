@@ -4,7 +4,7 @@
   import { levelStatus } from "../levelStatus";
   import { questPath } from "../navigation";
   import { questStartStatus } from "../questReadiness";
-  import { prerequisiteTree } from "../questTree";
+  import { finishedBranches, prerequisiteTree } from "../questTree";
   import GameArt from "./GameArt.svelte";
 
   let {
@@ -23,15 +23,13 @@
   let byId = $derived(new Map(quests.map((q) => [q.id, q])));
   let completed = $derived(new Set(profile.completedQuests));
   let rows = $derived(prerequisiteTree(goal.id, quests));
-  // Finished branches start folded; a long tree starts with only what the goal needs directly.
+  let foldable = $derived(
+    rows.flatMap((r, i) => (r.parent && i > 0 ? [i] : [])),
+  );
+  // A branch starts open while anything in it is unfinished, and folded once all of it is done.
   let folded = $state<Set<number>>(new Set());
   $effect.pre(() => {
-    const big = rows.length > 24;
-    folded = new Set(
-      rows.flatMap((r, i) =>
-        r.parent && i > 0 && (completed.has(r.id) || big) ? [i] : [],
-      ),
-    );
+    folded = new Set(finishedBranches(rows, completed));
   });
   let visible = $derived.by(() => {
     const out: number[] = [];
@@ -92,6 +90,17 @@
   <header>
     <h2 id="tree-title">Earlier quests</h2>
     <span class="meta">{done} of {earlier.size} done</span>
+    {#if foldable.length}<span class="fold-all">
+        <button
+          type="button"
+          disabled={folded.size === 0}
+          onclick={() => (folded = new Set())}>Expand all</button
+        ><button
+          type="button"
+          disabled={folded.size === foldable.length}
+          onclick={() => (folded = new Set(foldable))}>Collapse all</button
+        >
+      </span>{/if}
     <a
       class="map-link"
       href="/quests?goal={encodeURIComponent(goal.id)}&view=path"
@@ -107,7 +116,17 @@
       {@const q = byId.get(row.id)!}
       {@const you = forYou(q)}
       {@const start = !row.repeat && q.id === startWith}
-      <li class="row tone-{you.tone}" class:goal={i === 0}>
+      {@const canFold = row.parent && i > 0}
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+      <!-- A mouse shortcut only: the row's fold button is the keyboard and screen reader control. -->
+      <li
+        class="row tone-{you.tone}"
+        class:goal={i === 0}
+        class:can-fold={canFold}
+        onclick={(e) => {
+          if (canFold && !(e.target as Element).closest("a, button")) toggle(i);
+        }}
+      >
         <span class="quest">
           {#each row.through as through, d (d)}<span
               class="guide"
@@ -159,6 +178,29 @@
 </section>
 
 <style>
+  .fold-all {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .fold-all button {
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 3px;
+    font-size: var(--font-caption);
+    color: var(--muted);
+  }
+  .fold-all button:hover:not(:disabled) {
+    background: var(--raised);
+    color: var(--text);
+  }
+  .fold-all button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .fold-all + .map-link {
+    margin-left: 12px;
+  }
   header .map-link {
     margin-left: auto;
     font-size: var(--font-caption);
@@ -192,6 +234,9 @@
   }
   .row:hover {
     background: var(--card);
+  }
+  .row.can-fold {
+    cursor: pointer;
   }
   .quest {
     display: flex;
@@ -310,6 +355,12 @@
   .name a:hover,
   .goal .name a {
     color: var(--acct);
+  }
+  .name a:hover,
+  .tone-done .name a:hover {
+    color: var(--acct);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .tone-done .name a {
     color: var(--muted);

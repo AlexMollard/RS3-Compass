@@ -92,3 +92,18 @@ export function firstToDo(
   };
   return walk(goal) ?? fallback;
 }
+
+/** Rows of `rows` (from prerequisiteTree) that start folded: branches with nothing left unfinished. */
+export function finishedBranches(
+  rows: readonly TreeRow[],
+  completed: ReadonlySet<string>,
+): number[] {
+  return rows.flatMap((row, i) => {
+    if (!row.parent || i === 0) return [];
+    for (let j = i; j < rows.length; j++) {
+      if (j > i && rows[j].depth <= row.depth) break;
+      if (!completed.has(rows[j].id)) return [];
+    }
+    return [i];
+  });
+}
