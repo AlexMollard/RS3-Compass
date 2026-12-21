@@ -11,8 +11,8 @@
     User,
   } from "@lucide/svelte";
   import { QUESTS, accountBadge, skillByName, toggleItem } from "../../data";
-  import { ITEM_SOURCES } from "../../itemSourcesImported";
-  import { supplyNeeds } from "../itemNeeds";
+  import { ITEM_SOURCES, SHOP_PLACES } from "../../itemSourcesImported";
+  import { nearestShop, supplyNeeds } from "../itemNeeds";
   import { bossesUnlockedBy } from "../../bosses";
   import { QUEST_COMBAT } from "../../combatData";
   import {
@@ -125,6 +125,44 @@
   );
   let slots = $derived(
     inventorySlots(quest, profile.packed, supplyLinks).slots.length,
+  );
+  // Per supply line, the shop nearest the quest start for each item in it, one entry per shop.
+  // `items` names them (lower-cased Wiki names), left empty when the line has just the one item.
+  let lineShops = $derived(
+    new Map(
+      [...supplyLinks].map(([line, refs]) => {
+        const items = refs.filter(
+          (ref, i) =>
+            ref.kind === "item" &&
+            refs.findIndex((r) => r.wiki === ref.wiki) === i,
+        );
+        const byShop = new Map<string, string[]>();
+        for (const ref of items) {
+          const shop = nearestShop(
+            ref.wiki,
+            quest.start.map,
+            ITEM_SOURCES,
+            SHOP_PLACES,
+            profile.mode === "members",
+          );
+          const name = ref.wiki.charAt(0).toLowerCase() + ref.wiki.slice(1);
+          if (shop) byShop.set(shop, [...(byShop.get(shop) ?? []), name]);
+        }
+        const named = items.length > 1;
+        return [
+          line,
+          [...byShop].map(([shop, names]) => ({
+            shop,
+            location: SHOP_PLACES[shop]?.location,
+            items: named
+              ? names.length > 1
+                ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
+                : names[0]
+              : "",
+          })),
+        ] as const;
+      }),
+    ),
   );
   let copied = $state(false);
 
@@ -451,6 +489,17 @@
   </ul>
 {/snippet}
 
+{#snippet shopLine(line: string)}
+  {@const shops = lineShops.get(line) ?? []}
+  {#if shops.length}<small class="shop-line"
+      >{#each shops as s, index (s.shop)}{#if index}{"; "}{/if}{`${index ? "buy" : "Buy"} ${s.items ? s.items + " " : ""}at `}<a
+          href={wikiHref(s.shop)}
+          target="_blank"
+          rel="noopener noreferrer">{s.shop}</a
+        >{#if s.location}{`, ${s.location}`}{/if}{/each}</small
+    >{/if}
+{/snippet}
+
 {#snippet packList()}
   {#if quest.supplies.length}
     <ItemList
@@ -458,6 +507,7 @@
       checked={packedItems}
       onToggle={toggleSupply}
       references={supplyLinks}
+      detail={shopLine}
     />
   {:else}
     <p class="cap">Nothing to pack. The Wiki lists no items for this quest.</p>
@@ -1029,6 +1079,20 @@
   }
   .tone-ok {
     color: var(--good);
+  }
+  .shop-line {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--font-caption);
+    color: var(--faint);
+  }
+  .shop-line a {
+    color: var(--muted);
+  }
+  .shop-line a:hover {
+    color: var(--acct);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .own-supplies {
     display: flex;

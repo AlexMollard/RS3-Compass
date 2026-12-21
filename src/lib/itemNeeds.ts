@@ -6,9 +6,38 @@ export interface ItemRoute {
 }
 /** How an Ironman can get an item (src/itemSourcesImported.ts): buy it, gather it, or make it. */
 export interface ItemSource {
-  shop?: boolean;
+  /** Shops that sell it for coins, by Wiki page. */
+  shops?: readonly string[];
   gather?: readonly [string, number];
   recipes?: readonly ItemRoute[];
+}
+/** Where a shop is, from its Infobox Shop. mapId is absent on the surface map (28), as in quest map points. */
+export interface ShopPlace {
+  map?: { x: number; y: number; plane: number; mapId?: number };
+  location?: string;
+  members?: boolean;
+}
+
+/**
+ * The shop selling `item` nearest `from` (straight line on the same map), skipping members-only shops for
+ * free-to-play players. Shops on another map or with no pin come after every pinned one on the same map.
+ */
+export function nearestShop(
+  item: string,
+  from: ShopPlace["map"],
+  sources: Readonly<Record<string, ItemSource>>,
+  places: Readonly<Record<string, ShopPlace>>,
+  members: boolean,
+): string | undefined {
+  const distance = (name: string) => {
+    const at = places[name]?.map;
+    if (!at || !from || (at.mapId ?? 28) !== (from.mapId ?? 28)) return Infinity;
+    return Math.hypot(at.x - from.x, at.y - from.y);
+  };
+  return (sources[item]?.shops ?? [])
+    .filter((name) => members || !places[name]?.members)
+    .map((name) => [name, distance(name)] as const)
+    .sort((a, b) => a[1] - b[1])[0]?.[0];
 }
 /** A skill level some supply needs, and the item in its chain that asks for it. */
 export interface SupplyNeed {
@@ -45,7 +74,7 @@ export function supplyNeeds(
   function needsFor(item: string): Needs | null {
     if (memo.has(item)) return memo.get(item)!;
     const source = sources[item];
-    if (!source || source.shop) return new Map();
+    if (!source || source.shops?.length) return new Map();
     if (visiting.has(item)) return null; // a loop back to an item already on the path is no route
     visiting.add(item);
     const options: Needs[] = [];

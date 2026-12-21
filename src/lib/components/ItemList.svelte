@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { GameTextReference } from "../gameText";
   import GameText from "./GameText.svelte";
   let {
@@ -6,12 +7,15 @@
     checked,
     onToggle,
     references,
+    detail,
   }: {
     items: readonly string[];
     checked?: readonly string[];
     onToggle?: (item: string) => void;
     /** Per item line, its Wiki links (with item sprites); the catalogue covers the rest. */
     references?: ReadonlyMap<string, readonly GameTextReference[]>;
+    /** An extra line under a checklist item, such as where to buy it. */
+    detail?: Snippet<[string]>;
   } = $props();
   const id = $props.id();
 </script>
@@ -34,7 +38,10 @@
           aria-hidden="true"
           title={"Toggle packed: " + item}
         ></label><span
-          ><GameText text={item} references={references?.get(item)} /></span
+          ><GameText
+            text={item}
+            references={references?.get(item)}
+          />{@render detail?.(item)}</span
         >
       </div>{/each}
   </div>{:else}<ul class="plain-list">
