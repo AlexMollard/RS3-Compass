@@ -70,11 +70,7 @@
   </header>
   <ol aria-label={`${name} storyline, in order`}>
     {#each rows as { q, s }, index (q.id)}
-      <li
-        class={s.tone}
-        class:rail-from={completed.includes(q.id)}
-        class:rail-to={completed.includes(quests[index + 1]?.id ?? "")}
-      >
+      <li class={s.tone}>
         <span class="node" aria-hidden="true"
           >{#if s.tone === "done"}<Check
               size={11}
@@ -207,7 +203,7 @@
     flex-direction: column;
     padding-top: 34px;
   }
-  /* The rail: each item draws its own stretch into the gap, green between two done quests. */
+  /* The rail: each item draws its own stretch into the gap; status lives on the nodes, not the line. */
   li::before {
     content: "";
     position: absolute;
@@ -216,16 +212,6 @@
     right: -12px;
     height: 2px;
     background: var(--line-strong);
-  }
-  /* Each half of a segment follows its own end, so every done quest stays joined, whatever the order. */
-  li.rail-from::before {
-    background: linear-gradient(90deg, var(--good) 50%, var(--line-strong) 50%);
-  }
-  li.rail-to::before {
-    background: linear-gradient(90deg, var(--line-strong) 50%, var(--good) 50%);
-  }
-  li.rail-from.rail-to::before {
-    background: var(--good);
   }
   li:nth-child(7n)::before,
   li:last-child::before {
