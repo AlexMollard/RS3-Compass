@@ -70,10 +70,11 @@
   </header>
   <ol aria-label={`${name} storyline, in order`}>
     {#each rows as { q, s }, index (q.id)}
-      {@const nextDone =
-        s.tone === "done" &&
-        completed.includes(quests[index + 1]?.id ?? "")}
-      <li class={s.tone} class:rail-done={nextDone}>
+      <li
+        class={s.tone}
+        class:rail-from={completed.includes(q.id)}
+        class:rail-to={completed.includes(quests[index + 1]?.id ?? "")}
+      >
         <span class="node" aria-hidden="true"
           >{#if s.tone === "done"}<Check
               size={11}
@@ -216,7 +217,14 @@
     height: 2px;
     background: var(--line-strong);
   }
-  li.rail-done::before {
+  /* Each half of a segment follows its own end, so every done quest stays joined, whatever the order. */
+  li.rail-from::before {
+    background: linear-gradient(90deg, var(--good) 50%, var(--line-strong) 50%);
+  }
+  li.rail-to::before {
+    background: linear-gradient(90deg, var(--line-strong) 50%, var(--good) 50%);
+  }
+  li.rail-from.rail-to::before {
     background: var(--good);
   }
   li:nth-child(7n)::before,
