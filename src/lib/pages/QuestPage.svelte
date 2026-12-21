@@ -10,7 +10,9 @@
     Package,
     User,
   } from "@lucide/svelte";
-  import { QUESTS, skillByName, toggleItem } from "../../data";
+  import { QUESTS, accountBadge, skillByName, toggleItem } from "../../data";
+  import { ITEM_SOURCES } from "../../itemSourcesImported";
+  import { supplyNeeds } from "../itemNeeds";
   import { bossesUnlockedBy } from "../../bosses";
   import { QUEST_COMBAT } from "../../combatData";
   import {
@@ -206,6 +208,44 @@
     }
     return rows;
   });
+  // Ironman: levels to make or gather the supplies yourself, past what the quest already asks for.
+  let ironman = $derived(profile.kind !== "Regular account");
+  let supplyRows = $derived.by((): Need[] => {
+    if (!ironman) return [];
+    const items = [...supplyLinks.values()]
+      .flat()
+      .filter((ref) => ref.kind === "item")
+      .map((ref) => ref.wiki);
+    return supplyNeeds(items, ITEM_SOURCES, profile.mode === "members")
+      .filter(
+        (n) =>
+          !quest.requirements.some(
+            (r) => r.skill === n.skill && !r.recommended && r.level >= n.level,
+          ),
+      )
+      .map((n) => {
+        const have = profile.levels[n.skill];
+        const status = levelStatus(have, n.level);
+        return {
+          kind: "skill",
+          label: n.skill,
+          href: skillByName(n.skill) ? skillPath(n.skill) : undefined,
+          art: skillByName(n.skill)?.icon ?? n.skill + "-icon.png",
+          note: n.via === n.item ? `for ${n.item}` : `${n.via}, for ${n.item}`,
+          needed: String(n.level),
+          you: have == null ? "—" : String(have),
+          verdict:
+            status === "met"
+              ? "Met"
+              : status === "unknown"
+                ? "Not recorded"
+                : `${n.level - have!} short`,
+          tone:
+            status === "met" ? "ok" : status === "unknown" ? "info" : "gap",
+        };
+      });
+  });
+  let supplyGaps = $derived(supplyRows.filter((n) => n.tone === "gap").length);
   let myCombat = $derived(combatLevel(profile.levels));
   let fights = $derived(
     (
@@ -557,6 +597,41 @@
               {/each}
             </tbody>
           </table>{:else}<p class="cap">No skill levels needed.</p>{/if}
+        {#if supplyRows.length}<div class="own-supplies">
+            <h3>
+              <GameArt file={accountBadge(profile.kind)} size={16} />To make
+              your own supplies
+              <span class="verdict" class:gap={supplyGaps > 0}
+                >{supplyGaps
+                  ? `${supplyGaps} ${supplyGaps === 1 ? "level" : "levels"} short`
+                  : "All met"}</span
+              >
+            </h3>
+            <p class="cap">
+              The easiest way to make or gather what you bring, ingredients
+              included. Anything a shop sells needs nothing.
+            </p>
+            <table class="data-table levels">
+              <thead>
+                <tr>
+                  <th scope="col">Needs</th>
+                  <th scope="col" class="num">Needed</th>
+                  <th scope="col" class="num">You</th>
+                  <th scope="col">For you</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each supplyRows as need (need.label)}
+                  <tr>
+                    <td>{@render needCell(need)}</td>
+                    <td class="num">{need.needed}</td>
+                    <td class="num">{need.you}</td>
+                    <td class="tone-{need.tone}">{need.verdict}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>{/if}
       </section>
 
       <section class="flat-section" aria-labelledby="start-title">
@@ -954,6 +1029,26 @@
   }
   .tone-ok {
     color: var(--good);
+  }
+  .own-supplies {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .own-supplies h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .own-supplies h3 .verdict {
+    margin-left: auto;
+    font-weight: 400;
   }
   .cell-art :global(img) {
     width: 20px;

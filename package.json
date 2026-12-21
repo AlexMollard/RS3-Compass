@@ -9,7 +9,7 @@
     "build": "npm run check && vite build",
     "build:deno": "npm run check && vite build --mode deno",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "import:wiki": "node --experimental-strip-types scripts/import-quests.mjs && node --experimental-strip-types scripts/import-bosses.mjs && node --experimental-strip-types scripts/import-equipment.mjs && node --experimental-strip-types scripts/import-necromancy.mjs && node --experimental-strip-types scripts/import-slayer.mjs && git diff --stat -- src",
+    "import:wiki": "node --experimental-strip-types scripts/import-quests.mjs && node --experimental-strip-types scripts/import-bosses.mjs && node --experimental-strip-types scripts/import-equipment.mjs && node --experimental-strip-types scripts/import-necromancy.mjs && node --experimental-strip-types scripts/import-slayer.mjs && node --experimental-strip-types scripts/import-item-sources.mjs && git diff --stat -- src",
     "format": "prettier --write src tests vite.config.ts tsconfig.json package.json wrangler.jsonc deno.json",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
