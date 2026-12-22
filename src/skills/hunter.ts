@@ -78,7 +78,7 @@ const birdhouses = option({
   wiki: "Birdhouses",
   image: "Birdhouse.png",
   how: "Run the eight birdhouses on Havenhythe, loot each, set a new one and add seeds. A lap takes about 3 minutes.",
-  why: "An active alternative from level 5 to 110. The Wiki flags its experience rates as out of date.",
+  why: "An active alternative from level 5 to 110. The 2 December 2026 update raised birdhouse experience, and the Wiki is still retesting its hourly rates.",
   needs: ["5 Hunter", "5 Crafting", "10 Fletching"],
   src: [TRAINING, "Birdhouses"],
 });

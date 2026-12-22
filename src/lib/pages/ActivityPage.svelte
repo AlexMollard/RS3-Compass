@@ -10,7 +10,6 @@
   import ActivityDigest from "../components/ActivityDigest.svelte";
   import ActivityCalendar from "../components/ActivityCalendar.svelte";
   import ActivityProgress from "../components/ActivityProgress.svelte";
-  import { recordXp } from "../xpHistoryStore";
   import { PERIODS, defaultPeriod } from "../activityDigest";
   import PageHeading from "../components/PageHeading.svelte";
   import FilterSelect from "../components/FilterSelect.svelte";
@@ -122,11 +121,6 @@
     }),
   );
   type Tab = "summary" | "calendar" | "progress" | "log" | "attention";
-  // Every saved player is recorded, whatever the group or player filter shows.
-  $effect(() => {
-    if (mounted)
-      recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
-  });
   let tab = $derived<Tab>(
     (page.url.searchParams.get("tab") as Tab | null) ?? "summary",
   );
@@ -273,7 +267,7 @@
             value={String(days)}
             options={PERIODS.map((p) => ({
               value: String(p.days),
-              label: p.days ? `Last ${p.label}` : p.label,
+              label: p.days > 1 ? `Last ${p.label}` : p.label,
             }))}
             onChange={(value) => setUrl({ period: value })}
           />{/if}

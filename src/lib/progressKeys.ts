@@ -16,13 +16,55 @@ export function collectProgress(storage: Storage): Record<string, string> {
   return result;
 }
 
-/** Copies each key's current value to `<key>-backup`, so a replace can be undone by hand. */
-export function backUpProgress(
-  storage: Pick<Storage, "getItem" | "setItem">,
-  keys: Iterable<string>,
+/** The backed-up entries, under the keys they belong to. */
+export function collectBackups(storage: Storage): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (let i = 0; i < storage.length; i++) {
+    const name = storage.key(i);
+    if (!name?.endsWith(BACKUP_SUFFIX)) continue;
+    const key = name.slice(0, -BACKUP_SUFFIX.length);
+    const value = storage.getItem(name);
+    if (value !== null && PROGRESS_KEY.test(key)) result[key] = value;
+  }
+  return result;
+}
+
+/**
+ * Writes `next` and deletes `remove`, keeping what that replaces as the only
+ * backups. All or nothing: on a failed write everything is put back and it throws.
+ */
+export function replaceProgress(
+  storage: Storage,
+  next: Record<string, string>,
+  remove: string[] = [],
 ) {
-  for (const key of keys) {
+  const changes = new Map<string, string | null>();
+  for (const key of Object.keys(collectBackups(storage)))
+    changes.set(key + BACKUP_SUFFIX, null);
+  for (const key of [...remove, ...Object.keys(next)]) {
     const value = storage.getItem(key);
-    if (value !== null) storage.setItem(key + BACKUP_SUFFIX, value);
+    if (value !== null) changes.set(key + BACKUP_SUFFIX, value);
+  }
+  for (const key of remove) changes.set(key, null);
+  for (const [key, value] of Object.entries(next)) changes.set(key, value);
+  const done: [string, string | null][] = [];
+  try {
+    for (const [key, value] of changes) {
+      const before = storage.getItem(key);
+      if (value === null) storage.removeItem(key);
+      else storage.setItem(key, value);
+      done.push([key, before]);
+    }
+  } catch (error) {
+    // Clear what was written first, so the originals are sure to fit again.
+    for (const [key] of done) storage.removeItem(key);
+    for (const [key, value] of done)
+      if (value !== null)
+        try {
+          storage.setItem(key, value);
+        } catch {
+          // Nothing more can be done for this entry; still restore the rest.
+        }
+    throw error;
   }
 }

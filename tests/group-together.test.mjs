@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bossesTogether, questsTogether } from "../src/lib/groupTogether.ts";
+import {
+  bossesTogether,
+  closestBlockers,
+  questsTogether,
+  tonightPicks,
+} from "../src/lib/groupTogether.ts";
 
 const maxed = Object.fromEntries(
   [
@@ -48,6 +53,19 @@ test("lists bosses everyone is ready for and near misses with who is short", () 
   assert.deepEqual(
     everyone.map((b) => b.id),
     ["easy"],
+  );
+  // Ready bosses: useful ones first, hardest first.
+  const all = [
+    boss("low", [], "Free", 1),
+    boss("high", [], "High", 9),
+    boss("dud", [], "High", 99),
+  ];
+  const maxedOnly = [{ name: "Bo", profile: profile(maxed) }];
+  assert.deepEqual(
+    bossesTogether(maxedOnly, all, (b) => b.id !== "dud").everyone.map(
+      (b) => b.id,
+    ),
+    ["high", "low", "dud"],
   );
   // Fewest short first; the ladder's order breaks ties.
   assert.deepEqual(
@@ -119,7 +137,123 @@ test("a quest with no quest log for someone is skipped", () => {
     { name: "Bo", profile: profile({}) },
   ];
   assert.deepEqual(questsTogether(members, [quest("a", "Quest A")]), {
+    resume: [],
     ready: [],
     blocked: [],
+  });
+});
+
+const logged = (name, statuses, levels = maxed) => ({
+  name,
+  profile: profile(
+    levels,
+    [],
+    Object.entries(statuses).map(([title, status]) =>
+      rec(title, status, status !== "BLOCKED"),
+    ),
+  ),
+});
+
+test("resume lists started quests nobody finished, group quests first", () => {
+  const quests = [
+    quest("x", "Solo"),
+    quest("plague-city", "Plague City"),
+    quest("done", "Done"),
+    quest("stuck", "Stuck", [{ skill: "Prayer", level: 120 }]),
+  ];
+  const members = [
+    logged("Alba", {
+      Solo: "STARTED",
+      "Plague City": "STARTED",
+      Done: "STARTED",
+      Stuck: "STARTED",
+    }),
+    logged("Bo", {
+      Solo: "STARTED",
+      "Plague City": "NOT_STARTED",
+      Done: "COMPLETED",
+      Stuck: "NOT_STARTED",
+    }),
+  ];
+  const { resume, ready, blocked } = questsTogether(members, quests);
+  assert.deepEqual(
+    resume.map((r) => [r.quest.id, r.started]),
+    [
+      ["plague-city", ["Alba"]],
+      ["x", ["Alba", "Bo"]],
+    ],
+  );
+  assert.deepEqual(ready, []);
+  assert.deepEqual(
+    blocked.map((b) => b.quest.id),
+    ["stuck"],
+  );
+});
+
+test("ready puts group plan quests before the rest", () => {
+  const quests = [quest("x", "Solo"), quest("plague-city", "Plague City")];
+  const all = { Solo: "NOT_STARTED", "Plague City": "NOT_STARTED" };
+  const picks = questsTogether(
+    [logged("Alba", all), logged("Bo", all)],
+    quests,
+  );
+  assert.deepEqual(
+    picks.ready.map((q) => q.id),
+    ["plague-city", "x"],
+  );
+  assert.deepEqual(
+    tonightPicks(picks, { everyone: [boss("b")], near: [] }).map((p) => [
+      p.label,
+      p.id,
+    ]),
+    [
+      ["Ready now", "plague-city"],
+      ["Boss", "b"],
+    ],
+  );
+});
+
+test("closest blocker is the smallest gap only that member has", () => {
+  const prayer = (level) => [{ skill: "Prayer", level }];
+  const quests = [
+    quest("far", "Far", prayer(80)),
+    quest("near", "Near", prayer(63)),
+    quest("plague-city", "Plague City", prayer(63)),
+    quest("both", "Both", prayer(100)),
+  ];
+  const all = Object.fromEntries(quests.map((q) => [q.name, "NOT_STARTED"]));
+  const members = [
+    logged("Alba", all),
+    logged("Bo", all, { ...maxed, Prayer: 60 }),
+  ];
+  // Tied at 3 levels with "Near": the group quest wins. "Both" blocks two, so never counts.
+  assert.deepEqual(closestBlockers(members, quests, []), [
+    {
+      name: "Bo",
+      need: "3 more Prayer",
+      kind: "quest",
+      id: "plague-city",
+      target: "Plague City",
+    },
+  ]);
+  const bosses = [boss("b", [skill("Prayer", 62)])];
+  assert.equal(closestBlockers(members, quests, bosses)[0].id, "b");
+  // Unknown data is never a shortfall, and a missing profile silences everything.
+  assert.deepEqual(
+    closestBlockers([members[0], logged("Cy", {})], quests, []),
+    [],
+  );
+  assert.deepEqual(
+    closestBlockers([...members, { name: "Cy" }], quests, bosses),
+    [],
+  );
+});
+
+test("a boss quest requirement is unknown without a quest log", () => {
+  const needsQuest = boss("q", [{ kind: "quest", quest: "x" }]);
+  const members = [{ name: "Alba", profile: profile(maxed) }];
+  assert.deepEqual(bossesTogether(members, [needsQuest]), {
+    everyone: [],
+    near: [],
   });
 });

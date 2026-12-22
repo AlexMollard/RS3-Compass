@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { SKILL_GAME_ORDER } from "../../skillNames";
-  import { QUESTS, type Profile } from "../../data";
+  import { QUESTS, progressionQuests, type Profile } from "../../data";
   import {
     playerTitles,
     readyQuestCount,
@@ -33,8 +33,10 @@
   });
   const full = (n: number) => fullFormat.format(n);
   const compact = (n: number) => compactFormat.format(n).toLowerCase();
+  // Counted the way Home counts: the site's quest catalogue for the player's mode, not Jagex's log.
   const completed = (p: Profile) =>
-    p.questProgress?.records.filter((r) => r.status === "COMPLETED").length;
+    p.questProgress &&
+    progressionQuests(p).filter((q) => p.completedQuests.includes(q.id)).length;
   const spread = (p: Profile) => skillSpread(p.hiscoresLevels);
   const QUESTS_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
   const [, HIGH, TOP] = SPREAD_THRESHOLDS;
@@ -123,9 +125,12 @@
         {
           label: "Quests completed",
           value: completed,
-          of: (p) => p.questProgress?.records.length || undefined,
+          of: (p) => progressionQuests(p).length,
           detail: (p) => {
-            const ready = readyQuestCount(p, QUESTS, QUESTS_BY_ID);
+            const open = progressionQuests(p).filter(
+              (q) => !p.completedQuests.includes(q.id),
+            );
+            const ready = readyQuestCount(p, open, QUESTS_BY_ID);
             return ready === undefined ? undefined : `${ready} ready to start`;
           },
         },
@@ -210,6 +215,25 @@
   let titles = $derived(playerTitles(profiles));
   /** Per player id, the strip cell being hovered or tapped, as "Skill level". */
   let readout = $state<Record<string, string>>({});
+  /** Per player id, the strip's one Tab stop. */
+  let stop = $state<Record<string, number>>({});
+  // One Tab stop per strip; arrows, Home and End move within it.
+  function stripKey(event: KeyboardEvent) {
+    const cell = event.currentTarget as HTMLButtonElement;
+    const cells = [...cell.parentElement!.querySelectorAll("button")];
+    const at = cells.indexOf(cell);
+    const to = {
+      ArrowRight: at + 1,
+      ArrowDown: at + 1,
+      ArrowLeft: at - 1,
+      ArrowUp: at - 1,
+      Home: 0,
+      End: -1,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    cells.at(to % cells.length)?.focus();
+  }
   const band = (level: number | undefined) =>
     level === undefined
       ? undefined
@@ -281,7 +305,7 @@
                 ? `Skill levels: ${s.atLeast[SPREAD_THRESHOLDS[0]]} at ${SPREAD_THRESHOLDS[0]}+, ${s.atLeast[HIGH]} at ${HIGH}+, ${s.atLeast[TOP]} at ${TOP}+`
                 : "No published skill levels"}
             >
-              {#each SKILL_GAME_ORDER as skill (skill)}
+              {#each SKILL_GAME_ORDER as skill, n (skill)}
                 {@const level = profile.hiscoresLevels[skill]}
                 {@const text =
                   level === undefined
@@ -294,7 +318,12 @@
                   class:on={readout[profile.id] === text}
                   style:background={band(level)?.colour}
                   onpointerenter={() => (readout[profile.id] = text)}
-                  onfocus={() => (readout[profile.id] = text)}
+                  tabindex={(stop[profile.id] ?? 0) === n ? 0 : -1}
+                  onkeydown={stripKey}
+                  onfocus={() => {
+                    stop[profile.id] = n;
+                    readout[profile.id] = text;
+                  }}
                   onclick={() => (readout[profile.id] = text)}
                 ></button>
               {/each}
@@ -600,6 +629,13 @@
     border-radius: 1px;
     background: var(--raised);
     cursor: pointer;
+  }
+  /* Phones: wrap into rows so each cell stays a 24px target. */
+  @media (max-width: 760px) {
+    .strip {
+      grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
+      gap: 2px;
+    }
   }
   .strip button.on {
     outline: 1px solid var(--text);

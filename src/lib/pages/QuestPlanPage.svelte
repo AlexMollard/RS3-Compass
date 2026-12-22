@@ -236,6 +236,8 @@
   /** The verdict chip; a split names who is ahead so it reads at a glance. */
   function verdictChip(row: MemberQuestState[]) {
     const verdict = groupVerdict(row);
+    if (verdict === "ready" && row.some((s) => s.kind === "started"))
+      return { tone: "info" as const, label: "Ready or started" };
     if (verdict !== "split") return VERDICT[verdict];
     const { done } = splitNames(row);
     return {
@@ -471,7 +473,7 @@
                 </dt>
                 <dd>
                   <strong>{groupDone}</strong>/{GROUP_PLANS.length} done ·
-                  {groupReady} ready
+                  {groupReady} ready or started
                 </dd>
                 <span class="bar"
                   ><i
@@ -606,7 +608,7 @@
                     class="split-count">{t.split} done by only some</strong
                   >{/if}
                 <i class="dot bar-ready"></i>{t.ready}
-                ready together <i class="dot bar-waiting"></i>{t.waiting} waiting</span
+                ready or started <i class="dot bar-waiting"></i>{t.waiting} waiting</span
               >
             </div>
             <ul class="group-rows">
@@ -1556,6 +1558,14 @@
   @media (max-width: 760px) {
     .row-line {
       grid-template-columns: 1fr;
+    }
+    /* No hover on a phone, so the whole note has to be on screen. */
+    .row-line .meta {
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+    .note {
+      min-width: 0;
     }
     .strip {
       flex-wrap: wrap;

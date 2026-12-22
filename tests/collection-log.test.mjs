@@ -44,6 +44,23 @@ test("An item drop matches a boss unique ignoring case and the article", () => {
   ]);
 });
 
+test("'Pair of', 'set of' and leading articles are ignored on both sides", () => {
+  const boss = {
+    id: "b",
+    uniques: ["Dragon Rider gloves", "The Set of bones"],
+  };
+  assert.deepEqual(
+    autoMatches(
+      [
+        event("I found a pair of dragon rider gloves."),
+        event("I found some bones."),
+      ],
+      [boss],
+    ),
+    ["boss:b:Dragon Rider gloves", "boss:b:The Set of bones"],
+  );
+});
+
 test("An item a boss doesn't list doesn't match", () => {
   assert.deepEqual(
     autoMatches([event("I found a dragon pickaxe")], [mole, kbd]),

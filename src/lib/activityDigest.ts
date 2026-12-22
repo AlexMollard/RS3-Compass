@@ -1,6 +1,7 @@
 import { BOSSES } from "../bosses.ts";
 import type { BossRecord } from "../bossTypes.ts";
-import { levelUp, type ActivityRow } from "./activityFeed.ts";
+import type { ActivityRow } from "./activityFeed.ts";
+import { levelUp } from "./levelUp.ts";
 import { activitySubject } from "./activityPresentation.ts";
 import type { PlayerEvent } from "./playerTypes.ts";
 
@@ -446,14 +447,19 @@ export function groupSummary(group: DayGroup): string {
 
 export const PERIODS = [
   { label: "Today", days: 0 },
+  { label: "Since yesterday", days: 1 },
   { label: "7 days", days: 7 },
   { label: "30 days", days: 30 },
 ] as const;
 
-/** Start of a period: local midnight for Today, else `days` back from now. */
+/**
+ * Start of a period: local midnight for Today (0) and Since yesterday (1), else `days`
+ * back from now. Calendar arithmetic, so a daylight-saving change can't shift midnight.
+ */
 export function periodStart(days: number, now: number): number {
-  if (days > 0) return now - days * 24 * 60 * 60 * 1000;
+  if (days > 1) return now - days * 24 * 60 * 60 * 1000;
   const start = new Date(now);
+  start.setDate(start.getDate() - days);
   start.setHours(0, 0, 0, 0);
   return start.getTime();
 }

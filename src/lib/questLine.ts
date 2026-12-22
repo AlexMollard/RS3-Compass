@@ -1,5 +1,5 @@
 import type { QuestRecord } from "../data.ts";
-import { QUEST_SERIES } from "../questsImported.ts";
+import { QUEST_SERIES } from "../questDetailsImported.ts";
 
 type Series = Readonly<Record<string, { name: string; order: number }>>;
 

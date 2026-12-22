@@ -12,30 +12,36 @@ const KEY = "rs3-compass-xp-history-v1";
 
 type Histories = Record<string, XpPoint[]>;
 
-function load(): Histories {
+/** Undefined when storage can't be read. */
+function load(): Histories | undefined {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    const text = localStorage.getItem(KEY);
     const out: Histories = {};
-    if (raw && typeof raw === "object")
-      for (const [k, v] of Object.entries(raw)) if (isHistory(v)) out[k] = v;
+    try {
+      const raw = JSON.parse(text ?? "{}");
+      if (raw && typeof raw === "object")
+        for (const [k, v] of Object.entries(raw)) if (isHistory(v)) out[k] = v;
+    } catch {
+      // Damaged text: start over.
+    }
     return out;
   } catch {
-    return {};
+    return undefined;
   }
 }
 
 /** Per-player XP snapshots, by playerKey. Empty until the first browser read. */
 export const xpHistory = writable<Histories>({});
-let loaded = false;
+/** The last write failed, so memory is ahead of storage. */
+let unsaved = false;
 
 /** Stores each profile's latest hiscores read as a point; a no-op when nothing is new. */
 export function recordXp(profiles: (XpProfile & { name: string })[]): void {
-  if (!loaded) {
-    loaded = true;
-    xpHistory.set(load());
-  }
   xpHistory.update((all) => {
-    let next = all;
+    // Re-read every time: another tab or an import may have written since.
+    const stored = load();
+    const base = !stored ? all : unsaved ? { ...stored, ...all } : stored;
+    let next = base;
     for (const p of profiles) {
       const point = takePoint(p);
       if (!point) continue;
@@ -44,11 +50,13 @@ export function recordXp(profiles: (XpProfile & { name: string })[]): void {
       const after = addPoint(before, point);
       if (after !== before) next = { ...next, [key]: after };
     }
-    if (next !== all)
+    if (next !== base || unsaved)
       try {
         localStorage.setItem(KEY, JSON.stringify(next));
+        unsaved = false;
       } catch {
         // Quota or private mode: history stays in memory for this visit.
+        unsaved = true;
       }
     return next;
   });

@@ -6,15 +6,15 @@ import { isSkillName } from "../src/skillNames.ts";
 
 // The masters on https://runescape.wiki/w/Template:Slayer_masters/table (checked 2026-11-16), by their first link.
 const WIKI_MASTERS = [
-  "Turael",
   "Jacquelyn",
   "Vannaka",
-  "The Raptor",
+  "Turael",
   "Mazchna",
   "Chaeldar",
   "Sumona",
   "Duradel",
   "Kuradal",
+  "The Raptor",
   "Morvran",
   "Laniakea",
   "Mandrith",
@@ -108,9 +108,11 @@ test("every task has a sane amount, weight, Slayer level and requirements", () =
   const bad = SLAYER_TASKS.filter(
     (t) =>
       !(
-        Number.isInteger(t.amount[0]) &&
-        t.amount[0] >= 1 &&
-        t.amount[0] <= t.amount[1]
+        // Absent while the Wiki doesn't know it.
+        t.amount === undefined ||
+        (Number.isInteger(t.amount[0]) &&
+          t.amount[0] >= 1 &&
+          t.amount[0] <= t.amount[1])
       ) ||
       !(
         t.weight === undefined ||

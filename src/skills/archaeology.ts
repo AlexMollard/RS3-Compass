@@ -44,17 +44,17 @@ const dig = (
 
 const tutorial = dig({
   id: "archaeology-tutorial",
-  title: "Archaeology tutorial",
+  title: "Archaeology 101",
   wiki: "Archaeology Guild",
   image: "Archaeology_Guild.png",
   members: false,
   locations: ["Archaeology Guild"],
   pin: [["Centurion remains", 3388, 3394]],
   method:
-    "Speak to Acting Guildmaster Reiniger at the Archaeology Campus, excavate, screen soil and restore the tutorial artefact. It takes you to level 5.",
+    "Speak to Acting Guildmaster Reiniger at the Archaeology Campus to start the Archaeology 101 quest, then excavate, screen soil and restore the artefact. It takes you to level 5.",
   benefit: "Gives the soil box and starts the skill.",
   supplies: ["Bronze mattock"],
-  pages: ["Archaeology_tutorial"],
+  pages: ["Archaeology_101"],
 });
 
 const kharid = dig({
@@ -476,7 +476,7 @@ const materials = dig({
     "When you are short of a material, excavate material caches, pickpocket trainee archaeologists (50 Thieving), archaeologists (78) or Archaeology professors (108), and screen your soil. Keep collecting artefacts at the highest hotspot you can reach and do not throw away spare damaged ones.",
   benefit:
     "Artefacts come faster than the materials to restore them, so materials are the limit. A brooch of the Gods and a scroll of restoration save materials.",
-  requirements: ["Archaeology tutorial"],
+  requirements: ["Archaeology 101"],
   risks: "Caches deplete and need more attention than a hotspot.",
   pages: [],
   sources: [IRON, GUIDE, W + "Materials_(Archaeology)"],

@@ -42,16 +42,23 @@
   import PlayerPortrait from "./components/PlayerPortrait.svelte";
   import SearchField from "./components/SearchField.svelte";
   import Button from "./components/Button.svelte";
-  import RecapCard from "./components/RecapCard.svelte";
   import SourceBanner from "./components/SourceBanner.svelte";
   import FirstVisit from "./components/FirstVisit.svelte";
-  import BossBar from "./components/BossBar.svelte";
+  import GuestScope from "./components/GuestScope.svelte";
   import { profileSourceNotice } from "./sourceStatus";
   import { startVisibleRefresh } from "./visibleRefresh";
   import IconButton from "./components/IconButton.svelte";
   import ThemePicker from "./components/ThemePicker.svelte";
-  import { parseExport } from "./profileStore";
-  import { backUpProgress, collectProgress } from "./progressKeys";
+  import {
+    parseExport,
+    parseSaved,
+    rememberActive,
+    restorePrevious,
+    SAVE_KEY,
+  } from "./profileStore";
+  import { collectBackups, collectProgress } from "./progressKeys";
+  import { recordXp } from "./xpHistoryStore";
+  import type { SavedState } from "./compassContext";
   import {
     applyMove,
     isOldSite,
@@ -87,9 +94,21 @@
   let peopleRoute = $derived(
     ["players", "groups", "group-quests", "activity"].includes(route),
   );
+  // One quest, skill or boss: a shared link, readable without a saved player.
+  let detail = $derived(
+    !page.error &&
+      ["quests", "skills", "bossing"].includes(route) &&
+      !!(page.params.id ?? page.params.name),
+  );
+  // Also true while prerendering, which is what puts the guide in the HTML.
+  let guest = $derived(
+    detail &&
+      (!$ready || ($saved.welcomed === false && !$storageError) || !profile),
+  );
   let showFirstVisit = $derived(
     $ready &&
       !page.error &&
+      !detail &&
       (($saved.welcomed === false && !$storageError) ||
         (!profile && !peopleRoute)),
   );
@@ -97,8 +116,12 @@
     route === "bossing" &&
       !!page.params.id &&
       !page.error &&
+      !guest &&
       !showFirstVisit &&
       !!profile,
+  );
+  let hasPublicPlayer = $derived(
+    $saved.profiles.some((p) => p.source === "hiscores"),
   );
   let samples = $derived(
     $saved.profiles.filter((p) => SAMPLE_PROFILES.some((s) => s.id === p.id)),
@@ -203,7 +226,7 @@
     !page.error && ["home", "quests", "skills"].includes(route),
   );
   let sourceNotice = $derived(
-    $ready && selectedView && !showFirstVisit && profile
+    $ready && selectedView && !showFirstVisit && !guest && profile
       ? profileSourceNotice(
           profile,
           $sync[profile.id],
@@ -230,6 +253,11 @@
       );
     return () => controller.cancelRefreshScope("shell");
   });
+  // Here because the shell is always mounted: every Hiscores read becomes XP history.
+  $effect(() => {
+    if ($ready)
+      recordXp($saved.profiles.filter((p) => p.source === "hiscores"));
+  });
   function abortLookup() {
     request?.abort();
     request = undefined;
@@ -247,6 +275,12 @@
     lookupMode = profile?.mode ?? "f2p";
     lookupError = "";
     if (!lookupDialog.open) lookupDialog.showModal();
+    lookupDialog.querySelector("input")?.focus();
+  }
+  function guestLookup() {
+    openLookup();
+    // The guest reads members guides, not the sample profile's F2P.
+    lookupMode = "members";
   }
   function closeLookup() {
     abortLookup();
@@ -308,9 +342,13 @@
     compact.set(false);
     void goto(href);
   }
-  function firstVisitLookup(name: string, mode: Profile["mode"]) {
+  function firstVisitLookup(
+    name: string,
+    mode: Profile["mode"],
+    kind: Profile["kind"],
+  ) {
     openLookup(name);
-    lookupKind = "Regular account";
+    lookupKind = kind;
     lookupMode = mode;
     void lookup(name);
   }
@@ -327,29 +365,64 @@
     oldSite = import.meta.env.MODE !== "deno" && isOldSite(location.hostname);
     if (!location.hash.startsWith("#move=")) return;
     incoming = await readMove(location.hash);
-    if (!incoming) clearMoveHash();
+    if (incoming) return;
+    clearMoveHash();
+    controller.notify(
+      "That move link couldn't be read. Use Export and Import instead.",
+    );
   });
   async function moveProgress() {
     try {
       location.assign(await moveUrl(collectProgress(localStorage)));
     } catch {
-      controller.notify(
-        "Your progress is too large to move by link. Use Export instead.",
-      );
+      controller.notify("Couldn't make the move link. Use Export instead.");
     }
+  }
+  // Takes the replaced save into this tab too, so nothing writes the old one back.
+  function reloadWith(next: SavedState | undefined) {
+    if (next) {
+      controller.state.set(next);
+      rememberActive(next);
+    }
+    location.reload();
   }
   function acceptMove() {
     try {
-      backUpProgress(localStorage, Object.keys(collectProgress(localStorage)));
       applyMove(localStorage, incoming!);
     } catch {
       controller.notify(
-        "Could not back up your current progress, so nothing was replaced.",
+        "Couldn't save that progress here, so nothing was changed.",
       );
       return;
     }
     clearMoveHash();
-    location.reload();
+    reloadWith(parseSaved(incoming![SAVE_KEY]));
+  }
+  let canRestore = $state(false);
+  function openAbout() {
+    try {
+      canRestore = Object.keys(collectBackups(localStorage)).length > 0;
+    } catch {
+      canRestore = false;
+    }
+    aboutDialog.showModal();
+  }
+  function restore() {
+    if (
+      !confirm(
+        "Swap back to the progress saved before the last replace? Your current progress is kept, so you can restore it again.",
+      )
+    )
+      return;
+    try {
+      reloadWith(restorePrevious(localStorage));
+    } catch {
+      // The toast would sit behind the modal dialog.
+      aboutDialog.close();
+      controller.notify(
+        "Couldn't restore the previous progress, so nothing was changed.",
+      );
+    }
   }
   let importInput: HTMLInputElement;
   async function importFile() {
@@ -448,7 +521,7 @@
 {/snippet}
 
 <div
-  class:is-compact={$compact && !!profile && route === "skills"}
+  class:is-compact={$compact && !!profile && !guest && route === "skills"}
   class="app-shell"
 >
   <a
@@ -517,7 +590,7 @@
           onclick={openSearch}
           ><Search size={15} /><span>Search</span><kbd>{shortcut}</kbd></button
         >
-        {#if profile && !showFirstVisit}
+        {#if profile && !showFirstVisit && !guest}
           <button
             class="player-button"
             bind:this={playerButton}
@@ -589,7 +662,9 @@
         {/if}
       </div>
       {#if bossBar && profile}<div class="topbar-quest">
-          <BossBar {profile} selectedId={page.params.id ?? ""} />
+          {#await import("./components/BossBar.svelte") then { default: BossBar }}
+            <BossBar {profile} selectedId={page.params.id ?? ""} />
+          {/await}
         </div>{/if}
       {#if sectionLinks}<nav
           class="topbar-sub"
@@ -656,7 +731,7 @@
               <strong>Bring your progress over from the old address?</strong>
               <p>
                 This replaces any Compass progress already saved in this browser
-                here.
+                here. You can restore it from About.
               </p>
             </div>
             <Button variant="primary" onclick={acceptMove}>Move progress</Button
@@ -673,7 +748,11 @@
               if (profile) void controller.refreshPlayers([profile.id]);
             }}
           />{/if}
-        {#if showFirstVisit}
+        {#if guest}
+          <GuestScope unready={!$ready} prompt={guestLookup}>
+            {@render children()}
+          </GuestScope>
+        {:else if showFirstVisit}
           <FirstVisit
             {samples}
             canEnterByHand={!!profile}
@@ -689,8 +768,7 @@
         {/if}
         <footer class="workspace-footer">
           <span>Unofficial RuneScape fan project · Artwork © Jagex</span><button
-            onclick={() => aboutDialog.showModal()}
-            >About <ArrowUpRight size={12} /></button
+            onclick={openAbout}>About <ArrowUpRight size={12} /></button
           >
         </footer>
       </main>
@@ -757,7 +835,12 @@
       {/if}
     </dialog>
   </div>
-  <RecapCard screen />
+  <!-- Loaded only once there is a public player to recap: it brings the boss list with it. -->
+  {#if $ready && hasPublicPlayer}
+    {#await import("./components/RecapCard.svelte") then { default: RecapCard }}
+      <RecapCard screen />
+    {/await}
+  {/if}
   <input
     type="file"
     accept="application/json"
@@ -858,7 +941,7 @@
               }}
               ><GameArt file={s.icon} size={32} /><span
                 ><strong>{@render highlighted(s.name)}</strong><small
-                  >{s.category} · {profile?.levels[s.name] != null
+                  >{s.category} · {!guest && profile?.levels[s.name] != null
                     ? "level " + profile.levels[s.name]
                     : "not recorded"}</small
                 ></span
@@ -940,7 +1023,14 @@
     <div class="about-footer">
       <Button onclick={controller.exportProgress}
         ><ArrowDownToLine size={16} /> Export progress</Button
-      >
+      ><Button
+        onclick={() => {
+          aboutDialog.close();
+          importInput.click();
+        }}><ArrowUpFromLine size={16} /> Import progress</Button
+      >{#if canRestore}<Button onclick={restore}
+          >Restore previous progress</Button
+        >{/if}
       <div class="credit-links">
         <a href="https://runescape.wiki/" target="_blank" rel="noreferrer"
           >RuneScape Wiki ↗</a
@@ -991,10 +1081,8 @@
       >
       <label class="lookup-field"
         >Account type<select bind:value={lookupKind} disabled={lookupLoading}
-          ><option value="Regular account"
-            >Detect regular or Ironman from Hiscores</option
-          ><option value="Group Ironman"
-            >Group Ironman (can't be detected)</option
+          ><option value="Regular account">Detect from Hiscores</option><option
+            value="Group Ironman">Group Ironman (can't be detected)</option
           ></select
         ></label
       >

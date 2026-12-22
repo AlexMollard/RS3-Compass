@@ -7,7 +7,7 @@ import type { SkillName } from "./skillNames.ts";
 const starting = [
   {
     label: "Starting tool belt",
-    note: "Check the default tool belt; no purchase or smithing is needed.",
+    note: "Check the tool belt. Accounts made since 2 December 2026 add most tools themselves; shops sell the basic ones.",
   },
 ];
 const acquisition: Record<string, EquipmentRecommendation["acquisition"]> = {
@@ -383,11 +383,11 @@ export const SKILLING_EQUIPMENT: Partial<Record<SkillName, EquipmentGuide>> = {
     ],
   },
   Herblore: {
-    note: "Mixing potions requires ingredients, not a higher-tier tool; grind applicable secondaries with the default tool-belt mortar.",
+    note: "Mixing potions requires ingredients, not a higher-tier tool; grind applicable secondaries with a pestle and mortar.",
     items: [
       tool(
         "Pestle and mortar",
-        "Grinds secondaries such as unicorn horn; it is already on the tool belt.",
+        "Grinds secondaries such as unicorn horn; works from the tool belt.",
       ),
     ],
   },

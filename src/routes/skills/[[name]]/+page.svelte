@@ -6,4 +6,5 @@
 
 {#if page.params.name}<SkillPage
     selectedSkill={page.params.name}
+    guide={page.data.guide}
   />{:else}<SkillsIndex />{/if}

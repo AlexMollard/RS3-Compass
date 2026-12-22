@@ -43,11 +43,39 @@ test("addPoint ignores stale points and collapses idle stretches", () => {
   assert.equal(h.at(-1).t, NOW - DAY);
 });
 
-test("addPoint merges refreshes under an hour apart", () => {
-  let h = addPoint([pt(2, 100)], pt(1, 150));
-  h = addPoint(h, { t: NOW - DAY + 60_000, xp: { Overall: 160 } });
+test("addPoint merges refreshes under an hour past the point before", () => {
+  let h = addPoint([pt(1, 100)], {
+    t: NOW - DAY + 600_000,
+    xp: { Overall: 150 },
+  });
+  h = addPoint(h, { t: NOW - DAY + 1_200_000, xp: { Overall: 160 } });
   assert.equal(h.length, 2);
   assert.equal(h.at(-1).xp.Overall, 160);
+});
+
+test("weeks of 10-minute refreshes keep week and month gains", () => {
+  const STEP = 600_000;
+  const run = (days) => {
+    let h = [];
+    for (let i = 0; i <= days * 144; i++)
+      h = addPoint(h, { t: i * STEP, xp: { Overall: i } });
+    return h;
+  };
+  const week = gainSince(run(10), 3 * DAY);
+  assert.ok(week.total >= 7 * 144 && week.total <= 7 * 144 + 24, week.total);
+  assert.equal(week.covers, true);
+  const long = run(40);
+  assert.ok(long.length <= MAX_POINTS);
+  const month = gainSince(long, 10 * DAY);
+  assert.ok(month.total >= 30 * 144 && month.total <= 31 * 144, month.total);
+  assert.equal(month.covers, true);
+});
+
+test("gainSince says so when the baseline is over a day before the window", () => {
+  assert.equal(gainSince([pt(20, 0), pt(0, 9)], NOW - 7 * DAY).covers, false);
+  // Unchanged across the gap: the figure is exactly the window's.
+  const idle = [pt(20, 5), pt(2, 5), pt(0, 9)];
+  assert.equal(gainSince(idle, NOW - 7 * DAY).covers, true);
 });
 
 test("addPoint prunes beyond the keep window but keeps a baseline, and caps size", () => {
@@ -67,7 +95,8 @@ test("gainSince measures from the latest point at or before the window start", (
   const week = gainSince(h, NOW - 7 * DAY);
   assert.equal(week.total, 500);
   assert.deepEqual(week.skills, { Mining: 350 });
-  assert.equal(week.covers, true);
+  // The baseline is three days before the window.
+  assert.equal(week.covers, false);
   const month = gainSince(h, NOW - 30 * DAY);
   assert.equal(month.covers, false);
   assert.equal(month.total, 1000);

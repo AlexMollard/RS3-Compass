@@ -153,7 +153,7 @@ export function parseRequirements(other = "", quests = []) {
 
 /**
  * The tasks of one master from its Module:Slayer assignments/<Master> source. A row with a bad weight or amount is
- * rejected into `invalid`, never defaulted. A nil weight (the rendered table shows "?") leaves `weight` absent, so
+ * rejected into `invalid`, never defaulted; an amount with both ends nil is left off. A nil weight (the rendered table shows "?") leaves `weight` absent, so
  * the task is kept with an unknown weight. A task is members-only when the
  * master is, or when the Wiki marks it with the members icon. No Slayer requirement means level 1. A combat
  * level requirement goes in `combat`, which is absent when there is none.
@@ -169,9 +169,11 @@ export function parseAssignments(master, source, { quests = [], members, wikiPag
   for (const name of Object.keys(data).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
     const row = data[name];
     const reqs = row.reqs ?? {};
+    // Both amounts nil: the Wiki doesn't know them yet (Turael's tasks since 2 December 2026).
+    const noAmount = row.min === undefined && row.max === undefined;
     const problems = [
-      !whole(row.min, 1) && "no minimum amount",
-      !whole(row.max, 1) && "no maximum amount",
+      !noAmount && !whole(row.min, 1) && "no minimum amount",
+      !noAmount && !whole(row.max, 1) && "no maximum amount",
       whole(row.min, 1) && whole(row.max, 1) && row.min > row.max && "minimum above maximum",
       row.weight !== undefined && !whole(row.weight, 0) && `bad weight ${row.weight}`,
       ...Object.keys(reqs)
@@ -196,7 +198,7 @@ export function parseAssignments(master, source, { quests = [], members, wikiPag
       master,
       name,
       wiki: wikiPages[key] ?? `${name} (Slayer assignment)`,
-      amount: [row.min, row.max],
+      ...(noAmount ? {} : { amount: [row.min, row.max] }),
       slayer: reqs.slayer > 0 ? reqs.slayer : 1,
       ...(reqs.combat > 0 ? { combat: reqs.combat } : {}),
       requirements: {

@@ -116,8 +116,10 @@
   </dl>
   {#if !summary.events}
     <p class="meta">
-      Nothing in the {label(days).toLowerCase()} window. Jagex returns each player's
-      latest 20 events.
+      Nothing {days === 1
+        ? "since yesterday"
+        : `in the ${label(days).toLowerCase()} window`}. Jagex returns each
+      player's latest 20 events.
     </p>
   {:else if summary.skills.length || summary.levelUps.length || summary.bosses.length || summary.questList.length || summary.drops.length}
     <div class="cols">

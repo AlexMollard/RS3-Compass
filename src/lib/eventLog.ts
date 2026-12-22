@@ -1,4 +1,4 @@
-import { levelUp } from "./activityFeed.ts";
+import { levelUp } from "./levelUp.ts";
 import { isRecord } from "./guards.ts";
 import { isPlayerEvent } from "./playerData.ts";
 import type { PlayerEvent } from "./playerTypes.ts";

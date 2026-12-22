@@ -9,7 +9,16 @@
   import { LOCATIONS } from "../../locations";
   import { wikiHref } from "../../wiki";
   import { activeProfile, getCompass } from "../compassContext";
-  import { questPath, skillPath } from "../navigation";
+  import { bossPath, questPath, skillPath } from "../navigation";
+  import { BOSSES, bossUniques } from "../../bosses";
+  import { QUESTS } from "../../data";
+  import { groupPlayers } from "../groupProgress";
+  import {
+    bossesTogether,
+    questsTogether,
+    tonightPicks,
+    type TogetherMember,
+  } from "../groupTogether";
   import { closeToUnlocking, questReadiness } from "../questReadiness";
   import Button from "../components/Button.svelte";
   import SkillGrid from "../components/SkillGrid.svelte";
@@ -52,6 +61,22 @@
   let totalLevel = $derived(
     SKILLS.reduce((sum, s) => sum + (profile.levels[s.name] ?? 0), 0),
   );
+  // The same players /groups shows by default, so the picks match where the link goes.
+  let tonight = $derived.by(() => {
+    const players = $saved.profiles.filter((p) => p.source === "hiscores");
+    if (players.length < 2) return [];
+    const group = $saved.groups?.[0];
+    const members: TogetherMember[] = group
+      ? groupPlayers(group, $saved.profiles).map((m) => ({
+          name: m.member.name,
+          profile: m.profile,
+        }))
+      : players.slice(0, 5).map((p) => ({ name: p.name, profile: p }));
+    return tonightPicks(
+      questsTogether(members, QUESTS),
+      bossesTogether(members, BOSSES, (b) => bossUniques(b).length > 0),
+    );
+  });
   let membershipHint = $derived(
     profile.jagexMembership &&
       profile.jagexMembership !== profile.mode &&
@@ -141,12 +166,40 @@
       </NextUp>
     {/if}
 
+    {#if tonight.length}
+      <section class="flat-section" aria-label="Tonight together">
+        <h2>Tonight together</h2>
+        <ul class="plain-list">
+          {#each tonight as pick (pick.kind + pick.id)}
+            <li>
+              <span class="side-text">
+                <a
+                  href={pick.kind === "boss"
+                    ? bossPath(pick.id)
+                    : questPath(pick.id)}>{pick.name}</a
+                >
+                <span class="meta">{pick.label}</span>
+              </span>
+            </li>
+          {/each}
+        </ul>
+        <a href="/groups?view=together#views">See everything for tonight</a>
+      </section>
+    {/if}
+
     <section class="home-skills" aria-label="Skills">
       {#if profile.source === "hiscores"}
         <PlayerStatistics {profile} row />
       {:else if recorded}
         <div class="stat-row">
-          <GameStat label="Total level" value={totalLevel.toLocaleString()} />
+          {#if recorded === SKILLS.length}
+            <GameStat label="Total level" value={totalLevel.toLocaleString()} />
+          {:else}
+            <GameStat
+              label="Skills recorded"
+              value={`${recorded} of ${SKILLS.length}`}
+            />
+          {/if}
         </div>
       {/if}
       <SkillGrid

@@ -6,7 +6,24 @@
     "https://apps.runescape.com/runemetrics/quests?user=Maikeru"
   ],
   "excludedHistorical": ["Unstable Foundations"],
+  "addedAfterAsOf": {
+    "checked": "2026-12-23",
+    "sources": [
+      "https://runescape.wiki/w/Archaeology_101",
+      "https://runescape.wiki/w/Holiday_Chicanery"
+    ]
+  },
   "activities": [
+    {
+      "name": "Archaeology 101",
+      "questPoints": 1,
+      "kind": "quest"
+    },
+    {
+      "name": "Holiday Chicanery",
+      "questPoints": 0,
+      "kind": "quest"
+    },
     {
       "name": "A Shadow over Ashdale",
       "questPoints": 1,

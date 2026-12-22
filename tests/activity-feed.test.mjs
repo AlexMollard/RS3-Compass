@@ -4,9 +4,9 @@ import {
   filterGroup,
   groupActivity,
   isHighlight,
-  levelUp,
   mergeActivity,
 } from "../src/lib/activityFeed.ts";
+import { levelUp } from "../src/lib/levelUp.ts";
 
 const event = (text, date) => ({
   type: "rs_plog_quest",

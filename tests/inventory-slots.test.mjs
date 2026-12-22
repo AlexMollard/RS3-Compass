@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { inventorySlots, supplyReferences } from "../src/lib/inventorySlots.ts";
 import { QUESTS } from "../src/data.ts";
-import { REWARD_REFERENCES, SUPPLY_LINKS } from "../src/questsImported.ts";
+import {
+  REWARD_REFERENCES,
+  SUPPLY_LINKS,
+} from "../src/questDetailsImported.ts";
 
 const quest = (supplies) => ({ id: "q", supplies });
 

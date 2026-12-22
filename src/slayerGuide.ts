@@ -61,7 +61,10 @@ const site = (
   ...(access ? { access } : {}),
 });
 
-type Draft = Omit<TaskVerdict, "checked" | "sources"> & { sources?: string[] };
+type Draft = Omit<TaskVerdict, "checked" | "sources"> & {
+  checked?: string;
+  sources?: string[];
+};
 
 const DRAFTS: Record<string, Draft> = {
   // --- Turael and Jacquelyn ---
@@ -114,7 +117,7 @@ const DRAFTS: Record<string, Draft> = {
   },
   "Crawling hands": {
     verdict: "do",
-    reason: `${NOT_RATED}; Turael's most common task (weight 30), easy kills that drop gloves and rings.`,
+    reason: `${NOT_RATED}; easy kills that drop gloves and rings.`,
     feeds: ["Prayer"],
     fastest: {
       where: "Burthorpe Slayer Cave, or the Slayer Tower ground floor",
@@ -132,25 +135,40 @@ const DRAFTS: Record<string, Draft> = {
     },
     sources: [page("Crawling hand")],
   },
-  "Gelatinous abominations": {
+  "Chaos druids": {
     verdict: "do",
-    reason: `${NOT_RATED}; the first Slayer monster, with guam and tarromin drops.`,
+    reason: `${NOT_RATED}; grimy herb drops for Herblore.`,
     feeds: ["Herblore"],
     fastest: {
-      where: "Burthorpe Slayer Cave",
+      where: "Edgeville Dungeon chaos druids",
       site: site(
-        "Burthorpe Slayer Cave abominations",
-        "Gelatinous_abomination",
-        225,
-        20,
+        "Edgeville Dungeon chaos druids",
+        "Chaos_druid",
+        3110,
+        9936,
         0,
-        719,
+        592,
       ),
       style: "ranged",
       aoe: false,
       notes: "Weak to arrows.",
     },
-    sources: [page("Gelatinous abomination")],
+    checked: "2026-12-23",
+    sources: [page("Chaos druid")],
+  },
+  Dwarves: {
+    verdict: "do",
+    reason: `${NOT_RATED}; low-level kills that drop stone spirits.`,
+    feeds: ["Mining"],
+    fastest: {
+      where: "Dwarven Mine",
+      site: site("Dwarven Mine dwarves", "Dwarf", 3018, 9814, 0, 18),
+      style: "magic",
+      aoe: false,
+      notes: "Weak to air.",
+    },
+    checked: "2026-12-23",
+    sources: [page("Dwarf")],
   },
   Trolls: {
     verdict: "do",
@@ -2081,7 +2099,7 @@ const DRAFTS: Record<string, Draft> = {
         4640,
         0,
         675,
-        "Needs 115 Dungeoneering.",
+        "Needs 92 Dungeoneering.",
       ),
       style: "melee",
       aoe: true,
@@ -2259,7 +2277,7 @@ const DRAFTS: Record<string, Draft> = {
     feeds: ["Prayer"],
     fastest: {
       where:
-        "Edimmu resource dungeon (90 Slayer, Plague's End, 115 Dungeoneering), or Kal'gerion demons (90 Slayer, 90 Dungeoneering)",
+        "Edimmu resource dungeon (90 Slayer, Plague's End, 92 Dungeoneering), or Kal'gerion demons (90 Slayer, 90 Dungeoneering)",
       site: site(
         "Edimmu resource dungeon",
         "Edimmu",
@@ -2267,7 +2285,7 @@ const DRAFTS: Record<string, Draft> = {
         4640,
         0,
         675,
-        "Needs 115 Dungeoneering.",
+        "Needs 92 Dungeoneering.",
       ),
       style: "melee",
       aoe: true,
@@ -2808,7 +2826,7 @@ export const SLAYER_VERDICTS: Readonly<Record<string, TaskVerdict>> =
       {
         ...draft,
         ...(XP_HOUR[name] ? { xpHour: XP_HOUR[name] } : {}),
-        checked: CHECKED,
+        checked: draft.checked ?? CHECKED,
         // Every verdict also cites its own assignment page, which lists the monsters that count.
         sources: [
           page(ASSIGNMENT_PAGES[name] ?? `${name} (Slayer assignment)`),

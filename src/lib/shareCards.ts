@@ -174,7 +174,7 @@ export function activityCard(
   const period = PERIODS.find((p) => p.days === days)?.label ?? `${days} days`;
   return {
     title: "Activity",
-    subtitle: `${days ? "Last " + period : period} · ${today()}`,
+    subtitle: `${days > 1 ? "Last " + period : period} · ${today()}`,
     players: people.map((p, i) => ({ name: p.name, colour: playerColour(i) })),
     sections: [
       {

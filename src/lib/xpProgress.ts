@@ -54,8 +54,16 @@ export function addPoint(history: XpPoint[], point: XpPoint): XpPoint[] {
   let next = [...history];
   const prev = next.at(-2);
   if (last && prev && same(point, last) && same(last, prev)) next.pop();
-  else if (last && point.t - last.t < MIN_GAP && prev) next.pop();
+  // Measured from the kept point before: from the last one, steady refreshes would never add any.
+  else if (prev && point.t - prev.t < MIN_GAP) next.pop();
   next.push(point);
+  // Thin older points (last of each bucket, plus the first) so MAX_POINTS still spans KEEP_DAYS.
+  next = next.filter((p, i) => {
+    const age = point.t - p.t;
+    if (!i || age <= 2 * DAY) return true;
+    const size = age <= 8 * DAY ? DAY / 6 : DAY;
+    return Math.floor(p.t / size) !== Math.floor(next[i + 1].t / size);
+  });
   const cutoff = point.t - KEEP_DAYS * DAY;
   // Keep one point at or before the cutoff as the baseline for the longest window.
   const firstKept = next.findIndex((p) => p.t > cutoff);
@@ -75,7 +83,7 @@ export interface Gain {
   skills: Record<string, number>;
   /** When the comparison point was read. */
   from: number;
-  /** False when history starts after the window did, so the figure is a partial. */
+  /** False when history starts after the window did, or the comparison point is over a day before it. */
   covers: boolean;
 }
 
@@ -84,6 +92,9 @@ export function gainSince(history: XpPoint[], since: number): Gain | undefined {
   if (!latest) return undefined;
   const { base, covers } = baseline(history, since);
   if (!base || base === latest) return undefined;
+  // An older point is still exact when nothing changed up to the point after it.
+  const exact =
+    since - base.t <= DAY || same(base, history[history.indexOf(base) + 1]);
   const skills: Record<string, number> = {};
   for (const [skill, xp] of Object.entries(latest.xp)) {
     if (skill === "Overall") continue;
@@ -97,7 +108,7 @@ export function gainSince(history: XpPoint[], since: number): Gain | undefined {
     ),
     skills,
     from: base.t,
-    covers,
+    covers: covers && exact,
   };
 }
 

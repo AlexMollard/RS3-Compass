@@ -4,6 +4,7 @@ import { get } from "svelte/store";
 import {
   createCompassController,
   parseExport,
+  restorePrevious,
 } from "../src/lib/profileStore.ts";
 import { platformPlayer } from "./fixtures/platform-player.mjs";
 
@@ -99,6 +100,46 @@ test("Importing backs up what it replaces, restores extra keys and writes nothin
   assert.equal(map.get("compass.questGoal.a"), "goal");
   assert.equal(JSON.parse(map.get(KEY)).version, 1);
   controller.destroy();
+});
+
+test("Restoring swaps with the backup, can be undone, and refuses an unreadable one", (t) => {
+  const controller = createCompassController();
+  const main = JSON.stringify(parseExport(exportOf(controller)).saved);
+  const map = fakeStorage(t, { [KEY]: main, [XP]: "old xp" });
+  map.set("rs3-compass-theme-backup", "stale");
+  controller.importProgress(
+    exportOf(controller, { storage: { [XP]: "new xp" } }),
+  );
+  // Only the last replace is backed up.
+  assert.equal(map.has("rs3-compass-theme-backup"), false);
+
+  assert.equal(restorePrevious(globalThis.localStorage).version, 1);
+  assert.equal(map.get(XP), "old xp");
+  assert.equal(map.get(XP + "-backup"), "new xp");
+  restorePrevious(globalThis.localStorage);
+  assert.equal(map.get(XP), "new xp");
+
+  map.set(KEY + "-backup", "{broken");
+  const snapshot = new Map(map);
+  assert.throws(() => restorePrevious(globalThis.localStorage));
+  assert.deepEqual(map, snapshot);
+});
+
+test("Loading a group marks its saved regular members as Group Ironman", async (t) => {
+  const controller = createCompassController();
+  t.after(() => controller.destroy());
+  const player = platformPlayer();
+  controller.addPlayer(player, "Regular account", "f2p");
+  controller.state.update((s) => ({
+    ...s,
+    groups: [{ id: 1, members: [{ name: player.name }] }],
+  }));
+  t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("offline");
+  });
+  await controller.importGroupMembers(1);
+  const { profiles, activeId } = get(controller.state);
+  assert.equal(profiles.find((p) => p.id === activeId).kind, "Group Ironman");
 });
 
 test("An unreadable save is kept as is until Start fresh, which backs it up first", (t) => {

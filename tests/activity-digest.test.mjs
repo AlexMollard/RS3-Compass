@@ -9,8 +9,25 @@ import {
   matchBoss,
   parseKill,
   parseMilestone,
+  periodStart,
   shortXp,
 } from "../src/lib/activityDigest.ts";
+
+test("since yesterday starts at local midnight, across daylight-saving changes", () => {
+  const zone = process.env.TZ;
+  process.env.TZ = "Europe/London";
+  try {
+    // Clocks went forward on 28 March 2027 and back on 31 October 2027.
+    for (const [now, start] of [
+      ["2027-03-28T23:30:00Z", "2027-03-28T00:00:00Z"],
+      ["2027-11-01T00:30:00Z", "2027-10-30T23:00:00Z"],
+    ])
+      assert.equal(periodStart(1, Date.parse(now)), Date.parse(start));
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
+});
 import { mergeActivity } from "../src/lib/activityFeed.ts";
 
 const ev = (type, text, date, details = text) => ({

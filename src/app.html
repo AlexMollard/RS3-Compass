@@ -10,11 +10,25 @@
         if (/^(slate|ember|moss|rune|dragon)$/.test(t))
           document.documentElement.dataset.theme = t;
       } catch (e) {}
+      // A saved player: keep the prerendered guest guide hidden until theirs is ready.
+      try {
+        var s = localStorage.getItem("rs3-compass-design-v1");
+        if (s) {
+          var d;
+          try {
+            d = JSON.parse(s);
+          } catch (e) {}
+          if (!d || (d.welcomed !== false && d.activeId !== ""))
+            document.documentElement.dataset.saved = "";
+        }
+      } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/compass.svg" />
-    <meta
-      name="description"
-      content="Plan RuneScape 3 quest preparation, skill training and supplies for free-to-play and members."
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
     %sveltekit.head%
   </head>

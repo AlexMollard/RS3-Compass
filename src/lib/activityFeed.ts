@@ -1,5 +1,6 @@
 import { parseKill, parseMilestone, type Kill } from "./activityDigest.ts";
 import { activityCategory } from "./activityPresentation.ts";
+import { levelUp } from "./levelUp.ts";
 import type { PlayerEvent, PlayerImportStatus } from "./playerTypes";
 
 export interface ActivitySource {
@@ -67,20 +68,6 @@ export function filterGroup(category: string): string {
     return "Quests";
   if (category === "Combat" || category === "Dungeoneering") return "Combat";
   return "Other";
-}
-
-export interface LevelUp {
-  skill: string;
-  /** Unknown when Jagex's details text names no level. */
-  level?: number;
-}
-
-export function levelUp(event: PlayerEvent): LevelUp | undefined {
-  if (!event.type.startsWith("rs_plog_levelup")) return undefined;
-  const skill = /^Levell?ed up (.+?)\.?$/i.exec(event.text.trim())?.[1];
-  if (!skill) return undefined;
-  const level = Number(/\blevel (\d+)/i.exec(event.details)?.[1]);
-  return { skill, level: level > 0 ? level : undefined };
 }
 
 const highlightLevel = (level?: number) => level === 99 || level === 120;

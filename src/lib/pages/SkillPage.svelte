@@ -12,6 +12,8 @@
     trainingRangeLabel,
   } from "../../data";
   import { activeProfile, getCompass } from "../compassContext";
+  import { GUEST_ID } from "../guest";
+  import type { Component } from "svelte";
   import { parseLevel } from "../levelChanges";
   import { skillPath } from "../navigation";
   import { packKey } from "../packing";
@@ -27,7 +29,11 @@
   import TrainingPath from "../components/TrainingPath.svelte";
   import WikiAction from "../components/WikiAction.svelte";
   import PlayerStatistics from "../components/PlayerStatistics.svelte";
-  let { selectedSkill = "" }: { selectedSkill?: string } = $props();
+  // `guide`: this skill's own guide, loaded by the route so it prerenders; null if that failed.
+  let {
+    selectedSkill = "",
+    guide,
+  }: { selectedSkill?: string; guide?: Component<any> | null } = $props();
   const controller = getCompass();
   const saved = controller.state;
   const saveError = controller.storageError;
@@ -206,42 +212,19 @@
 
   <div class="skill-layout">
     <div class="skill-main">
-      {#if isSlayer}
-        {#await import("../components/SlayerGuide.svelte")}
-          <p class="cap" role="status">Loading the Slayer guide…</p>
-        {:then { default: SlayerGuide }}
-          <SlayerGuide {profile} />
-        {:catch}
-          <p class="cap" role="alert">
-            Couldn't load the Slayer guide. Reload the page.
-          </p>
-        {/await}
-      {/if}
-
-      {#if skill.name === "Necromancy"}
-        <!-- The level-range methods stay below: they don't contradict the Necromancy guide. -->
-        {#await import("../components/NecromancyGuide.svelte")}
-          <p class="cap" role="status">Loading the Necromancy guide…</p>
-        {:then { default: NecromancyGuide }}
-          <NecromancyGuide {profile} />
-        {:catch}
-          <p class="cap" role="alert">
-            Couldn't load the Necromancy guide. Reload the page.
-          </p>
-        {/await}
-      {/if}
-
-      {#if isRunecraftingGuide}
-        {#await import("../components/RunecraftingGuide.svelte")}
-          <p class="cap" role="status">Loading the Runecrafting guide…</p>
-        {:then { default: RunecraftingGuide }}
-          <RunecraftingGuide {profile} part="kit" />
-          <RunecraftingGuide {profile} />
-        {:catch}
-          <p class="cap" role="alert">
-            Couldn't load the Runecrafting guide. Reload the page.
-          </p>
-        {/await}
+      <!-- The level-range methods stay below Necromancy's guide: they don't contradict it. -->
+      {#if guide === null}
+        <p class="cap" role="alert">
+          Couldn't load the {skill.name} guide. Reload the page.
+        </p>
+      {:else if guide}
+        {@const Guide = guide}
+        {#if isRunecraftingGuide}
+          <Guide {profile} part="kit" />
+          <Guide {profile} />
+        {:else if skill.name !== "Runecrafting"}
+          <Guide {profile} />
+        {/if}
       {/if}
 
       {#if isSlayer && !needsMembership}
@@ -299,37 +282,38 @@
             />
           </section>{/if}
       {/if}
-      <ActivityNotes
-        value={profile.notes[task] || ""}
-        onChange={(value) => {
-          const id = task;
-          controller.updateProfile((p) => ({
-            ...rememberTrainingSelection(p),
-            activeTask: id,
-            notes: { ...p.notes, [id]: value },
-          }));
-        }}
-      />
+      <!-- Both save to a player, so a guest gets neither. -->
+      {#if profile.id !== GUEST_ID}<ActivityNotes
+          value={profile.notes[task] || ""}
+          onChange={(value) => {
+            const id = task;
+            controller.updateProfile((p) => ({
+              ...rememberTrainingSelection(p),
+              activeTask: id,
+              notes: { ...p.notes, [id]: value },
+            }));
+          }}
+        />{/if}
       <section class="flat-section more">
-        <details class="level-update">
-          <summary>Set your level by hand</summary>
-          <PlayerStatistics {profile} skill={skill.name} />
-          <form class="level-form" onsubmit={saveLevel}>
-            <label
-              >{skill.name} level<input
-                aria-label={skill.name + " level"}
-                type="number"
-                min="1"
-                max={skill.maxLevel}
-                step="1"
-                required
-                value={level}
-                oninput={(e) => (level = e.currentTarget.value)}
-              /></label
-            ><Button type="submit">Save level</Button>
-          </form>
-          <p class="cap" role="status"><GameText text={message} /></p>
-        </details>
+        {#if profile.id !== GUEST_ID}<details class="level-update">
+            <summary>Set your level by hand</summary>
+            <PlayerStatistics {profile} skill={skill.name} />
+            <form class="level-form" onsubmit={saveLevel}>
+              <label
+                >{skill.name} level<input
+                  aria-label={skill.name + " level"}
+                  type="number"
+                  min="1"
+                  max={skill.maxLevel}
+                  step="1"
+                  required
+                  value={level}
+                  oninput={(e) => (level = e.currentTarget.value)}
+                /></label
+              ><Button type="submit">Save level</Button>
+            </form>
+            <p class="cap" role="status"><GameText text={message} /></p>
+          </details>{/if}
         {#if profile.mode === "f2p"}<p class="cap">
             <GameText text={skill.membersNote} />
           </p>{/if}

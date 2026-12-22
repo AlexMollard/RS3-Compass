@@ -5,10 +5,11 @@ import type { LocationRecord } from "./locations";
 // Sources checked 4 November 2026: each linked RuneScape Wiki quest and its raw
 // Maplink; Arthur the Quest Guide and Skaldrun NPC maps supply instance IDs.
 // These are separate map layers, not coordinates on the mainland world map.
+// Christmas dates and Holiday Chicanery checked 23 December 2026.
 const halloweenAccess =
   "The 2026 Halloween event has ended; Harvest Hollow closed 2 November. A future return has not been confirmed. When open, use the event portal north of the Grand Exchange.";
 const christmasAccess =
-  "Seasonal Christmas Village; not currently open on 4 November 2026. A future return has not been confirmed. When open, use the Christmas Village portal north of the Grand Exchange.";
+  "Seasonal Christmas Village, open from 8 December 2026 to 3 January 2027. No later return has been confirmed. While it is open, use the Christmas Village portal north of the Grand Exchange.";
 const easterAccess =
   "The 2026 Easter event ended 20 April; Blooming Burrow is not currently open. A future return has not been confirmed. When open, use its portal north of the Grand Exchange.";
 
@@ -338,6 +339,34 @@ export const SEASONAL_QUESTS: QuestRecord[] = [
     wiki: "Guys and Dolls",
   },
   {
+    id: "holiday-chicanery",
+    name: "Holiday Chicanery",
+    availability: "seasonal",
+    icon: "Holiday_Chicanery_icon.png",
+    artwork: "The_Week_Ahead-_Christmas_Village_is_Back!_(2)_update_image.png",
+    members: false,
+    difficulty: "Novice",
+    length: "Short",
+    start: {
+      npc: "Angelo",
+      npcWiki: "Angelo",
+      image: "Angelo_chathead.png",
+      location: "Christmas Village",
+      meetingPoint: "Next to the Christmas tree, south-west of Santa's lodge.",
+      access: christmasAccess,
+      map: { x: 5208, y: 9822, plane: 0, mapId: 746 },
+    },
+    why: "Help Angelo the snow imp get himself off Santa's naughty list.",
+    requirements: [],
+    questRequirements: [],
+    supplies: [],
+    rewards: [
+      "2,000 Christmas spirit and Giant Christmas Present furniture with its plans.",
+      "Angelo's Present delivery, for members.",
+    ],
+    wiki: "Holiday Chicanery",
+  },
+  {
     id: "its-snow-bother",
     name: "It's Snow Bother",
     availability: "seasonal",
@@ -448,6 +477,13 @@ export const SEASONAL_COMBAT: Record<string, CombatPlan> = {
     required: [],
     hazards: [],
     notes: ["No combat required."],
+  },
+  "holiday-chicanery": {
+    required: [],
+    hazards: [],
+    notes: [
+      "No combat. You must deliver five presents to other players in each of Lumbridge, Falador and Varrock.",
+    ],
   },
   "its-snow-bother": {
     required: [],

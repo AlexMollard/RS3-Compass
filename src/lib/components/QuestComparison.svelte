@@ -311,7 +311,7 @@
             </div>
             <div class="card-foot">
               <span class="caption"
-                >{card.done} done · {card.started} started</span
+                >In-game log: {card.done} done · {card.started} started</span
               >
               {#if card.leads}<span class="leads">Leads</span
                 >{:else if card.behind}<span class="behind">−{card.behind}</span

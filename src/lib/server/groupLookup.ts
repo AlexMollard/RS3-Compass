@@ -8,7 +8,7 @@ import {
   createWindowLimiter,
   IN_FLIGHT_RETRY_SECONDS,
 } from "./rateLimit.ts";
-import { upstreamInit } from "./upstream.ts";
+import { logUpstreamFailure, upstreamInit } from "./upstream.ts";
 
 export const GROUP_CACHE_MS = 10 * 60 * 1000;
 const MAX_CACHED = 128;
@@ -45,10 +45,13 @@ const busy = (retryAfter?: number) =>
     429,
     retryAfter,
   );
-const unavailable = () =>
-  new GroupLookupError(
-    "RuneScape's group service returned unavailable or invalid data. Existing progress has not changed.",
-    502,
+const unavailable = (cause?: string) =>
+  Object.assign(
+    new GroupLookupError(
+      "RuneScape's group service returned unavailable or invalid data. Existing progress has not changed.",
+      502,
+    ),
+    cause ? { cause } : {},
   );
 const notFound = () =>
   new GroupLookupError(
@@ -323,7 +326,7 @@ export function createGroupLookupService(
       !response.body
     ) {
       await response.body?.cancel();
-      throw unavailable();
+      throw unavailable(`upstream HTTP ${response.status}`);
     }
     const reader = response.body.getReader();
     const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -418,7 +421,9 @@ export function createGroupLookupService(
         cache.set(alias, result);
         return result;
       } catch (cause) {
-        throw cause instanceof GroupLookupError ? cause : unavailable();
+        const error = cause instanceof GroupLookupError ? cause : unavailable();
+        if (error.status === 502) logUpstreamFailure("Group lookup", cause);
+        throw error;
       }
     })().finally(() => pending.delete(key));
     pending.set(key, task);

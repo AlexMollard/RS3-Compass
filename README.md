@@ -42,16 +42,16 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 
 ### Plan as a Group Ironman team
 
-- **[Group Ironman](https://rs3-compass.alexmollard.workers.dev/groups):** load an official group roster by name.
+- **[Group Ironman](https://rs3-compass.alexmollard.workers.dev/groups):** load an official group roster by name, or use two or more of your saved players and tick who is playing. When two or more players are saved, the home page shows the top picks for tonight.
   - **Skills:** a shared skill grid for the whole group.
-  - **Together:** bosses and quests the whole group can do now, plus near misses showing who is short and by how much.
+  - **Tonight:** quests to pick up, quests and bosses everyone is ready for (a rough level check), the closest thing each person is holding up, and near misses showing who is short.
   - **Who can make it:** for crafted products, which member has the levels to make each one.
 - **[Group quests](https://rs3-compass.alexmollard.workers.dev/group-quests):** the group's quest plan. It shows which quests wait on everyone, who is holding each one up, and the solo quests worth doing early.
 
 ### Plan your own account
 
 - **Your route:** the home screen shows your next quest on a progression route, with level checks, a packing list, the danger and where to start.
-- **[Quests](https://rs3-compass.alexmollard.workers.dev/quests):** prepare for any quest. Covers all 54 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
+- **[Quests](https://rs3-compass.alexmollard.workers.dev/quests):** prepare for any quest. Covers all 56 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
 - **[Skills](https://rs3-compass.alexmollard.workers.dev/skills):** training plans for all 29 skills, with methods, equipment and locations by level.
 - **[Bossing](https://rs3-compass.alexmollard.workers.dev/bossing):** a boss ladder, every boss, and your collection log.
 

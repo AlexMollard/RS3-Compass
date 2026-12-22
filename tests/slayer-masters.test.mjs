@@ -146,12 +146,12 @@ test("unrecorded combat skills are listed with Slayer when that is missing too",
   assert.deepEqual(choice.unrecorded, ["Necromancy", "Summoning", "Slayer"]);
 });
 
-test("F2P with unrecorded combat skills still gets Turael", () => {
+test("F2P with unrecorded combat skills still gets Jacquelyn", () => {
   const p = profile({ Slayer: 3 }, "f2p");
   delete p.levels.Necromancy;
   delete p.levels.Summoning;
   const choice = masterFor(p);
-  assert.equal(choice.master.id, "turael");
+  assert.equal(choice.master.id, "jacquelyn");
   assert.deepEqual(choice.unrecorded, ["Necromancy", "Summoning"]);
 });
 
@@ -164,8 +164,14 @@ test("members with unknown combat only get masters that need no combat, never Ku
   assert.deepEqual(choice.unrecorded, ["Necromancy"]);
 });
 
-test("Turael wins the tie with Jacquelyn", () => {
-  assert.equal(masterFor(profile({}, "f2p")).master.id, "turael");
+test("F2P moves from Jacquelyn to Turael at 40 Combat", () => {
+  const low = masterFor(profile({}, "f2p"));
+  assert.equal(low.master.id, "jacquelyn");
+  assert.equal(low.next.id, "turael");
+  assert.equal(
+    masterFor(profile({ ...C110, Slayer: 3 }, "f2p")).master.id,
+    "turael",
+  );
 });
 
 test("Kuradal's thresholds are exactly combat 110 and Slayer 75; below either gives Duradel", () => {
@@ -245,8 +251,8 @@ test("F2P never gets the efficient route", () => {
 });
 
 test("below Vannaka, or with no master, there is no efficient route", () => {
-  // Combat 3: Turael is the master, and the starter masters never count.
-  assert.equal(masterFor(profile({})).master.id, "turael");
+  // Combat 3: Jacquelyn is the master, and the starter masters never count.
+  assert.equal(masterFor(profile({})).master.id, "jacquelyn");
   assert.equal(efficientSlayerRoute("Attack", profile({})), undefined);
   const unrecorded = profile(C110);
   delete unrecorded.levels.Slayer;

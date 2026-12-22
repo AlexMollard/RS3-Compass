@@ -1,10 +1,11 @@
 import { isRecord } from "../guards.ts";
 import { LruMap } from "../lru.ts";
 import { createClientLimiter, createWindowLimiter } from "./rateLimit.ts";
-import { upstreamInit } from "./upstream.ts";
+import { logUpstreamFailure, upstreamInit } from "./upstream.ts";
 
 const ENDPOINT = "https://api.weirdgloop.org/exchange/history/rs/latest";
 const USER_AGENT = "RS3 Compass public Grand Exchange lookup";
+const NOT_FOUND = "Item(s) not found in the database";
 export const PRICE_CACHE_MS = 3_600_000;
 export const MAX_PRICE_NAMES = 100;
 const MAX_CACHED_NAMES = 2000;
@@ -67,19 +68,26 @@ export function createPriceLookup({
           429,
           wait,
         );
-      let body: unknown;
+      let body: Record<string, unknown>;
       try {
         const response = await fetch(
           `${ENDPOINT}?name=${stale.map(encodeURIComponent).join("|")}`,
           upstreamInit("application/json", USER_AGENT),
         );
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        body = await response.json();
-      } catch {
+        if (!response.ok)
+          throw Object.assign(new Error(`HTTP ${response.status}`), {
+            status: response.status,
+          });
+        const reply: unknown = await response.json();
+        if (!isRecord(reply)) throw new Error("Unexpected reply");
+        // Failures also arrive as HTTP 200; only "not found" means the price is unknown.
+        if (reply.success === false && reply.error !== NOT_FOUND)
+          throw new Error(`Weird Gloop: ${String(reply.error)}`);
+        body = reply;
+      } catch (cause) {
+        logUpstreamFailure("Price lookup", cause);
         throw new PriceLookupError("Prices unavailable", 502);
       }
-      if (!isRecord(body))
-        throw new PriceLookupError("Prices unavailable", 502);
       const fetchedAt = now();
       for (const name of stale) {
         const row = body[name];

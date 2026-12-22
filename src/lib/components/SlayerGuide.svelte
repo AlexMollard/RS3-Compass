@@ -26,6 +26,7 @@
   import type { SlayerMaster, SlayerTask } from "../../slayerTypes";
   import { wikiHref } from "../../wiki";
   import { getCompass } from "../compassContext";
+  import { GUEST_ID } from "../guest";
   import CheckedSources from "./CheckedSources.svelte";
   import ChoiceStrip from "./ChoiceStrip.svelte";
   import FallbackArt from "./FallbackArt.svelte";
@@ -269,7 +270,9 @@
     <section class="flat-section" aria-labelledby="{id}-task">
       <header>
         <h2 id="{id}-task">Your task from {viewed.name}</h2>
-        <span class="meta">kept for this character</span>
+        {#if profile.id !== GUEST_ID}<span class="meta"
+            >kept for this character</span
+          >{/if}
       </header>
       <div class="find">
         <label class="search-field">
@@ -366,7 +369,7 @@
               </div>{/if}
             <div>
               <dt>Amount</dt>
-              <dd>{task.amount[0]}–{task.amount[1]}</dd>
+              <dd>{task.amount ? task.amount.join("–") : "Not known"}</dd>
             </div>
             <div>
               <dt>Slayer</dt>

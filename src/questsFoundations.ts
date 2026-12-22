@@ -29,10 +29,7 @@ export const FOUNDATION_QUESTS: QuestRecord[] = [
     supplies: [
       "20 unnoted balls of wool, or collect and spin ordinary wool during the miniquest; deliveries can be split.",
     ],
-    rewards: [
-      "300 Crafting XP",
-      "60 coins, plus another 1,940 coins by speaking to Fred afterwards",
-    ],
+    rewards: ["300 Crafting XP", "2,000 coins"],
     wiki: "Sheep_Shearer_(miniquest)",
   },
   {
@@ -55,7 +52,7 @@ export const FOUNDATION_QUESTS: QuestRecord[] = [
     why: "A beginner combat introduction that unlocks the Lumbridge Catacombs and several starter weapons.",
     requirements: [],
     questRequirements: [],
-    supplies: ["Optional: combat equipment and food for the three fights."],
+    supplies: ["Optional: combat equipment and food for the fights."],
     rewards: [
       "1 quest point",
       "A lamp granting 100 XP each in Attack, Strength, Defence, Ranged and Magic",
@@ -292,6 +289,37 @@ export const FOUNDATION_QUESTS: QuestRecord[] = [
     ],
     wiki: "Ernest_the_Chicken",
   },
+  // Checked 23 December 2026: https://runescape.wiki/w/Archaeology_101
+  {
+    id: "archaeology-101",
+    preparationNotes: ["Leave at least 17 backpack spaces free."],
+    name: "Archaeology 101",
+    icon: "Archaeology_101_icon.png",
+    artwork: "Archaeology_101.png",
+    members: false,
+    difficulty: "Novice",
+    length: "Short",
+    start: {
+      npc: "Acting Guildmaster Reiniger",
+      npcWiki: "Acting Guildmaster Reiniger",
+      image: "Acting_Guildmaster_Reiniger_chathead.png",
+      location: "Archaeology Campus",
+      meetingPoint:
+        "At the Archaeology Campus east of Varrock, outside the Archaeology Guild.",
+      map: { x: 3363, y: 3380, plane: 0 },
+    },
+    why: "Learn to excavate, screen soil and restore artefacts, and unlock the Archaeology skill.",
+    requirements: [],
+    questRequirements: [],
+    supplies: [],
+    rewards: [
+      "1 quest point",
+      "Ability to use the Archaeology skill, with the Archaeology journal and soil box",
+      "Access to the Guildmaster's office and Intern rewards in the Archaeology Guild Shop",
+      "Archaeology Intern title",
+    ],
+    wiki: "Archaeology_101",
+  },
 ];
 
 export const FOUNDATION_COMBAT: Record<string, CombatPlan> = {
@@ -302,13 +330,19 @@ export const FOUNDATION_COMBAT: Record<string, CombatPlan> = {
   },
   "the-blood-pact": {
     required: [
-      { name: "Kayle", wiki: "Kayle", image: "Kayle.png", level: 1 },
-      { name: "Caitlin", wiki: "Caitlin", image: "Caitlin.png", level: 1 },
-      { name: "Reese", wiki: "Reese", image: "Reese.png", level: 1 },
+      { name: "Kayle", wiki: "Kayle", image: "Kayle.png", level: 5 },
+      { name: "Caitlin", wiki: "Caitlin", image: "Caitlin.png", level: 7 },
+      { name: "Reese", wiki: "Reese", image: "Reese.png", level: 7 },
+      {
+        name: "Dragith Nurn",
+        wiki: "Dragith Nurn",
+        image: "Dragith_Nurn.png",
+        level: 8,
+      },
     ],
     hazards: [],
     notes: [
-      "Defeat all three cultists; killing them after defeat is a dialogue choice, not required. Their weapons can help during the quest.",
+      "Defeat all three cultists, then Dragith Nurn; killing the cultists after defeat is a dialogue choice, not required. Their weapons can help during the quest but now need runes and arrows.",
     ],
   },
   "the-restless-ghost": {
@@ -326,6 +360,11 @@ export const FOUNDATION_COMBAT: Record<string, CombatPlan> = {
     ],
   },
   "duck-quest": { required: [], hazards: [], notes: ["No combat required."] },
+  "archaeology-101": {
+    required: [],
+    hazards: [],
+    notes: ["No combat required."],
+  },
   // The Wiki publishes no brute artwork; omit it rather than show the wrong enemy.
   necromancy: {
     required: [
@@ -430,6 +469,13 @@ export const FOUNDATION_ITEMS: ItemReference[] = [
 ];
 
 export const FOUNDATION_LOCATIONS: Record<string, LocationRecord> = {
+  "Archaeology Campus": {
+    name: "Archaeology Campus",
+    wiki: "Archaeology Campus",
+    image: "Archaeology_Campus.png",
+    members: false,
+    summary: "Dig site and guild east of Varrock where Archaeology begins.",
+  },
   "Lumbridge cemetery": {
     name: "Lumbridge cemetery",
     wiki: "Lumbridge cemetery",

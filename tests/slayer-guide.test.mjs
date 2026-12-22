@@ -35,7 +35,11 @@ const WIKI = /^https:\/\/runescape\.wiki\/w\/\S+$/;
 
 const tasksOf = (master) => SLAYER_TASKS.filter((t) => t.master === master);
 const dated = (entry, label) => {
-  assert.equal(entry.checked, CHECKED, `${label} checked`);
+  // Entries added or rechecked after 2 December 2026 carry their own date.
+  assert.ok(
+    [CHECKED, "2026-12-23"].includes(entry.checked),
+    `${label} checked`,
+  );
   assert.ok(entry.sources.length > 0, `${label} has sources`);
   // CheckedSources keys its links by URL, so a repeat would break the render.
   assert.equal(

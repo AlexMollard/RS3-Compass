@@ -11,8 +11,9 @@ import type { CompassController, Notice, SavedState } from "./compassContext";
 import {
   BACKUP_SUFFIX,
   PROGRESS_KEY,
-  backUpProgress,
+  collectBackups,
   collectProgress,
+  replaceProgress,
 } from "./progressKeys.ts";
 import { playerKey, publicProfileId } from "./playerName.ts";
 import { clearRememberedPlayer, rememberPlayer } from "./rememberedPlayer.ts";
@@ -28,7 +29,7 @@ import { createPlayerSynchronizer, type SyncTarget } from "./playerSync.ts";
 import { snapshotFetchedAt } from "./sourceStatus.ts";
 import { isGroupLookup } from "./groupData.ts";
 import { isRecord, isSkillLevel, isSkillLevelMap } from "./guards.ts";
-import { BOSSES, bossUniques } from "../bosses.ts";
+import { activitySubject } from "./activityPresentation.ts";
 import { mergeAutoTicks } from "./collectionLog.ts";
 import { isEventLog, mergeEventLog } from "./eventLog.ts";
 
@@ -283,6 +284,33 @@ function rememberSelection(profile: Profile) {
   else clearRememberedPlayer();
 }
 
+/** Points the remembered-player cookie at a replaced save, so a reload keeps its selection. */
+export function rememberActive(saved: SavedState) {
+  if (typeof document === "undefined") return;
+  const active = saved.profiles.find((p) => p.id === saved.activeId);
+  try {
+    if (active) rememberSelection(active);
+    else clearRememberedPlayer();
+  } catch {
+    // An imported name Jagex would reject can't be remembered.
+    clearRememberedPlayer();
+  }
+}
+
+export { KEY as SAVE_KEY, parseSaved };
+
+/**
+ * Swaps the progress with its backup, so restoring again undoes it. Returns the
+ * restored main save if there was one; throws, changing nothing, when it can't.
+ */
+export function restorePrevious(storage: Storage): SavedState | undefined {
+  const backups = collectBackups(storage);
+  const saved = KEY in backups ? parseSaved(backups[KEY]) : undefined;
+  if (KEY in backups && !saved) throw new Error("Unreadable backup");
+  replaceProgress(storage, backups);
+  return saved;
+}
+
 export function createCompassController(): CompassController {
   const state = writable<SavedState>({
     version: 1,
@@ -339,6 +367,24 @@ export function createCompassController(): CompassController {
     // A toast with a button stays long enough to reach it.
     timer = setTimeout(() => notice.set(undefined), action ? 8000 : 4500);
   }
+  // The boss list loads only when a log holds a drop. It merges into whatever the
+  // state is by then, and collectedAuto keeps each drop to one tick.
+  function autoTick(id: string) {
+    void import("../bosses.ts").then(
+      ({ BOSSES, bossUniques }) => {
+        const profile = get(state).profiles.find((p) => p.id === id);
+        if (!profile) return;
+        const ticked = mergeAutoTicks(profile, BOSSES, bossUniques);
+        if (ticked === profile) return;
+        state.update((current) => ({
+          ...current,
+          profiles: current.profiles.map((p) => (p.id === id ? ticked : p)),
+        }));
+      },
+      // Offline or redeployed: the next refresh reads the same log and tries again.
+      () => {},
+    );
+  }
   function startSaving() {
     unsubscribe = state.subscribe((saved) => {
       try {
@@ -392,6 +438,18 @@ export function createCompassController(): CompassController {
       if (!group) return;
       const mode =
         current.profiles.find((p) => p.id === current.activeId)?.mode ?? "f2p";
+      // The official roster proves what the Ironman Hiscores can't; cached members aren't re-fetched.
+      const members = new Set(
+        group.members.map((member) => publicProfileId(member.name)),
+      );
+      state.update((s) => ({
+        ...s,
+        profiles: s.profiles.map((p) =>
+          members.has(p.id) && p.kind === "Regular account"
+            ? { ...p, kind: "Group Ironman" }
+            : p,
+        ),
+      }));
       await Promise.all(
         group.members.map((member) => {
           const target: SyncTarget = {
@@ -483,27 +541,18 @@ export function createCompassController(): CompassController {
       const parsed = parseExport(text);
       if (!parsed) return false;
       const { saved, extras } = parsed;
-      const keys = [KEY, ...Object.keys(extras)];
-      const before = new Map(keys.map((k) => [k, localStorage.getItem(k)]));
       try {
-        backUpProgress(localStorage, keys);
-        for (const [key, value] of Object.entries(extras))
-          localStorage.setItem(key, value);
-        localStorage.setItem(KEY, JSON.stringify(saved));
+        replaceProgress(localStorage, {
+          ...extras,
+          [KEY]: JSON.stringify(saved),
+        });
       } catch {
-        // Out of space part-way: put back what was there, so nothing is half-imported.
-        for (const [key, value] of before)
-          try {
-            if (value === null) localStorage.removeItem(key);
-            else localStorage.setItem(key, value);
-          } catch {
-            // The backup keys still hold the earlier values.
-          }
         notify("Could not save that file in this browser.");
         return false;
       }
       // So a save from this tab before the reload cannot write the old state back.
       state.set(saved);
+      rememberActive(saved);
       return true;
     },
     destroy() {
@@ -672,10 +721,7 @@ export function createCompassController(): CompassController {
             ? { before: existing?.hiscoresLevels, after: player.levels }
             : undefined,
         );
-        if (eventLog !== existing?.eventLog) {
-          profile = { ...profile, eventLog };
-          profile = mergeAutoTicks(profile, BOSSES, bossUniques);
-        }
+        if (eventLog !== existing?.eventLog) profile = { ...profile, eventLog };
         return {
           ...current,
           welcomed: options?.select !== false ? true : current.welcomed,
@@ -686,6 +732,9 @@ export function createCompassController(): CompassController {
         };
       });
       synchronizer.received(id, player);
+      const log = get(state).profiles.find((p) => p.id === id)?.eventLog;
+      if (log?.events.some((e) => activitySubject(e)?.kind === "item"))
+        autoTick(id);
       if (options?.select !== false || get(state).activeId !== previousActiveId)
         rememberSelection(
           get(state).profiles.find((profile) => profile.id === id)!,

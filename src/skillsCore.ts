@@ -151,13 +151,13 @@ const sites: Record<string, TrainingSite[]> = {
   "fly-fishing": [
     site(
       "Gunnarsgrunn river lure spot",
-      "Fishing spot (lure, bait)",
+      "Fishing spot (lure, freshwater)",
       3108,
       3433,
     ),
   ],
   "tuna-swordfish": [
-    site("Musa Point harpoon spot", "Fishing spot (cage, harpoon)", 2923, 3180),
+    site("Musa Point harpoon spot", "Fishing spot (harpoon, rare)", 2923, 3180),
   ],
   "menaphos-fish": [
     site("Menaphos port fishing spot", "Fishing spot (Menaphos)", 3212, 2625),

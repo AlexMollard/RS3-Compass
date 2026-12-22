@@ -106,3 +106,23 @@ test("a client over its share is throttled with retryAfter", async () => {
   );
   await service.prices(["A"], "5.6.7.8");
 });
+
+test("a 'not found' reply means the prices are unknown, and is cached", async () => {
+  const { urls, service } = setup({
+    success: false,
+    error: "Item(s) not found in the database",
+  });
+  assert.deepEqual(await service.prices(["Nope"]), {});
+  assert.deepEqual(await service.prices(["Nope"]), {});
+  assert.equal(urls.length, 1);
+});
+
+test("any other unsuccessful reply is a 502 and is not cached", async () => {
+  const { urls, service } = setup({ success: false, error: "Database down" });
+  for (let i = 0; i < 2; i++)
+    await assert.rejects(
+      service.prices(["A"]),
+      (e) => e instanceof PriceLookupError && e.status === 502,
+    );
+  assert.equal(urls.length, 2);
+});

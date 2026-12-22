@@ -33,9 +33,19 @@
     }
   };
 
+  const save = (next: RecapStore) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      // Storage full or blocked: the recap still works for this page view.
+    }
+  };
+
   let store = $state<RecapStore>();
   onMount(() => {
-    store = startVisit(load(), Date.now());
+    const started = startVisit(load(), Date.now());
+    save(started);
+    store = started;
   });
 
   let players = $derived(
@@ -48,16 +58,13 @@
   // Fresh data only advances `latest`; the comparison base stays put for the whole visit.
   $effect(() => {
     if (!store) return;
-    let next = store;
+    // Build on what is stored, so an import or another tab is not overwritten.
+    let next = load() ?? store;
     for (const p of players) {
       const snap = takeSnapshot(p);
       if (snap) next = observe(next, p.name, snap, Date.now());
     }
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {
-      // Storage full or blocked: the recap still works for this page view.
-    }
+    save(next);
   });
 
   let rows = $derived(

@@ -2,7 +2,12 @@
 // Browser storage belongs to one address, so the old site packs it into the new
 // address's #fragment, which browsers never send to a server.
 // shortcut: remove with the old-site banner once Deno Deploy shuts down (April 2027).
-import { PROGRESS_KEY, collectProgress } from "./progressKeys.ts";
+import { SAVE_KEY, parseSaved } from "./profileStore.ts";
+import {
+  PROGRESS_KEY,
+  collectProgress,
+  replaceProgress,
+} from "./progressKeys.ts";
 
 export const NEW_SITE = "https://rs3-compass.alexmollard.workers.dev";
 const PREFIX = "#move=";
@@ -62,7 +67,8 @@ export async function moveUrl(
 /**
  * The progress carried in a #move= fragment, or undefined if there is none or
  * it is not valid Compass data. Anyone can craft such a link, so only Compass
- * keys with string values are accepted, and the caller asks before writing.
+ * keys with string values and a readable main save are accepted, and the caller
+ * asks before writing.
  */
 export async function readMove(
   hash: string,
@@ -92,16 +98,14 @@ export async function readMove(
       )
     )
       return undefined;
-    return Object.fromEntries(entries) as Record<string, string>;
+    const progress = Object.fromEntries(entries) as Record<string, string>;
+    return parseSaved(progress[SAVE_KEY] ?? "") ? progress : undefined;
   } catch {
     return undefined;
   }
 }
 
-/** Replaces this browser's Compass entries with the moved ones. */
+/** Replaces this browser's Compass entries with the moved ones, backing them up; all or nothing. */
 export function applyMove(storage: Storage, progress: Record<string, string>) {
-  for (const key of Object.keys(collectProgress(storage)))
-    storage.removeItem(key);
-  for (const [key, value] of Object.entries(progress))
-    storage.setItem(key, value);
+  replaceProgress(storage, progress, Object.keys(collectProgress(storage)));
 }

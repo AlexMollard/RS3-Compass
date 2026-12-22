@@ -122,7 +122,7 @@
           <span class="num">{gain ? "+" + shortXp(gain.total) : "–"}</span>
         </button>
         {#if gain && !gain.covers}<p class="meta note">
-            Tracked since {since(gain.from)}.
+            Counted since {since(gain.from)}.
           </p>{/if}
         {#if gain && open === row.id}
           {@const skills = Object.entries(gain.skills).sort(
@@ -185,10 +185,9 @@
   }
   .row {
     display: grid;
-    grid-template-columns: minmax(90px, 1fr) minmax(120px, 1.2fr) minmax(
-        60px,
-        1.6fr
-      ) 64px;
+    grid-template-columns:
+      minmax(90px, 1fr) minmax(120px, 1.2fr) minmax(60px, 1.6fr)
+      64px;
     align-items: center;
     gap: 12px;
     width: 100%;

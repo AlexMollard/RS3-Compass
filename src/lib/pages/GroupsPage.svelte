@@ -7,7 +7,11 @@
   import { fetchGroup } from "../groupClient";
   import { continuesGroup } from "../groupData";
   import type { GroupLookup, GroupSize } from "../groupTypes";
-  import { groupPlayers, groupSkillSummary } from "../groupProgress";
+  import {
+    groupPlayers,
+    groupSkillSummary,
+    type ComparedPlayer,
+  } from "../groupProgress";
   import { playerKey, publicProfileId } from "../playerName";
   import { relativeTime } from "../relativeTime";
   import {
@@ -30,7 +34,6 @@
   import StatusChip from "../components/StatusChip.svelte";
   import Button from "../components/Button.svelte";
   import WhoCanMake from "../components/WhoCanMake.svelte";
-  import GroupTogether from "../components/GroupTogether.svelte";
 
   const controller = getCompass();
   const saved = controller.state;
@@ -40,7 +43,7 @@
   let competitive = $state(false);
   // Selected group and view live in the URL so refresh, Back and links keep them.
   let selectedId = $derived(page.url.searchParams.get("group") ?? "");
-  function setUrl(next: { group?: string; view?: string }) {
+  function setUrl(next: { group?: string; view?: string; out?: string }) {
     const url = new URL(page.url.href);
     for (const [key, value] of Object.entries(next))
       if (value) url.searchParams.set(key, value);
@@ -62,12 +65,32 @@
   let group = $derived(
     groups.find((g) => String(g.id) === selectedId) ?? groups[0],
   );
-  let members = $derived(group ? groupPlayers(group, $saved.profiles) : []);
+  // With no official group, the saved public players stand in for one.
+  const MAX_TONIGHT = 5;
+  let savedPlayers = $derived(
+    $saved.profiles.filter((p) => p.source === "hiscores"),
+  );
+  let own = $derived(!group && savedPlayers.length >= 2);
+  // Who's sitting out is a URL choice, not saved state.
+  let out = $derived(page.url.searchParams.get("out")?.split(",") ?? []);
+  let playing = $derived.by(() => {
+    const left = savedPlayers.filter((p) => !out.includes(p.id));
+    return (left.length >= 2 ? left : savedPlayers).slice(0, MAX_TONIGHT);
+  });
+  function setPlaying(id: string, on: boolean) {
+    const next = on ? out.filter((o) => o !== id) : [...out, id];
+    setUrl({ out: next.join(",") });
+  }
+  let members = $derived<ComparedPlayer[]>(
+    group
+      ? groupPlayers(group, $saved.profiles)
+      : own
+        ? playing.map((p) => ({ member: { name: p.name }, profile: p }))
+        : [],
+  );
   let ids = $derived(members.flatMap((m) => (m.profile ? [m.profile.id] : [])));
   let syncKey = $derived(JSON.stringify([group?.id, ids]));
-  let memberIds = $derived(
-    group?.members.map((m) => publicProfileId(m.name)) ?? [],
-  );
+  let memberIds = $derived(members.map((m) => publicProfileId(m.member.name)));
   let memberBusy = $derived(memberIds.some((id) => isSyncBusy($sync[id])));
   // Skills where a member is among the leaders; unknown without published levels.
   let highestCounts = $derived(
@@ -121,11 +144,13 @@
     }
   }
   async function refresh(staleOnly = true) {
-    if (!group || document.visibilityState === "hidden") return;
-    void controller.refreshPlayers(ids, {
-      staleOnly,
-      scope: staleOnly ? "group-view" : undefined,
-    });
+    if (document.visibilityState === "hidden") return;
+    if (ids.length)
+      void controller.refreshPlayers(ids, {
+        staleOnly,
+        scope: staleOnly ? "group-view" : undefined,
+      });
+    if (!group) return;
     const target = group;
     if (Date.now() - target.fetchedAt < 600_000) {
       if (!staleOnly)
@@ -201,17 +226,24 @@
 <div class="groups-page page-enter">
   <PageHeading
     title="Group Ironman"
-    subtitle={`${groups.length} saved ${groups.length === 1 ? "group" : "groups"}`}
+    subtitle={own
+      ? "Your saved players"
+      : `${groups.length} saved ${groups.length === 1 ? "group" : "groups"}`}
   >
-    {#snippet trailing()}{#if groups.length}<Button
+    {#snippet trailing()}{#if groups.length || own}<Button
           onclick={() => {
             cancelLookup();
             lookupError = "";
             adding = !adding;
-          }}>{adding ? "Close group search" : "Add another group"}</Button
+          }}
+          >{adding
+            ? "Close group search"
+            : groups.length
+              ? "Add another group"
+              : "Load official group"}</Button
         >{/if}{/snippet}
   </PageHeading>
-  {#if !groups.length || adding}
+  {#if (!groups.length && !own) || adding}
     <GameWindow title="Find your group" icon="Group_Ironman_badge.png">
       <form class="group-form" onsubmit={(event) => void add(event)}>
         <label class="group-name"
@@ -267,8 +299,8 @@
       </form>
     </GameWindow>
   {/if}
-  {#if group}
-    {#if groups.length > 1}<div class="saved-group-picker">
+  {#if group || own}
+    {#if group && groups.length > 1}<div class="saved-group-picker">
         <FilterSelect
           label="Group"
           marks={false}
@@ -284,78 +316,110 @@
           }}
         />
       </div>{/if}
-    <section
-      class="group-banner flat-section"
-      aria-label={group.name + " overview"}
-    >
-      <div class="banner-body">
-        <span class="helm">
-          <GameArt
-            file={group.isCompetitive
-              ? "Competitive_Group_Ironman_helm.png"
-              : "Group_Ironman_helm.png"}
-            size={40}
-          />
-        </span>
-        <div class="banner-title">
-          <span class="meta"
-            >{group.isCompetitive ? "Competitive" : "Regular"} · {group.size}
-            players{group.founder ? " · Founder group" : ""}</span
-          >
-          <h2>{group.name}</h2>
-        </div>
-        <div class="banner-actions">
-          {#if Date.now() - group.fetchedAt > 86_400_000}<StatusChip
-              tone="warn"
-              label={"Roster checked " + relativeTime(group.fetchedAt)}
-            />{/if}
-          <Button
-            disabled={refreshing || memberBusy}
-            onclick={() => void refresh(false)}
-          >
-            <RefreshCw size={16} aria-hidden="true" />{refreshing || memberBusy
-              ? "Refreshing…"
-              : "Refresh"}
-          </Button>
-          {#if members.some((m) => !m.profile)}
-            <Button
-              disabled={memberBusy}
-              onclick={() => void controller.importGroupMembers(group!.id)}
-              >Load missing players</Button
-            >
-          {/if}
-          <a class="btn btn-quiet" href={"/activity?group=" + group.id}
-            >Group activity</a
-          >
-        </div>
-      </div>
-      <div class="stat-row">
-        <GameStat label="Group total level" value={number(group.totalLevel)} />
-        <GameStat label="Group XP" value={number(group.totalXp)} />
-        <GameStat
-          label="Group rank"
-          value={group.rank == null ? "Not reported" : number(group.rank)}
-        />
-      </div>
-      <a
-        class="official-link"
-        href={sourceUrl(group)}
-        target="_blank"
-        rel="noopener noreferrer">Official Hiscores ↗</a
+    {#if !group}
+      <fieldset class="playing">
+        <legend>Playing tonight</legend>
+        {#each savedPlayers as p (p.id)}
+          {@const on = playing.some((x) => x.id === p.id)}
+          <label>
+            <input
+              type="checkbox"
+              checked={on}
+              disabled={on
+                ? playing.length <= 2
+                : playing.length >= MAX_TONIGHT}
+              onchange={(event) =>
+                setPlaying(p.id, event.currentTarget.checked)}
+            />{p.name}
+          </label>
+        {/each}
+        {#if savedPlayers.length > MAX_TONIGHT}<p class="source">
+            Up to {MAX_TONIGHT} at a time.
+          </p>{/if}
+        <Button disabled={memberBusy} onclick={() => void refresh(false)}>
+          <RefreshCw size={16} aria-hidden="true" />{memberBusy
+            ? "Refreshing…"
+            : "Refresh"}
+        </Button>
+      </fieldset>
+    {:else}
+      <section
+        class="group-banner flat-section"
+        aria-label={group.name + " overview"}
       >
-    </section>
-    {#if failures[group.id]}<SourceBanner
-        notice={{
-          tone: "stale",
-          title: "Group service unavailable",
-          message: failures[group.id],
-          retry: true,
-        }}
-        onRetry={retry}
-      />{/if}
-    {#if messages[group.id]}<p class="source" role="status">
-        {messages[group.id]}
-      </p>{/if}
+        <div class="banner-body">
+          <span class="helm">
+            <GameArt
+              file={group.isCompetitive
+                ? "Competitive_Group_Ironman_helm.png"
+                : "Group_Ironman_helm.png"}
+              size={40}
+            />
+          </span>
+          <div class="banner-title">
+            <span class="meta"
+              >{group.isCompetitive ? "Competitive" : "Regular"} · {group.size}
+              players{group.founder ? " · Founder group" : ""}</span
+            >
+            <h2>{group.name}</h2>
+          </div>
+          <div class="banner-actions">
+            {#if Date.now() - group.fetchedAt > 86_400_000}<StatusChip
+                tone="warn"
+                label={"Roster checked " + relativeTime(group.fetchedAt)}
+              />{/if}
+            <Button
+              disabled={refreshing || memberBusy}
+              onclick={() => void refresh(false)}
+            >
+              <RefreshCw size={16} aria-hidden="true" />{refreshing ||
+              memberBusy
+                ? "Refreshing…"
+                : "Refresh"}
+            </Button>
+            {#if members.some((m) => !m.profile)}
+              <Button
+                disabled={memberBusy}
+                onclick={() => void controller.importGroupMembers(group!.id)}
+                >Load missing players</Button
+              >
+            {/if}
+            <a class="btn btn-quiet" href={"/activity?group=" + group.id}
+              >Group activity</a
+            >
+          </div>
+        </div>
+        <div class="stat-row">
+          <GameStat
+            label="Group total level"
+            value={number(group.totalLevel)}
+          />
+          <GameStat label="Group XP" value={number(group.totalXp)} />
+          <GameStat
+            label="Group rank"
+            value={group.rank == null ? "Not reported" : number(group.rank)}
+          />
+        </div>
+        <a
+          class="official-link"
+          href={sourceUrl(group)}
+          target="_blank"
+          rel="noopener noreferrer">Official Hiscores ↗</a
+        >
+      </section>
+      {#if failures[group.id]}<SourceBanner
+          notice={{
+            tone: "stale",
+            title: "Group service unavailable",
+            message: failures[group.id],
+            retry: true,
+          }}
+          onRetry={retry}
+        />{/if}
+      {#if messages[group.id]}<p class="source" role="status">
+          {messages[group.id]}
+        </p>{/if}
+    {/if}
     <div
       class="roster-grid"
       role="list"
@@ -449,64 +513,81 @@
         </article>
       {/each}
     </div>
-    <ChoiceStrip
-      label="Group view"
-      legend="hidden"
-      variant="joined"
-      name="group-view"
-      value={view}
-      choices={[
-        { value: "skills", label: "Skills" },
-        { value: "together", label: "Together" },
-        { value: "makers", label: "Who can make it" },
-      ]}
-      onChange={(value) =>
-        setUrl({ view: value === "skills" ? undefined : value })}
-    />
-    {#if view === "together"}<GroupTogether
-        members={members.map((m) => ({
-          name: m.member.name,
-          profile: m.profile,
-        }))}
-      />{:else if view === "makers"}<WhoCanMake players={members} />{:else}<div
-        class="two"
-      >
+    <!-- Home links here, past the player cards. -->
+    <div id="views">
+      <ChoiceStrip
+        label="Group view"
+        legend="hidden"
+        variant="joined"
+        name="group-view"
+        value={view}
+        choices={[
+          { value: "skills", label: "Skills" },
+          { value: "together", label: "Tonight" },
+          { value: "makers", label: "Who can make it" },
+        ]}
+        onChange={(value) =>
+          setUrl({ view: value === "skills" ? undefined : value })}
+      />
+    </div>
+    {#if view === "together"}
+      {#await import("../components/GroupTogether.svelte")}
+        <p class="meta" role="status">Loading tonight's picks…</p>
+      {:then { default: GroupTogether }}
+        <GroupTogether
+          members={members.map((m) => ({
+            name: m.member.name,
+            profile: m.profile,
+          }))}
+        />
+      {:catch}
+        <p class="meta" role="alert">
+          Couldn't load tonight's picks. Reload the page.
+        </p>
+      {/await}{:else if view === "makers"}<WhoCanMake
+        players={members}
+      />{:else}<div class="two">
         <SkillComparison
           players={members}
           id="group"
-          highestLabel="Highest published in the group"
+          highestLabel={group
+            ? "Highest published in the group"
+            : "Highest published among them"}
           sourceNote="Individual source times are shown under each member."
         />
         <aside class="side-panels">
-          <GameWindow title="Latest from the group">
-            <a class="side-link" href={"/activity?group=" + group.id}
-              >Open the group feed</a
+          <GameWindow title={group ? "Latest from the group" : "Latest"}>
+            <a
+              class="side-link"
+              href={group ? "/activity?group=" + group.id : "/activity"}
+              >Open the {group ? "group" : "activity"} feed</a
             >
           </GameWindow>
         </aside>
       </div>{/if}
-    <div class="remove-group">
-      {#if removing === group.id}<p role="alert">
-          Remove this cached group? Individual players and their local plans
-          will stay.
-        </p>
-        <div class="actions">
-          <Button
-            onclick={() => {
-              const id = group!.id;
-              cancelLookup();
-              controller.removeGroup(id);
-              setUrl({ group: undefined });
-              removing = null;
-            }}>Remove group</Button
-          ><Button onclick={() => (removing = null)}>Keep group</Button>
-        </div>{:else}<Button
-          variant="quiet"
-          onclick={() => (removing = group!.id)}>Remove cached group</Button
-        >{/if}
-    </div>
+    {#if group}<div class="remove-group">
+        {#if removing === group.id}<p role="alert">
+            Remove this cached group? Individual players and their local plans
+            will stay.
+          </p>
+          <div class="actions">
+            <Button
+              onclick={() => {
+                const id = group!.id;
+                cancelLookup();
+                controller.removeGroup(id);
+                setUrl({ group: undefined });
+                removing = null;
+              }}>Remove group</Button
+            ><Button onclick={() => (removing = null)}>Keep group</Button>
+          </div>{:else}<Button
+            variant="quiet"
+            onclick={() => (removing = group!.id)}>Remove cached group</Button
+          >{/if}
+      </div>{/if}
   {:else}<p class="empty-state">
-      Add a group to compare its members and follow their public activity.
+      Add a group, or <a href="/players">save two or more players</a>, to
+      compare them and see what to do together.
     </p>{/if}
 </div>
 
@@ -657,6 +738,32 @@
   }
   .remove-group {
     padding-top: 4px;
+  }
+  .playing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .playing legend {
+    font-weight: 600;
+  }
+  .playing label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .playing input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acc);
   }
   @media (max-width: 980px) {
     .two {

@@ -22,9 +22,10 @@
     REWARD_LINKS,
     REWARD_REFERENCES,
     SUPPLY_LINKS,
-  } from "../../questsImported";
+  } from "../../questDetailsImported";
   import { wikiHref } from "../../wiki";
   import { activeProfile, getCompass } from "../compassContext";
+  import { GUEST_ID } from "../guest";
   import {
     INVENTORY_SIZE,
     inventorySlots,
@@ -75,6 +76,8 @@
   };
 
   let profile = $derived(activeProfile($saved));
+  // Nothing is known about a guest, so nothing is reported as left to do.
+  let guest = $derived(profile.id === GUEST_ID);
   let quest = $derived(QUESTS.find((q) => q.id === selectedId) ?? QUESTS[1]);
   let locked = $derived(quest.members && profile.mode === "f2p");
   let complete = $derived(profile.completedQuests.includes(quest.id));
@@ -283,8 +286,7 @@
               : status === "unknown"
                 ? "Not recorded"
                 : `${n.level - have!} short`,
-          tone:
-            status === "met" ? "ok" : status === "unknown" ? "info" : "gap",
+          tone: status === "met" ? "ok" : status === "unknown" ? "info" : "gap",
         };
       });
   });
@@ -574,7 +576,7 @@
       >
     </p>{/if}
   <p class="quest-why"><GameText text={quest.why} /></p>
-  {#if !complete}<div class="summary tone-{summary.tone}">
+  {#if !complete && !guest}<div class="summary tone-{summary.tone}">
       <span class="summary-label">{summary.label}</span>
       <span class="summary-text">{summary.text}</span>
       {#if startWith && earlierLeft}{@const first = questById.get(startWith)!}<a
@@ -746,13 +748,13 @@
                     >{q.members ? "Members" : "F2P"} · {q.difficulty}</small
                   ><a href={questPath(q.id)}>{q.name}</a></span
                 >
-                <span class="gain-side" class:ready={!done && !left}
-                  >{done
-                    ? "Done"
-                    : left
-                      ? `${left} more ${left === 1 ? "quest" : "quests"} first`
-                      : "Can start"}</span
-                >
+                {#if !guest}<span class="gain-side" class:ready={!done && !left}
+                    >{done
+                      ? "Done"
+                      : left
+                        ? `${left} more ${left === 1 ? "quest" : "quests"} first`
+                        : "Can start"}</span
+                  >{/if}
               </li>
             {/each}
           </ul>
@@ -897,7 +899,9 @@
               class="reward-group"
             >
               <h3>
-                Unlocks <span>{rewardUnlocks.length + unlockedBosses.length}</span>
+                Unlocks <span
+                  >{rewardUnlocks.length + unlockedBosses.length}</span
+                >
               </h3>
               <ul class="gains">
                 {#each rewardUnlocks as entry (entry)}{@render rewardRow(

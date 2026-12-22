@@ -10,13 +10,14 @@ import type { SlayerMaster } from "./slayerTypes.ts";
 export const ALTERNATIVE_IDS = ["the-raptor", "mandrith"];
 
 /**
- * Orders the masters up the ladder: Slayer requirement, then combat requirement. Turael, the Wiki's starting master,
- * sorts above Jacquelyn when their requirements tie, so he is the one chosen.
+ * Turael needs 40 Combat since 2 December 2026, above Vannaka's 30, but stays a starter master: just above
+ * Jacquelyn (0) and below every other.
  */
+const combatRung = (m: SlayerMaster) => (m.id === "turael" ? 1 : m.combat);
+
+/** Orders the masters up the ladder: Slayer requirement, then combat rung. */
 export const byLadder = (a: SlayerMaster, b: SlayerMaster) =>
-  a.slayer - b.slayer ||
-  a.combat - b.combat ||
-  Number(a.id === "turael") - Number(b.id === "turael");
+  a.slayer - b.slayer || combatRung(a) - combatRung(b);
 
 export type MasterChoice = {
   master?: SlayerMaster;
@@ -69,7 +70,12 @@ export function masterFor(profile: Profile): MasterChoice {
   const master = ladder.filter(usable).at(-1);
   return {
     master,
-    next: ladder.find((m) => !master || byLadder(m, master) > 0),
+    // Members reach Vannaka (30 Combat) before Turael (40), so Turael is never their next step.
+    next: ladder.find(
+      (m) =>
+        (!master || byLadder(m, master) > 0) &&
+        !(profile.mode === "members" && m.id === "turael"),
+    ),
     alternatives: inMode.filter(
       (m) => ALTERNATIVE_IDS.includes(m.id) && usable(m),
     ),

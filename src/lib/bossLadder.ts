@@ -73,11 +73,13 @@ export function ladderPosition(
   };
 }
 
-export function meetsTier(
+/** Whether the tier's stats are met, reading every unrecorded level as `missing`. */
+function meets(
   levels: Record<string, number>,
   tier: BossTier,
+  missing: number,
 ): boolean {
-  const lv = (skill: string) => levels[skill] ?? 1;
+  const lv = (skill: string) => levels[skill] ?? missing;
   const best = Math.max(
     Math.min(lv("Attack"), lv("Strength")),
     lv("Ranged"),
@@ -87,6 +89,12 @@ export function meetsTier(
   const need = TIER_STATS[tier];
   return best >= need && lv("Constitution") >= need && lv("Defence") >= need;
 }
+
+/** True only when recorded levels prove it. */
+export const meetsTier = (
+  levels: Record<string, number>,
+  tier: BossTier,
+): boolean => meets(levels, tier, 1);
 
 const questName = (id: string) => QUESTS.find((q) => q.id === id)?.name ?? id;
 
@@ -103,25 +111,29 @@ export function bossStatus(profile: Profile, boss: BossRecord): BossStatus {
       };
     }
   }
-  const recorded = Object.keys(profile.levels).length > 0;
-  if (recorded) {
-    for (const req of boss.requirements) {
-      if (
-        req.kind === "skill" &&
-        (profile.levels[req.skill] ?? 1) < req.level
-      ) {
-        return { kind: "skill", text: `Needs ${req.level} ${req.skill}` };
-      }
+  const unknown: BossStatus = { kind: "unknown", text: "Levels not recorded" };
+  if (!Object.keys(profile.levels).length) return unknown;
+  let unproven = false;
+  for (const req of boss.requirements) {
+    if (req.kind !== "skill") continue;
+    const have = profile.levels[req.skill];
+    if (have === undefined) {
+      // Every character starts with 10 Constitution and 1 in the rest.
+      if (req.level > (req.skill === "Constitution" ? 10 : 1)) unproven = true;
+    } else if (have < req.level) {
+      return { kind: "skill", text: `Needs ${req.level} ${req.skill}` };
     }
   }
-  if (!recorded) return { kind: "unknown", text: "Levels not recorded" };
-  if (meetsTier(profile.levels, boss.tier)) {
-    return { kind: "ready", text: "Ready now" };
+  // Short even with every unrecorded level maxed, so the recorded ones prove it.
+  if (!meets(profile.levels, boss.tier, 120)) {
+    return {
+      kind: "levels",
+      text: `Around ${TIER_STATS[boss.tier]} combat stats`,
+    };
   }
-  return {
-    kind: "levels",
-    text: `Around ${TIER_STATS[boss.tier]} combat stats`,
-  };
+  return unproven || !meetsTier(profile.levels, boss.tier)
+    ? unknown
+    : { kind: "ready", text: "Ready now" };
 }
 
 export function defaultDropVersion(

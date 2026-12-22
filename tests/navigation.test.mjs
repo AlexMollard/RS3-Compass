@@ -35,7 +35,7 @@ test("bossing routes resolve and an unknown boss id is a 404", () => {
 test("skill addresses redirect other cases and reject unknown skills", () => {
   const skill = (name) => () => loadSkill({ params: { name } });
   assert.equal(skill(undefined)(), undefined);
-  assert.equal(skill("Attack")(), undefined);
+  assert.deepEqual(skill("Attack")(), { name: "Attack" });
   assert.throws(skill("attack"), { status: 308, location: "/skills/Attack" });
   assert.throws(skill("Foo"), { status: 404 });
 });

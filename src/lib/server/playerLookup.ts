@@ -23,7 +23,7 @@ import {
   createWindowLimiter,
   IN_FLIGHT_RETRY_SECONDS,
 } from "./rateLimit.ts";
-import { upstreamInit } from "./upstream.ts";
+import { logUpstreamFailure, upstreamInit } from "./upstream.ts";
 
 export const PLAYER_CACHE_MS = 10 * 60 * 1000;
 export const PLAYER_PARTIAL_CACHE_MS = 30 * 1000;
@@ -230,12 +230,17 @@ export function createPlayerLookupService(
           const response = await sourceFetch(url, hiscoresInit());
           if (response.status === 404)
             return { status: "unranked-or-unavailable" };
-          if (!response.ok) return { status: "service-unavailable" };
+          if (!response.ok) {
+            if (response.status !== 429)
+              console.error(`Hiscores returned HTTP ${response.status}`);
+            return { status: "service-unavailable" };
+          }
           return {
             status: "available",
             data: parseHiscores(await response.json(), name, now()),
           };
-        } catch {
+        } catch (cause) {
+          logUpstreamFailure("Hiscores", cause);
           return { status: "service-unavailable" };
         }
       };

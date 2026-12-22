@@ -2,7 +2,12 @@ import type { PlayerQuest, QuestImport } from "../playerTypes.ts";
 import { isRecord, isSafeInteger } from "../guards.ts";
 import { isPlayerQuestStatus } from "../playerData.ts";
 import { samePlayerName } from "../playerName.ts";
-import { adventurerError, fetchAdventurer } from "./adventurerLookup.ts";
+import {
+  adventurerError,
+  fetchAdventurer,
+  logAdventurerResult,
+} from "./adventurerLookup.ts";
+import { logUpstreamFailure } from "./upstream.ts";
 
 export function parseQuestResponse(value: unknown): QuestImport {
   const unavailable = (): QuestImport => ({
@@ -57,14 +62,22 @@ export async function lookupQuests(
   fetcher: typeof fetch,
 ): Promise<QuestImport> {
   try {
-    const { value, ok } = await fetchAdventurer(name, "playerQuests", fetcher);
-    const result = ok
+    const { value, ok, status } = await fetchAdventurer(
+      name,
+      "playerQuests",
+      fetcher,
+    );
+    const parsed: QuestImport = ok
       ? parseQuestResponse(value)
-      : { status: "unavailable" as const, reason: adventurerError(value) };
-    return result.status === "available" && !samePlayerName(result.name, name)
-      ? { status: "unavailable", reason: "service-unavailable" }
-      : result;
-  } catch {
+      : { status: "unavailable", reason: adventurerError(value) };
+    const result: QuestImport =
+      parsed.status === "available" && !samePlayerName(parsed.name, name)
+        ? { status: "unavailable", reason: "service-unavailable" }
+        : parsed;
+    logAdventurerResult("playerQuests", result, status);
+    return result;
+  } catch (cause) {
+    logUpstreamFailure("playerQuests", cause);
     return { status: "unavailable", reason: "service-unavailable" };
   }
 }

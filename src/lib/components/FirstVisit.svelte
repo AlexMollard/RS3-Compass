@@ -12,12 +12,18 @@
   }: {
     samples: Profile[];
     canEnterByHand: boolean;
-    onLookup: (name: string, mode: Profile["mode"]) => void;
+    onLookup: (
+      name: string,
+      mode: Profile["mode"],
+      kind: Profile["kind"],
+    ) => void;
     onSample: (id: string) => void;
     onManual: () => void;
   } = $props();
   let name = $state(""),
-    mode = $state<Profile["mode"]>("f2p");
+    mode = $state<Profile["mode"]>("f2p"),
+    // "Regular account" is the detect option: a lookup turns it into Ironman when the Hiscores say so.
+    kind = $state<Profile["kind"]>("Regular account");
 </script>
 
 <div class="first-visit page-enter">
@@ -31,7 +37,7 @@
     aria-labelledby="fv-lookup"
     onsubmit={(event) => {
       event.preventDefault();
-      if (name.trim()) onLookup(name.trim(), mode);
+      if (name.trim()) onLookup(name.trim(), mode, kind);
     }}
   >
     <h2 id="fv-lookup">Look up your character</h2>
@@ -45,6 +51,11 @@
       required
       bind:value={name}
     />
+    <label for="fv-kind">Account type</label>
+    <select id="fv-kind" class="first-visit-field" bind:value={kind}>
+      <option value="Regular account">Detect from Hiscores</option>
+      <option value="Group Ironman">Group Ironman (can't be detected)</option>
+    </select>
     <div class="first-visit-plan">
       <span class="cap">Plan as</span>
       <div class="first-visit-seg" role="group" aria-label="Planning view">

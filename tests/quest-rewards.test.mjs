@@ -14,7 +14,7 @@ import {
   QUEST_MUSIC,
   REWARD_LINKS,
   REWARD_REFERENCES,
-} from "../src/questsImported.ts";
+} from "../src/questDetailsImported.ts";
 
 test("reward lines sort into quest points, experience, unlocks and items", () => {
   assert.deepEqual(

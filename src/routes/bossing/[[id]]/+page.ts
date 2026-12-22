@@ -8,5 +8,8 @@ export const entries: EntryGenerator = () => BOSSES.map(({ id }) => ({ id }));
 
 // An unknown boss id is a 404, never another boss.
 export const load: PageLoad = ({ params }) => {
-  if (params.id && !bossById(params.id)) error(404, "Boss not found");
+  if (!params.id) return;
+  const boss = bossById(params.id);
+  if (!boss) error(404, "Boss not found");
+  return { name: boss.name };
 };

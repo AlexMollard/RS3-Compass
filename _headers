@@ -1,0 +1,6 @@
+# Applies to static assets (prerendered pages); /api sets the same headers in code.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'

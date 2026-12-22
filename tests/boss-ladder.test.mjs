@@ -119,8 +119,21 @@ test("status rules in order", () => {
     kind: "skill",
     text: "Needs 95 Slayer",
   });
-  // Missing skill key counts as level 1.
-  assert.equal(bossStatus(profile(), s).text, "Needs 95 Slayer");
+  // A missing skill key is unknown, not level 1.
+  assert.equal(bossStatus(profile(), s).kind, "unknown");
+});
+
+test("unrecorded combat stats are unknown unless a known level proves a shortfall", () => {
+  const b = boss("b", "Mid", 1);
+  const kind = (levels) => bossStatus(profile({ levels }), b).kind;
+  assert.equal(kind({ Attack: 99, Strength: 99 }), "unknown");
+  assert.equal(kind({ Defence: 40 }), "levels");
+  assert.equal(kind({ Constitution: 40 }), "levels");
+  // One known style that meets the tier is enough; one weak style proves nothing.
+  assert.equal(kind({ Magic: 90, Defence: 90, Constitution: 90 }), "ready");
+  assert.equal(kind({ Magic: 10, Defence: 90, Constitution: 90 }), "unknown");
+  const weakStyles = { Attack: 10, Ranged: 10, Magic: 10, Necromancy: 10 };
+  assert.equal(kind({ ...weakStyles, Defence: 90 }), "levels");
 });
 
 test("ready, levels and unknown statuses", () => {

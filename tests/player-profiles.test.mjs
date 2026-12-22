@@ -538,7 +538,13 @@ test("Review Focus 4: a save without collection log fields loads, and a malforme
   }
 });
 
-test("A synced event log auto-ticks boss uniques once, and an untick survives the next sync", () => {
+// The boss list loads on demand, so ticks land a moment after the sync.
+const ticksLanded = async () => {
+  await import("../src/bosses.ts");
+  await new Promise((resolve) => setImmediate(resolve));
+};
+
+test("A synced event log auto-ticks boss uniques once, and an untick survives the next sync", async () => {
   const controller = createCompassController();
   const key = "boss:giant-mole:Clingy mole";
   const withDrop = (fetchedAt) => ({
@@ -561,6 +567,10 @@ test("A synced event log auto-ticks boss uniques once, and an untick survives th
   assert.equal(current(controller).collected, undefined);
   assert.equal(current(controller).collectedAuto, undefined);
   controller.addPlayer(withDrop(2000), "Regular account", "f2p");
+  // A change made before the boss list arrives is kept.
+  controller.updateProfile((p) => ({ ...p, packed: ["rope"] }));
+  await ticksLanded();
+  assert.deepEqual(current(controller).packed, ["rope"]);
   assert.deepEqual(current(controller).collected, [key]);
   assert.deepEqual(current(controller).collectedAuto, [key]);
   controller.updateProfile((p) => ({
@@ -568,6 +578,7 @@ test("A synced event log auto-ticks boss uniques once, and an untick survives th
     collected: p.collected.filter((k) => k !== key),
   }));
   controller.addPlayer(withDrop(3000), "Regular account", "f2p");
+  await ticksLanded();
   assert.deepEqual(current(controller).collected, []);
   assert.deepEqual(current(controller).collectedAuto, [key]);
   assert.ok(

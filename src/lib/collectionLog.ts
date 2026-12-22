@@ -9,6 +9,12 @@ const allUniques: UniquesOf = (boss) => boss.uniques;
 export const logKey = (bossId: string, item: string): string =>
   `boss:${bossId}:${item}`;
 
+/** The log says "a pair of dragon rider gloves" for "Dragon Rider gloves". */
+const itemKey = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/^(?:(?:a|an|the|some) )?(?:(?:pair|set) of )?(?:the )?/, "");
+
 /** Log keys for every boss unique found in `events`, each key once. */
 export function autoMatches(
   events: readonly PlayerEvent[],
@@ -18,13 +24,13 @@ export function autoMatches(
   const found = new Set<string>();
   for (const event of events) {
     const subject = activitySubject(event);
-    if (subject?.kind === "item") found.add(subject.name.toLowerCase());
+    if (subject?.kind === "item") found.add(itemKey(subject.name));
   }
   const keys: string[] = [];
   if (!found.size) return keys;
   for (const boss of bosses)
     for (const item of uniquesOf(boss))
-      if (found.has(item.toLowerCase())) keys.push(logKey(boss.id, item));
+      if (found.has(itemKey(item))) keys.push(logKey(boss.id, item));
   return [...new Set(keys)];
 }
 

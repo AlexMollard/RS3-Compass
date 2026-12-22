@@ -160,7 +160,7 @@ const reqs = (t) =>
     ...t.requirements.text,
   ].join("; ") || "none";
 for (const t of tasks)
-  console.log(`  ${t.master} | ${t.name} | ${t.amount.join("-")} | weight ${t.weight ?? "unknown"} | Slayer ${t.slayer} | ${t.members ? "members" : "free"} | ${reqs(t)}`);
+  console.log(`  ${t.master} | ${t.name} | ${t.amount?.join("-") ?? "unknown amount"} | weight ${t.weight ?? "unknown"} | Slayer ${t.slayer} | ${t.members ? "members" : "free"} | ${reqs(t)}`);
 const unweighted = tasks.filter((t) => t.weight === undefined).map((t) => `${t.master}/${t.name}`);
 console.log(`Imported ${records.length} masters and ${tasks.length} tasks. Unknown weight: ${unweighted.join(", ") || "none"}.`);
 console.log(`Tasks with no picture (${unpictured.length}): ${unpictured.join(", ") || "none"}`);

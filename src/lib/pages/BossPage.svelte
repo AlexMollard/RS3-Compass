@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { page } from "$app/state";
   import { ExternalLink } from "@lucide/svelte";
   import { BOSS_GUIDES } from "../../bossGuides";
@@ -16,6 +16,7 @@
   import { lootRows, lootSummary, type Prices } from "../bossLoot";
   import { bossLogProgress, toggleCollected } from "../collectionLog";
   import { activeProfile, getCompass } from "../compassContext";
+  import { GUEST_ID } from "../guest";
   import { bossPath, questPath } from "../navigation";
   import { fetchPrices } from "../priceClient";
   import BossBar from "../components/BossBar.svelte";
@@ -45,7 +46,13 @@
   // The route 404s an unknown id, so this always finds the boss.
   let boss = $derived(bossById(selectedId)!);
   let guide = $derived(BOSS_GUIDES[boss.id]);
+  // The query string can't be read while prerendering, so the first render matches it.
+  let mounted = $state(false);
+  onMount(() => {
+    mounted = true;
+  });
   let tab = $derived.by(() => {
+    if (!mounted) return "loot";
     const t = page.url.searchParams.get("tab");
     return t === "guide" || t === "achievements" ? t : "loot";
   });
@@ -54,12 +61,12 @@
   let at = $derived(position.at);
   let nextOnLadder = $derived(position.next);
   let status = $derived(bossStatus(profile, boss));
-  // Badges are for exceptions only: a missing requirement or a members-only boss on an F2P profile.
-  let blocked = $derived(
-    status.kind === "quest" ||
-      status.kind === "skill" ||
-      status.kind === "members",
-  );
+  // Badges are for exceptions only; "ready" is a rough stat check, so it gets none.
+  // A guest's quests are unknown, not undone.
+  let blocked = $derived(status.kind !== "ready" && profile.id !== GUEST_ID);
+  // So a group can see who else looks ready.
+  let team = $derived($saved.profiles.filter((p) => p.source === "hiscores"));
+  let others = $derived(team.some((p) => p.id !== profile.id));
   let log = $derived(bossLogProgress(profile, boss, bossUniques));
   let recorded = $derived(Object.keys(profile.levels).length > 0);
   let levelsOk = $derived(recorded && meetsTier(profile.levels, boss.tier));
@@ -203,7 +210,7 @@
         </div>{/if}
       <div class="dl">
         <span>Recommended stats</span>
-        <span class:warn={recorded && !levelsOk}
+        <span class:warn={recorded && !levelsOk && status.kind !== "unknown"}
           >{recorded
             ? `${TIER_STATS[boss.tier]}+ combat stats`
             : "Levels not recorded"}</span
@@ -231,6 +238,20 @@
       </div>
       {#if guide}<div class="dl">
           <span>Get there</span><span>{guide.getThere}</span>
+        </div>{/if}
+      {#if others}<div class="dl">
+          <span>Saved players</span>
+          <ul class="req-list team">
+            {#each team as member (member.id)}
+              {@const s = bossStatus(member, boss)}
+              <li>
+                <span>{member.name}</span><StatusChip
+                  tone={TONES[s.kind]}
+                  label={s.kind === "ready" ? "Stats look ready" : s.text}
+                />
+              </li>
+            {/each}
+          </ul>
         </div>{/if}
       <a
         class="btn btn-primary strategy"
@@ -374,6 +395,17 @@
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .team li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 2px 0;
+  }
+  .team :global(.status-chip) {
+    white-space: normal;
   }
   .strategy {
     align-self: flex-start;

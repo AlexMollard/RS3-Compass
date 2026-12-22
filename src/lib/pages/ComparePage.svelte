@@ -30,7 +30,6 @@
   import PlayerPortrait from "../components/PlayerPortrait.svelte";
   import Button from "../components/Button.svelte";
   import ShareImageButton from "../components/ShareImageButton.svelte";
-  import { compareCard } from "../shareCards";
   import Tabs from "../components/Tabs.svelte";
 
   const TABS = [
@@ -300,7 +299,9 @@
     subtitle={`${compared.length} of ${candidates.length} players`}
   >
     {#snippet trailing()}{#if compared.length >= 2}<ShareImageButton
-          card={() => compareCard(compared)}
+          card={async () =>
+            // Loaded on click: the card module brings the boss list with it.
+            (await import("../shareCards")).compareCard(compared)}
           filename="rs3-compass-compare.png"
         />{/if}{/snippet}
   </PageHeading>

@@ -10,6 +10,8 @@ import {
   readMove,
 } from "../src/lib/siteMove.ts";
 
+const MAIN = JSON.stringify({ version: 1, activeId: "", profiles: [] });
+
 /** A minimal Storage over a Map. */
 function storage(entries = {}) {
   const map = new Map(Object.entries(entries));
@@ -25,7 +27,8 @@ function storage(entries = {}) {
   };
 }
 const fragment = (data) =>
-  "#move=" + deflateRawSync(Buffer.from(JSON.stringify(data))).toString("base64url");
+  "#move=" +
+  deflateRawSync(Buffer.from(JSON.stringify(data))).toString("base64url");
 
 test("only the old Deno address shows the move", () => {
   assert.equal(isOldSite("rs3-compass.mollard.deno.net"), true);
@@ -35,7 +38,7 @@ test("only the old Deno address shows the move", () => {
 
 test("progress survives the trip through the address, and only Compass keys go", async () => {
   const old = storage({
-    "rs3-compass-design-v1": JSON.stringify({ profiles: [{ id: "a", name: "MrCrashB" }] }),
+    "rs3-compass-design-v1": MAIN,
     "rs3-compass-xp-history-v1": JSON.stringify({ a: [1, 2, 3] }),
     "rs3-compass-theme": "dark",
     "compass.questGoal.a": "cooks-assistant",
@@ -53,13 +56,39 @@ test("progress survives the trip through the address, and only Compass keys go",
   const moved = await readMove(new URL(url).hash);
   assert.deepEqual(moved, progress);
 
-  const fresh = storage({ "rs3-compass-theme": "light", "compass.questGoal.b": "x", other: "kept" });
+  const fresh = storage({
+    "rs3-compass-theme": "light",
+    "compass.questGoal.b": "x",
+    other: "kept",
+  });
   applyMove(fresh, moved);
-  assert.deepEqual(Object.fromEntries(fresh.map), { other: "kept", ...progress });
+  assert.deepEqual(Object.fromEntries(fresh.map), {
+    other: "kept",
+    ...progress,
+    "rs3-compass-theme-backup": "light",
+    "compass.questGoal.b-backup": "x",
+  });
+});
+
+test("a move that can't be written changes nothing", () => {
+  const before = { "rs3-compass-theme": "light", "compass.questGoal.b": "x" };
+  const full = storage(before);
+  const write = full.setItem;
+  full.setItem = (key, value) => {
+    if (key === "rs3-compass-design-v1") throw new Error("full");
+    write(key, value);
+  };
+  assert.throws(() => applyMove(full, { "rs3-compass-design-v1": MAIN }));
+  assert.deepEqual(Object.fromEntries(full.map), before);
 });
 
 test("large histories still fit through the address", async () => {
-  const big = { "rs3-compass-xp-history-v1": JSON.stringify(Array.from({ length: 60_000 }, (_, i) => i)) };
+  const big = {
+    "rs3-compass-design-v1": MAIN,
+    "rs3-compass-xp-history-v1": JSON.stringify(
+      Array.from({ length: 60_000 }, (_, i) => i),
+    ),
+  };
   assert.deepEqual(await readMove(new URL(await moveUrl(big)).hash), big);
 });
 
@@ -73,8 +102,12 @@ test("crafted or broken links are refused", async () => {
     fragment({}),
     fragment({ "evil-key": "x" }),
     fragment({ "rs3-compass-theme": 5 }),
+    // No main save, or one the app could not read.
+    fragment({ "rs3-compass-theme": "dark" }),
+    fragment({ "rs3-compass-design-v1": "{}" }),
     // A decompression bomb: tiny in the address, over the size cap once inflated.
-    "#move=" + deflateRawSync(Buffer.alloc(6_000_000, 32)).toString("base64url"),
+    "#move=" +
+      deflateRawSync(Buffer.alloc(6_000_000, 32)).toString("base64url"),
   ])
     assert.equal(await readMove(hash), undefined, hash.slice(0, 30));
 });

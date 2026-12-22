@@ -20,14 +20,14 @@ export type SlayerMaster = {
  * One master's Slayer assignment, from the Wiki's Module:Slayer assignments/<Master>. `requirements.quests`
  * holds quest IDs from QUESTS; anything else stays in `requirements.text`. `combat` is the combat level the
  * master needs before assigning the task, absent when there is none. `weight` is absent where the Wiki gives none
- * (its table shows "?"): the task can still be assigned, but how often is unknown.
+ * (its table shows "?"): the task can still be assigned, but how often is unknown. `amount` is absent the same way.
  */
 export type SlayerTask = {
   id: string;
   master: string;
   name: string;
   wiki: string;
-  amount: [number, number];
+  amount?: [number, number];
   slayer: number;
   combat?: number;
   requirements: {

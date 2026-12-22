@@ -8,7 +8,9 @@
   } from "@lucide/svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { getCompass, getPlayerActions } from "../compassContext";
+  import { onDestroy } from "svelte";
+  import { getCompass } from "../compassContext";
+  import { fetchPlayer } from "../playerClient";
   import {
     ACCOUNT_KINDS,
     accountBadge,
@@ -34,7 +36,6 @@
   import RecentActivity from "./RecentActivity.svelte";
 
   const controller = getCompass();
-  const actions = getPlayerActions();
   const saved = controller.state;
   const sync = controller.syncState;
   const initial = page.url.searchParams;
@@ -49,7 +50,36 @@
       else url.searchParams.delete(key);
     void goto(url, { replace: true, reset: false });
   }
-  let newName = $state("");
+  let newName = $state(""),
+    addError = $state(""),
+    adding = $state(false);
+  const addRequest = new AbortController();
+  onDestroy(() => addRequest.abort());
+  // Saves a teammate without taking over from the current player.
+  async function addByName() {
+    const name = newName.trim();
+    if (!name || adding) return;
+    adding = true;
+    addError = "";
+    try {
+      const player = await fetchPlayer(name, addRequest.signal);
+      if (addRequest.signal.aborted) return;
+      const current = $saved.profiles.find((p) => p.id === $saved.activeId);
+      controller.addPlayer(player, "Regular account", current?.mode ?? "f2p", {
+        select: !current,
+      });
+      newName = "";
+      controller.notify(`Added ${player.name}.`);
+    } catch (error) {
+      if (addRequest.signal.aborted) return;
+      addError =
+        error instanceof Error
+          ? error.message
+          : "Player lookup is unavailable. Try again later.";
+    } finally {
+      adding = false;
+    }
+  }
   let removing = $state<string | null>(null);
   let expanded = $state<Record<string, boolean>>({});
   let counts = $derived({
@@ -418,8 +448,7 @@
     aria-labelledby="add-player"
     onsubmit={(event) => {
       event.preventDefault();
-      actions.lookup(newName.trim());
-      newName = "";
+      void addByName();
     }}
   >
     <h2 id="add-player">Add a player</h2>
@@ -430,9 +459,15 @@
         bind:value={newName}
         autocomplete="off"
         placeholder="e.g. your display name"
+        required
+        maxlength="12"
+        readonly={adding}
       />
-      <Button type="submit" variant="primary">Look up</Button>
+      <Button type="submit" variant="primary" disabled={adding}
+        >{adding ? "Looking up…" : "Add"}</Button
+      >
     </div>
+    {#if addError}<p class="note" role="alert">{addError}</p>{/if}
     <p class="note">Public profiles only</p>
     <details class="how-refresh">
       <summary>How refresh works</summary>

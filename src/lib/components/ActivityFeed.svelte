@@ -13,12 +13,12 @@
     filterGroup,
     groupActivity,
     isHighlight,
-    levelUp,
     mergeActivity,
     type ActivityRow,
     type ActivitySource,
   } from "../activityFeed";
   import { shortXp, type Kill } from "../activityDigest";
+  import { levelUp } from "../levelUp";
   import { INFERRED_LEVELUP } from "../eventLog";
   import { Activity, Star, Swords } from "@lucide/svelte";
   import { wikiImage } from "../../wiki";

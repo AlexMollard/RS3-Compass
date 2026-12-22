@@ -4,12 +4,6 @@
   let notFound = $derived(page.status === 404);
 </script>
 
-<svelte:head
-  ><title
-    >{notFound ? "Page not found" : "Something went wrong"} · RS3 Compass</title
-  ></svelte:head
->
-
 <div class="not-found page-enter">
   {#if notFound}
     <PageHeading
