@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Search } from "@lucide/svelte";
+  import type { HTMLInputAttributes } from "svelte/elements";
   import IconButton from "./IconButton.svelte";
   let {
     value,
@@ -7,7 +8,8 @@
     label,
     placeholder,
     className = "",
-  }: {
+    ...rest
+  }: Omit<HTMLInputAttributes, "value"> & {
     value: string;
     onChange: (value: string) => void;
     label: string;
@@ -19,6 +21,7 @@
 
 <div class="search-field {className}">
   <Search size={16} aria-hidden="true" /><input
+    {...rest}
     bind:this={input}
     aria-label={label}
     {placeholder}

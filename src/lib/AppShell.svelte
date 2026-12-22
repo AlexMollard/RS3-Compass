@@ -106,6 +106,7 @@
   let search = $state(""),
     // Results render only while the dialog is open: ~400 rows otherwise bloat every page's HTML.
     searchOpen = $state(false),
+    activeResult = $state(0),
     lookupName = $state(""),
     lookupError = $state(""),
     lookupLoading = $state(false),
@@ -117,6 +118,11 @@
   let skillMatches = $derived(
     SKILLS.filter((s) => s.name.toLowerCase().includes(query)),
   );
+  /** Result links in the order they are listed, for the arrow keys and Enter. */
+  let resultLinks = $derived([
+    ...questMatches.map((q) => questPath(q.id)),
+    ...skillMatches.map((s) => skillPath(s.name)),
+  ]);
   let lookupKind = $state<Profile["kind"]>("Regular account");
   let lookupMode = $state<Profile["mode"]>("f2p");
   let searchDialog: HTMLDialogElement,
@@ -248,8 +254,27 @@
   }
   function openSearch() {
     searchOpen = true;
+    activeResult = 0;
     if (!searchDialog.open) searchDialog.showModal();
-    searchDialog.querySelector<HTMLInputElement>("input")?.focus();
+    const input = searchDialog.querySelector<HTMLInputElement>("input");
+    input?.focus();
+    input?.select();
+  }
+  function onSearchKeydown(event: KeyboardEvent) {
+    if (event.isComposing || !resultLinks.length) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      activeResult =
+        (activeResult + step + resultLinks.length) % resultLinks.length;
+      document
+        .getElementById("search-row-" + activeResult)
+        ?.scrollIntoView({ block: "nearest" });
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      searchDialog.close();
+      navigate(resultLinks[activeResult]);
+    }
   }
   async function lookup(name: string) {
     abortLookup();
@@ -752,33 +777,23 @@
     aria-labelledby="search-title"
   >
     <h2 id="search-title" class="sr-only">Search quests and skills</h2>
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div
-      class="search-dialog-bar"
-      onkeydown={(event) => {
-        if (
-          event.key !== "Enter" ||
-          event.isComposing ||
-          !(event.target instanceof HTMLInputElement)
-        )
-          return;
-        const href = questMatches[0]
-          ? questPath(questMatches[0].id)
-          : skillMatches[0]
-            ? skillPath(skillMatches[0].name)
-            : null;
-        if (!href) return;
-        event.preventDefault();
-        searchDialog.close();
-        navigate(href);
-      }}
-    >
+    <div class="search-dialog-bar">
       <SearchField
         className="search-dialog-field"
         label="Search quests and skills"
         placeholder="Search quests and skills…"
         value={search}
-        onChange={(value) => (search = value)}
+        onChange={(value) => {
+          search = value;
+          activeResult = 0;
+          searchDialog.querySelector(".search-results")!.scrollTop = 0;
+        }}
+        onkeydown={onSearchKeydown}
+        aria-controls="search-results"
+        aria-activedescendant={resultLinks.length
+          ? "search-row-" + activeResult
+          : undefined}
+        autocomplete="off"
       /><kbd class="search-esc">Esc</kbd><IconButton
         framed={false}
         className="search-close"
@@ -786,13 +801,23 @@
         onclick={() => searchDialog.close()}><X size={20} /></IconButton
       >
     </div>
-    <div class="search-results">
+    <div
+      class="search-results"
+      id="search-results"
+      role="listbox"
+      aria-label="Search results"
+    >
       {#if searchOpen}
         {#if questMatches.length}<span class="rail-eyebrow">Quests</span>{/if}
-        {#each questMatches as q (q.id)}
-          <div class="search-row">
+        {#each questMatches as q, index (q.id)}
+          <div class="search-row" role="presentation">
             <button
               class="search-result"
+              id={"search-row-" + index}
+              role="option"
+              aria-selected={index === activeResult}
+              class:active={index === activeResult}
+              onmousemove={() => (activeResult = index)}
               aria-label={"Open preparation for " + q.name}
               onclick={() => {
                 searchDialog.close();
@@ -816,10 +841,16 @@
           </div>
         {/each}
         {#if skillMatches.length}<span class="rail-eyebrow">Skills</span>{/if}
-        {#each skillMatches as s (s.name)}
-          <div class="search-row">
+        {#each skillMatches as s, i (s.name)}
+          {@const index = questMatches.length + i}
+          <div class="search-row" role="presentation">
             <button
               class="search-result"
+              id={"search-row-" + index}
+              role="option"
+              aria-selected={index === activeResult}
+              class:active={index === activeResult}
+              onmousemove={() => (activeResult = index)}
               aria-label={"Open training for " + s.name}
               onclick={() => {
                 searchDialog.close();
@@ -851,9 +882,11 @@
       {/if}
     </div>
     <div class="search-foot">
-      <span><kbd>Enter</kbd> open in Compass</span><span
-        ><kbd>Esc</kbd> close</span
-      ><span class="search-count" aria-live="polite"
+      <span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span
+        ><kbd>Enter</kbd> open in Compass</span
+      ><span><kbd>Esc</kbd> close</span><span
+        class="search-count"
+        aria-live="polite"
         >{questMatches.length + skillMatches.length} results</span
       >
     </div>

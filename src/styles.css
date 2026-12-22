@@ -1645,6 +1645,9 @@ textarea {
 .search-result:focus-visible {
   background: var(--panel-raised);
 }
+.search-result.active {
+  background: var(--line-strong);
+}
 .search-result:focus-visible {
   outline: 0;
   box-shadow: inset 0 0 0 2px var(--gold-bright);

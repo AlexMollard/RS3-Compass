@@ -592,7 +592,6 @@
     display: grid;
     grid-template-columns: repeat(var(--skills), minmax(0, 1fr));
     gap: 1px;
-    height: 12px;
   }
   .strip button {
     min-width: 0;
