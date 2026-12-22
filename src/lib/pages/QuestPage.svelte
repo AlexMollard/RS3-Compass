@@ -12,6 +12,7 @@
   } from "@lucide/svelte";
   import { QUESTS, accountBadge, skillByName, toggleItem } from "../../data";
   import { ITEM_SOURCES, SHOP_PLACES } from "../../itemSourcesImported";
+  import { GROUP_SECTIONS } from "../../questPlan";
   import { nearestShop, supplyNeeds } from "../itemNeeds";
   import { bossesUnlockedBy } from "../../bosses";
   import { QUEST_COMBAT } from "../../combatData";
@@ -85,6 +86,10 @@
         return [{ profile: p, done: true }];
       return status === "STARTED" ? [{ profile: p, done: false }] : [];
     }),
+  );
+  // The part of the group's plan that saves this quest for everyone, if any.
+  let groupSection = $derived(
+    GROUP_SECTIONS.find((s) => s.quests.some((q) => q.id === quest.id)),
   );
   let wikiKey = $derived(quest.wiki.replaceAll(" ", "_"));
   let quickGuide = $derived(QUICK_GUIDES.has(wikiKey));
@@ -560,6 +565,14 @@
         ><strong>Done</strong> · {profile.name} has finished this quest.</span
       >
     </p>{/if}
+  {#if groupSection}<p class="group-banner">
+      <GameArt file="Group_Ironman_badge.png" size={18} /><span
+        ><strong>Group quest</strong>{complete
+          ? ""
+          : " · Wait for the whole group before starting."}
+        <a href="/group-quests">{groupSection.title} ›</a></span
+      >
+    </p>{/if}
   <p class="quest-why"><GameText text={quest.why} /></p>
   {#if !complete}<div class="summary tone-{summary.tone}">
       <span class="summary-label">{summary.label}</span>
@@ -1009,18 +1022,27 @@
     font-size: var(--font-caption);
     color: var(--muted);
   }
-  .done-banner {
+  .done-banner,
+  .group-banner {
+    --tone: var(--good);
     display: flex;
     align-items: center;
     gap: 10px;
     margin: -12px 0 0;
     padding: 10px 14px;
-    border: 1px solid color-mix(in srgb, var(--good) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
     border-radius: 6px;
-    background: color-mix(in srgb, var(--good) 15%, transparent);
-    color: var(--good);
+    background: color-mix(in srgb, var(--tone) 15%, transparent);
+    color: var(--tone);
   }
-  .done-banner + .quest-why {
+  .group-banner {
+    --tone: var(--info);
+  }
+  .group-banner a {
+    margin-left: 8px;
+  }
+  .done-banner + .quest-why,
+  .group-banner + .quest-why {
     margin-top: 0;
   }
   .quest-why {
