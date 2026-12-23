@@ -79,7 +79,7 @@ Missing data stays **unknown, never zero**. A failed refresh keeps the last good
 ## Your data stays in your browser
 
 - **Saved in this browser only:** saved players, notes, packing lists, planning settings and recap history. None of it is synced to the cloud.
-- **Backups:** use **Export progress** in the About dialog. A different browser or device starts empty.
+- **Backups:** use **Export progress** and **Import progress** in the About dialog. **Restore previous progress** undoes the last import. A different browser or device starts empty.
 - **Cookie:** one functional cookie remembers which player you last selected.
 - **Wiki requests:** artwork, map tiles and activity references load straight from the RuneScape Wiki.
 
@@ -104,7 +104,12 @@ npm run build
 
 To refresh everything imported from the Wiki (quests, bosses, equipment, Necromancy and Slayer), run `npm run import:wiki`. It reruns each importer in dependency order, rewrites the `src/*Imported.ts` files and prints which ones changed. It never overrides the hand-written data, such as the quests in `src/quests*.ts`. Review the diff and run the tests before committing.
 
-Cloudflare Workers serves the app at **[rs3-compass.alexmollard.workers.dev](https://rs3-compass.alexmollard.workers.dev/)**. Every page is prerendered and served as a static asset; only the `/api/*` lookups run in the Worker. Pushes to `main` deploy through Cloudflare Workers Builds. To deploy by hand, run `npm run deploy` after `npx wrangler login`. The old address, rs3-compass.mollard.deno.net, offers a one-click move of saved progress until Deno Deploy shuts down in April 2027.
+The app runs at two addresses. Every page is prerendered; only the `/api/*` lookups run on the server.
+
+- **Cloudflare Workers**, [rs3-compass.alexmollard.workers.dev](https://rs3-compass.alexmollard.workers.dev/): deployed by hand. Run `npm run deploy` after `npx wrangler login`. Pages can take a minute or so to update.
+- **Deno Deploy**, [rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/): every push to `main` deploys it, using `npm run build:deno`. Deno Deploy shuts down in April 2027.
+
+Saved progress belongs to one address. To copy it to the other, use **Export progress** and **Import progress** in the About dialog.
 
 ## Credits
 
