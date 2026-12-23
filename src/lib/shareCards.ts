@@ -185,8 +185,13 @@ export function activityCard(
             count("Levels gained", (d) => d.levels),
             ART.level,
           ),
+          // XP comes from milestones, so 0 means unmeasured, not none earned.
           withIcon(
-            count("XP gained", (d) => d.xp, shortXp),
+            stat(
+              "XP gained",
+              sums.map((d) => d.xp || undefined),
+              shortXp,
+            ),
             ART.xp,
           ),
           withIcon(

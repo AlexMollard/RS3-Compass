@@ -135,7 +135,14 @@
       onChange={(v) => (tier = v)}
     />
   </div>
-  <ul class="finder-list" id={uid + "-list"} role="listbox" aria-label="Bosses">
+  <!-- tabindex -1: a scrolling list with no tabbable child would otherwise become a tab stop. -->
+  <ul
+    class="finder-list"
+    id={uid + "-list"}
+    role="listbox"
+    aria-label="Bosses"
+    tabindex="-1"
+  >
     <li class="finder-group" role="presentation">
       {needle
         ? `${rows.length} ${rows.length === 1 ? "match" : "matches"} · ladder order`
@@ -146,13 +153,18 @@
           id={uid + "-row-" + index}
           type="button"
           role="option"
+          tabindex="-1"
           class="finder-row"
           aria-selected={index === active}
           class:active={index === active}
           onclick={() => choose(b.id)}
           onmousemove={() => (active = index)}
-          ><FallbackArt file={b.image} size={28} className="finder-art" /><span
-            class="finder-text"
+          ><FallbackArt
+            file={b.image}
+            size={28}
+            thumbnail={64}
+            className="finder-art"
+          /><span class="finder-text"
             ><strong>{@render highlighted(b.name)}</strong><small
               >{b.tier} tier · Level {b.level}{b.members
                 ? " · Members"

@@ -30,6 +30,7 @@
   } from "../../necromancyView";
   import { wikiHref } from "../../wiki";
   import { getCompass } from "../compassContext";
+  import { GUEST_ID } from "../guest";
   import { questPath } from "../navigation";
   import { MAX_SOULS } from "../profileStore";
   import Button from "./Button.svelte";
@@ -209,7 +210,10 @@
       return;
     }
     compass.setNecromancy({ souls: n });
-    soulsMessage = `${count(n)} souls saved for ${profile.name}.`;
+    soulsMessage =
+      profile.id === GUEST_ID
+        ? "Add your character to save your souls."
+        : `${count(n)} souls saved for ${profile.name}.`;
   }
 
   const tierChoices = (path: GearPath) => [

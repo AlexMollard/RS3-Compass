@@ -6,7 +6,7 @@ export interface BossGuide {
   why: string;
   mechanics: { title: string; detail: string }[];
   setup: {
-    style: "melee" | "ranged" | "magic";
+    style: "melee" | "ranged" | "magic" | "necromancy";
     minimum: string;
     comfortable: string;
   }[];
@@ -168,7 +168,8 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
         "Curved bone",
         "Giant mole's head",
       ],
-      add: ["Molly"],
+      // Clingy mole became too common (1/50) for the importer's rarity rule; it is still a log item.
+      add: ["Clingy mole", "Molly"],
     },
     checked: "2026-11",
   },
@@ -799,5 +800,67 @@ export const BOSS_GUIDES: Readonly<Record<string, BossGuide>> = {
       ],
     },
     checked: "2026-11",
+  },
+
+  "hermod-the-spirit-of-war": {
+    why: "Rasial's more approachable lieutenant, a Necromancy-only fight; Hermodic plates upgrade your Necromancy robes, and Hermod's armour spike unlocks the pet Herman.",
+    mechanics: [
+      {
+        title: "Necromancy only",
+        detail:
+          "Melee, ranged, magic and familiar attacks can't hurt him, and he only attacks with Necromancy. He is undead, so a salve amulet helps.",
+      },
+      {
+        title: "Sword smash",
+        detail:
+          "He slowly draws back his sword and smashes where you stood: up to 2,250 damage in a 3x3 area, turning off protection and deflect prayers. Move at least two tiles away before it lands.",
+      },
+      {
+        title: "Armoured phantoms",
+        detail:
+          "About every 48 seconds he summons two and is immune until both die. Threads of Fate then Volley of Souls with three Residual Souls clears them, as does exploding a Putrid Zombie between them.",
+      },
+      {
+        title: "Groups",
+        detail:
+          "Up to five players. He gains 200,000 life points per player, and each player gets their own drop.",
+      },
+    ],
+    setup: [
+      {
+        style: "necromancy",
+        minimum:
+          "Tier 70 death guard, skull lantern and Deathwarden robes, with a salve amulet (e).",
+        comfortable:
+          "Tier 90 death guard, skull lantern and Deathdealer robes, with a salve amulet (e).",
+      },
+    ],
+    bring: [
+      "Super Necromancy and Defence potions",
+      "Super restores",
+      "Necromancy runes and ectoplasm",
+      "Food",
+    ],
+    getThere:
+      "Rasial's Citadel above the City of Um, after The Spirit of War. Teleport to the City of Um lodestone and Kharen, in the north-west of the city, takes you to the Citadel.",
+    ironman: {
+      before: [
+        "Complete The Spirit of War (65 Necromancy)",
+        "Tier 70 Necromancy gear",
+        "A salve amulet",
+      ],
+      gives: [
+        "Hermodic plates (Necromancy robe upgrades)",
+        "Necrite and banite stone spirits",
+        "Spirit weed and carambola seeds",
+        "Pure essence and uncut dragonstones (noted)",
+        "Crystal keys and rune salvage",
+      ],
+    },
+    uniques: {
+      remove: ["Hermod's helmet"],
+      add: ["Herman"],
+    },
+    checked: "2026-12",
   },
 };

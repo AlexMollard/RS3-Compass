@@ -28,7 +28,36 @@ const progress = (p: Profile) =>
     p.completedTasks,
     p.notes,
     p.collected ?? [],
+    p.necromancy,
+    p.runecrafting,
   ]);
+
+/** A change the guest tried to save, to be applied to the player they add. */
+export type Keep = (player: Profile) => Profile;
+
+const union = (a: readonly string[] = [], b: readonly string[] = []) => [
+  ...new Set([...a, ...b]),
+];
+
+// The guest starts empty, so `tried` holds only the change. Adding rather than
+// replaying the toggle means a quest the import already ticked stays ticked.
+const carry =
+  (tried: Profile): Keep =>
+  (p) => ({
+    ...p,
+    completedQuests: union(p.completedQuests, tried.completedQuests),
+    packed: union(p.packed, tried.packed),
+    completedTasks: union(p.completedTasks, tried.completedTasks),
+    collected: union(p.collected, tried.collected),
+    levels: { ...p.levels, ...tried.levels },
+    notes: { ...tried.notes, ...p.notes },
+    ...(tried.necromancy && {
+      necromancy: { ...p.necromancy, ...tried.necromancy },
+    }),
+    ...(tried.runecrafting && {
+      runecrafting: { ...p.runecrafting, ...tried.runecrafting },
+    }),
+  });
 
 /**
  * What a shared guide reads from before there is a saved player. It is never
@@ -37,7 +66,7 @@ const progress = (p: Profile) =>
  */
 export function createGuestController(
   real: CompassController,
-  prompt: () => void,
+  prompt: (keep?: Keep) => void,
 ): CompassController {
   const guest = createCompassController();
   guest.state.set({
@@ -49,10 +78,11 @@ export function createGuestController(
   // setSlayerTask and setNecromancy go through this too.
   guest.updateProfile = (update) => {
     const before = activeProfile(get(guest.state));
-    if (progress(update(before)) === progress(before)) apply(update);
-    else prompt();
+    const after = update(before);
+    if (progress(after) === progress(before)) apply(update);
+    else prompt(carry(after));
   };
-  guest.selectProfile = prompt;
+  guest.selectProfile = () => prompt();
   guest.addPlayer = real.addPlayer;
   guest.notify = real.notify;
   return guest;

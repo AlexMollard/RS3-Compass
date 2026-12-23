@@ -366,7 +366,7 @@ export const XP_METHODS: XpMethod[] = [
     rate: [900000, 1100000],
     provisional: true,
     where:
-      "Any altar the attuner picks. A 1/480 drop from The Gate of Elidinis; needs 80 Runecrafting to use.",
+      "Any altar the attuner picks. A 1/256 drop from The Gate of Elidinis; needs 80 Runecrafting to use.",
     ...dated,
     sources: [TRAINING, page("Runic attuner")],
   },

@@ -12,6 +12,7 @@
   } from "../activityWiki";
   import { wikiImage } from "../../wiki";
   import { QUESTS, skillByName } from "../../data";
+  import FallbackArt from "./FallbackArt.svelte";
   import GameArt from "./GameArt.svelte";
 
   let {
@@ -200,9 +201,11 @@
             {#each cut(summary.bosses) as tally (tally.name)}
               <li>
                 <span class="tile"
-                  >{#if tally.boss?.image}<GameArt
+                  >{#if tally.boss?.image}<FallbackArt
                       file={tally.boss.image}
                       size={28}
+                      thumbnail={64}
+                      icon={Swords}
                     />{:else}<Swords size={18} />{/if}</span
                 >
                 {#if tally.boss}<a

@@ -48,4 +48,6 @@ test("activity card gives one column per player", () => {
   const kills = card.sections[0].rows.find((r) => r.label === "Boss kills");
   assert.deepEqual(kills.cells, ["3", "0"]);
   assert.deepEqual(kills.best, [true, false]);
+  const xp = card.sections[0].rows.find((r) => r.label === "XP gained");
+  assert.deepEqual(xp.cells, ["–", "–"]);
 });

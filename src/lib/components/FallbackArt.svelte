@@ -14,8 +14,8 @@
     file?: string;
     size: number;
     icon?: typeof Skull;
-    /** Load the Wiki's 300px thumbnail; a source smaller than that has none, so it retries the full image. */
-    thumbnail?: boolean;
+    /** Load a Wiki thumbnail (true is 300px wide); a source smaller than that has none, so it retries the full image. */
+    thumbnail?: boolean | number;
     className?: string;
   } = $props();
   let failed = $state<string>();
@@ -25,7 +25,9 @@
 
 {#if file && failed !== file}<img
     class="game-art {className}"
-    src={useThumb ? wikiThumbnail(file) : wikiImage(file)}
+    src={useThumb
+      ? wikiThumbnail(file, thumbnail === true ? 300 : Number(thumbnail))
+      : wikiImage(file)}
     alt=""
     width={size}
     height={size}

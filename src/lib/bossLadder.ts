@@ -98,6 +98,23 @@ export const meetsTier = (
 
 const questName = (id: string) => QUESTS.find((q) => q.id === id)?.name ?? id;
 
+const STYLES = [["Attack", "Strength"], ["Ranged"], ["Magic"], ["Necromancy"]];
+
+/** "Needs 60 Defence (55) and …": the recorded stats below the tier, counting only the closest style. */
+function shortStats(levels: Record<string, number>, tier: BossTier): string {
+  const need = TIER_STATS[tier];
+  const lacking = (skills: string[]) =>
+    skills.filter((s) => (levels[s] ?? need) < need);
+  const gap = (skills: string[]) =>
+    lacking(skills).reduce((sum, s) => sum + need - levels[s], 0);
+  // An unrecorded style counts as met, so nobody is told to train a level we can't see.
+  const style = STYLES.reduce((best, s) => (gap(s) < gap(best) ? s : best));
+  const parts = lacking([...style, "Defence", "Constitution"]).map(
+    (s) => `${need} ${s} (${levels[s]})`,
+  );
+  return `Needs ${new Intl.ListFormat("en-GB").format(parts)}`;
+}
+
 export function bossStatus(profile: Profile, boss: BossRecord): BossStatus {
   if (boss.members && profile.mode === "f2p") {
     return { kind: "members", text: "Members only" };
@@ -128,7 +145,7 @@ export function bossStatus(profile: Profile, boss: BossRecord): BossStatus {
   if (!meets(profile.levels, boss.tier, 120)) {
     return {
       kind: "levels",
-      text: `Around ${TIER_STATS[boss.tier]} combat stats`,
+      text: shortStats(profile.levels, boss.tier),
     };
   }
   return unproven || !meetsTier(profile.levels, boss.tier)

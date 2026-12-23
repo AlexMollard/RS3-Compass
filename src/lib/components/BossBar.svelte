@@ -38,6 +38,7 @@
           ><ChevronLeft size={16} aria-hidden="true" /><FallbackArt
             file={previous.image}
             size={22}
+            thumbnail={64}
             className="step-art"
           /><span class="step-text"
             ><small>Previous</small><span>{previous.name}</span></span
@@ -52,6 +53,7 @@
           ><FallbackArt
             file={next.image}
             size={22}
+            thumbnail={64}
             className="step-art"
           /><ChevronRight size={16} aria-hidden="true" /></a
         >{/if}

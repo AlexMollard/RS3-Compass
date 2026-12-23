@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
+  import { MediaQuery } from "svelte/reactivity";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import { SKILLS } from "../../data";
@@ -20,6 +21,8 @@
     rateLimitNotice,
   } from "../sourceStatus";
   import { startVisibleRefresh } from "../visibleRefresh";
+  import { linkedMembers, pageUrl, parseRoster } from "../rosterLink";
+  import RosterInvite from "../components/RosterInvite.svelte";
   import SkillComparison from "../components/SkillComparison.svelte";
   import { playerColour } from "../playerColours";
   import { RefreshCw } from "@lucide/svelte";
@@ -43,13 +46,19 @@
   let competitive = $state(false);
   // Selected group and view live in the URL so refresh, Back and links keep them.
   let selectedId = $derived(page.url.searchParams.get("group") ?? "");
-  function setUrl(next: { group?: string; view?: string; out?: string }) {
-    const url = new URL(page.url.href);
-    for (const [key, value] of Object.entries(next))
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    void goto(url, { replace: true, reset: false });
+  function setUrl(next: {
+    group?: string;
+    view?: string;
+    out?: string;
+    goal?: string;
+  }) {
+    void goto(pageUrl(page.url.href, next), { replace: true, reset: false });
   }
+  // A shared link's players are viewed for this visit only, ahead of any saved group.
+  let linkedNames = $derived(parseRoster(page.url.search));
+  let linked = $derived(linkedNames.length > 0);
+  const LINK = "link";
+  let goal = $derived(page.url.searchParams.get("goal") ?? "");
   let lookupError = $state("");
   let loading = $state(false);
   let adding = $state(false);
@@ -62,15 +71,26 @@
   let request: AbortController | undefined;
   const attempted = new Map<number, number>();
   let groups = $derived($saved.groups ?? []);
-  let group = $derived(
-    groups.find((g) => String(g.id) === selectedId) ?? groups[0],
-  );
-  // With no official group, the saved public players stand in for one.
+  // With no official group, or when picked, the saved public players stand in for one.
   const MAX_TONIGHT = 5;
+  const OWN = "saved";
   let savedPlayers = $derived(
     $saved.profiles.filter((p) => p.source === "hiscores"),
   );
-  let own = $derived(!group && savedPlayers.length >= 2);
+  let group = $derived(
+    linked || (selectedId === OWN && savedPlayers.length >= 2)
+      ? undefined
+      : (groups.find((g) => String(g.id) === selectedId) ?? groups[0]),
+  );
+  // One player is enough to answer "can I make this?", where search's items lead.
+  let own = $derived(
+    !linked && !group && savedPlayers.length >= (view === "makers" ? 1 : 2),
+  );
+  // Phones put the tabs and the view's picks above the tall player cards.
+  const phone = new MediaQuery("max-width: 760px");
+  let cardsLast = $derived(
+    phone.current && (view === "together" || view === "goal"),
+  );
   // Who's sitting out is a URL choice, not saved state.
   let out = $derived(page.url.searchParams.get("out")?.split(",") ?? []);
   let playing = $derived.by(() => {
@@ -82,11 +102,16 @@
     setUrl({ out: next.join(",") });
   }
   let members = $derived<ComparedPlayer[]>(
-    group
-      ? groupPlayers(group, $saved.profiles)
-      : own
-        ? playing.map((p) => ({ member: { name: p.name }, profile: p }))
-        : [],
+    linked
+      ? linkedMembers(linkedNames, $saved.profiles)
+      : group
+        ? groupPlayers(group, $saved.profiles)
+        : own
+          ? playing.map((p) => ({ member: { name: p.name }, profile: p }))
+          : [],
+  );
+  let together = $derived(
+    members.map((m) => ({ name: m.member.name, profile: m.profile })),
   );
   let ids = $derived(members.flatMap((m) => (m.profile ? [m.profile.id] : [])));
   let syncKey = $derived(JSON.stringify([group?.id, ids]));
@@ -226,11 +251,13 @@
 <div class="groups-page page-enter">
   <PageHeading
     title="Group Ironman"
-    subtitle={own
-      ? "Your saved players"
-      : `${groups.length} saved ${groups.length === 1 ? "group" : "groups"}`}
+    subtitle={linked
+      ? "Players from a link"
+      : own
+        ? "Your saved players"
+        : `${groups.length} saved ${groups.length === 1 ? "group" : "groups"}`}
   >
-    {#snippet trailing()}{#if groups.length || own}<Button
+    {#snippet trailing()}{#if groups.length || own || linked}<Button
           onclick={() => {
             cancelLookup();
             lookupError = "";
@@ -243,7 +270,8 @@
               : "Load official group"}</Button
         >{/if}{/snippet}
   </PageHeading>
-  {#if (!groups.length && !own) || adding}
+  {#if linked}<RosterInvite names={linkedNames} />{/if}
+  {#if (!groups.length && !own && !linked) || adding}
     <GameWindow title="Find your group" icon="Group_Ironman_badge.png">
       <form class="group-form" onsubmit={(event) => void add(event)}>
         <label class="group-name"
@@ -299,24 +327,43 @@
       </form>
     </GameWindow>
   {/if}
-  {#if group || own}
-    {#if group && groups.length > 1}<div class="saved-group-picker">
+  {#if group || own || linked}
+    {#if groups.length > 1 || (groups.length && savedPlayers.length >= 2) || (linked && (groups.length || savedPlayers.length >= 2))}<div
+        class="saved-group-picker"
+      >
         <FilterSelect
           label="Group"
           marks={false}
-          value={String(group.id)}
-          options={groups.map((g) => ({
-            value: String(g.id),
-            label: `${g.name} · ${g.size} players`,
-          }))}
+          value={linked ? LINK : group ? String(group.id) : OWN}
+          options={[
+            ...(linked
+              ? [{ value: LINK, label: "Players from the link" }]
+              : []),
+            ...groups.map((g) => ({
+              value: String(g.id),
+              label: `${g.name} · ${g.size} players`,
+            })),
+            ...(savedPlayers.length >= 2
+              ? [{ value: OWN, label: "Your saved players" }]
+              : []),
+          ]}
           onChange={(value) => {
+            if (value === LINK) return;
             cancelLookup();
             setUrl({ group: value });
             removing = null;
           }}
         />
       </div>{/if}
-    {#if !group}
+    {#if linked}
+      <div>
+        <Button disabled={memberBusy} onclick={() => void refresh(false)}>
+          <RefreshCw size={16} aria-hidden="true" />{memberBusy
+            ? "Refreshing…"
+            : "Refresh"}
+        </Button>
+      </div>
+    {:else if !group}
       <fieldset class="playing">
         <legend>Playing tonight</legend>
         {#each savedPlayers as p (p.id)}
@@ -420,100 +467,106 @@
           {messages[group.id]}
         </p>{/if}
     {/if}
-    <div
-      class="roster-grid"
-      role="list"
-      aria-label="Members, {members.filter((m) => m.profile)
-        .length} of {members.length} loaded"
-    >
-      {#each members as member, index (member.member.name)}
-        {@const id = publicProfileId(member.member.name)}
-        {@const memberSync = $sync[id]}
-        {@const profile = member.profile}
-        {@const active = profile?.id === $saved.activeId}
-        {@const stale = profile ? isSnapshotStale(profile, memberSync) : false}
-        <article
-          class="member-card"
-          class:selected={active}
-          style:--player={playerColour(index)}
-          role="listitem"
-          aria-label={member.member.name}
-        >
-          <div class="member-heading">
-            <PlayerPortrait name={member.member.name} size={56} />
-            <div>
-              <a
-                class="member-name"
-                href={"/activity?player=" + encodeURIComponent(id)}
-                >{member.member.name}</a
-              >
-              <div class="member-chip">
-                {#if memberSync?.state === "error"}<StatusChip
-                    tone="warn"
-                    label="Refresh failed"
-                  />
-                {:else if isSyncBusy(memberSync)}<StatusChip
-                    tone="info"
-                    label={memberSync?.state === "queued"
-                      ? "Queued for refresh"
-                      : "Loading public data…"}
-                  />
-                {:else if !profile}<StatusChip
-                    tone="neutral"
-                    label="Not loaded"
-                  />
-                {:else if stale}<StatusChip
-                    tone="warn"
-                    label="Showing last saved data"
-                  />
-                {:else if !profile.hiscoresLevels}<StatusChip
-                    tone="neutral"
-                    label="No published levels"
-                  />
-                {/if}
+    {#snippet roster()}<div
+        class="roster-grid"
+        role="list"
+        aria-label="Members, {members.filter((m) => m.profile)
+          .length} of {members.length} loaded"
+      >
+        {#each members as member, index (member.member.name)}
+          {@const id = publicProfileId(member.member.name)}
+          {@const memberSync = $sync[id]}
+          {@const profile = member.profile}
+          {@const active = profile?.id === $saved.activeId}
+          {@const stale = profile
+            ? isSnapshotStale(profile, memberSync)
+            : false}
+          <article
+            class="member-card"
+            class:selected={active}
+            style:--player={playerColour(index)}
+            role="listitem"
+            aria-label={member.member.name}
+          >
+            <div class="member-heading">
+              <PlayerPortrait name={member.member.name} size={56} />
+              <div>
+                <a
+                  class="member-name"
+                  href={"/activity?player=" + encodeURIComponent(id)}
+                  >{member.member.name}</a
+                >
+                <div class="member-chip">
+                  {#if memberSync?.state === "error"}<StatusChip
+                      tone="warn"
+                      label="Refresh failed"
+                    />
+                  {:else if isSyncBusy(memberSync)}<StatusChip
+                      tone="info"
+                      label={memberSync?.state === "queued"
+                        ? "Queued for refresh"
+                        : "Loading public data…"}
+                    />
+                  {:else if !profile}<StatusChip
+                      tone="neutral"
+                      label="Not loaded"
+                    />
+                  {:else if stale}<StatusChip
+                      tone="warn"
+                      label="Showing last saved data"
+                    />
+                  {:else if !profile.hiscoresLevels}<StatusChip
+                      tone="neutral"
+                      label="No published levels"
+                    />
+                  {/if}
+                </div>
               </div>
             </div>
-          </div>
-          <div class="stat-row">
-            <GameStat
-              label="Total"
-              value={profile?.statistics?.overall.level ?? "?"}
-            />
-            <GameStat
-              label="Quest pts"
-              value={profile?.questProgress?.questPoints ?? "?"}
-            />
-            <GameStat label="Highest" value={highestCounts[index] ?? "?"} />
-          </div>
-          {#if memberSync?.state === "error"}<SourceBanner
-              notice={memberSync.rateLimited
-                ? rateLimitNotice(memberSync.nextRefreshAt)
-                : {
-                    tone: "failed",
-                    title: "Refresh failed",
-                    message: memberSync.message ?? "",
-                    retry: false,
-                  }}
-            />
-          {:else if !profile}<p class="source">
-              Player not loaded. Use Load missing players above.
-            </p>{/if}
-          {#if profile}
-            <div class="member-actions">
-              <Button
-                disabled={active}
-                onclick={() => controller.selectProfile(profile.id)}
-                >{active ? "Selected" : "Use player"}</Button
-              >
-              <a href={"/activity?player=" + encodeURIComponent(id)}
-                >Activity →</a
-              >
+            <div class="stat-row">
+              <GameStat
+                label="Total"
+                value={profile?.statistics?.overall.level ?? "?"}
+              />
+              <GameStat
+                label="Quest pts"
+                value={profile?.questProgress?.questPoints ?? "?"}
+              />
+              <GameStat label="Highest" value={highestCounts[index] ?? "?"} />
             </div>
-          {/if}
-        </article>
-      {/each}
-    </div>
-    <!-- Home links here, past the player cards. -->
+            {#if memberSync?.state === "error"}<SourceBanner
+                notice={memberSync.rateLimited
+                  ? rateLimitNotice(memberSync.nextRefreshAt)
+                  : {
+                      tone: "failed",
+                      title: "Refresh failed",
+                      message: memberSync.message ?? "",
+                      retry: false,
+                    }}
+              />
+            {:else if !profile}<p class="source">
+                {linked
+                  ? "Not one of your saved players yet."
+                  : "Player not loaded. Use Load missing players above."}
+              </p>{/if}
+            {#if profile}
+              <div class="member-actions">
+                <Button
+                  disabled={active}
+                  onclick={() => controller.selectProfile(profile.id)}
+                  >{active ? "Selected" : "Use player"}</Button
+                >
+                <a href={"/activity?player=" + encodeURIComponent(id)}
+                  >Activity →</a
+                >
+              </div>
+            {/if}
+          </article>
+        {/each}
+      </div>{/snippet}
+    <!-- Rendered before or after the view, so tab order follows what is on screen. -->
+    {#if !cardsLast}{@render roster()}{/if}
+    <!-- Home links here. -->
     <div id="views">
       <ChoiceStrip
         label="Group view"
@@ -524,6 +577,7 @@
         choices={[
           { value: "skills", label: "Skills" },
           { value: "together", label: "Tonight" },
+          { value: "goal", label: "Goal" },
           { value: "makers", label: "Who can make it" },
         ]}
         onChange={(value) =>
@@ -531,18 +585,32 @@
       />
     </div>
     {#if view === "together"}
+      <button
+        type="button"
+        class="text-link goal-link"
+        onclick={() => setUrl({ view: "goal" })}
+        >Work towards a goal quest ›</button
+      >
       {#await import("../components/GroupTogether.svelte")}
         <p class="meta" role="status">Loading tonight's picks…</p>
       {:then { default: GroupTogether }}
-        <GroupTogether
-          members={members.map((m) => ({
-            name: m.member.name,
-            profile: m.profile,
-          }))}
-        />
+        <GroupTogether members={together} />
       {:catch}
         <p class="meta" role="alert">
           Couldn't load tonight's picks. Reload the page.
+        </p>
+      {/await}{:else if view === "goal"}
+      {#await import("../components/GroupGoal.svelte")}
+        <p class="meta" role="status">Loading the goal view…</p>
+      {:then { default: GroupGoal }}
+        <GroupGoal
+          members={together}
+          {goal}
+          onPick={(id) => setUrl({ goal: id })}
+        />
+      {:catch}
+        <p class="meta" role="alert">
+          Couldn't load the goal view. Reload the page.
         </p>
       {/await}{:else if view === "makers"}<WhoCanMake
         players={members}
@@ -565,6 +633,7 @@
           </GameWindow>
         </aside>
       </div>{/if}
+    {#if cardsLast}{@render roster()}{/if}
     {#if group}<div class="remove-group">
         {#if removing === group.id}<p role="alert">
             Remove this cached group? Individual players and their local plans
@@ -597,8 +666,12 @@
     gap: 20px;
     min-width: 0;
   }
-  .groups-page :global(.btn) {
+  .groups-page :global(.btn),
+  .goal-link {
     min-height: 44px;
+  }
+  .goal-link {
+    justify-self: start;
   }
   .groups-page a {
     color: var(--acct);

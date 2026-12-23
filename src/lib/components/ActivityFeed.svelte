@@ -21,7 +21,7 @@
   import { levelUp } from "../levelUp";
   import { INFERRED_LEVELUP } from "../eventLog";
   import { Activity, Star, Swords } from "@lucide/svelte";
-  import { wikiImage } from "../../wiki";
+  import { wikiImage, wikiThumbnail } from "../../wiki";
   import { relativeTime } from "../relativeTime";
   import GameText from "./GameText.svelte";
   import ChoiceStrip from "./ChoiceStrip.svelte";
@@ -309,7 +309,7 @@
             <li>
               <span class="art" aria-hidden="true"
                 >{#if single?.boss?.image}<img
-                    src={wikiImage(single.boss.image)}
+                    src={wikiThumbnail(single.boss.image, 64)}
                     alt=""
                     loading="lazy"
                     decoding="async"

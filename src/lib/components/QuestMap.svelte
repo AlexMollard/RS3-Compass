@@ -6,6 +6,7 @@
   import {
     CARD,
     difficultyColor,
+    mapStep,
     shortQuestName,
     type MapLayout,
     type QuestStatus,
@@ -252,8 +253,52 @@
     e.stopPropagation();
     e.preventDefault();
   }
+  // The map is one tab stop: focus passes to one quest, and the arrow keys move between quests.
+  const uid = $props.id();
+  let current = $state<string>();
+  const buttonFor = (id: string) =>
+    viewport?.querySelector<HTMLElement>(`[data-quest="${CSS.escape(id)}"]`);
+  function focusQuest(id: string) {
+    buttonFor(id)?.focus({ preventScroll: true });
+  }
+  function onFocusIn(e: FocusEvent) {
+    const el = e.target as HTMLElement;
+    const id = el.dataset.quest;
+    if (id) {
+      current = id;
+      // Keyboard only: a clicked card stays where it is.
+      if (el.matches(":focus-visible"))
+        centreOn(
+          id,
+          Math.max(target.scale, DOTS),
+          matchMedia("(prefers-reduced-motion: reduce)").matches,
+        );
+    } else if (
+      el === viewport &&
+      el.matches(":focus-visible") &&
+      !(e.relatedTarget as HTMLElement | null)?.dataset.quest
+    ) {
+      const start = [current, selected, goal, focus, quests[0]?.id].find(
+        (q) => q && layout.nodes.has(q),
+      );
+      if (start) focusQuest(start);
+    }
+  }
+
   function onKeydown(e: KeyboardEvent) {
-    if (e.target !== viewport) return;
+    const on = (e.target as HTMLElement).dataset.quest;
+    if (e.target !== viewport && !on) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (on) {
+      // Shift+Tab: step to the map first, so the browser carries on backwards out of it.
+      if (e.key === "Tab" && e.shiftKey) return viewport?.focus();
+      const next = mapStep(layout.nodes, on, e.key);
+      if (next) {
+        e.preventDefault();
+        focusQuest(next);
+        return;
+      }
+    }
     const step = 80;
     const keys: Record<string, () => void> = {
       "+": () => zoomAt(1.25),
@@ -295,8 +340,10 @@
     bind:clientWidth={width}
     bind:clientHeight={height}
     role="application"
-    aria-label="Quest map. Drag or use the arrow keys to move, plus and minus to zoom."
+    aria-label="Quest map"
+    aria-describedby="{uid}-help"
     aria-roledescription="pannable map"
+    onfocusin={onFocusIn}
     tabindex="0"
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
@@ -310,6 +357,10 @@
     onauxclick={(e) => e.button === 1 && e.preventDefault()}
     onkeydown={onKeydown}
   >
+    <p class="sr-only" id="{uid}-help">
+      Arrow keys move between quests, Home and End go to the first and last,
+      Enter chooses one. Plus and minus zoom.
+    </p>
     <div
       class="map-world"
       style:width="{layout.width}px"
@@ -335,6 +386,8 @@
         {@const s = status.get(q.id) ?? "locked"}
         {#if node}<button
             type="button"
+            tabindex="-1"
+            data-quest={q.id}
             class="map-quest {s}"
             class:dot={dots}
             class:on-path={path.has(q.id)}
@@ -554,6 +607,10 @@
   }
   .map-quest.selected {
     outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .map-quest:focus-visible {
+    outline: 2px solid var(--text);
     outline-offset: 2px;
   }
   .mark {

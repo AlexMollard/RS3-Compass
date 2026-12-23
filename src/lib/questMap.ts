@@ -130,6 +130,35 @@ export function layoutQuestMap(quests: readonly Node[]): MapLayout {
 }
 
 /**
+ * The quest a key moves to from `from`: up and down within a column, left and right to the
+ * nearest height in the next column, Home and End to the first and last. Undefined otherwise.
+ */
+export function mapStep(
+  nodes: MapLayout["nodes"],
+  from: string,
+  key: string,
+): string | undefined {
+  const here = nodes.get(from);
+  if (!here) return undefined;
+  const all = [...nodes].sort(([, a], [, b]) => a.x - b.x || a.y - b.y);
+  if (key === "Home") return all[0][0];
+  if (key === "End") return all.at(-1)![0];
+  if (key === "ArrowUp" || key === "ArrowDown") {
+    const column = all.filter(([, n]) => n.x === here.x);
+    const at = column.findIndex(([id]) => id === from);
+    return column[at + (key === "ArrowDown" ? 1 : -1)]?.[0] ?? from;
+  }
+  if (key !== "ArrowLeft" && key !== "ArrowRight") return undefined;
+  const side = key === "ArrowRight" ? 1 : -1;
+  const beyond = all.filter(([, n]) => (n.x - here.x) * side > 0);
+  const [best] = beyond.sort(
+    ([, a], [, b]) =>
+      (a.x - b.x) * side || Math.abs(a.y - here.y) - Math.abs(b.y - here.y),
+  );
+  return best?.[0] ?? from;
+}
+
+/**
  * Columns for the path to `goal`: its earlier quests by tier within that path, the goal alone
  * last. Each column is ordered so a quest sits near the quests it needs.
  */

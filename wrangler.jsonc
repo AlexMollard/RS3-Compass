@@ -8,12 +8,16 @@
     "issues": {
       "enabled": true
     },
+    // Request URLs carry the player and group names people look up (?name=…).
+    "redact_query_string": true,
     "logs": {
-      "enabled": true
-    },
-    "traces": {
       "enabled": true,
-      "head_sampling_rate": 0.05
+      // Keeps console.error; drops the per-request record of URL and visitor details.
+      "invocation_logs": false
+    },
+    // Off: spans record visitor location, and Jagex URLs that have the player name in the path.
+    "traces": {
+      "enabled": false
     }
   },
   "assets": {

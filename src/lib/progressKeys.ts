@@ -29,6 +29,13 @@ export function collectBackups(storage: Storage): Record<string, string> {
   return result;
 }
 
+/** Frees the space the backups take; true if there was anything to delete. */
+export function dropBackups(storage: Storage): boolean {
+  const keys = Object.keys(collectBackups(storage));
+  for (const key of keys) storage.removeItem(key + BACKUP_SUFFIX);
+  return keys.length > 0;
+}
+
 /**
  * Writes `next` and deletes `remove`, keeping what that replaces as the only
  * backups. All or nothing: on a failed write everything is put back and it throws.

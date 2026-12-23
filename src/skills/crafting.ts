@@ -20,7 +20,7 @@ const bowstrings = option({
   needs: ["1 Crafting"],
   supplies: ["Flax"],
   sites: [
-    pin("Burthorpe spinning wheel", "Spinning wheel", 2882, 3495),
+    pin("Falador spinning wheel", "Spinning wheel", 2981, 3314),
     pin("Taverley flax", "Flax", 2881, 3471, undefined, "Flax.png"),
   ],
   src: [P2P, F2P],

@@ -14,26 +14,17 @@ const treePatch = pin(
 
 const potatoes = option({
   id: "potatoes",
-  title: "Taverley potatoes",
-  wiki: "Potato patch",
+  title: "Falador potatoes",
+  wiki: "Allotment patch",
   image: "Potato_seed_5.png",
-  where: ["Taverley potato patch"],
+  where: ["Falador farm"],
   free: true,
-  how: "Rake the patch, plant three Potato seeds and come back to harvest. Head Farmer Jones protects the patch from disease.",
+  how: "Take three free Potato seeds from Head Farmer Jones's shop, rake a Falador allotment, plant them and come back to harvest.",
   why: "The free Farming trial, which stops at level 5.",
   needs: ["1 Farming"],
   supplies: ["Rake", "Potato seed"],
-  sites: [
-    pin(
-      "Taverley potato patch",
-      "Potato patch",
-      2890,
-      3467,
-      undefined,
-      "Potato_patch_(clean).png",
-    ),
-  ],
-  src: [TRAINING, "Potato patch"],
+  sites: [pin("Head Farmer Jones's Farming Shop", "Falador farm", 3050, 3304)],
+  src: [TRAINING, "Allotment patch", "Head Farmer Jones's Farming Shop"],
 });
 const manure = option({
   id: "manure-mound",
@@ -67,7 +58,7 @@ const allotments = option({
   wiki: "Allotment",
   image: "Potato_seed_5.png",
   where: ["Falador farm"],
-  how: "Plant three seeds in each allotment patch and harvest: potato 1, onion 5, cabbage 7, tomato 12, sweetcorn 20, strawberry 31, watermelon 47, snape grass 80, sunchoke 87, fly trap 93.",
+  how: "Plant three seeds in each allotment patch and harvest: potato 1, onion 5, cabbage 7, tomato 12, sweetcorn 20, strawberry 31, snape grass 34, watermelon 47, sunchoke 87, fly trap 93.",
   why: "Gives experience and food; protect crops with the matching flowers, a gardener or compost.",
   needs: ["1 Farming"],
   supplies: ["Seeds", "Compost"],
@@ -159,7 +150,7 @@ const seedicide = option({
   title: "Seedicide on Slayer monsters",
   wiki: "Seedicide",
   image: "Seedicide.png",
-  how: "Kill turoths or vyrelords from level 74, or aquanites from 91, with seedicide on, to destroy their seed drops for double planting experience. Morchella and snape grass seeds are the best.",
+  how: "Kill turoths or vyrelords from level 74, or aquanites from 91, with seedicide on, to destroy their seed drops for double planting experience. Morchella seeds are the best.",
   why: "Turoths give 130,000 to 250,000 experience an hour at 74, vyrelords 90,000 to 120,000, aquanites up to 160,000 at 91.",
   needs: [
     "74 Farming",

@@ -417,7 +417,7 @@ export const EQUIPMENT_CURATION: GearCuration = {
       match: "^Superior (bloodied|honourable) kyzaj$",
       route: {
         kind: "rare-drop",
-        note: "A kyzaj from The Mighty Fall with a Bandos hilt, a rare drop of General Graardor (1/512).",
+        note: "A kyzaj from The Mighty Fall with a Bandos hilt, a rare drop of General Graardor (1/384).",
         quests: ["the-mighty-fall"],
         members: true,
         ...wiki(

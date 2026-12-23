@@ -36,8 +36,7 @@ export const ARTISAN_LOCATIONS: Record<string, LocationRecord> = {
     image: "Taverley.png",
     members: true,
     summary: "A tree-growing plot beside Taverley's farming area.",
-    access:
-      "Use the tree plot, not Farmer Jones' separate potato patch. Bring the appropriate sapling and farming tools.",
+    access: "Bring the appropriate sapling and farming tools.",
   },
   "Seers' Village": {
     name: "Seers' Village",
@@ -91,27 +90,19 @@ export const ARTISAN_LOCATIONS: Record<string, LocationRecord> = {
     image: "Taverley.png",
     members: false,
     summary:
-      "A free-play village with a bank, Jatix's stall and Ramsey's range.",
+      "A free-play village with a bank, Jatix's stall and a range in the Pick and Lute.",
     access:
       "Walk south from Burthorpe; activate the lodestone before relying on its teleport.",
-  },
-  "Taverley potato patch": {
-    name: "Taverley potato patch",
-    wiki: "Potato patch",
-    image: "Potato_patch_(clean).png",
-    members: false,
-    summary:
-      "Farmer Jones tends this potato-only patch beside the Taverley flax field.",
-    access: "The nearby tree patch is a separate members' training option.",
   },
   "Falador farm": {
     name: "Falador farm",
     wiki: "Falador farm",
     image: "Falador_Farm.png",
     members: false,
-    summary: "A farm south of Falador, with allotments on its north-east edge.",
+    summary:
+      "A farm south of Falador with allotments and Head Farmer Jones's shop.",
     access:
-      "The normal allotment training in this guide requires a members' world.",
+      "Free players can use the allotments; herb and tree patches need a members' world.",
   },
   "Taverley Hunter area": {
     name: "Taverley Hunter area",

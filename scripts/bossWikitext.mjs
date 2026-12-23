@@ -84,7 +84,14 @@ export function parseInfobox(wikitext) {
 /** Drops by version: each {{DropsLine}} belongs to the {{DropsTableHead}} before it ("Normal" if unversioned). */
 export function parseDrops(source) {
   // A "|" inside a comment would otherwise split a DropsLine's params.
-  const wikitext = source.replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+  const wikitext = source
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    // One Wiki template standing for the five painting pieces (The Ghrazi Blood Knights).
+    .replace(/\{\{\s*DropsLineForgottenPaintingPiece\s*\|\s*rarity=([^|}]+)(?:\{\{[^{}]*\}\}|[^{}])*\}\}/gi, (_, rarity) =>
+      [1, 2, 3, 4, 5]
+        .map((n) => `{{DropsLine|name=Forgotten painting piece (${n})|quantity=1|rarity=${rarity.trim()}}}`)
+        .join("\n"),
+    );
   const drops = {};
   let version = "Normal";
   for (const m of wikitext.matchAll(/\{\{\s*Drops(TableHead|Line)\s*[|}\n]/gi)) {

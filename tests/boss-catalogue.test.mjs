@@ -13,7 +13,7 @@ import { QUESTS } from "../src/data.ts";
 const NO_UNIQUES = ["crassian-leviathan", "the-sanctum-guardian"];
 
 test("the catalogue has every Combat bosses row, each once", () => {
-  assert.equal(BOSSES.length, 56);
+  assert.equal(BOSSES.length, 57);
   assert.equal(new Set(BOSSES.map((b) => b.id)).size, BOSSES.length);
 });
 

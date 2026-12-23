@@ -41,6 +41,8 @@
     });
     return out;
   });
+  // Guide columns narrow together on deep trees, so names keep their room.
+  let depth = $derived(Math.max(1, ...rows.map((r) => r.depth)));
   let earlier = $derived(new Set(rows.slice(1).map((r) => r.id)));
   let done = $derived([...earlier].filter((id) => completed.has(id)).length);
 
@@ -70,7 +72,9 @@
     if (completed.has(q.id)) return { text: "Done", tone: "done" };
     const gap = levelGap(q);
     if (q.id === goal.id)
-      return gap ? { text: gap, tone: "gap" } : { text: "This quest", tone: "here" };
+      return gap
+        ? { text: gap, tone: "gap" }
+        : { text: "This quest", tone: "here" };
     const status = questStartStatus(q, profile, completed);
     if (status === "ready") return { text: "Can start", tone: "ready" };
     if (status === "levels" && gap) return { text: gap, tone: "gap" };
@@ -80,13 +84,19 @@
     const first = byId.get(left[0])?.name ?? "earlier quests";
     return {
       text:
-        left.length > 1 ? `After ${first} and ${left.length - 1} more` : `After ${first}`,
+        left.length > 1
+          ? `After ${first} and ${left.length - 1} more`
+          : `After ${first}`,
       tone: "wait",
     };
   }
 </script>
 
-<section class="flat-section quest-tree" aria-labelledby="tree-title">
+<section
+  class="flat-section quest-tree"
+  aria-labelledby="tree-title"
+  style:--depth={depth}
+>
   <header>
     <h2 id="tree-title">Earlier quests</h2>
     <span class="meta">{done} of {earlier.size} done</span>
@@ -157,14 +167,16 @@
             ></span
           >
           <span class="name">
-            <a href={questPath(q.id)} aria-current={i === 0 ? "page" : undefined}
-              >{q.name}</a
+            <a
+              href={questPath(q.id)}
+              aria-current={i === 0 ? "page" : undefined}>{q.name}</a
             >
             {#if row.repeat}<small>Listed above</small>{/if}
           </span>
         </span>
         <span class="diff"
-          ><span>{q.difficulty}</span>{#if q.length !== "None" && q.length !== "Unknown"}<small
+          ><span>{q.difficulty}</span
+          >{#if q.length !== "None" && q.length !== "Unknown"}<small
               >{q.length}</small
             >{/if}</span
         >
@@ -227,6 +239,8 @@
     list-style: none;
   }
   .row {
+    /* --reserve: the padding, other columns, gaps, fold, icon and a readable name. */
+    --step: clamp(3px, (100cqi - var(--reserve)) / var(--depth), 20px);
     align-items: center;
     min-height: 54px;
     border-bottom: 1px solid var(--line);
@@ -244,12 +258,12 @@
     align-self: stretch;
     min-width: 0;
   }
-  /* Guide lines: one 20px column per depth, the last one an elbow into this row. */
+  /* Guide lines: one column per depth, the last one an elbow into this row. */
   .guide {
     position: relative;
     flex: none;
     align-self: stretch;
-    width: 20px;
+    width: var(--step);
   }
   .guide.through::before,
   .elbow::before {
@@ -257,7 +271,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 9px;
+    left: calc(var(--step) / 2 - 1px);
     width: 1px;
     background: var(--edge);
   }
@@ -268,8 +282,8 @@
     content: "";
     position: absolute;
     top: 50%;
-    left: 9px;
-    width: 11px;
+    left: calc(var(--step) / 2 - 1px);
+    right: 0;
     height: 1px;
     background: var(--edge);
   }
@@ -348,6 +362,7 @@
     padding: 8px 0;
   }
   .name a {
+    overflow-wrap: anywhere;
     font-weight: 500;
     line-height: 1.3;
     color: var(--text);
@@ -406,14 +421,37 @@
   .start:hover {
     background: color-mix(in srgb, var(--acc) 12%, transparent);
   }
-  @container quest (max-width: 640px) {
+  /* The tree's own width: it sits in one column of the quest page, far narrower than the page. */
+  .quest-tree {
+    container: tree / inline-size;
+  }
+  .row {
+    --reserve: 560px;
+  }
+  @container tree (max-width: 640px) {
     .head,
     .row {
       grid-template-columns: minmax(0, 1fr) 130px;
     }
+    .row {
+      --reserve: 340px;
+    }
     .head span:nth-child(2),
     .diff {
       display: none;
+    }
+  }
+  /* Phones: "For you" drops under the name. */
+  @container tree (max-width: 420px) {
+    .head {
+      display: none;
+    }
+    .row {
+      --reserve: 200px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .you {
+      padding: 0 0 8px 50px;
     }
   }
 </style>

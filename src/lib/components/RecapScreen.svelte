@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Package, ScrollText, Swords } from "@lucide/svelte";
+  import FallbackArt from "./FallbackArt.svelte";
   import GameArt from "./GameArt.svelte";
   import { shortXp } from "../activityDigest";
   import { playerColour } from "../playerColours";
@@ -165,9 +166,12 @@
           {#each lim(r, "kills", r.kills) as k (k.name)}
             <li>
               <span class="tile"
-                >{#if k.image}<GameArt file={k.image} size={28} />{:else}<Swords
-                    size={18}
-                  />{/if}</span
+                >{#if k.image}<FallbackArt
+                    file={k.image}
+                    size={28}
+                    icon={Swords}
+                    thumbnail={64}
+                  />{:else}<Swords size={18} />{/if}</span
               >
               <span class="grow"
                 >{#if k.bossId}<a href={`/bossing/${k.bossId}`}>{k.name}</a

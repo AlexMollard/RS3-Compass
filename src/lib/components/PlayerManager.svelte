@@ -8,7 +8,7 @@
   } from "@lucide/svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { onDestroy } from "svelte";
+  import { onDestroy, tick } from "svelte";
   import { getCompass } from "../compassContext";
   import { fetchPlayer } from "../playerClient";
   import {
@@ -65,7 +65,12 @@
       const player = await fetchPlayer(name, addRequest.signal);
       if (addRequest.signal.aborted) return;
       const current = $saved.profiles.find((p) => p.id === $saved.activeId);
-      controller.addPlayer(player, "Regular account", current?.mode ?? "f2p", {
+      // Group Ironman can't be detected, but an Ironman Hiscores entry rules it out.
+      const kind =
+        current?.kind === "Group Ironman" && !player.ironman
+          ? "Group Ironman"
+          : "Regular account";
+      controller.addPlayer(player, kind, current?.mode ?? "f2p", {
         select: !current,
       });
       newName = "";
@@ -161,6 +166,18 @@
         .querySelector<HTMLElement>("button:not(:disabled), a")
         ?.focus();
   }
+  async function remove(id: string) {
+    controller.removePlayer(id);
+    removing = null;
+    await tick();
+    // The row is gone; Undo is the next thing anyone would want.
+    document.querySelector<HTMLElement>(".toast button")?.focus();
+  }
+  // The menu is fixed in place, so it would float away from its row.
+  const closeOnScroll = () =>
+    document
+      .querySelector<HTMLElement>(".row-menu:popover-open")
+      ?.hidePopover();
   // The safe choice gets focus, so a stray Enter keeps the player.
   function focusKeep(node: HTMLElement) {
     node.querySelector<HTMLElement>("button:last-of-type")?.focus();
@@ -175,6 +192,8 @@
     );
   }
 </script>
+
+<svelte:window onscrollcapture={closeOnScroll} />
 
 <div class="player-tools">
   <SearchField
@@ -326,12 +345,8 @@
               undo this for a few seconds afterwards.
             </p>
             <div class="removal-actions">
-              <Button
-                className="danger"
-                onclick={() => {
-                  controller.removePlayer(player.id);
-                  removing = null;
-                }}>Remove from this device</Button
+              <Button className="danger" onclick={() => void remove(player.id)}
+                >Remove from this device</Button
               ><Button
                 onclick={() => {
                   removing = null;

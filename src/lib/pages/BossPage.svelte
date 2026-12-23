@@ -16,6 +16,7 @@
   import { lootRows, lootSummary, type Prices } from "../bossLoot";
   import { bossLogProgress, toggleCollected } from "../collectionLog";
   import { activeProfile, getCompass } from "../compassContext";
+  import { effectiveMode } from "../groupProgress";
   import { GUEST_ID } from "../guest";
   import { bossPath, questPath } from "../navigation";
   import { fetchPrices } from "../priceClient";
@@ -243,7 +244,10 @@
           <span>Saved players</span>
           <ul class="req-list team">
             {#each team as member (member.id)}
-              {@const s = bossStatus(member, boss)}
+              {@const s = bossStatus(
+                { ...member, mode: effectiveMode(member) },
+                boss,
+              )}
               <li>
                 <span>{member.name}</span><StatusChip
                   tone={TONES[s.kind]}

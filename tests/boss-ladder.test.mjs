@@ -144,7 +144,7 @@ test("ready, levels and unknown statuses", () => {
   });
   assert.deepEqual(bossStatus(weak, b), {
     kind: "levels",
-    text: "Around 85 combat stats",
+    text: "Needs 85 Defence (50) and 85 Constitution (50)",
   });
   assert.deepEqual(bossStatus(profile({ levels: {} }), b), {
     kind: "unknown",

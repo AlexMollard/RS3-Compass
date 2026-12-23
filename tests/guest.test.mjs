@@ -39,6 +39,27 @@ test("a guest keeps view choices, asks for a character before saving progress an
   delete globalThis.localStorage;
 });
 
+test("a refused guest save is kept for the player who is added, never unticking", () => {
+  let keep;
+  const guest = createGuestController(
+    createCompassController(),
+    (tried) => (keep = tried),
+  );
+  const player = {
+    ...current(guest),
+    completedQuests: ["plague-city"],
+    necromancy: { weaponTier: 20 },
+  };
+  guest.updateProfile((p) => ({ ...p, completedQuests: ["plague-city"] }));
+  assert.deepEqual(keep(player).completedQuests, ["plague-city"]);
+  guest.setNecromancy({ souls: 500 });
+  assert.deepEqual(keep(player).necromancy, { weaponTier: 20, souls: 500 });
+  keep = undefined;
+  guest.updateProfile((p) => ({ ...p, runecrafting: { attuner: true } }));
+  assert.deepEqual(keep(player).runecrafting, { attuner: true });
+  assert.deepEqual(current(guest).necromancy, undefined);
+});
+
 test("app.html hides the guest guide only when a saved player is coming", () => {
   const html = fs.readFileSync(
     new URL("../src/app.html", import.meta.url),

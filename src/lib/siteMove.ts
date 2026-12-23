@@ -17,6 +17,14 @@ const MAX_KEYS = 500;
 
 export const isOldSite = (hostname: string) => hostname.endsWith(".deno.net");
 
+/** The Deno build stays the main site until February 2027, two months before it closes. */
+const DENO_MOVE_FROM = Date.UTC(2027, 1, 1);
+export const showsMove = (hostname: string, mode: string, now = Date.now()) =>
+  isOldSite(hostname) && (mode !== "deno" || now >= DENO_MOVE_FROM);
+
+/** Chrome's address limit; other browsers allow more. */
+const MAX_URL = 2_000_000;
+
 export { collectProgress };
 
 /** The stream's output, or undefined once it passes `limit` bytes (a decompression bomb). */
@@ -45,14 +53,15 @@ async function pipe(
   return result;
 }
 
-/** The new site's address carrying this progress. */
+/** The new site's address carrying this progress, or undefined when it is too big for one. */
 export async function moveUrl(
   progress: Record<string, string>,
-): Promise<string> {
-  const packed = (await pipe(
-    new TextEncoder().encode(JSON.stringify(progress)),
-    new CompressionStream("deflate-raw"),
-  ))!;
+): Promise<string | undefined> {
+  const bytes = new TextEncoder().encode(JSON.stringify(progress));
+  // readMove would refuse these.
+  if (bytes.length > MAX_BYTES || Object.keys(progress).length > MAX_KEYS)
+    return undefined;
+  const packed = (await pipe(bytes, new CompressionStream("deflate-raw")))!;
   // Chunked so large histories don't overflow String.fromCharCode's argument limit.
   let binary = "";
   for (let i = 0; i < packed.length; i += 0x8000)
@@ -61,7 +70,8 @@ export async function moveUrl(
     .replaceAll("+", "-")
     .replaceAll("/", "_")
     .replace(/=+$/, "");
-  return `${NEW_SITE}/${PREFIX}${base64}`;
+  const url = `${NEW_SITE}/${PREFIX}${base64}`;
+  return url.length > MAX_URL ? undefined : url;
 }
 
 /**

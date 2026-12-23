@@ -45,7 +45,9 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 - **[Group Ironman](https://rs3-compass.alexmollard.workers.dev/groups):** load an official group roster by name, or use two or more of your saved players and tick who is playing. When two or more players are saved, the home page shows the top picks for tonight.
   - **Skills:** a shared skill grid for the whole group.
   - **Tonight:** quests to pick up, quests and bosses everyone is ready for (a rough level check), the closest thing each person is holding up, and near misses showing who is short.
+  - **Goal:** pick one big quest and see the levels and earlier quests each person is missing, what to do next together, and who can make the next quest's supplies. **Copy plan** gives a short summary for chat.
   - **Who can make it:** for crafted products, which member has the levels to make each one.
+  - **Sharing:** **Copy link** in the Goal tab sends the player names and the goal, never progress. Whoever opens it is asked before any of those players are saved.
 - **[Group quests](https://rs3-compass.alexmollard.workers.dev/group-quests):** the group's quest plan. It shows which quests wait on everyone, who is holding each one up, and the solo quests worth doing early.
 
 ### Plan your own account
@@ -108,6 +110,8 @@ The app runs at two addresses. Every page is prerendered; only the `/api/*` look
 
 - **Cloudflare Workers**, [rs3-compass.alexmollard.workers.dev](https://rs3-compass.alexmollard.workers.dev/): deployed by hand. Run `npm run deploy` after `npx wrangler login`. Pages can take a minute or so to update.
 - **Deno Deploy**, [rs3-compass.mollard.deno.net](https://rs3-compass.mollard.deno.net/): every push to `main` deploys it, using `npm run build:deno`. Deno Deploy shuts down in April 2027.
+
+After a deploy, run `npm run smoke` by hand to check pages, headers, compression and a player lookup on both.
 
 Saved progress belongs to one address. To copy it to the other, use **Export progress** and **Import progress** in the About dialog.
 

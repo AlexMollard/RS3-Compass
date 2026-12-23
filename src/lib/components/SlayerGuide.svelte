@@ -321,7 +321,11 @@
                 onmousemove={() => (active = i)}
               >
                 <span class="cell-art"
-                  ><FallbackArt file={task.image} size={24} thumbnail /></span
+                  ><FallbackArt
+                    file={task.image}
+                    size={24}
+                    thumbnail={64}
+                  /></span
                 >
                 <span class="m-name">{task.name}</span>
                 {@render verdictBadge(group)}
@@ -345,7 +349,7 @@
             <FallbackArt
               file={task.image}
               size={56}
-              thumbnail
+              thumbnail={112}
               className="monster"
             />
             <div>
@@ -516,7 +520,11 @@
                   title={mine ? "Your current task" : "Set as your task"}
                   onclick={() => setTask(task.id)}
                   ><span class="cell-art"
-                    ><FallbackArt file={task.image} size={28} thumbnail /></span
+                    ><FallbackArt
+                      file={task.image}
+                      size={28}
+                      thumbnail={64}
+                    /></span
                   ><span>{task.name}</span>{#if mine}<span class="meta"
                       >your task</span
                     >{/if}</button

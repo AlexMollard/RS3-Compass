@@ -14,7 +14,8 @@ export interface Blockers {
 
 export type MemberQuestState =
   | { kind: "done" }
-  | { kind: "started" }
+  /** `levels` is set when they are below a requirement, so can't carry on yet. */
+  | { kind: "started"; levels?: Blockers["levels"] }
   | { kind: "ready" }
   | ({ kind: "blocked" } & Blockers)
   /** No public quest data, or Jagex does not list the quest for this player. */
@@ -23,8 +24,22 @@ export type MemberQuestState =
 /** "split": some players have finished a quest the group meant to do together. */
 export type GroupVerdict = "done" | "split" | "ready" | "waiting" | "unknown";
 
+type Records = NonNullable<Profile["questProgress"]>["records"];
+/** Group views ask about hundreds of quests per log, so each log is indexed once. */
+const INDEXES = new WeakMap<Records, Map<string, Records[number]>>();
+
+function indexByTitle(records: Records) {
+  let index = INDEXES.get(records);
+  if (!index) {
+    index = new Map(records.map((r) => [questTitleKey(r.title), r]));
+    INDEXES.set(records, index);
+  }
+  return index;
+}
+
 /**
- * One player's standing on a quest. Their quest log decides done and started. Ready also
+ * One player's standing on a quest. A quest ticked in Compass is done; otherwise their
+ * quest log decides done and started. Ready also
  * needs published levels that meet the catalogue's requirements, because Jagex's eligible
  * flag counts boostable levels as met (Family Crest's boostable Magic 59 shows eligible at
  * 47 Magic).
@@ -37,11 +52,13 @@ export function memberQuestState(
 ): MemberQuestState {
   const records = profile?.questProgress?.records;
   if (!records) return { kind: "unknown" };
-  const byTitle = new Map(records.map((r) => [questTitleKey(r.title), r]));
+  const byTitle = indexByTitle(records);
   const record = byTitle.get(questTitleKey(quest?.name ?? plan.title));
   if (!record) return { kind: "unknown" };
-  if (record.status === "COMPLETED") return { kind: "done" };
-  if (record.status === "STARTED") return { kind: "started" };
+  const ticked = (id: string | undefined) =>
+    !!id && !!profile.completedQuests?.includes(id);
+  if (record.status === "COMPLETED" || ticked(quest?.id ?? plan.id))
+    return { kind: "done" };
   const levels: Blockers["levels"] = [];
   const published = profile?.hiscoresLevels ?? {};
   for (const { skill, level: need, recommended } of quest?.requirements ?? []) {
@@ -49,6 +66,8 @@ export function memberQuestState(
     if (!recommended && have !== undefined && have < need)
       levels.push({ skill, have, need });
   }
+  if (record.status === "STARTED")
+    return levels.length ? { kind: "started", levels } : { kind: "started" };
   // Jagex's flag does cover earlier quests and quest points, so trust it for those.
   if (record.eligible)
     return levels.length
@@ -58,6 +77,7 @@ export function memberQuestState(
     const earlier = questsById.get(id);
     return (
       earlier &&
+      !ticked(id) &&
       byTitle.get(questTitleKey(earlier.name))?.status !== "COMPLETED"
     );
   });

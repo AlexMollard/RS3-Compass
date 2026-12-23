@@ -150,6 +150,18 @@ test("parseDrops ignores a | inside a comment", () => {
   ]);
 });
 
+test("parseDrops expands the painting piece template into its five drops", () => {
+  const drops = parseDrops(
+    "{{DropsLineForgottenPaintingPiece|rarity=1/40|citations={{NamedRef|x}}}}",
+  );
+  assert.equal(drops.Normal.length, 5);
+  assert.deepEqual(drops.Normal[4], {
+    item: "Forgotten painting piece (5)",
+    quantity: "1",
+    rarity: "1/40",
+  });
+});
+
 test("parseAchievements strips the (achievement) suffix", () => {
   const list = parseAchievements(mole);
   assert.equal(list.length, 20);

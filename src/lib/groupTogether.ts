@@ -1,8 +1,15 @@
 import type { Profile, QuestRecord } from "../data.ts";
 import type { BossRecord } from "../bossTypes.ts";
 import { GROUP_SECTIONS } from "../questPlan.ts";
+import { QUEST_COMBAT } from "../combatData.ts";
 import { bossStatus, ladder, meetsTier } from "./bossLadder.ts";
-import { blockerText, memberQuestState } from "./questPlanStatus.ts";
+import { combatLevel } from "./combatLevel.ts";
+import { effectiveMode } from "./groupProgress.ts";
+import {
+  blockerText,
+  memberQuestState,
+  type MemberQuestState,
+} from "./questPlanStatus.ts";
 
 export interface TogetherMember {
   name: string;
@@ -26,7 +33,7 @@ const NEAR = 2;
 
 /** A boss quest requirement can't be judged for someone without a public quest log. */
 function standing(profile: Profile, boss: BossRecord) {
-  const status = bossStatus(profile, boss);
+  const status = bossStatus({ ...profile, mode: effectiveMode(profile) }, boss);
   return status.kind === "quest" && !profile.questProgress
     ? ({ kind: "unknown", text: status.text } as const)
     : status;
@@ -79,12 +86,40 @@ const planRank = (quest: QuestRecord) =>
   GROUP_ORDER.get(quest.id) ?? GROUP_ORDER.size;
 
 export interface QuestTogether {
-  /** Someone has started it, nobody has finished, and the rest are ready or started. */
-  resume: { quest: QuestRecord; started: string[] }[];
+  /**
+   * Someone has started it, nobody has finished, and the rest are ready or started.
+   * `short` lists who started it but is below a level now; those sort last.
+   */
+  resume: { quest: QuestRecord; started: string[]; short: Short[] }[];
   /** Nobody has started these and every member could start now. */
   ready: QuestRecord[];
   /** Nobody has done these and exactly one member is blocked. */
   blocked: { quest: QuestRecord; short: Short }[];
+  /** By quest id, the level of a required fight far above the weakest member. */
+  fights?: Record<string, number>;
+}
+
+/** Combat levels above the weakest member's before a required fight counts as far above. */
+const FIGHT_MARGIN = 40;
+
+function hardestFight(quest: QuestRecord) {
+  const levels = (QUEST_COMBAT[quest.id]?.required ?? []).flatMap((e) =>
+    typeof e.level === "number" ? [e.level] : [],
+  );
+  return Math.max(0, ...levels);
+}
+
+/** Quests the group could do now: no seasonal or gone ones, no members ones with anyone on F2P. */
+function open(
+  members: readonly TogetherMember[],
+  quests: readonly QuestRecord[],
+) {
+  const free = members.some(
+    (m) => m.profile && effectiveMode(m.profile) === "f2p",
+  );
+  return quests.filter(
+    (q) => !q.availability && !(free && (q.members || q.completionMembers)),
+  );
 }
 
 /**
@@ -100,7 +135,7 @@ export function questsTogether(
   const blocked: QuestTogether["blocked"] = [];
   const byId = new Map(quests.map((q) => [q.id, q]));
   if (!members.length) return { resume, ready, blocked };
-  for (const quest of quests) {
+  for (const quest of open(members, quests)) {
     const plan = { id: quest.id, title: quest.name };
     const states = members.map((m) =>
       memberQuestState(plan, quest, m.profile, byId),
@@ -111,7 +146,8 @@ export function questsTogether(
       const started = members.flatMap((m, i) =>
         states[i].kind === "started" ? [m.name] : [],
       );
-      if (started.length) resume.push({ quest, started });
+      if (started.length)
+        resume.push({ quest, started, short: cannotContinue(members, states) });
       else ready.push(quest);
     } else if (stuck.length === 1) {
       const state = states[stuck[0]];
@@ -128,13 +164,60 @@ export function questsTogether(
         });
     }
   }
+  // "Recipe for Disaster" has parts named "Recipe for Disaster: …".
+  const umbrellas = new Set(
+    quests.flatMap((q) => {
+      const at = q.name.indexOf(": ");
+      return at < 0 ? [] : [q.name.slice(0, at)];
+    }),
+  );
+  const mini = (q: QuestRecord) => Number(q.kind === "miniquest");
+  const long = (q: QuestRecord) => Number(!!mini(q) || umbrellas.has(q.name));
   resume.sort(
     (a, b) =>
+      Number(!!a.short.length) - Number(!!b.short.length) ||
+      long(a.quest) - long(b.quest) ||
       planRank(a.quest) - planRank(b.quest) ||
       b.started.length - a.started.length,
   );
-  ready.sort((a, b) => planRank(a) - planRank(b));
-  return { resume, ready, blocked };
+  const known = members.flatMap((m) => {
+    const level =
+      m.profile &&
+      combatLevel(m.profile.hiscoresLevels ?? m.profile.levels ?? {});
+    return level === undefined ? [] : [level];
+  });
+  const limit = known.length ? Math.min(...known) + FIGHT_MARGIN : Infinity;
+  const fights: Record<string, number> = {};
+  for (const quest of ready) {
+    const level = hardestFight(quest);
+    if (level > limit) fights[quest.id] = level;
+  }
+  const hard = (q: QuestRecord) => Number(q.id in fights);
+  ready.sort(
+    (a, b) =>
+      mini(a) - mini(b) || hard(a) - hard(b) || planRank(a) - planRank(b),
+  );
+  return {
+    resume,
+    ready,
+    blocked,
+    ...(Object.keys(fights).length ? { fights } : {}),
+  };
+}
+
+/** Members who started a quest but are now below one of its levels. */
+function cannotContinue(
+  members: readonly TogetherMember[],
+  states: readonly MemberQuestState[],
+): Short[] {
+  return members.flatMap((m, i) => {
+    const s = states[i];
+    if (s.kind !== "started" || !s.levels) return [];
+    const need = s.levels
+      .map((l) => `${l.need} ${l.skill}, has ${l.have}`)
+      .join(" and ");
+    return [{ name: m.name, need }];
+  });
 }
 
 export interface Blocker {
@@ -163,7 +246,7 @@ export function closestBlockers(
   const byId = new Map(quests.map((q) => [q.id, q]));
   const missing = (levels: { skill: string; short: number }[]) =>
     levels.map((l) => `${l.short} more ${l.skill}`).join(" and ");
-  for (const quest of quests) {
+  for (const quest of open(members, quests)) {
     const plan = { id: quest.id, title: quest.name };
     const states = members.map((m) =>
       memberQuestState(plan, quest, m.profile, byId),
@@ -248,7 +331,11 @@ export function tonightPicks(
     item: { id: string; name: string } | undefined,
   ) => (item ? [{ label, kind, id: item.id, name: item.name }] : []);
   return [
-    ...pick("Pick up", "quest", quests.resume[0]?.quest),
+    ...pick(
+      "Pick up",
+      "quest",
+      quests.resume.find((r) => !r.short.length)?.quest,
+    ),
     ...pick("Ready now", "quest", quests.ready[0]),
     ...pick("Boss", "boss", bosses.everyone[0]),
   ];

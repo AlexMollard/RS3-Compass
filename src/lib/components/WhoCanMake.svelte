@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import { SKILLS } from "../../data";
   import {
     artisanProducts,
@@ -11,7 +12,8 @@
   import SearchField from "./SearchField.svelte";
 
   let { players }: { players: readonly ComparedPlayer[] } = $props();
-  let query = $state("");
+  // Search's item results open this view with the product filled in.
+  let query = $derived(page.url.searchParams.get("product") ?? "");
   const products = artisanProducts(SKILLS);
   const skills = [...new Set(products.map((p) => p.skill))];
   let rows = $derived(

@@ -5,7 +5,6 @@ import {
   GroupLookupError,
   groupLookupService,
 } from "../../../lib/server/groupLookup";
-import { SECURITY_HEADERS } from "../../../lib/server/securityHeaders";
 
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
   let client: string | undefined;
@@ -38,7 +37,6 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
     );
     return json(group, {
       headers: {
-        ...SECURITY_HEADERS,
         "cache-control": `public, max-age=${remaining}, s-maxage=${remaining}`,
       },
     });
@@ -58,7 +56,6 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
       {
         status: error.status,
         headers: {
-          ...SECURITY_HEADERS,
           "cache-control": "no-store",
           ...(error.status === 429
             ? { "retry-after": String(error.retryAfter ?? 60) }

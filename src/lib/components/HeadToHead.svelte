@@ -3,6 +3,7 @@
   import { SKILL_GAME_ORDER } from "../../skillNames";
   import { QUESTS, progressionQuests, type Profile } from "../../data";
   import {
+    effectiveMode,
     playerTitles,
     readyQuestCount,
     skillSpread,
@@ -33,10 +34,21 @@
   });
   const full = (n: number) => fullFormat.format(n);
   const compact = (n: number) => compactFormat.format(n).toLowerCase();
-  // Counted the way Home counts: the site's quest catalogue for the player's mode, not Jagex's log.
+  // The site's quest catalogue, not Jagex's log, and one list for everyone compared:
+  // members quests are in if any of them is a member.
+  let catalogue = $derived(
+    profiles.length
+      ? progressionQuests({
+          ...profiles[0],
+          mode: profiles.some((p) => effectiveMode(p) === "members")
+            ? "members"
+            : "f2p",
+        })
+      : [],
+  );
   const completed = (p: Profile) =>
     p.questProgress &&
-    progressionQuests(p).filter((q) => p.completedQuests.includes(q.id)).length;
+    catalogue.filter((q) => p.completedQuests.includes(q.id)).length;
   const spread = (p: Profile) => skillSpread(p.hiscoresLevels);
   const QUESTS_BY_ID = new Map(QUESTS.map((q) => [q.id, q]));
   const [, HIGH, TOP] = SPREAD_THRESHOLDS;
@@ -125,10 +137,13 @@
         {
           label: "Quests completed",
           value: completed,
-          of: (p) => progressionQuests(p).length,
+          of: () => catalogue.length,
           detail: (p) => {
-            const open = progressionQuests(p).filter(
-              (q) => !p.completedQuests.includes(q.id),
+            const free = effectiveMode(p) === "f2p";
+            const open = catalogue.filter(
+              (q) =>
+                !p.completedQuests.includes(q.id) &&
+                !(free && (q.members || q.completionMembers)),
             );
             const ready = readyQuestCount(p, open, QUESTS_BY_ID);
             return ready === undefined ? undefined : `${ready} ready to start`;

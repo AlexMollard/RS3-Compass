@@ -35,6 +35,29 @@
     };
   });
 
+  // One tab stop: the chosen segment, else the current level's, else the first.
+  let stop = $derived.by(() => {
+    const picked = stages.findIndex((s) => s.from === selected);
+    return picked < 0 ? (marker?.at ?? 0) : picked;
+  });
+  // Like native radios, the arrow keys move and choose together.
+  function onKeydown(event: KeyboardEvent, at: number) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const to = {
+      ArrowRight: at + 1,
+      ArrowDown: at + 1,
+      ArrowLeft: at - 1,
+      ArrowUp: at - 1,
+      Home: 0,
+      End: -1,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    const next = stages.at(to % stages.length)!;
+    scroller?.querySelectorAll("button")[stages.indexOf(next)].focus();
+    onSelect?.(next.from);
+  }
+
   let scroller = $state<HTMLDivElement>();
   // Keeps the chosen (else current) segment visible; only the strip scrolls, never the page.
   $effect(() => {
@@ -56,7 +79,11 @@
 
 <div class="path" class:readonly={!onSelect} bind:this={scroller}>
   <div class="track">
-    <div class="segments" role={onSelect ? "radiogroup" : undefined}>
+    <div
+      class="segments"
+      role={onSelect ? "radiogroup" : undefined}
+      aria-label={onSelect ? "Training stage" : undefined}
+    >
       {#each stages as stage, i (stage.from)}
         {@const done = level != null && level >= stage.to}
         {@const on = stage.from === selected}
@@ -66,6 +93,8 @@
               type="button"
               role="radio"
               aria-checked={on}
+              tabindex={i === stop ? 0 : -1}
+              onkeydown={(e) => onKeydown(e, i)}
               class:done
               class:on
               title={`${stage.title} · ${label(stage)}`}

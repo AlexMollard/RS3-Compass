@@ -37,7 +37,12 @@
   <td class="num rank">{rank}</td>
   <td>
     <div class="cell-art">
-      <FallbackArt file={boss.image} size={24} className="row-art" />
+      <FallbackArt
+        file={boss.image}
+        size={24}
+        thumbnail={64}
+        className="row-art"
+      />
       <a href={bossPath(boss.id)}>{boss.name}</a>
       {#if blocked}{#if status.kind === "quest" && status.quest}<a
             class="status-link"

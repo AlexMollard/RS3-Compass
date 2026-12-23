@@ -15,6 +15,14 @@ export interface GroupPlayer extends ComparedPlayer {
   member: GroupMember;
 }
 
+/**
+ * The membership to compare a player by: what Jagex reports, else their planning choice.
+ * A player's own pages keep using `profile.mode`.
+ */
+export const effectiveMode = (
+  profile: Pick<Profile, "mode" | "jagexMembership">,
+): Profile["mode"] => profile.jagexMembership ?? profile.mode;
+
 const skillXp = (profile: Profile | undefined, skill: string) =>
   profile?.statistics?.skills?.[skill]?.xp;
 
@@ -343,9 +351,7 @@ const TITLES_SHOWN = 2;
  * their XP, else "Rising adventurer". Nobody leads with a zero or a tie. `title` and `reason`
  * describe the first title; `titles` lists all shown.
  */
-export function playerTitles(
-  profiles: readonly Profile[],
-): {
+export function playerTitles(profiles: readonly Profile[]): {
   title: string;
   reason: string;
   titles: { title: string; reason: string }[];

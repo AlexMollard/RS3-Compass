@@ -249,6 +249,105 @@ test("closest blocker is the smallest gap only that member has", () => {
   );
 });
 
+const full = (n, levels = {}) => ({
+  ...maxed,
+  Necromancy: 99,
+  Summoning: 99,
+  Agility: n,
+  ...levels,
+});
+
+test("Jagex membership beats an F2P planning mode, and real F2P drops members content", () => {
+  const all = { Members: "NOT_STARTED", Free: "NOT_STARTED" };
+  const quests = [
+    { ...quest("m", "Members"), members: true },
+    quest("f", "Free"),
+  ];
+  const planning = logged("Alba", all);
+  planning.profile.mode = "f2p";
+  planning.profile.jagexMembership = "members";
+  const members = [planning, logged("Bo", all)];
+  assert.equal(bossesTogether(members, [boss("b")]).everyone.length, 1);
+  assert.equal(questsTogether(members, quests).ready.length, 2);
+  planning.profile.jagexMembership = "f2p";
+  assert.deepEqual(
+    questsTogether(members, quests).ready.map((q) => q.id),
+    ["f"],
+  );
+});
+
+test("a started quest someone can't continue says why, sorts last and isn't picked", () => {
+  const agility = [{ skill: "Agility", level: 56 }];
+  const quests = [
+    quest("regicide", "Regicide", agility),
+    quest("rfd", "Recipe for Disaster"),
+    quest("rfd-1", "Recipe for Disaster: Part"),
+    quest("ok", "Fine"),
+    { ...quest("old", "Gone"), availability: "removed" },
+  ];
+  const all = Object.fromEntries(quests.map((q) => [q.name, "STARTED"]));
+  const picks = questsTogether(
+    [logged("Alba", all, full(99)), logged("Bo", all, full(45))],
+    quests,
+  );
+  assert.deepEqual(
+    picks.resume.map((r) => r.quest.id),
+    ["rfd-1", "ok", "rfd", "regicide"],
+  );
+  assert.deepEqual(picks.resume.at(-1).short, [
+    { name: "Bo", need: "56 Agility, has 45" },
+  ]);
+  const stuckOnly = questsTogether(
+    [logged("Bo", { Regicide: "STARTED" }, full(45))],
+    quests,
+  );
+  assert.deepEqual(tonightPicks(stuckOnly, { everyone: [], near: [] }), []);
+});
+
+test("ready ranks big fights and miniquests lower, and a manual tick is done", () => {
+  const quests = [
+    { ...quest("mini", "Mini"), kind: "miniquest" },
+    // Catalogue id with a required fight well above a level 3 account.
+    quest("dragon-slayer", "Dragon Slayer"),
+    quest("easy", "Easy"),
+    quest("ticked", "Ticked"),
+  ];
+  const all = Object.fromEntries(quests.map((q) => [q.name, "NOT_STARTED"]));
+  const low = Object.fromEntries(Object.keys(full(1)).map((s) => [s, 1]));
+  const members = [
+    logged("Alba", all),
+    logged("Bo", all, { ...low, Constitution: 10 }),
+  ];
+  members[0].profile.completedQuests = ["ticked"];
+  const picks = questsTogether(members, quests);
+  assert.deepEqual(
+    picks.ready.map((q) => q.id),
+    ["easy", "dragon-slayer", "mini"],
+  );
+  assert.ok(picks.fights["dragon-slayer"] > 43);
+});
+
+test("boss shortfalls name the short stats and only the closest style", () => {
+  const levels = {
+    ...maxed,
+    Defence: 55,
+    Constitution: 50,
+    Attack: 58,
+    Strength: 60,
+    Ranged: 20,
+    Magic: 20,
+    Necromancy: 20,
+  };
+  const { near } = bossesTogether(
+    [{ name: "Alba", profile: profile(levels) }],
+    [boss("b")],
+  );
+  assert.equal(
+    near[0].short[0].need,
+    "60 Attack (58), 60 Defence (55) and 60 Constitution (50)",
+  );
+});
+
 test("a boss quest requirement is unknown without a quest log", () => {
   const needsQuest = boss("q", [{ kind: "quest", quest: "x" }]);
   const members = [{ name: "Alba", profile: profile(maxed) }];

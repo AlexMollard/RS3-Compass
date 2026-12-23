@@ -74,7 +74,7 @@ const referenceProfile = (members: boolean): Profile => ({
  * as a player with every level and quest would wear it. No stated tier means no icons, never a guess.
  */
 export function setupGear(
-  style: "melee" | "ranged" | "magic",
+  style: "melee" | "ranged" | "magic" | "necromancy",
   text: string,
   members: boolean,
 ): ImportedItem[] {

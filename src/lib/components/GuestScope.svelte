@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { getCompass, setCompass } from "../compassContext";
-  import { createGuestController } from "../guest";
+  import { createGuestController, type Keep } from "../guest";
   import Button from "./Button.svelte";
 
   /** `unready`: saved progress hasn't been read yet, so app.html's check may hide this. */
@@ -9,23 +9,36 @@
     unready,
     prompt,
     children,
-  }: { unready: boolean; prompt: () => void; children: Snippet } = $props();
-  setCompass(createGuestController(getCompass(), () => prompt()));
+  }: {
+    unready: boolean;
+    prompt: (keep?: Keep) => void;
+    children: Snippet;
+  } = $props();
+  let refused = false;
+  setCompass(
+    createGuestController(getCompass(), (keep) => {
+      refused = true;
+      prompt(keep);
+    }),
+  );
 
-  // Cancelling the click also stops the box ticking itself for a player who isn't there.
-  function guardTicks(event: MouseEvent) {
+  // The page's own handler runs first; if it was refused, the box must not stay ticked.
+  function untick(event: Event) {
     const target = event.target as HTMLInputElement;
-    if (target.type !== "checkbox") return;
-    event.preventDefault();
-    prompt();
+    if (refused && target.type === "checkbox") target.checked = !target.checked;
+    refused = false;
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (keyboard ticks arrive as clicks) -->
-<div class="guest-view" class:unready onclickcapture={guardTicks}>
+<div
+  class="guest-view"
+  class:unready
+  onclickcapture={() => (refused = false)}
+  onchange={untick}
+>
   <div class="notice guest-prompt">
     <p>Add your character to check your levels.</p>
-    <Button onclick={prompt}>Add your character</Button>
+    <Button onclick={() => prompt()}>Add your character</Button>
   </div>
   {@render children()}
 </div>

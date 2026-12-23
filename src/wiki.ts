@@ -11,7 +11,7 @@ export const wikiImage = (filename: string) =>
   "https://runescape.wiki/images/" +
   encodeURIComponent(filename.replaceAll(" ", "_"));
 
-export const wikiThumbnail = (filename: string) => {
+export const wikiThumbnail = (filename: string, width = 300) => {
   const image = encodeURIComponent(filename.replaceAll(" ", "_"));
-  return "https://runescape.wiki/images/thumb/" + image + "/300px-" + image;
+  return `https://runescape.wiki/images/thumb/${image}/${width}px-${image}`;
 };

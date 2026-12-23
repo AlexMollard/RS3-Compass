@@ -40,7 +40,8 @@
   /** "70 Prayer" or "Prayer 2/5": the skill to draw an icon for, when there is one. */
   const skillOf = (need: string) => {
     const name =
-      need.match(/^\d+ (.+)$/)?.[1] ?? need.match(/^([A-Za-z]+) \d+\/\d+/)?.[1];
+      need.match(/^\d+ ([A-Za-z]+)/)?.[1] ??
+      need.match(/^([A-Za-z]+) \d+\/\d+/)?.[1];
     return name && skillByName(name) ? skillByName(name)!.icon : undefined;
   };
   const best = (boss: BossRecord) => bossUniques(boss)[0];
@@ -93,7 +94,7 @@
 
 {#snippet bossTile(boss: BossRecord, item: boolean)}
   <a class="tile" href={bossPath(boss.id)}>
-    <FallbackArt file={boss.image} size={40} className="art" />
+    <FallbackArt file={boss.image} size={40} thumbnail={64} className="art" />
     <span class="text">
       <span class="name">{boss.name}</span>
       <span class="meta">Level {boss.level} · {boss.tier}</span>
@@ -129,9 +130,14 @@
       </header>
       {#if quests.resume.length}
         <ul class="tiles">
-          {#each cut("resume", quests.resume) as { quest, started } (quest.id)}
+          {#each cut("resume", quests.resume) as { quest, started, short } (quest.id)}
             <li>
-              {@render questTile(quest, `Started by ${started.join(", ")}`)}
+              {@render questTile(
+                quest,
+                short.length
+                  ? `Started · ${short.map((s) => `${s.name} needs ${s.need}`).join("; ")}`
+                  : `Started by ${started.join(", ")}`,
+              )}
             </li>
           {/each}
         </ul>
@@ -147,7 +153,10 @@
       {#if quests.ready.length}
         <ul class="tiles">
           {#each cut("ready", quests.ready) as quest (quest.id)}
-            <li>{@render questTile(quest)}</li>
+            {@const fight = quests.fights?.[quest.id]}
+            <li>
+              {@render questTile(quest, fight ? `Level ${fight} fight` : "")}
+            </li>
           {/each}
         </ul>
         {@render toggle("ready", quests.ready.length)}

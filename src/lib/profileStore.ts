@@ -13,6 +13,7 @@ import {
   PROGRESS_KEY,
   collectBackups,
   collectProgress,
+  dropBackups,
   replaceProgress,
 } from "./progressKeys.ts";
 import { playerKey, publicProfileId } from "./playerName.ts";
@@ -385,10 +386,22 @@ export function createCompassController(): CompassController {
       () => {},
     );
   }
+  function save(text: string) {
+    try {
+      localStorage.setItem(KEY, text);
+    } catch (error) {
+      if ((error as Error)?.name !== "QuotaExceededError") throw error;
+      // An unreadable main save may exist only in its backup, so that is never traded for space.
+      const stored = localStorage.getItem(KEY);
+      if ((stored && !parseSaved(stored)) || !dropBackups(localStorage))
+        throw error;
+      localStorage.setItem(KEY, text);
+    }
+  }
   function startSaving() {
     unsubscribe = state.subscribe((saved) => {
       try {
-        localStorage.setItem(KEY, JSON.stringify(saved));
+        save(JSON.stringify(saved));
         storageError.set(false);
       } catch {
         storageError.set(true);
@@ -696,7 +709,8 @@ export function createCompassController(): CompassController {
             id,
             name: player.name,
             kind: detectedAccountKind(kind, player.ironman),
-            mode,
+            // `mode` is only the fallback for when Jagex doesn't say.
+            mode: sourceData.jagexMembership ?? mode,
             levels: { ...player.levels },
             completedQuests: imported,
             packed: [],

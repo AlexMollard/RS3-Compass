@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, untrack } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import type { Snippet } from "svelte";
   import { navigating, page } from "$app/state";
   import { afterNavigate, beforeNavigate, goto } from "$app/navigation";
@@ -33,6 +33,7 @@
     NAV_GROUPS,
     SECTION_LINKS,
     PHONE_TABS,
+    bossPath,
     questPath,
     routeFor,
     skillPath,
@@ -58,14 +59,16 @@
   } from "./profileStore";
   import { collectBackups, collectProgress } from "./progressKeys";
   import { recordXp } from "./xpHistoryStore";
+  import { parseRoster } from "./rosterLink";
   import type { SavedState } from "./compassContext";
   import {
     applyMove,
-    isOldSite,
     moveUrl,
     NEW_SITE,
     readMove,
+    showsMove,
   } from "./siteMove";
+  import type { Keep } from "./guest";
   import "./shell.css";
 
   let { children }: { children: Snippet } = $props();
@@ -105,11 +108,15 @@
     detail &&
       (!$ready || ($saved.welcomed === false && !$storageError) || !profile),
   );
+  // A teammate's group link: the page itself asks which players to add.
+  let invited = $derived(
+    route === "groups" && parseRoster(page.url.search).length > 0,
+  );
   let showFirstVisit = $derived(
     $ready &&
       !page.error &&
       !detail &&
-      (($saved.welcomed === false && !$storageError) ||
+      (($saved.welcomed === false && !$storageError && !invited) ||
         (!profile && !peopleRoute)),
   );
   let bossBar = $derived(
@@ -135,17 +142,79 @@
     lookupLoading = $state(false),
     shortcut = $state("Ctrl K");
   let query = $derived(search.toLowerCase());
-  let questMatches = $derived(
-    QUESTS.filter((q) => q.name.toLowerCase().includes(query)),
-  );
-  let skillMatches = $derived(
-    SKILLS.filter((s) => s.name.toLowerCase().includes(query)),
-  );
-  /** Result links in the order they are listed, for the arrow keys and Enter. */
-  let resultLinks = $derived([
-    ...questMatches.map((q) => questPath(q.id)),
-    ...skillMatches.map((s) => skillPath(s.name)),
-  ]);
+  // Bosses and products bring heavy data, so they arrive when search first opens.
+  let extras = $state.raw<typeof import("./searchExtras")>(),
+    extrasFailed = $state(false);
+  type Result = {
+    href: string;
+    open: string;
+    name: string;
+    detail: string;
+    image?: string;
+    wiki: string;
+  };
+  /** Grouped in the order they are listed; `index` drives the arrow keys and Enter. */
+  let resultGroups = $derived.by(() => {
+    const found = extras?.searchExtras(query);
+    const groups: [string, Result[]][] = [
+      [
+        "Quests",
+        QUESTS.filter((q) => q.name.toLowerCase().includes(query)).map((q) => ({
+          href: questPath(q.id),
+          open: "Open preparation for " + q.name,
+          name: q.name,
+          detail: `${q.members ? "Members" : "Free-to-play"} ${q.kind ?? "quest"} · ${q.difficulty}`,
+          image: q.icon,
+          wiki: q.wiki,
+        })),
+      ],
+      [
+        "Skills",
+        SKILLS.filter((s) => s.name.toLowerCase().includes(query)).map((s) => ({
+          href: skillPath(s.name),
+          open: "Open training for " + s.name,
+          name: s.name,
+          detail: `${s.category} · ${
+            !guest && profile?.levels[s.name] != null
+              ? "level " + profile.levels[s.name]
+              : "not recorded"
+          }`,
+          image: s.icon,
+          wiki: s.wiki,
+        })),
+      ],
+      [
+        "Bosses",
+        (found?.bosses ?? []).map((b) => ({
+          href: bossPath(b.id),
+          open: "Open boss guide for " + b.name,
+          name: b.name,
+          detail: `${b.members ? "Members" : "Free-to-play"} · level ${b.level}`,
+          image: b.image,
+          wiki: b.wiki,
+        })),
+      ],
+      [
+        "Items",
+        (found?.products ?? []).map((p) => ({
+          href: extras!.makersPath(p),
+          open: "See who can make " + p.title,
+          name: p.title,
+          detail: `${p.skill} ${p.level} · who can make it`,
+          image: p.image,
+          wiki: p.wiki,
+        })),
+      ],
+    ];
+    let index = 0;
+    return groups
+      .filter(([, rows]) => rows.length)
+      .map(([label, rows]) => ({
+        label,
+        rows: rows.map((row) => ({ ...row, index: index++ })),
+      }));
+  });
+  let results = $derived(resultGroups.flatMap((group) => group.rows));
   let lookupKind = $state<Profile["kind"]>("Regular account");
   let lookupMode = $state<Profile["mode"]>("f2p");
   let searchDialog: HTMLDialogElement,
@@ -273,41 +342,54 @@
     lookupKind =
       profile?.kind === "Group Ironman" ? "Group Ironman" : "Regular account";
     lookupMode = profile?.mode ?? "f2p";
+    chosenMode = undefined;
+    pendingKeep = undefined;
     lookupError = "";
     if (!lookupDialog.open) lookupDialog.showModal();
     lookupDialog.querySelector("input")?.focus();
   }
-  function guestLookup() {
+  // The mode picked on the first-visit screen, and the guest's refused tick.
+  let chosenMode = $state<Profile["mode"]>();
+  let pendingKeep: Keep | undefined;
+  function guestLookup(keep?: Keep) {
     openLookup();
     // The guest reads members guides, not the sample profile's F2P.
     lookupMode = "members";
+    pendingKeep = keep;
   }
   function closeLookup() {
     abortLookup();
     lookupDialog.close();
+    if (pendingKeep)
+      controller.notify("Not saved. Add your character, then tick it again.");
+    pendingKeep = undefined;
   }
   function openSearch() {
     searchOpen = true;
     activeResult = 0;
+    if (!extras)
+      import("./searchExtras").then(
+        (loaded) => (extras = loaded),
+        () => (extrasFailed = true),
+      );
     if (!searchDialog.open) searchDialog.showModal();
     const input = searchDialog.querySelector<HTMLInputElement>("input");
     input?.focus();
     input?.select();
   }
   function onSearchKeydown(event: KeyboardEvent) {
-    if (event.isComposing || !resultLinks.length) return;
+    if (event.isComposing || !results.length) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
-      activeResult =
-        (activeResult + step + resultLinks.length) % resultLinks.length;
+      activeResult = (activeResult + step + results.length) % results.length;
       document
         .getElementById("search-row-" + activeResult)
         ?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
       event.preventDefault();
       searchDialog.close();
-      navigate(resultLinks[activeResult]);
+      navigate(results[activeResult].href);
     }
   }
   async function lookup(name: string) {
@@ -321,13 +403,29 @@
     try {
       const player = await fetchPlayer(name, current.signal);
       if (current.signal.aborted || request !== current) return;
+      const id = publicProfileId(player.name);
+      const isNew = !$saved.profiles.some((p) => p.id === id);
+      const fromGuest = guest;
+      const keep = pendingKeep;
+      pendingKeep = undefined;
       controller.addPlayer(player, kind, mode);
+      const added = $saved.profiles.find((p) => p.id === id);
+      if (isNew && chosenMode && added)
+        controller.updatePlayer(id, { kind: added.kind, mode: chosenMode });
+      if (keep) controller.updateProfile(keep);
       request = undefined;
       lookupLoading = false;
       lookupDialog.close();
       controller.notify(
-        "Public player snapshot loaded. Existing checks are kept.",
+        keep
+          ? "Player loaded and your last change saved."
+          : "Public player snapshot loaded. Existing checks are kept.",
       );
+      if (fromGuest) {
+        // The button that opened the lookup goes with the guest view.
+        await tick();
+        main.focus({ preventScroll: true });
+      }
     } catch (error) {
       if (current.signal.aborted || request !== current) return;
       request = undefined;
@@ -344,14 +442,21 @@
   }
   function firstVisitLookup(
     name: string,
-    mode: Profile["mode"],
+    mode: Profile["mode"] | undefined,
     kind: Profile["kind"],
   ) {
     openLookup(name);
     lookupKind = kind;
-    lookupMode = mode;
+    chosenMode = mode;
+    lookupMode = mode ?? "f2p";
     void lookup(name);
   }
+  // Keeps focus on the page when the toast that holds it goes away.
+  let toast: HTMLElement;
+  $effect.pre(() => {
+    if (!$notice?.action && toast?.contains(document.activeElement))
+      main.focus({ preventScroll: true });
+  });
   let oldSite = $state(false);
   let incoming = $state<Record<string, string>>();
   const clearMoveHash = () =>
@@ -361,8 +466,7 @@
       location.pathname + location.search,
     );
   onMount(async () => {
-    // shortcut: no move banner while Deno is still the main site; drop the MODE check to send people to Cloudflare.
-    oldSite = import.meta.env.MODE !== "deno" && isOldSite(location.hostname);
+    oldSite = showsMove(location.hostname, import.meta.env.MODE);
     if (!location.hash.startsWith("#move=")) return;
     incoming = await readMove(location.hash);
     if (incoming) return;
@@ -373,7 +477,12 @@
   });
   async function moveProgress() {
     try {
-      location.assign(await moveUrl(collectProgress(localStorage)));
+      const url = await moveUrl(collectProgress(localStorage));
+      if (url) return location.assign(url);
+      controller.notify(
+        "Too much for a link. Export it, then Import it on the new site.",
+        { label: "Export", run: controller.exportProgress },
+      );
     } catch {
       controller.notify("Couldn't make the move link. Use Export instead.");
     }
@@ -513,6 +622,11 @@
     >{/if}
 {/snippet}
 
+{#snippet reloadNote()}
+  <p role="alert">Couldn't load this part of Compass.</p>
+  <Button onclick={() => location.reload()}>Reload to update</Button>
+{/snippet}
+
 {#snippet highlighted(text: string)}
   {@const at = query ? text.toLowerCase().indexOf(query) : -1}
   {#if at < 0}{text}{:else}{text.slice(0, at)}<mark
@@ -585,8 +699,8 @@
         </nav>
         <button
           class="search-trigger"
-          aria-label="Search quests and skills"
-          title="Search quests and skills"
+          aria-label="Search quests, skills, bosses and items"
+          title="Search quests, skills, bosses and items"
           onclick={openSearch}
           ><Search size={15} /><span>Search</span><kbd>{shortcut}</kbd></button
         >
@@ -664,6 +778,8 @@
       {#if bossBar && profile}<div class="topbar-quest">
           {#await import("./components/BossBar.svelte") then { default: BossBar }}
             <BossBar {profile} selectedId={page.params.id ?? ""} />
+          {:catch}
+            {@render reloadNote()}
           {/await}
         </div>{/if}
       {#if sectionLinks}<nav
@@ -839,6 +955,8 @@
   {#if $ready && hasPublicPlayer}
     {#await import("./components/RecapCard.svelte") then { default: RecapCard }}
       <RecapCard screen />
+    {:catch}
+      <div class="toast">{@render reloadNote()}</div>
     {/await}
   {/if}
   <input
@@ -848,23 +966,26 @@
     bind:this={importInput}
     onchange={importFile}
   />
-  {#if $notice}<div class="toast" role="status">
-      <Info size={17} />{$notice.message}{#if $notice.action}<Button
+  <!-- Always mounted: screen readers miss a live region that arrives with its text. -->
+  <div class={$notice ? "toast" : "sr-only"} role="status" bind:this={toast}>
+    {#if $notice}<Info size={17} />{$notice.message}{#if $notice.action}<Button
           onclick={$notice.action.run}>{$notice.action.label}</Button
-        >{/if}
-    </div>{/if}
+        >{/if}{/if}
+  </div>
   <dialog
     class="app-dialog search-dialog"
     bind:this={searchDialog}
     onclose={() => (searchOpen = false)}
     aria-labelledby="search-title"
   >
-    <h2 id="search-title" class="sr-only">Search quests and skills</h2>
+    <h2 id="search-title" class="sr-only">
+      Search quests, skills, bosses and items
+    </h2>
     <div class="search-dialog-bar">
       <SearchField
         className="search-dialog-field"
-        label="Search quests and skills"
-        placeholder="Search quests and skills…"
+        label="Search quests, skills, bosses and items"
+        placeholder="Search quests, bosses, items…"
         value={search}
         onChange={(value) => {
           search = value;
@@ -873,7 +994,7 @@
         }}
         onkeydown={onSearchKeydown}
         aria-controls="search-results"
-        aria-activedescendant={resultLinks.length
+        aria-activedescendant={results.length
           ? "search-row-" + activeResult
           : undefined}
         autocomplete="off"
@@ -891,76 +1012,43 @@
       aria-label="Search results"
     >
       {#if searchOpen}
-        {#if questMatches.length}<span class="rail-eyebrow">Quests</span>{/if}
-        {#each questMatches as q, index (q.id)}
-          <div class="search-row" role="presentation">
-            <button
-              class="search-result"
-              id={"search-row-" + index}
-              role="option"
-              aria-selected={index === activeResult}
-              class:active={index === activeResult}
-              onmousemove={() => (activeResult = index)}
-              aria-label={"Open preparation for " + q.name}
-              onclick={() => {
-                searchDialog.close();
-                navigate("/quests/" + encodeURIComponent(q.id));
-              }}
-              ><GameArt file={q.icon} size={32} /><span
-                ><strong>{@render highlighted(q.name)}</strong><small
-                  >{q.members ? "Members" : "Free-to-play"}
-                  {q.kind ?? "quest"} · {q.difficulty}</small
-                ></span
-              ></button
-            ><a
-              class="search-wiki"
-              href={wikiHref(q.wiki)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={q.name + " on RuneScape Wiki"}
-              title={q.name + " on RuneScape Wiki (opens a new tab)"}
-              ><ExternalLink size={16} /></a
-            >
-          </div>
+        {#each resultGroups as group (group.label)}
+          <span class="rail-eyebrow">{group.label}</span>
+          {#each group.rows as row (row.href)}
+            <div class="search-row" role="presentation">
+              <button
+                class="search-result"
+                id={"search-row-" + row.index}
+                role="option"
+                aria-selected={row.index === activeResult}
+                class:active={row.index === activeResult}
+                onmousemove={() => (activeResult = row.index)}
+                aria-label={row.open}
+                onclick={() => {
+                  searchDialog.close();
+                  navigate(row.href);
+                }}
+                >{#if row.image}<GameArt file={row.image} size={32} />{/if}<span
+                  ><strong>{@render highlighted(row.name)}</strong><small
+                    >{row.detail}</small
+                  ></span
+                ></button
+              ><a
+                class="search-wiki"
+                href={wikiHref(row.wiki)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={row.name + " on RuneScape Wiki"}
+                title={row.name + " on RuneScape Wiki (opens a new tab)"}
+                ><ExternalLink size={16} /></a
+              >
+            </div>
+          {/each}
         {/each}
-        {#if skillMatches.length}<span class="rail-eyebrow">Skills</span>{/if}
-        {#each skillMatches as s, i (s.name)}
-          {@const index = questMatches.length + i}
-          <div class="search-row" role="presentation">
-            <button
-              class="search-result"
-              id={"search-row-" + index}
-              role="option"
-              aria-selected={index === activeResult}
-              class:active={index === activeResult}
-              onmousemove={() => (activeResult = index)}
-              aria-label={"Open training for " + s.name}
-              onclick={() => {
-                searchDialog.close();
-                navigate("/skills/" + encodeURIComponent(s.name));
-              }}
-              ><GameArt file={s.icon} size={32} /><span
-                ><strong>{@render highlighted(s.name)}</strong><small
-                  >{s.category} · {!guest && profile?.levels[s.name] != null
-                    ? "level " + profile.levels[s.name]
-                    : "not recorded"}</small
-                ></span
-              ></button
-            ><a
-              class="search-wiki"
-              href={wikiHref(s.wiki)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={s.name + " on RuneScape Wiki"}
-              title={s.name + " on RuneScape Wiki (opens a new tab)"}
-              ><ExternalLink size={16} /></a
-            >
-          </div>
-        {/each}
-        {#if !questMatches.length && !skillMatches.length}<p
+        {#if extrasFailed}{@render reloadNote()}{:else if !results.length && (extras || !query.trim())}<p
             class="search-empty"
           >
-            No guides match that search.
+            Nothing matches that search.
           </p>{/if}
       {/if}
     </div>
@@ -969,8 +1057,7 @@
         ><kbd>Enter</kbd> open in Compass</span
       ><span><kbd>Esc</kbd> close</span><span
         class="search-count"
-        aria-live="polite"
-        >{questMatches.length + skillMatches.length} results</span
+        aria-live="polite">{results.length} results</span
       >
     </div>
   </dialog>
@@ -1087,8 +1174,10 @@
         ></label
       >
       <p class="meta">
-        Planning as {lookupMode === "f2p" ? "F2P" : "Members"} · change it later from
-        the player menu
+        {chosenMode
+          ? `Planning as ${chosenMode === "f2p" ? "F2P" : "Members"}`
+          : "F2P or Members follows your account"} · change it later from the player
+        menu
       </p>
       {#if lookupError}<p role="alert">{lookupError}</p>{/if}
       {#if lookupLoading}<p role="status">Looking up player…</p>{/if}

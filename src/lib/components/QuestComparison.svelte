@@ -170,13 +170,16 @@
     profiles.flatMap((profile, i) => {
       const list = gaps?.[i];
       if (!list) return [];
-      const rows: QuestRow[] = list.map((gap) => {
+      const rows: QuestRow[] = list.flatMap((gap) => {
         const quest = catalogued(gap.title);
-        return {
-          gap,
+        const state = memberQuestState(
+          { title: gap.title },
           quest,
-          state: memberQuestState({ title: gap.title }, quest, profile, BY_ID),
-        };
+          profile,
+          BY_ID,
+        );
+        // Ticked in Compass though Jagex's log lags: nothing left to catch up.
+        return state.kind === "done" ? [] : [{ gap, quest, state }];
       });
       const shown = filterQuests(
         rows,

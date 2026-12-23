@@ -41,6 +41,13 @@ const infoboxF2p = (page) => {
   return values.length > 0 && values.every((v) => v === "no");
 };
 
+// Saved collection log ticks are keyed by item name, so an item the Wiki re-cases keeps its old name here.
+const KEPT_NAMES = {
+  "The Devourer's nexus": "The Devourer's Nexus",
+  "The Devourer's nexus (unattuned)": "The Devourer's Nexus (unattuned)",
+};
+const keptName = (name) => KEPT_NAMES[name] ?? name;
+
 const records = [];
 const review = [];
 for (const row of rows) {
@@ -48,7 +55,9 @@ for (const row of rows) {
   if (!page) throw new Error(`No Wiki page for ${row.name}`);
   const infobox = parseInfobox(page);
   const drops = parseDrops(page);
-  const uniques = deriveUniques(row.signature, drops);
+  for (const list of Object.values(drops))
+    for (const d of list) d.item = keptName(d.item);
+  const uniques = deriveUniques(row.signature.map(keptName), drops);
   review.push(`${row.name}: ${uniques.join(", ")}`);
   const image = imageOf(row).map((f) => images.get(f)).find(Boolean);
   records.push({

@@ -8,6 +8,7 @@ import {
   moveUrl,
   NEW_SITE,
   readMove,
+  showsMove,
 } from "../src/lib/siteMove.ts";
 
 const MAIN = JSON.stringify({ version: 1, activeId: "", profiles: [] });
@@ -34,6 +35,32 @@ test("only the old Deno address shows the move", () => {
   assert.equal(isOldSite("rs3-compass.mollard.deno.net"), true);
   assert.equal(isOldSite(new URL(NEW_SITE).hostname), false);
   assert.equal(isOldSite("localhost"), false);
+});
+
+test("the Deno build asks people to move from February 2027", () => {
+  const host = "rs3-compass.mollard.deno.net";
+  const feb = Date.UTC(2027, 1, 1);
+  assert.equal(showsMove(host, "deno", feb - 1), false);
+  assert.equal(showsMove(host, "deno", feb), true);
+  assert.equal(showsMove(new URL(NEW_SITE).hostname, "deno", feb), false);
+});
+
+test("a save too big to move by link makes no link", async () => {
+  const save = { "rs3-compass-design-v1": MAIN };
+  assert.equal(
+    await moveUrl({ ...save, "compass.big": "x".repeat(5_000_000) }),
+    undefined,
+  );
+  // Random text barely compresses, so the address itself gets too long.
+  const noise = Buffer.from(
+    crypto.getRandomValues(new Uint8Array(65536)),
+  ).toString("base64");
+  let big = noise;
+  for (let i = 0; i < 24; i++)
+    big += Buffer.from(crypto.getRandomValues(new Uint8Array(65536))).toString(
+      "base64",
+    );
+  assert.equal(await moveUrl({ ...save, "compass.big": big }), undefined);
 });
 
 test("progress survives the trip through the address, and only Compass keys go", async () => {

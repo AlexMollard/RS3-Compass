@@ -113,3 +113,18 @@ test("Removing an inactive profile preserves the remembered player; removing the
   controller.removePlayer("rs3:first player");
   assert.match(document.cookie, /^rs3_compass_player=; Max-Age=0;/);
 });
+
+test("a new player's planning mode follows Jagex's membership when known", () => {
+  const controller = createCompassController();
+  const add = (name, events, mode) => {
+    controller.addPlayer(
+      { ...platformPlayer(name), events },
+      "Regular account",
+      mode,
+    );
+    return get(controller.state).profiles.at(-1).mode;
+  };
+  const gone = (reason) => ({ status: "unavailable", reason });
+  assert.equal(add("Freebie", gone("not-member"), "members"), "f2p");
+  assert.equal(add("Hidden", gone("private-or-unavailable"), "f2p"), "f2p");
+});

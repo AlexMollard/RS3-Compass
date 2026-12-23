@@ -32,6 +32,7 @@
     melee: "Melee",
     ranged: "Ranged",
     magic: "Magic",
+    necromancy: "Necromancy",
   } as const;
 
   let iron = $derived(

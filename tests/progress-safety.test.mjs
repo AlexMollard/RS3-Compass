@@ -191,7 +191,7 @@ test("Removing a player can be undone at the same position, re-selecting it if i
   );
 });
 
-test("A lookup records what Jagex's event list says about membership, never the planning mode", () => {
+test("A lookup records what Jagex's event list says about membership, and never changes a saved planning mode", () => {
   const controller = createCompassController();
   const player = platformPlayer();
   const lookup = (events) => {
@@ -201,9 +201,27 @@ test("A lookup records what Jagex's event list says about membership, never the 
   };
   let profile = lookup({ status: "available", events: [] });
   assert.equal(profile.jagexMembership, "members");
-  assert.equal(profile.mode, "f2p");
+  // A new player takes Jagex's word over the fallback; later lookups leave the mode alone.
+  assert.equal(profile.mode, "members");
   profile = lookup({ status: "unavailable", reason: "service-unavailable" });
   assert.equal(profile.jagexMembership, "members");
   profile = lookup({ status: "unavailable", reason: "not-member" });
   assert.equal(profile.jagexMembership, "f2p");
+  assert.equal(profile.mode, "members");
+});
+
+test("A full browser drops the backups and saves again", (t) => {
+  const map = fakeStorage(t, { "rs3-compass-theme-backup": "old" });
+  const write = localStorage.setItem;
+  localStorage.setItem = (key, value) => {
+    if (map.has("rs3-compass-theme-backup"))
+      throw new DOMException("full", "QuotaExceededError");
+    write(key, value);
+  };
+  const controller = createCompassController();
+  controller.initialize();
+  t.after(() => controller.destroy());
+  assert.equal(get(controller.storageError), false);
+  assert.equal(map.has("rs3-compass-theme-backup"), false);
+  assert.ok(map.has(KEY));
 });

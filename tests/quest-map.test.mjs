@@ -4,6 +4,7 @@ import {
   CARD,
   earlierQuests,
   layoutQuestMap,
+  mapStep,
   pathColumns,
   questStatus,
   questTiers,
@@ -51,6 +52,19 @@ test("the map puts every earlier quest left of the quest that needs it, with no 
       n.x + CARD.width <= layout.width && n.y + CARD.height <= layout.height,
     );
   }
+});
+
+test("arrow keys walk the map by column and height, Home and End go to the ends", () => {
+  const { nodes } = layoutQuestMap(SMALL);
+  // Columns: a, b, e | c | d.
+  assert.equal(mapStep(nodes, "a", "ArrowDown"), "b");
+  assert.equal(mapStep(nodes, "a", "ArrowUp"), "a");
+  assert.equal(mapStep(nodes, "e", "ArrowRight"), "c");
+  assert.equal(mapStep(nodes, "c", "ArrowLeft"), "a");
+  assert.equal(mapStep(nodes, "d", "ArrowRight"), "d");
+  assert.equal(mapStep(nodes, "d", "Home"), "a");
+  assert.equal(mapStep(nodes, "a", "End"), "d");
+  assert.equal(mapStep(nodes, "a", "Enter"), undefined);
 });
 
 test("a path ends with the goal alone and starts with quests that need nothing on it", () => {

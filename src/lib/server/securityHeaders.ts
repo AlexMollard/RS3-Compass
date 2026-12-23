@@ -1,4 +1,4 @@
-// For Worker responses, which the root _headers file (static assets only) does not cover.
+// For server responses, set in hooks.server.ts; the root _headers file covers only static assets.
 export const SECURITY_HEADERS = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
