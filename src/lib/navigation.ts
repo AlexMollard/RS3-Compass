@@ -7,6 +7,7 @@ export type RouteId =
   | "home"
   | "quests"
   | "skills"
+  | "money"
   | "bossing"
   | "players"
   | "groups"
@@ -18,6 +19,7 @@ export type RouteId =
 const SECTIONS: RouteId[] = [
   "quests",
   "skills",
+  "money",
   "bossing",
   "players",
   "groups",
@@ -52,6 +54,12 @@ export const NAV_GROUPS: {
         label: "Skills",
         href: "/skills",
         image: "Skills_icon.png",
+      },
+      {
+        id: "money",
+        label: "Ironman money",
+        href: "/money",
+        image: "Coins_1000_detail.png",
       },
       {
         id: "bossing",
@@ -109,6 +117,7 @@ export const SECTION_LINKS: Partial<
     { ...navItem("quests"), label: "Quest log" },
     navItem("group-quests"),
   ],
+  skills: [{ ...navItem("skills"), label: "All skills" }, navItem("money")],
   players: (["compare", "activity", "groups"] as const).map(navItem),
 };
 
@@ -139,7 +148,7 @@ export const PHONE_TABS: {
     label: "Skills",
     href: "/skills",
     image: "Skills_icon.png",
-    matches: ["skills"],
+    matches: ["skills", "money"],
   },
   {
     id: "bossing",

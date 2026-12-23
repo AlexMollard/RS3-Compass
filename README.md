@@ -55,6 +55,7 @@ It uses only public Jagex data, with no sign-in, and keeps everything you save i
 - **Your route:** the home screen shows your next quest on a progression route, with level checks, a packing list, the danger and where to start.
 - **[Quests](https://rs3-compass.alexmollard.workers.dev/quests):** prepare for any quest. Covers all 56 F2P quests and 9 miniquests or sagas, plus about 300 Members quests imported from the RuneScape Wiki in its progression-guide order.
 - **[Skills](https://rs3-compass.alexmollard.workers.dev/skills):** training plans for all 29 skills, with methods, equipment and locations by level.
+- **[Ironman money](https://rs3-compass.alexmollard.workers.dev/money):** ways to earn coins without the Grand Exchange, checked against your levels, with hourly estimates.
 - **[Bossing](https://rs3-compass.alexmollard.workers.dev/bossing):** a boss ladder, every boss, and your collection log.
 
 Switch between **F2P and Members** planning per player. The toggle doesn't change the account's real membership.

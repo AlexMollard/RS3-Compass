@@ -44,6 +44,7 @@ test("routeFor maps paths to shell routes", () => {
   assert.equal(routeFor("/"), "home");
   assert.equal(routeFor("/quests/cooks-assistant"), "quests");
   assert.equal(routeFor("/levels"), "levels");
+  assert.equal(routeFor("/money"), "money");
   assert.equal(routeFor("/groups"), "groups");
   assert.equal(routeFor("/compare"), "compare");
   assert.equal(routeFor("/players/"), "players");
@@ -74,6 +75,6 @@ test("the rail groups Plan and People in order", () => {
   );
   assert.deepEqual(
     NAV_GROUPS[0].items.map((item) => item.label),
-    ["Home", "Quests", "Skills", "Bossing"],
+    ["Home", "Quests", "Skills", "Ironman money", "Bossing"],
   );
 });

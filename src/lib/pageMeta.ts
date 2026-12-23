@@ -24,6 +24,10 @@ const PAGES: Record<string, (name?: string) => [string, string]> = {
           `RuneScape 3 ${name} training: methods, equipment and locations by level.`,
         ]
       : ["Skills", "RuneScape 3 training plans for every skill, by level."],
+  "/money": () => [
+    "Ironman money making",
+    "Ways to earn coins in RuneScape 3 without the Grand Exchange, with levels and hourly estimates.",
+  ],
   "/bossing/[[id]]": (name) =>
     name
       ? [name, `Requirements, gear and drops for ${name} in RuneScape 3.`]

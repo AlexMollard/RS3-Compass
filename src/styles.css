@@ -2937,9 +2937,18 @@ textarea::placeholder {
   .section-sheet .dialog-heading {
     margin-bottom: 12px;
   }
+  .sheet-group {
+    margin: 12px 0 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--font-caption);
+    font-weight: 600;
+  }
+  /* Pulled out by the links' padding, so their icons line up with the headings. */
   .sheet-links {
     display: grid;
-    gap: 4px;
+    margin: 0 -8px;
   }
   .sheet-links.grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2949,14 +2958,17 @@ textarea::placeholder {
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
+    padding: 0 8px;
     border-radius: 3px;
     color: var(--text);
     font-weight: 500;
   }
+  .sheet-links .game-art {
+    flex: none;
+    object-fit: contain;
+  }
   .sheet-links a[aria-current="page"] {
-    border-color: var(--acc);
+    background: var(--raised);
     color: var(--acct);
   }
   .toast {

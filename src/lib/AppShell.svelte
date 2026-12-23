@@ -84,6 +84,7 @@
     home: "Your route",
     quests: "Quests",
     skills: "Skills",
+    money: "Ironman money",
     bossing: "Bossing",
     players: "Players",
     groups: "Group Ironman",
@@ -97,11 +98,12 @@
   let peopleRoute = $derived(
     ["players", "groups", "group-quests", "activity"].includes(route),
   );
-  // One quest, skill or boss: a shared link, readable without a saved player.
+  // One quest, skill or boss, or the money guide: a shared link, readable without a saved player.
   let detail = $derived(
     !page.error &&
-      ["quests", "skills", "bossing"].includes(route) &&
-      !!(page.params.id ?? page.params.name),
+      (route === "money" ||
+        (["quests", "skills", "bossing"].includes(route) &&
+          !!(page.params.id ?? page.params.name))),
   );
   // Also true while prerendering, which is what puts the guide in the HTML.
   let guest = $derived(
@@ -258,20 +260,24 @@
   let sectionSheet: HTMLDialogElement;
   let sheetTab = $state<(typeof PHONE_TABS)[number]>();
   const PEOPLE_PAGES: RouteId[] = ["compare", "activity", "groups", "players"];
+  function sheetGroups(id: RouteId): { title?: string; links: SheetLink[] }[] {
+    if (id !== "skills") return [{ links: sheetLinks(id) }];
+    return [
+      { links: sheetLinks(id) },
+      // Same order as the Skills page list: by category, then as listed.
+      ...["Combat", "Gathering", "Artisan", "Support", "Elite"].map(
+        (title) => ({
+          title,
+          links: SKILLS.filter((s) => s.category === title).map((s) => ({
+            label: s.name,
+            href: skillPath(s.name),
+            image: s.icon,
+          })),
+        }),
+      ),
+    ];
+  }
   function sheetLinks(id: RouteId): SheetLink[] {
-    if (id === "skills")
-      return [
-        { label: "Overview", href: "/skills", image: "Skills_icon.png" },
-        // Same order as the Skills page list: by category, then as listed.
-        ...["Combat", "Gathering", "Artisan", "Support", "Elite"].flatMap(
-          (group) =>
-            SKILLS.filter((s) => s.category === group).map((s) => ({
-              label: s.name,
-              href: skillPath(s.name),
-              image: s.icon,
-            })),
-        ),
-      ];
     if (id === "bossing")
       return [
         { label: "Ladder", href: "/bossing" },
@@ -592,6 +598,10 @@
       }
     };
     window.addEventListener("keydown", keydown);
+    // The section sheet belongs to the phone tabs, and is only styled while they show.
+    const phoneWidth = matchMedia("(max-width: 760px)");
+    const closeSheet = () => sectionSheet.close();
+    phoneWidth.addEventListener("change", closeSheet);
     const headerSize = new ResizeObserver(() => {
       document.documentElement.style.setProperty(
         "--topbar-height",
@@ -603,6 +613,7 @@
       unready();
       abortLookup();
       window.removeEventListener("keydown", keydown);
+      phoneWidth.removeEventListener("change", closeSheet);
       headerSize.disconnect();
       stopRefresh();
       document.documentElement.style.removeProperty("--topbar-height");
@@ -922,7 +933,6 @@
       }}
     >
       {#if sheetTab}
-        {@const links = sheetLinks(sheetTab.id)}
         <div class="dialog-heading">
           <h2 id="section-sheet-title">{sheetTab.label}</h2>
           <IconButton
@@ -931,21 +941,27 @@
             onclick={() => sectionSheet.close()}><X size={20} /></IconButton
           >
         </div>
-        <nav class="sheet-links" class:grid={sheetTab.id === "skills"}>
-          {#each links as link (link.href)}
-            <a
-              href={link.href}
-              aria-current={page.url.pathname + page.url.search === link.href ||
-              (page.url.pathname === link.href &&
-                !page.url.searchParams.has("view"))
-                ? "page"
-                : undefined}
-              onclick={() => sectionSheet.close()}
-              >{#if link.image}<GameArt
-                  file={link.image}
-                  size={20}
-                />{/if}{link.label}</a
-            >
+        <nav aria-labelledby="section-sheet-title">
+          {#each sheetGroups(sheetTab.id) as { title, links } (title)}
+            {#if title}<h3 class="sheet-group">{title}</h3>{/if}
+            <div class="sheet-links" class:grid={sheetTab.id === "skills"}>
+              {#each links as link (link.href)}
+                <a
+                  href={link.href}
+                  aria-current={page.url.pathname + page.url.search ===
+                    link.href ||
+                  (page.url.pathname === link.href &&
+                    !page.url.searchParams.has("view"))
+                    ? "page"
+                    : undefined}
+                  onclick={() => sectionSheet.close()}
+                  >{#if link.image}<GameArt
+                      file={link.image}
+                      size={20}
+                    />{/if}{link.label}</a
+                >
+              {/each}
+            </div>
           {/each}
         </nav>
       {/if}
