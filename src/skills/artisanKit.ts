@@ -1,7 +1,7 @@
 import type { SkillRecord, TrainingOption, TrainingSite } from "../data.ts";
 
 // Builders shared by the Cooking, Woodcutting, Fletching and Firemaking plans.
-export const CHECKED = "2026-12-15";
+export const CHECKED = "2026-12-23";
 
 const url = (page: string) =>
   `https://runescape.wiki/w/${page.replaceAll(" ", "_")}`;

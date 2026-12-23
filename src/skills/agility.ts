@@ -15,7 +15,7 @@ const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   locations: [],
   sites: [],
   requirements: [],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, W + page, ...extra],
   ...o,
 });
@@ -109,7 +109,7 @@ const burthorpeF2p = option("Burthorpe_Agility_Course", [IRON], {
   method:
     "Run laps of the course beside Drill Sergeant Hartman and finish every lap.",
   benefit:
-    "The free course; the Ironman guide puts it at about 7,500 XP an hour.",
+    "The free course: about 13,400 XP an hour, the same as the Gnome Stronghold course.",
 });
 const questLamps = option("Quests/Experience_rewards", [IRON], {
   id: "agility-quest-lamps",
@@ -189,7 +189,7 @@ const anachroniaNorth = option("Anachronia_Agility_Course", [IRON], {
   method:
     "Repeat the northern section of the Anachronia course your level allows (sections need 30, 50 and 70 Agility). A failed obstacle costs 5% of your health but still gives full XP.",
   benefit:
-    "About 28,000 XP an hour from 30 to 52 and it needs no quest or kit; the Ironman guide's pick. Codex pages and base camp materials drop along the way.",
+    "About 31,800 XP an hour from 30 and 46,800 from 50, with no quest or kit needed; the Ironman guide's pick. Codex pages and base camp materials drop along the way.",
 });
 const barbarian = option("Barbarian_Outpost_Agility_Course", [], {
   id: "barbarian-course",
@@ -249,7 +249,7 @@ const wilderness = option("Wilderness_Agility_Course", [IRON], {
   ],
   requirements: ["52 Agility"],
   method:
-    "Run laps of the course. Keep your health near 25%, because a failure takes a percentage of what you have left. A Wilderness sword 2 or better gives 5% more XP on each lap.",
+    "Run laps of the course. Keep your health near 25%, because a failure takes a percentage of what you have left. A Wilderness sword 2 or better adds 5% to the lap bonus, about 4% more XP overall.",
   benefit: "About 51,390 XP an hour (the Ironman guide quotes about 40,000).",
   risks: "Failures are common here, and you are in the Wilderness.",
   supplies: ["Food"],
@@ -395,8 +395,48 @@ const anachroniaFull = option("Anachronia_Agility_Course", [IRON], {
   method:
     "Run the island-wide lap: 22 XP an obstacle, a bonus for each of the seven sections and 21,736 for the whole lap. From 80, one or two bites of summer pie or the daily god banner boost you to 85 for the one section that needs it. Use Surge and Dive or Bladed Dive, and the Mobile perk or Shadow's Grace.",
   benefit:
-    "About 210,000 XP an hour. The Roar of Osseous adds 25% and the base camp spa 5-10%. The Ironman guide quotes about 150,000.",
+    "About 210,000 XP an hour. The Roar of Osseous adds 25% and the base camp spa 5-10%.",
 });
+const autoCycles = option("Manual_Auto-cycle", [W + "The_Empty_Throne_Room"], {
+  id: "auto-cycles",
+  title: "Manual Auto-cycles in the Empty Throne Room",
+  wiki: "Manual Auto-cycle",
+  image: "Manual_Auto-cycle.png",
+  locations: ["The Empty Throne Room"],
+  locationNote: "See the location card for where to go.",
+  requirements: ["65 Agility (not boostable)", "The Dig Site"],
+  method:
+    "Pedal one of the auto-cycles. Stay on one to train with almost no input, or move to the cycle with the purple glow every 42 seconds for ten times the XP.",
+  benefit:
+    "About 24,800 XP an hour on one cycle, the only hands-off Agility here, or about 65,000 if you follow the glow. It stops for good after 800,000 XP.",
+  checked: "2026-12-23",
+});
+const barbarianAdvanced = option(
+  "Barbarian_Outpost_Agility_Course",
+  [W + "2026_mid-game_rebalance"],
+  {
+    id: "advanced-barbarian-course",
+    title: "Barbarian Outpost course, advanced route",
+    wiki: "Barbarian Outpost Agility Course",
+    image: "Barbarian_Outpost_Agility_Course.png",
+    locations: ["Barbarian Outpost Agility Course"],
+    sites: [
+      {
+        label: "Barbarian course",
+        wiki: "Barbarian Outpost Agility Course",
+        map: { x: 2543, y: 3558, plane: 0 },
+      },
+    ],
+    requirements: ["90 Agility", "Bar Crawl (miniquest)"],
+    method:
+      "From 90, run the advanced route. It starts with the same two obstacles as the basic course. No obstacle can be failed from 93.",
+    benefit:
+      "About 180,000 to 189,000 XP an hour. Less than the full Anachronia lap, but a lap takes about 40 seconds instead of 8 minutes and is easy to learn. 250 clean laps earn the agile top.",
+    risks: "Some obstacles can be failed below 93.",
+    supplies: ["Food until 93"],
+    checked: "2026-12-23",
+  },
+);
 
 export const AGILITY: SkillRecord = {
   name: "Agility",
@@ -423,10 +463,18 @@ export const AGILITY: SkillRecord = {
       werewolfCourse,
       wilderness,
     ]),
-    stage(65, 70, "Het's Oasis course", [hets]),
-    stage(70, 77, "Advanced Anachronia section", [anachroniaAdvanced, hets]),
+    stage(65, 70, "Het's Oasis course", [hets, autoCycles]),
+    stage(70, 77, "Advanced Anachronia section", [
+      anachroniaAdvanced,
+      hets,
+      autoCycles,
+    ]),
     stage(77, 80, "Hefin course", [hefin, anachroniaAdvanced]),
     stage(80, 85, "Spirit moths", [moths, anachroniaFull, hefin]),
-    stage(85, 99, "Island-wide Anachronia course", [anachroniaFull, hefin]),
+    stage(85, 99, "Island-wide Anachronia course", [
+      anachroniaFull,
+      hefin,
+      barbarianAdvanced,
+    ]),
   ],
 };

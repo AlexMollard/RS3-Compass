@@ -1,11 +1,11 @@
 import type { SkillRecord, TrainingOption } from "../data.ts";
 
-// Every Divination method was checked against these RuneScape Wiki pages on 2026-12-15.
+// Every Divination method was checked against these RuneScape Wiki pages on 2026-12-23.
 const W = "https://runescape.wiki/w/";
 const GUIDE = W + "Divination_training";
 const IRON = W + "Ironman_Mode/Guide/Divination";
 const checked = (...pages: string[]) => ({
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, ...pages.map((page) => W + page)],
 });
 
@@ -91,8 +91,8 @@ const vibrant = wisp(
   { x: 2411, y: 2860, plane: 0 },
   {
     benefit:
-      "About 35,000 experience an hour without buying energy. Vibrant energy also makes sign of the porter IV.",
-    sources: [GUIDE, W + "Vibrant_wisp", IRON],
+      "About 35,000 experience an hour without buying energy. Keep some vibrant energy: from 68 Divination it makes sign of the porter IV.",
+    sources: [GUIDE, W + "Vibrant_wisp", IRON, W + "Sign_of_the_porter_IV"],
   },
 );
 const lustrous = wisp(
@@ -154,7 +154,7 @@ const incandescent = wisp(
   { x: 2296, y: 3055, plane: 0 },
   {
     benefit:
-      "About 82,000 experience an hour without buying energy, and over 30,000 incandescent energy an hour for boons and engrams.",
+      "About 82,000 experience an hour without buying energy. With most boosts you can gather over 30,000 incandescent energy an hour for boons and engrams.",
     sources: [GUIDE, W + "Incandescent_wisp", IRON],
   },
 );
@@ -248,7 +248,7 @@ const daemonheim: TrainingOption = {
   requirements: ["10 Divination"],
   risks:
     "Boons do not apply inside Daemonheim. Memories and energy cannot be traded or kept.",
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, IRON, W + "Dungeoneering/Divination"],
 };
 
@@ -267,7 +267,7 @@ const cache: TrainingOption = {
   benefit:
     "4,700 to 36,700 experience a cache at levels 35 to 99, and a chance at a piece of the diviner's outfit.",
   requirements: ["35 Divination"],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, IRON, W + "Guthixian_Cache"],
 };
 
@@ -293,7 +293,70 @@ const memorial: TrainingOption = {
   requirements: ["Orla Fairweather's tutorial"],
   risks: "Charging engrams is limited by the memory strands you own.",
   sources: [IRON, W + "Memorial_to_Guthix", GUIDE],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
+};
+
+const gate: TrainingOption = {
+  id: "gate-of-elidinis-shards",
+  title: "Corrupt shards at the Gate of Elidinis",
+  wiki: "The Gate of Elidinis",
+  image: "Corrupt_shard_of_Elidinis_(3).png",
+  members: true,
+  locations: [],
+  sites: [],
+  locationNote:
+    "Take the gondola from the northern docks in the City of Um, or a boss portal in War's Retreat.",
+  method:
+    "Start the fight and repair the moonstone conduits to at least 30 percent while you wait for the corrupt shards to fall. Cleanse every shard south of the barrier, using Icthlarin's Aid before the Gate's big attack, then walk north past the barrier to die and start again. To eat instead of using Icthlarin's Aid, repair the barrier to at least 60 percent first.",
+  benefit:
+    "About 285,000 experience an hour at level 99. It scales with your level, but the Wiki gives no figure for lower levels. Finishing the fight instead gives a 1 in 256 chance at the memory dowser.",
+  requirements: ["Ode of the Devourer"],
+  risks:
+    "Needs moderate to high attention. Deaths are safe. You get no memory strands here, and urns do not work.",
+  supplies: ["Food"],
+  ...checked("The_Gate_of_Elidinis", "Corrupt_shard_of_Elidinis"),
+  checked: "2026-12-23",
+};
+
+const chronicles: TrainingOption = {
+  id: "chronicle-catching",
+  title: "Catch other players' chronicle fragments",
+  wiki: "Chronicle fragment",
+  image: "Chronicle_fragment.png",
+  members: true,
+  account: "regular",
+  locations: ["Incandescent wisp colony"],
+  sites: incandescent.sites,
+  method:
+    "Go to the incandescent wisp colony on world 79 and catch the chronicle fragments that other players leave behind. Hand them in at the energy rift.",
+  benefit:
+    "100,000 to 200,000 experience an hour when few others are catching. Each fragment also gives Hunter experience of ten times your Hunter level.",
+  risks:
+    "Click-intensive, and the rate drops with competition. You can hold only 30 fragments until you finish the Memorial to Guthix tutorial.",
+  ...checked("Chronicle_fragment"),
+  checked: "2026-12-23",
+};
+
+const ancestral: TrainingOption = {
+  id: "ancestral-energy",
+  title: "Ancestral energy on the Uncharted Isles",
+  wiki: "Ancestral energy (spring)",
+  image: "Ancestral_energy_1000.png",
+  members: true,
+  locations: ["The Arc"],
+  sites: [],
+  locationNote:
+    "No pin: the islands are different each voyage. Sail with Quartermaster Gully.",
+  method:
+    "From 95, sail to the Uncharted Isles and look for a cracked dead moai head. Harvest the four springs around it. There are no memories to convert.",
+  benefit:
+    "About 107,000 experience and 1,200 chimes an hour at 99. A spring lasts about 8.5 minutes, so it needs few clicks. Ancestral energy contracts add about 24,000 experience each.",
+  requirements: ["95 Divination", "Impressing the Locals"],
+  risks:
+    "Not every island has a moai, and its four springs run out after 300 energy. Colossi Divination is much faster.",
+  supplies: ["Supplies for each voyage"],
+  ...checked("Ancestral_energy_(spring)", "Uncharted_Isles"),
+  checked: "2026-12-23",
 };
 
 const stage = (
@@ -334,19 +397,31 @@ export const DIVINATION: SkillRecord = {
     stage(40, 50, "Sparkling wisps", withExtras(40, [sparkling])),
     stage(50, 60, "Gleaming wisps", withExtras(50, [gleaming])),
     stage(60, 65, "Vibrant wisps", withExtras(60, [vibrant])),
-    stage(65, 70, "Senntisten crystals", withExtras(65, [senntisten, vibrant])),
-    stage(70, 77, "Hall of Memories", withExtras(70, [hall, elder, lustrous])),
+    stage(
+      65,
+      70,
+      "Senntisten crystals",
+      withExtras(65, [senntisten, chronicles, vibrant]),
+    ),
+    stage(
+      70,
+      77,
+      "Hall of Memories",
+      withExtras(70, [hall, chronicles, elder, lustrous]),
+    ),
     stage(
       77,
       99,
       "Colossi Divination",
       withExtras(77, [
         colossi,
+        gate,
         hall,
         brilliant,
         radiant,
         luminous,
         incandescent,
+        ancestral,
       ]),
     ),
   ],

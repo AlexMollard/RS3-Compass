@@ -14,7 +14,7 @@ const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   locations: [],
   sites: [],
   requirements: [],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, W + page, ...extra],
   ...o,
 });
@@ -54,7 +54,7 @@ const quests = option("Quests/Experience_rewards", [IRON], {
     "10 Construction for Tower of Life",
   ],
   method:
-    "Skip the early levels with quests: Hazeel Cult 1,500 XP (no combat if you side with Hazeel), Fight Arena 2,175, Biohazard 1,250, Buyers and Cellars 525 (also opens the Thieves' Guild) and Tower of Life 500. The first four take you to level 21.",
+    "Skip the early levels with quests: Hazeel Cult 1,500 XP (no combat if you side with Hazeel), Fight Arena 2,175, Biohazard 1,250, Buyers and Cellars 1,025 (500, plus three pamphlets worth 525; it also opens the Thieves' Guild), Tower of Life 500 and Icthlarin's Little Helper 4,500 (no skill needed). The first four take you to level 22.",
   benefit: "Pickpocketing is slow at this level and Ironman quest XP is free.",
 });
 const men = option("Man", [], {
@@ -100,7 +100,7 @@ const ham = option("H.A.M._Hideout", [], {
     "No pin: the H.A.M. Hideout trapdoor is in Lumbridge forest, north-west of Lumbridge Castle, and needs lockpicking.",
   requirements: ["15 Thieving"],
   method:
-    "Pickpocket the female H.A.M. members in the hideout (the male members need 20). Getting caught can kick you out or lock you in a cell.",
+    "Pickpocket any H.A.M. member in the hideout. Getting caught three times can get you thrown out or locked in a cell.",
   benefit: "About 21,600 XP an hour.",
   risks: STUN,
   supplies: FOOD,
@@ -131,7 +131,7 @@ const caveGoblins = option("Cave_goblin_(Dorgesh-Kaan)", [], {
       map: { x: 29, y: 46, plane: 0, mapId: 26 },
     },
   ],
-  requirements: ["36 Thieving"],
+  requirements: ["36 Thieving", "Death to the Dorgeshuun"],
   method: "Pickpocket the cave goblins in Dorgesh-Kaan.",
   benefit: "About 39,200 XP an hour.",
   risks: STUN,
@@ -152,7 +152,7 @@ const master = option("Master_Farmer", [], {
   ],
   requirements: ["38 Thieving"],
   method:
-    "Pickpocket the master farmer and bank the seeds; the inventory fills fast without a Thieving cape.",
+    "Pickpocket the master farmer and keep the seeds. There are only 27 kinds, so they fit in one backpack.",
   benefit: "About 39,000 XP an hour, with useful Farming seeds.",
   risks: STUN,
   supplies: FOOD,
@@ -433,11 +433,94 @@ const arsenal = option("Asuran_Arsenal", [W + "Heists"], {
     "75, 85 and 97 Agility for the rubble, crevices and railing",
   ],
   method:
-    "Talk to Liara outside the entrance in the south-east of Anachronia, then collect loot while avoiding cannons, flamethrowers and machinery. The guide says the rate is lower at 108-109 because the safes cannot be looted yet; they need 114 Thieving, which boosts reach at 110.",
+    "Talk to Liara outside the entrance in the south-east of Anachronia, then collect loot while avoiding cannons, flamethrowers and machinery. You can enter at 108, but stay at the Vault of Hereditas until 110: the safes here need 114 Thieving, and a boost only reaches that from 110.",
   benefit:
     "About 200,000 XP a run at 108 (1.2 million an hour), up to about 420,000 a run once safes are open (1.68 million an hour).",
   risks:
     "Traps and hazards damage you and cost loot. Dying or logging out resets the run, and death here is unsafe.",
+});
+const lowEffort = option(
+  "Pickpocketing",
+  [
+    W + "Wizards%27_Tower_mage",
+    W + "Paladin",
+    W + "Hero",
+    W + "Crux_Eqal_Knight",
+    W + "Trader",
+    W + "Vyrewatch_tither",
+    W + "Vyrelord_consumer",
+  ],
+  {
+    id: "low-effort-pickpocketing",
+    title: "Pickpocketing for less attention",
+    wiki: "Thieving training",
+    image: "Hero.png",
+    locations: [
+      "Wizards' Tower",
+      "Ardougne",
+      "Al Kharid",
+      "Keldagrim",
+      "Darkmeyer",
+    ],
+    locationNote: "See the location cards; the target changes as you level.",
+    requirements: [
+      "64 Thieving",
+      "The Branches of Darkmeyer (partial) for Darkmeyer",
+    ],
+    method:
+      "Keep pickpocketing and move up as you level: Wizards' Tower mages (64), Paladins (70) and Heroes (80) in Ardougne, Crux Eqal Knights (83) in the Garden of Kharid, dwarf traders (90) in Keldagrim, vyrewatch tithers (100) and vyrelord consumers (118) in Darkmeyer. Switch target when the game says your target has noticed you.",
+    benefit:
+      "Slower than safes, but it repeats by itself and pays in coins, runes and seeds. XP an hour: mages 113,000, Paladins 133,200, Heroes 215,600, Crux Eqal Knights 222,800, traders 291,000, tithers 411,400, vyrelords 628,600.",
+    risks: STUN,
+    supplies: FOOD,
+    checked: "2026-12-23",
+  },
+);
+const keldagrimChests = option("Chest_(Keldagrim,_Thieving)", [IRON], {
+  id: "keldagrim-chests",
+  title: "Keldagrim Palace chests",
+  wiki: "Chest (Keldagrim, Thieving)",
+  image: "Chest_(Keldagrim,_Thieving).png",
+  account: "ironman",
+  locations: ["Keldagrim"],
+  sites: [
+    {
+      label: "Keldagrim Palace chest",
+      wiki: "Chest (Keldagrim, Thieving)",
+      map: { x: 56, y: 155, plane: 0, mapId: 21 },
+    },
+  ],
+  requirements: ["94 Thieving", "The Giant Dwarf (partial)"],
+  method:
+    "Pick the three chests on the ground floor of the western side of Keldagrim Palace in turn. Buy the master thief's lockpick with pilfer points first; without it, safes are faster.",
+  benefit:
+    "About 575,000 XP an hour. Going from 94 to 99 gives around 180 each of orikalkum and necronium bars and about 1,000 of each stone spirit, which saves a lot of mining.",
+  supplies: ["Master thief's lockpick"],
+  checked: "2026-12-23",
+});
+const umChests = option("Chest_(City_of_Um)", [W + "Thieving"], {
+  id: "um-chests",
+  title: "City of Um chests",
+  wiki: "Chest (City of Um)",
+  image: "Chest_(City_of_Um).png",
+  locations: ["City of Um"],
+  sites: [
+    {
+      label: "City of Um chest",
+      wiki: "Chest (City of Um)",
+      map: { x: 1090, y: 1809, plane: 0, mapId: 742 },
+    },
+  ],
+  requirements: [
+    "112 Thieving",
+    "Access to the City of Um (start Necromancy!)",
+  ],
+  method:
+    "Pick the three chests north of the Soul Supplies shop in turn. Each takes six successful picks and refills in 18 seconds.",
+  benefit:
+    "About 1,300,000 XP an hour at 114 with only a lockpick, close to the Asuran Arsenal with no traps to learn. Loot includes ectoplasm, ghostly ink and ritual candles for Necromancy.",
+  supplies: ["Lockpick or master thief's lockpick"],
+  checked: "2026-12-23",
 });
 
 export const THIEVING: SkillRecord = {
@@ -474,11 +557,21 @@ export const THIEVING: SkillRecord = {
       marketeers,
     ]),
     stage(55, 62, "Knights of Ardougne", [knights, bandits]),
-    stage(62, 76, "Misthalin safes", [misthalin, knights]),
-    stage(76, 83, "Asgarnia safes", [asgarnia, misthalin]),
-    stage(83, 90, "Kandarin safes", [kandarin, asgarnia]),
-    stage(90, 95, "Hidden safes", [hidden, kandarin]),
-    stage(95, 108, "Vault of Hereditas", [vault, hidden]),
-    stage(108, 120, "Asuran Arsenal", [arsenal, vault]),
+    stage(62, 76, "Misthalin safes", [misthalin, knights, lowEffort]),
+    stage(76, 83, "Asgarnia safes", [asgarnia, misthalin, lowEffort]),
+    stage(83, 90, "Kandarin safes", [kandarin, asgarnia, lowEffort]),
+    stage(90, 95, "Hidden safes", [
+      hidden,
+      kandarin,
+      keldagrimChests,
+      lowEffort,
+    ]),
+    stage(95, 110, "Vault of Hereditas", [
+      vault,
+      hidden,
+      keldagrimChests,
+      lowEffort,
+    ]),
+    stage(110, 120, "Asuran Arsenal", [arsenal, vault, umChests, lowEffort]),
   ],
 };

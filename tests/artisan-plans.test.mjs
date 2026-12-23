@@ -41,8 +41,9 @@ test("Woodcutting uses free teak and maple, and the members tiers above 65", () 
 });
 
 test("Fletching makes longbows at the Wiki levels and broad arrows are the Ironman pick", () => {
-  assert.deepEqual(at("Fletching", 5), ["longbow"]);
-  assert.deepEqual(at("Fletching", 15), ["oak-longbow"]);
+  const early = ["headless-shafts", "temple-of-ikov"];
+  assert.deepEqual(at("Fletching", 5), ["longbow", ...early]);
+  assert.deepEqual(at("Fletching", 15), ["oak-longbow", ...early]);
   assert.deepEqual(at("Fletching", 45, "f2p"), ["maple-longbow"]);
   const broad = skill("Fletching").stages[8].options.find(
     (o) => o.id === "broad-arrows",

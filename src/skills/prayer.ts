@@ -4,7 +4,7 @@ const W = "https://runescape.wiki/w/";
 const F2P_PRAYER = W + "Free-to-play_Prayer_training";
 const P2P_PRAYER = W + "Pay-to-play_Prayer_training";
 const IRON_PRAYER = W + "Ironman_Mode/Guide/Prayer";
-const checked = (...sources: string[]) => ({ checked: "2026-12-15", sources });
+const checked = (...sources: string[]) => ({ checked: "2026-12-23", sources });
 
 const chickenSite = {
   label: "Lumbridge chicken farm",
@@ -117,7 +117,7 @@ const chaosAltar: TrainingOption = {
     },
   ],
   method:
-    "Offer bones or ashes on the altar. Un-note them with Harrison next to it, or bank with Simon. Opt out of PvP before you go.",
+    "Offer bones or ashes on the altar. Bank with Simon outside the walls; once you have the hard Wilderness achievements, Harrison next to the altar un-notes them instead. Opt out of PvP before you go.",
   benefit:
     "Every altar gives 50% more XP. Members add 50% for each set of Wilderness achievements, up to 350% with the elite set, which is about 478,800 XP an hour with dragon bones.",
   risks:
@@ -329,6 +329,96 @@ const worldWakes: TrainingOption = {
   requirements: ["The World Wakes", "80 Prayer to use the lamp"],
   ...checked(IRON_PRAYER, W + "The_World_Wakes"),
 };
+// Methods added on 2026-12-23.
+const checkedAdded = (...sources: string[]) => ({
+  checked: "2026-12-23",
+  sources,
+});
+const ivarBones: TrainingOption = {
+  id: "ivar-colossal-bones",
+  title: "Ivar's colossal bones",
+  wiki: "Ivar,_King_of_Bones",
+  image: "Colossal_bone.png",
+  locations: ["Havenhythe Hollow Hill"],
+  sites: [
+    {
+      label: "Hollow Hill, Havenhythe",
+      wiki: "Ivar,_King_of_Bones",
+      map: { x: 4348, y: 3424, plane: 0, mapId: 28 },
+      access:
+        "Instanced: use the bone pile, and re-enter every 2 kills to avoid slow respawns.",
+    },
+  ],
+  method:
+    "Kill Ivar in his Hollow Hill instance and bury the colossal bone he always drops. Use air spells, his weakness, and protection prayers.",
+  benefit:
+    "400 Prayer XP a kill while you train combat, with no bones to buy. Worked out from the Wiki's rates of 64 to 75 kills an hour, that is about 25,000 to 30,000 Prayer XP an hour.",
+  requirements: [
+    "Visions of Havenhythe",
+    "Combat level 50 or higher is recommended",
+  ],
+  supplies: ["Food", "Air runes or a staff of air"],
+  risks:
+    "Ivar hits up to 1,250 with every style. Colossal bones can only be buried by hand: altars, cremation, the Ectofuntus, powder of burials and the bonecrusher do not work on them.",
+  ...checkedAdded(
+    P2P_PRAYER,
+    W + "Colossal_bone",
+    W + "Ivar,_King_of_Bones",
+    W + "Pay-to-play_Magic_training",
+    W + "Free-to-play_melee_training",
+  ),
+};
+const frostDragons: TrainingOption = {
+  id: "frost-dragons-auto-sanctifier",
+  title: "Frost dragons with an auto-sanctifier",
+  wiki: "Auto-sanctifier",
+  image: "Auto-sanctifier.png",
+  members: true,
+  account: "ironman",
+  locations: ["Asgarnian Ice Dungeon"],
+  sites: [],
+  locationNote:
+    "The resource dungeon inside the Asgarnian Ice Dungeon, south of Port Sarim.",
+  method:
+    "Kill frost dragons with a bonecrusher and an auto-sanctifier in your backpack. Do not wear a Dragon Rider amulet with them: it cancels the auto-sanctifier.",
+  benefit:
+    "The Ironman guide puts it at 189,000 Prayer XP an hour from 300 kills, 630 XP each, with nothing to bank or offer. With a Dragon Rider amulet instead it is 108,000 an hour.",
+  requirements: [
+    "85 Dungeoneering for the resource dungeon",
+    "70 Invention and 55 Dwarven Currency for the auto-sanctifier",
+    "A bonecrusher: 41 Dungeoneering, 21 Prayer and 50,000 Dungeoneering tokens",
+  ],
+  supplies: [
+    "An auto-sanctifier for every 50 bones",
+    "Dragonfire protection",
+    "Food",
+  ],
+  risks:
+    "Level 112 frost dragons attack on sight with all three styles and breathe dragonfire.",
+  ...checkedAdded(
+    IRON_PRAYER,
+    W + "Auto-sanctifier",
+    W + "Frost_dragon",
+    W + "Bonecrusher",
+  ),
+};
+const godStatues: TrainingOption = {
+  id: "god-statues-prayer",
+  title: "God Statues",
+  wiki: "God_Statues",
+  image: "Statue_of_Zilyana_(level_1+).png",
+  members: true,
+  locations: [],
+  sites: [],
+  locationNote:
+    "Falador, Taverley, Canifis, Gu'Tanoth and Prifddinas. The statues reset on the 1st of each month.",
+  method:
+    "Once a month, talk to Copernicus Glyph at each site, build the statue that suits the area, then pray at it. The wrong god's statue brings a fanatic to fight instead, for Slayer XP.",
+  benefit:
+    "Each prayer gives as much Prayer XP as a medium XP lamp, and each statue as much Construction XP as a large one. It uses no bones, and the Wiki recommends it for Ironmen.",
+  requirements: ["75 Construction for the Prifddinas statue only"],
+  ...checkedAdded(W + "God_Statues", IRON_PRAYER),
+};
 export const PRAYER: SkillRecord = {
   name: "Prayer",
   category: "Combat",
@@ -369,8 +459,10 @@ export const PRAYER: SkillRecord = {
         ectofuntus,
         chapel,
         dragonBones,
+        godStatues,
         chaosAltar,
         cremation,
+        ivarBones,
         bigBones,
         ashes,
       ],
@@ -388,8 +480,10 @@ export const PRAYER: SkillRecord = {
         gildedAltar,
         chapel,
         dragonBones,
+        godStatues,
         chaosAltar,
         cremation,
+        ivarBones,
         bigBones,
         ashes,
       ],
@@ -405,10 +499,12 @@ export const PRAYER: SkillRecord = {
         vyres,
         crystals,
         worldWakes,
+        frostDragons,
         powder,
         gildedAltar,
         chapel,
         dragonBones,
+        godStatues,
         chaosAltar,
         cremation,
         bigBones,

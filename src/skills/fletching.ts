@@ -2,7 +2,7 @@ import type { SkillRecord } from "../data.ts";
 import { method, stage } from "./artisanKit.ts";
 
 // Sources: https://runescape.wiki/w/Pay-to-play_Fletching_training, /w/Free-to-play_Fletching_training,
-// /w/Ironman_Mode/Guide/Fletching and each product's own page, read 2026-12-15.
+// /w/Ironman_Mode/Guide/Fletching and each product's own page, read 2026-12-23.
 const P2P = "Pay-to-play Fletching training";
 const F2P = "Free-to-play Fletching training";
 const IRON = "Ironman Mode/Guide/Fletching";
@@ -41,12 +41,46 @@ const shafts = method({
   image: "Shaft_5.png",
   location: "Lumbridge Castle",
   method: "Use a Knife on Logs to cut arrow shafts.",
-  benefit: "5 XP each; the Wiki guides use shafts for levels 1 to 5.",
+  benefit:
+    "5 XP per log, which makes 15 shafts. Keep them for headless shafts.",
   requirements: ["1 Fletching"],
   supplies: ["Logs", "Knife"],
   locationNote: ANYWHERE,
   pages: [F2P, IRON, "Shaft"],
 });
+const headlessShafts = method({
+  id: "headless-shafts",
+  title: "Headless shafts",
+  wiki: "Headless shaft",
+  image: "Headless_shaft_5.png",
+  location: "Lumbridge Castle",
+  method: "Add Feathers to arrow shafts, in sets of 15.",
+  benefit:
+    "15 XP a set, about 40,500 XP an hour. The free-to-play guide's fastest way to 25, and arrows need the headless shafts later.",
+  requirements: ["1 Fletching"],
+  supplies: ["Shaft", "Feather"],
+  locationNote: ANYWHERE,
+  pages: [F2P, IRON, "Headless shaft"],
+});
+const templeOfIkov = {
+  ...method({
+    id: "temple-of-ikov",
+    title: "Temple of Ikov",
+    wiki: "Temple of Ikov",
+    image: "Temple_of_Ikov.png",
+    location: "",
+    method:
+      "Complete the Temple of Ikov quest. Speak to Lucien in the Flying Horse Inn, north-west East Ardougne, to start.",
+    benefit:
+      "8,000 Fletching XP; done at level 1, it takes you straight to level 25.",
+    requirements: ["40 Ranged", "42 Thieving"],
+    members: true,
+    locationNote: "Starts in East Ardougne, at the Flying Horse Inn.",
+    pages: [IRON, "Temple of Ikov"],
+  }),
+  // East Ardougne has no location card.
+  locations: [],
+};
 const longbow = bow("longbow", "Longbows", "Longbow.png", "Logs", 5, "7.5");
 const oakShort = bow(
   "oak-shortbow",
@@ -201,6 +235,41 @@ const runeBolts = method({
   locationNote: ANYWHERE,
   pages: [F2P, "Rune bolts"],
 });
+const adamantDarts = method({
+  id: "adamant-darts",
+  title: "Adamant darts",
+  wiki: "Adamant dart",
+  image: "Adamant_dart.png",
+  location: "Lumbridge Castle",
+  method:
+    "Add Feathers to adamant dart tips, in sets of 10, up to 20 sets at once.",
+  benefit:
+    "15 XP per dart, about 810,000 to 900,000 XP an hour with full attention; the fastest free-to-play method until rune darts at 81.",
+  requirements: ["67 Fletching"],
+  supplies: ["Adamant dart tips", "Feather"],
+  account: "regular",
+  locationNote: ANYWHERE,
+  risks: "Extremely expensive.",
+  pages: [F2P, P2P, "Adamant dart"],
+});
+const dragonDarts = method({
+  id: "dragon-darts",
+  title: "Dragon darts",
+  wiki: "Dragon dart",
+  image: "Dragon_dart.png",
+  location: "Lumbridge Castle",
+  method:
+    "Add Feathers to dragon dart tips, in sets of 10, up to 20 sets at once.",
+  benefit:
+    "25 XP per dart, about 1.35 million XP an hour with full attention; darts are the Wiki guide's fastest and most expensive ammunition.",
+  requirements: ["95 Fletching"],
+  supplies: ["Dragon dart tips", "Feather"],
+  members: true,
+  account: "regular",
+  locationNote: ANYWHERE,
+  risks: "Extremely expensive, with constant clicking.",
+  pages: [P2P, "Dragon dart"],
+});
 const runeDarts = method({
   id: "rune-darts",
   title: "Rune darts",
@@ -225,14 +294,18 @@ const broadArrows = method({
   location: "Lumbridge Castle",
   method: "Tip headless arrows with broad arrowheads bought from Slayer shops.",
   benefit:
-    "15 XP per arrow (225 a set). The Ironman guide's pick from 52; the arrowhead stock restocks weekly.",
-  requirements: ["52 Fletching", "Broad arrowheads"],
+    "15 XP per arrow (225 a set), about 250,000 XP an hour once you count making the headless shafts. The Ironman guide's pick from 52; the arrowhead stock restocks weekly.",
+  requirements: [
+    "52 Fletching",
+    "Smoking Kills",
+    "300 Slayer points to learn the recipe",
+  ],
   supplies: ["Broad arrowheads", "Headless arrows"],
   members: true,
   account: "ironman",
   locationNote: ANYWHERE,
   risks:
-    "About 21,000 arrowheads a week from one shop, so it is slow in real time.",
+    "Three shop stocks of 21,000 arrowheads a week cap it at 63,000 (945,000 XP). One of them, Bandit Duty Free, is in the Wilderness and serves only skulled players.",
   pages: [IRON, P2P, "Broad arrow"],
 });
 const fenmoor = method({
@@ -325,12 +398,13 @@ const eternalShort = method({
   image: "Eternal_magic_shortbow.png",
   location: "Eternal magic grove",
   method:
-    "Make eternal magic shortbows, then upgrade them to Mk. 5 at a fletching workbench (32 sets of eternal magic logs, kept in an eternal magic wood box). Selling or sacrificing the Mk. 5 bow gives more XP.",
-  benefit: "The Wiki guide's pick for 100 to 103.",
+    "Make eternal magic shortbows, then upgrade them five times to Mk. 5 at a fletching workbench. Each bow takes 63 eternal magic logs in all; the last upgrade needs 32 at once, so carry an eternal magic wood box. Sell the Mk. 5 bow for coins, or sacrifice it as a martial bow for more XP.",
+  benefit:
+    "The Wiki guide's pick for 100 to 103: about 209,000 XP an hour to Mk. 5, or 279,000 if you also make the martial bow.",
   requirements: ["100 Fletching"],
   supplies: ["Eternal magic logs", "Bowstring", "Eternal magic wood box"],
   members: true,
-  pages: [P2P, "Eternal magic shortbow", "Eternal magic shortbow Mk. 5"],
+  pages: [P2P, IRON, "Eternal magic shortbow", "Eternal magic shortbow Mk. 5"],
 });
 const primal = method({
   id: "primal-crossbow",
@@ -339,12 +413,18 @@ const primal = method({
   image: "Primal_crossbow.png",
   location: "Eternal magic grove",
   method:
-    "Make primal crossbows and upgrade them to Mk. 5 at a fletching workbench with 32 sets of eternal magic logs each.",
-  benefit: "The Wiki guide's pick for 103 to 110.",
+    "Make primal crossbows and upgrade them five times to Mk. 5 at a fletching workbench. Each takes 63 eternal magic logs in all; the last upgrade needs 32 at once, so carry an eternal magic wood box.",
+  benefit:
+    "The Wiki guide's pick for 103 to 110: 65,100 XP and about 18 minutes each, or about 216,000 XP an hour.",
   requirements: ["103 Fletching"],
-  supplies: ["Eternal magic logs", "Crossbow string", "Eternal magic wood box"],
+  supplies: [
+    "Eternal magic logs",
+    "Primal limbs",
+    "Crossbow string",
+    "Eternal magic wood box",
+  ],
   members: true,
-  pages: [P2P, "Primal crossbow", "Primal crossbow Mk. 5"],
+  pages: [P2P, IRON, "Primal crossbow", "Primal crossbow Mk. 5"],
 });
 const eternalLong = bow(
   "eternal-longbow",
@@ -377,11 +457,15 @@ export const FLETCHING: SkillRecord = {
   membersNote:
     "Free players reach 110 with acadia longbows or rune arrows, bolts and darts. Yew and higher bows, broad arrows and the activity methods are members-only.",
   stages: [
-    stage(1, 5, "Shafts", [shafts]),
-    stage(5, 10, "Longbows", [longbow]),
-    stage(10, 15, "Oak shortbows", [oakShort]),
-    stage(15, 20, "Oak longbows", [oakLong]),
-    stage(20, 25, "Willow shortbows", [willowShort]),
+    stage(1, 5, "Shafts", [shafts, headlessShafts, templeOfIkov]),
+    stage(5, 10, "Longbows", [longbow, headlessShafts, templeOfIkov]),
+    stage(10, 15, "Oak shortbows", [oakShort, headlessShafts, templeOfIkov]),
+    stage(15, 20, "Oak longbows", [oakLong, headlessShafts, templeOfIkov]),
+    stage(20, 25, "Willow shortbows", [
+      willowShort,
+      headlessShafts,
+      templeOfIkov,
+    ]),
     stage(25, 40, "Willow longbows", [willowLong]),
     stage(40, 45, "Maple shortbows", [mapleShort]),
     stage(45, 50, "Maple longbows", [mapleLong]),
@@ -394,6 +478,7 @@ export const FLETCHING: SkillRecord = {
       yewShort,
       acadiaLong,
       broadArrows,
+      adamantDarts,
       ...f2pAmmo,
     ]),
     stage(80, 90, "Magic bows and zygomites", [
@@ -417,6 +502,7 @@ export const FLETCHING: SkillRecord = {
       bamboo,
       acadiaLong,
       broadArrows,
+      dragonDarts,
       runeDarts,
     ]),
     stage(100, 110, "Eternal magic and primal bows", [
@@ -427,6 +513,7 @@ export const FLETCHING: SkillRecord = {
       eternalLong,
       eternalShort,
       bamboo,
+      dragonDarts,
       runeDarts,
       acadiaLong,
     ]),

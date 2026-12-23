@@ -1,8 +1,9 @@
 import type { SkillRecord } from "../data.ts";
 import { method, pin, stage } from "./artisanKit.ts";
+import { option } from "./optionKit.ts";
 
 // Sources: https://runescape.wiki/w/Pay-to-play_Woodcutting_training, /w/Free-to-play_Woodcutting_training,
-// /w/Ironman_Mode/Guide/Woodcutting and each tree's own page, read 2026-12-15.
+// /w/Ironman_Mode/Guide/Woodcutting and each tree's own page, read 2026-12-23.
 const P2P = "Pay-to-play Woodcutting training";
 const F2P = "Free-to-play Woodcutting training";
 const IRON = "Ironman Mode/Guide/Woodcutting";
@@ -134,7 +135,7 @@ const roots = method({
   method:
     "Cut the patches of petrified roots on the active petrified tree after speaking to Mossteeth. Keep the swamp brazier lit for the Dry Heat buff.",
   benefit: "About 95,000 XP an hour at 65.",
-  requirements: ["65 Woodcutting", FENMOOR],
+  requirements: ["65 Woodcutting", "65 Fletching", FENMOOR],
   supplies: [bank],
   risks:
     "Higher intensity than ivy. World 16 is the official Fenmoor Totems world.",
@@ -207,7 +208,7 @@ const bark = method({
   method:
     "Cut petrified bark on the active petrified tree. Bark cannot go in a wood box; burn it on site or carry it to the totem deposit pile.",
   benefit: "220,000 to 260,000 XP an hour.",
-  requirements: ["85 Woodcutting", FENMOOR],
+  requirements: ["85 Woodcutting", "65 Fletching", FENMOOR],
   supplies: [bank],
   risks: "High intensity.",
   members: true,
@@ -222,12 +223,23 @@ const crystalTree = method({
   method:
     "Cut the active crystal tree; it moves every two hours, and a Max Guild skill portal can be attuned to it.",
   benefit:
-    "Low intensity; the Ironman guide lists about 210,000 base XP an hour.",
+    "Low intensity; about 140,000 base XP an hour at 94 with a hatchet of ember and glade.",
   requirements: ["94 Woodcutting"],
   supplies: [bank],
   members: true,
-  account: "ironman",
-  pages: [IRON, "Crystal tree"],
+  pages: ["Crystal tree"],
+});
+const fennIvy = option({
+  id: "fenn-ivy",
+  title: "Fenn ivy",
+  wiki: "Fenn ivy",
+  image: "Choking_ivy.png",
+  how: "Cut the fenn ivy on the standalone wall in Fenmoor.",
+  why: "About 200,000 base XP an hour at 103 with very little attention, a step up from choking ivy. It gives no logs.",
+  needs: ["103 Woodcutting", FENMOOR],
+  supplies: [bank],
+  note: "Half way between Globin Village and Linbog Village in Fenmoor.",
+  src: ["Fenn ivy", IRON],
 });
 const bamboo = method({
   id: "golden-bamboo",
@@ -279,7 +291,7 @@ const wood = method({
   method:
     "Return to Fenmoor Totems and cut petrified wood from the active petrified tree.",
   benefit: "375,000 to 430,000 XP an hour.",
-  requirements: ["105 Woodcutting", FENMOOR],
+  requirements: ["105 Woodcutting", "65 Fletching", FENMOOR],
   supplies: [bank],
   risks: "High intensity.",
   members: true,
@@ -298,7 +310,7 @@ export const WOODCUTTING: SkillRecord = {
   wiki: "Woodcutting",
   trainingWiki: "Free-to-play Woodcutting training",
   membersNote:
-    "Free players can reach 110 with regular trees, oak, willow, teak, maple, acadia and yew. Members add Fenmoor Totems, choking ivy, crystal and eternal magic trees.",
+    "Free players can reach 110 with regular trees, oak, willow, teak, maple, acadia and yew. Members add Fenmoor Totems, choking and fenn ivy, crystal and eternal magic trees.",
   stages: [
     stage(1, 10, "Regular trees", [trees]),
     stage(10, 20, "Oak trees", [oak]),
@@ -317,10 +329,18 @@ export const WOODCUTTING: SkillRecord = {
       acadia,
       yew,
     ]),
-    stage(100, 105, "Bark or eternal magic", [bark, eternal, bamboo, ivy, yew]),
+    stage(100, 105, "Bark or eternal magic", [
+      bark,
+      eternal,
+      fennIvy,
+      bamboo,
+      ivy,
+      yew,
+    ]),
     stage(105, 110, "Petrified wood or eternal magic", [
       wood,
       eternal,
+      fennIvy,
       bamboo,
       yew,
     ]),

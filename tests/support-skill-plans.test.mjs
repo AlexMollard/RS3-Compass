@@ -47,7 +47,9 @@ test("Thieving moves from pickpocketing to safes at 62 and heists at 95", () => 
   assert.equal(first("Thieving", 83).id, "safecracking-kandarin");
   assert.equal(first("Thieving", 90).id, "safecracking-hidden");
   assert.equal(first("Thieving", 95).id, "vault-of-hereditas");
-  assert.equal(first("Thieving", 108).id, "asuran-arsenal");
+  // The Arsenal opens at 108, but its safes need a boost that only works from 110.
+  assert.equal(first("Thieving", 109).id, "vault-of-hereditas");
+  assert.equal(first("Thieving", 110).id, "asuran-arsenal");
   assert.ok(
     first("Thieving", 62).requirements.some((r) =>
       r.startsWith("A Guild of Our Own"),

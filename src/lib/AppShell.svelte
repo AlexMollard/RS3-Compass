@@ -263,7 +263,11 @@
   function sheetGroups(id: RouteId): { title?: string; links: SheetLink[] }[] {
     if (id !== "skills") return [{ links: sheetLinks(id) }];
     return [
-      { links: sheetLinks(id) },
+      {
+        links: [
+          { label: "All skills", href: "/skills", image: "Skills_icon.png" },
+        ],
+      },
       // Same order as the Skills page list: by category, then as listed.
       ...["Combat", "Gathering", "Artisan", "Support", "Elite"].map(
         (title) => ({
@@ -290,6 +294,8 @@
       );
     return SECTION_LINKS[id] ?? [];
   }
+  // Home and Money are a single page each, so they have no sheet.
+  const hasSheet = (id: RouteId) => id !== "home" && id !== "money";
   let inSection = (tab: (typeof PHONE_TABS)[number]) =>
     !page.error && !showFirstVisit && tab.matches.includes(route);
   function closePlayerMenu() {
@@ -906,17 +912,17 @@
         <a
           href={tab.href}
           aria-current={here ? "page" : undefined}
-          aria-haspopup={here && tab.id !== "home" ? "dialog" : undefined}
+          aria-haspopup={here && hasSheet(tab.id) ? "dialog" : undefined}
           onclick={(event) => {
             compact.set(false);
-            if (here && tab.id !== "home") {
+            if (here && hasSheet(tab.id)) {
               event.preventDefault();
               sheetTab = tab;
               sectionSheet.showModal();
             }
           }}
           ><GameArt file={tab.image} size={22} /><span class="tab-label"
-            >{tab.label}{#if here && tab.id !== "home"}<ChevronUp
+            >{tab.label}{#if here && hasSheet(tab.id)}<ChevronUp
                 size={12}
                 aria-hidden="true"
               />{/if}</span

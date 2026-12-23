@@ -15,7 +15,7 @@ const option = (page: string, extra: string[], o: Opt): TrainingOption => ({
   locations: [],
   sites: [],
   requirements: [],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, W + page, ...extra],
   ...o,
 });
@@ -41,7 +41,7 @@ const fortPin = (
   y: number,
 ): TrainingSite[] => [{ label, wiki, map: { x, y, plane: 0 } }];
 const BUILD =
-  "Start the blueprint at the Fort Forinthry blueprints table in the Workshop and build the optimal hotspots. Frames come from the Workshop: four planks make a refined plank at the sawmill and three refined planks make a frame at the woodworking bench.";
+  "Start the blueprint at the Fort Forinthry blueprints table just outside the Workshop and build the optimal hotspots. Frames come from the Workshop: four planks make a refined plank at the sawmill and three refined planks make a frame at the woodworking bench.";
 const PREVIOUS = "Every earlier tier of the building must already be built.";
 
 const newFoundations = option("New_Foundations", [FORT, IRON], {
@@ -124,6 +124,50 @@ const fortBuildings = option("Fort_Forinthry", [IRON], {
   benefit:
     "300,000-580,000 XP an hour and needs only logs and limestone bricks, which an Ironman can gather; takes you to about level 70.",
   supplies: ["Logs", "Limestone bricks"],
+});
+const fortBuildingsHigh = option("Fort_Forinthry", [IRON], {
+  id: "fort-buildings-high",
+  title: "Finish the Fort once",
+  wiki: "Fort Forinthry",
+  image: "Town_Hall_(Fort_Forinthry,_tier_3).png",
+  account: "ironman",
+  locations: ["Fort Forinthry"],
+  sites: fortPin("Fort Forinthry", "Fort Forinthry", 3305, 3553),
+  requirements: [
+    "70 Construction",
+    "Ancient Awakening for the Botanist's Workbench",
+  ],
+  method:
+    "Between contracts, build each remaining tier once as you unlock it: Command Centre 2 at 70, Workshop 3 at 75, Botanist's Workbench 2 at 78, Ranger's Workroom 3 and Town Hall 3 at 80, Kitchen 3 at 85, Chapel 3 at 90, Botanist's Workbench 3 at 92, Guardhouse 3 at 95 and Command Centre 3 at 99.",
+  benefit:
+    "About 1.9 million XP in total, including making the frames, plus the Fort's permanent bonuses. Do not repeat a building: contracts give several times more XP per plank.",
+  supplies: [
+    "984 yew logs",
+    "1,824 magic logs",
+    "2,544 elder logs",
+    "240 limestone bricks",
+  ],
+});
+const stonemason = option("Stonemason_(scenery)", [IRON, W + "Dream_of_Iaia"], {
+  id: "iaia-stonemason",
+  title: "Dream of Iaia stonemason",
+  wiki: "Stonemason (scenery)",
+  image: "Stonemason_(scenery).png",
+  locations: ["Anachronia"],
+  locationNote:
+    "Use the hibernation pod in the Effigy Incubator laboratory on Anachronia.",
+  requirements: [
+    "75 Construction",
+    "Extinction",
+    "50,000 of each Anachronia base camp resource to build",
+  ],
+  method:
+    "Build the stonemason station in the Dream of Iaia, then prepare stone there to collect its stored XP. Refill it with stone from the Anachronia base camp.",
+  benefit:
+    "350,000 XP an hour with no planks. Building it gives 15,000 XP and stores 135,000 more; 70 workers on stone add about 50,400 a day.",
+  risks:
+    "The same workers supply the Crafting, Fletching and Herblore stations.",
+  supplies: ["Stone from the Anachronia base camp"],
 });
 const guardhouse1 = option("Guardhouse", [FORT], {
   id: "fort-guardhouse-t1",
@@ -350,41 +394,57 @@ export const CONSTRUCTION: SkillRecord = {
     stage(60, 70, "Grove tier 3", [fortBuildings, grove3, contracts, teak]),
     stage(70, 75, "Command Centre tier 2", [
       mahoganyContracts,
+      fortBuildingsHigh,
       command2,
       contracts,
       mahoganyFurniture,
     ]),
     stage(75, 80, "Workshop tier 3", [
       mahoganyContracts,
+      fortBuildingsHigh,
       workshop3,
       contracts,
       mahoganyFurniture,
+      stonemason,
     ]),
     stage(80, 90, "Basic potion cauldrons", [
       mahoganyContracts,
+      fortBuildingsHigh,
       cauldron,
       contracts,
+      stonemason,
     ]),
-    stage(90, 95, "Chapel tier 3", [mahoganyContracts, chapel3, contracts]),
+    stage(90, 95, "Chapel tier 3", [
+      mahoganyContracts,
+      fortBuildingsHigh,
+      chapel3,
+      contracts,
+      stonemason,
+    ]),
     stage(95, 100, "Guardhouse tier 3", [
       mahoganyContracts,
+      fortBuildingsHigh,
       guardhouse3,
       contracts,
+      stonemason,
     ]),
     stage(100, 105, "Guardhouse tier 3 or eternal contracts", [
       eternalContracts,
       guardhouse3,
       contracts,
+      stonemason,
     ]),
     stage(105, 110, "Eternal reinforcement", [
       eternalContracts,
       reinforcement,
       contracts,
+      stonemason,
     ]),
     stage(110, 120, "Eternal long tables", [
       eternalContracts,
       eternalTables,
       contracts,
+      stonemason,
     ]),
   ],
 };

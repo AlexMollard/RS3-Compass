@@ -56,16 +56,16 @@ export const NAV_GROUPS: {
         image: "Skills_icon.png",
       },
       {
-        id: "money",
-        label: "Ironman money",
-        href: "/money",
-        image: "Coins_1000_detail.png",
-      },
-      {
         id: "bossing",
         label: "Bossing",
         href: "/bossing",
         image: "Attack.png",
+      },
+      {
+        id: "money",
+        label: "Money",
+        href: "/money",
+        image: "Coins_1000_detail.png",
       },
     ],
   },
@@ -117,14 +117,13 @@ export const SECTION_LINKS: Partial<
     { ...navItem("quests"), label: "Quest log" },
     navItem("group-quests"),
   ],
-  skills: [{ ...navItem("skills"), label: "All skills" }, navItem("money")],
   players: (["compare", "activity", "groups"] as const).map(navItem),
 };
 
 /** The main sections: the top bar on desktop, the bottom tabs on phones. */
 export const PHONE_TABS: {
   id: RouteId;
-  label: "Home" | "Quests" | "Skills" | "Bossing" | "People";
+  label: "Home" | "Quests" | "Skills" | "Bossing" | "Money" | "People";
   href: string;
   image: string;
   matches: RouteId[];
@@ -148,7 +147,7 @@ export const PHONE_TABS: {
     label: "Skills",
     href: "/skills",
     image: "Skills_icon.png",
-    matches: ["skills", "money"],
+    matches: ["skills"],
   },
   {
     id: "bossing",
@@ -156,6 +155,13 @@ export const PHONE_TABS: {
     href: "/bossing",
     image: "Attack.png",
     matches: ["bossing"],
+  },
+  {
+    id: "money",
+    label: "Money",
+    href: "/money",
+    image: "Coins_1000_detail.png",
+    matches: ["money"],
   },
   {
     id: "players",

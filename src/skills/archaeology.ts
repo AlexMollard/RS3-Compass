@@ -1,11 +1,11 @@
 import type { SkillRecord, TrainingOption, TrainingSite } from "../data.ts";
 
-// Every Archaeology method was checked against these RuneScape Wiki pages on 2026-12-15.
+// Every Archaeology method was checked against these RuneScape Wiki pages on 2026-12-23.
 const W = "https://runescape.wiki/w/";
 const GUIDE = W + "Archaeology_training";
 const IRON = W + "Ironman_Mode/Guide/Archaeology";
 const sources = (...pages: string[]) => ({
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, ...pages.map((page) => W + page)],
 });
 
@@ -99,8 +99,9 @@ const infernal = dig({
   benefit: "Zamorakian collections and the first Ancient Summoning materials.",
   requirements: ["20 Archaeology"],
   risks:
-    "Ironmen: the Contract Claws mystery (level 29) needs a cow bred on the player-owned farm (60 Construction, 49 Farming), bacon and frog spawn. Start breeding early.",
+    "The Contract Claws mystery (level 29) also needs 35 Prayer and Land of the Goblins partly done. Ironmen need a cow bred on the player-owned farm (60 Construction, 49 Farming), bacon and frog spawn too. Start breeding early.",
   pages: [
+    "Contract_Claws",
     "Infernal_Source_Dig_Site",
     "Lodge_art_storage",
     "Lodge_bar_storage",
@@ -252,7 +253,11 @@ const orthen = dig({
     "At 90 speak to Mr Mordaut, activate the teleport device and enter the Crypt of Varanus. Excavate varanusaur remains at 90 and dragonkin reliquaries at 96. Rex skeleton fragments work like pylon batteries.",
   benefit:
     "Orthen is only the best hotspot at 90 and 96; other sites lead in between.",
-  requirements: ["90 Archaeology", "Associate qualification"],
+  requirements: [
+    "90 Archaeology",
+    "Associate qualification",
+    "Anachronia base camp tutorial",
+  ],
   pages: ["Orthen_Dig_Site", "Varanusaur_remains", "Dragonkin_reliquary"],
 });
 
@@ -285,7 +290,11 @@ const ladder90 = dig({
     "Move to the best hotspot each level: varanusaur remains (90), gravitron research debris (91), acropolis debris (92), armarium debris (93), yu'biusk animal pen (94), keshik tower debris (95), dragonkin reliquaries (96), goblin trainee remains (97), then Byzroth remains or destroyed golems (98). At 97 you can also repeat Green Gobbo Goodies II.",
   benefit:
     "About 117,000 experience an hour at 91, 125,000 at 94, 143,000 to 150,000 at 95, 152,000 at 97 and 172,000 at 98, with an imcando or elder rune mattock and the archaeologist's outfit.",
-  requirements: ["90 Archaeology", "Associate qualification"],
+  requirements: [
+    "90 Archaeology",
+    "Associate qualification",
+    "Anachronia base camp tutorial",
+  ],
   risks:
     "Keshik tower debris is remote; use signs of the porter or magic notepaper. Unlock the Professor qualification at 90 and the Guildmaster at 99.",
   pages: [
@@ -390,7 +399,7 @@ const ladder107 = dig({
   benefit: "Each hotspot finishes collections and mysteries for its site.",
   requirements: ["107 Archaeology"],
   risks:
-    "The Daemonheim depths need 95 Dungeoneering and On the Threshold of the Mind. Xolo City needs the Fragmented Memories mystery, 108 Archaeology and 86 Hunter.",
+    "The Daemonheim depths need 95 Dungeoneering and On the Threshold of the Mind. The Kharid-et praetorium needs the Light and Shadow achievement or active pylons. Xolo City needs the Fragmented Memories mystery, 108 Archaeology and 86 Hunter.",
   pages: [
     "Security_booth",
     "Ancient_magick_munitions",
@@ -482,6 +491,51 @@ const materials = dig({
   sources: [IRON, GUIDE, W + "Materials_(Archaeology)"],
 });
 
+const screening = dig({
+  id: "screen-soil",
+  title: "Screen soil for materials",
+  wiki: "Screening",
+  image: "Screening_station.png",
+  members: false,
+  locations: ["Archaeology Guild"],
+  locationNote: "The screening station is on the Archaeology Campus.",
+  method:
+    "Let your soil box fill while you excavate at Kharid-et, then empty it at the screening station. Use the materials to restore your damaged artefacts at the campus workbench.",
+  benefit:
+    "Free materials for restoring artefacts, which is where most of the experience comes from. Screening itself gives only 1 experience a heap at this level; 100 heaps take about three minutes.",
+  requirements: ["Archaeology 101"],
+  supplies: ["Soil box"],
+  risks:
+    "Most heaps give nothing at low levels, so do it only when you are short of materials.",
+  checked: "2026-12-23",
+  pages: ["Screening", "Screening_station"],
+});
+
+const tetracompass = dig({
+  id: "tetracompasses",
+  title: "Tetracompasses and ancient caskets",
+  wiki: "Tetracompass (powered)",
+  image: "Tetracompass_(powered).png",
+  locations: ["Archaeology Guild"],
+  locationNote:
+    "Power the tetracompass at the mysterious monolith on the Archaeology Campus. The dig spot is different each time.",
+  method:
+    "Hand in collections that give a tetracompass piece, such as Green Gobbo Goodies I at 83. With all four pieces, restore the tetracompass, power it at the mysterious monolith, then follow it like a compass clue and dig up the ancient casket. Study the complete tomes at the desk upstairs in the guild.",
+  benefit:
+    "Each casket holds one or two complete tomes, worth at least 22,857 experience each at 83 and 41,290 at 97. Caskets also hold damaged artefacts, materials, an elite or master clue and a 1 in 100 chance of a dragon mattock.",
+  requirements: ["50 Archaeology (76 for Ironmen, for the materials)"],
+  supplies: ["Mattock", "Four tetracompass pieces", "Restoration materials"],
+  risks:
+    "Some dig spots need quests such as Regicide, Troll Stronghold or Legends' Quest. Tomes cannot be banked.",
+  checked: "2026-12-23",
+  pages: [
+    "Tetracompass_(powered)",
+    "Tetracompass_(unpowered)",
+    "Ancient_casket",
+    "Complete_tome",
+  ],
+});
+
 const stage = (
   from: number,
   to: number,
@@ -508,20 +562,35 @@ export const ARCHAEOLOGY: SkillRecord = {
     "Free players can train to 20; membership is required beyond the trial.",
   stages: [
     stage(1, 5, "Tutorial", [tutorial], false),
-    stage(5, 20, "Kharid-et barracks", [kharid], false),
-    stage(20, 24, "Kharid-et barracks", [kharid]),
+    stage(5, 20, "Kharid-et barracks", [kharid, screening], false),
+    stage(20, 24, "Kharid-et barracks", [kharid, screening]),
     stage(24, 36, "Infernal Source", iron([infernal, administratum])),
     stage(36, 42, "Sacrificial altar", iron([altar])),
     stage(42, 52, "Everlight", iron([everlight])),
     stage(52, 60, "Moonrise", iron([moonrise, everlight])),
     stage(60, 70, "Senntisten", iron([senntisten, everlight])),
     stage(70, 76, "Stormguard Citadel", iron([stormguard, daemonheim])),
-    stage(76, 90, "Warforge", iron([warforge, daemonheim])),
-    stage(90, 99, "Hotspot ladder, level 90 to 99", iron([ladder90, orthen])),
+    stage(76, 90, "Warforge", iron([warforge, daemonheim, tetracompass])),
+    stage(
+      90,
+      99,
+      "Hotspot ladder, level 90 to 99",
+      iron([ladder90, orthen, tetracompass]),
+    ),
     stage(99, 100, "Dragonkin coffins", iron([coffin])),
-    stage(100, 107, "Hotspot ladder, level 100 to 106", iron([ladder100])),
+    stage(
+      100,
+      107,
+      "Hotspot ladder, level 100 to 106",
+      iron([ladder100, tetracompass]),
+    ),
     stage(107, 114, "Hotspot ladder, level 107 to 113", iron([ladder107])),
     stage(114, 119, "Hotspot ladder, level 114 to 118", iron([ladder114])),
-    stage(119, 120, "Xolo City and the pie ovens", iron([ladder119])),
+    stage(
+      119,
+      120,
+      "Xolo City and the pie ovens",
+      iron([ladder119, tetracompass]),
+    ),
   ],
 };

@@ -1,11 +1,11 @@
 import type { SkillRecord, TrainingOption } from "../data.ts";
 
-// Every Invention method was checked against these RuneScape Wiki pages on 2026-12-15.
+// Every Invention method was checked against these RuneScape Wiki pages on 2026-12-23.
 const W = "https://runescape.wiki/w/";
 const GUIDE = W + "Invention_training";
 const IRON = W + "Ironman_Mode/Guide/Invention";
 const checked = (...pages: string[]) => ({
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: [GUIDE, ...pages.map((page) => W + page)],
 });
 const UNLOCK = ["80 Crafting", "80 Smithing", "80 Divination"];
@@ -67,9 +67,9 @@ const tears: TrainingOption = {
   benefit: "Skips weapon levelling and saves augmentors and components.",
   requirements: ["Tears of Guthix", "Invention as your lowest skill"],
   risks:
-    "Tears give half experience in Invention and only go to your lowest skill. How long you collect depends on your quest points.",
+    "Tears only go to your lowest skill. How long you collect depends on your quest points.",
   sources: [IRON, W + "Tears_of_Guthix", GUIDE],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
 };
 
 const tools: TrainingOption = {
@@ -195,7 +195,70 @@ const ancient: TrainingOption = {
     "Extreme invention potion",
   ],
   sources: [GUIDE, W + "Ancient_Invention", W + "Timeworn_components"],
-  checked: "2026-12-15",
+  checked: "2026-12-23",
+};
+
+const charges: TrainingOption = {
+  id: "craft-divine-charges",
+  title: "Craft divine charges",
+  wiki: "Divine charge",
+  image: "Divine_charge.png",
+  members: true,
+  locations: [],
+  sites: [],
+  locationNote: "Weave the charges anywhere; no workbench is needed.",
+  method:
+    "At level 4, discover the divine charge. Disassemble magic logs for simple parts, then weave 20 simple parts with divine energy into each charge. One charge takes 225 incandescent, 650 vibrant or 2,000 pale energy, and you do not need the Divination level for the energy.",
+  benefit:
+    "220 Invention and 80 Divination experience a charge. Levels 5 to 22 take about two to three hours with no combat or augmentors, and you keep the charges to power your gear.",
+  requirements: ["4 Invention", ...UNLOCK],
+  risks:
+    "Slower than levelling two augmented weapons. Levels 5 to 22 need about 6,972 magic logs and 74,700 incandescent energy.",
+  supplies: ["Magic logs", "Divine energy"],
+  ...checked("Divine_charge"),
+  checked: "2026-12-23",
+};
+
+const discoveries: TrainingOption = {
+  id: "invention-discoveries",
+  title: "Discover every blueprint",
+  wiki: "Discovery",
+  image: "Inventor's_workbench.png",
+  members: true,
+  locations: ["Invention Guild"],
+  sites: tutorial.sites,
+  method:
+    "As you level, discover each new blueprint at an inventor's workbench and keep swapping the materials until the result is Perfect. Drink a super or extreme invention potion to discover blueprints above your level.",
+  benefit:
+    "The blueprints from level 1 to 118 give over 10.8 million experience in total. Perfect gives the full amount; Excellent gives only 80 percent.",
+  requirements: ["4 Invention", ...UNLOCK],
+  risks: "Each blueprint gives experience only once.",
+  supplies: ["Super or extreme invention potion"],
+  ...checked("Discovery"),
+  checked: "2026-12-23",
+};
+
+const sunspear: TrainingOption = {
+  id: "disassemble-sunspears",
+  title: "Disassemble Sunspears at item level 10",
+  wiki: "Sunspear (melee)",
+  image: "Augmented_Sunspear_(melee).png",
+  members: true,
+  account: "ironman",
+  locations: [],
+  sites: [],
+  locationNote:
+    "Level it wherever you fight. Reclaim it from Ivan Strom in Paterdomus.",
+  method:
+    "Augment the reforged Sunspear, fight with it to item level 10 and disassemble it. Buy the next one from Ivan Strom for 600,000 coins. It switches between melee, magic and ranged, so one weapon trains any style.",
+  benefit:
+    "516,900 experience for each Sunspear, and you get your gizmos back. For the same experience it takes about half as long as siphoning at item level 12.",
+  requirements: ["27 Invention", "River of Blood", ...UNLOCK],
+  risks:
+    "You lose the Sunspear and the augmentor each time. Siphons use fewer components.",
+  supplies: ["Augmentor", "Divine charge", "600,000 coins for each Sunspear"],
+  checked: "2026-12-23",
+  sources: [IRON, W + "Sunspear_(melee)", W + "Augmented_Sunspear_(melee)"],
 };
 
 const stage = (
@@ -220,22 +283,32 @@ export const INVENTION: SkillRecord = {
     "Members need 80 Crafting, Smithing and Divination before starting Doc's tutorial.",
   stages: [
     stage(1, 4, "Tutorial and discoveries", [tutorial]),
-    stage(4, 27, "Augmented gear to item level 5", [level5, tears, tools]),
+    stage(4, 27, "Augmented gear to item level 5", [
+      level5,
+      tears,
+      charges,
+      tools,
+      discoveries,
+    ]),
     stage(27, 60, "Siphons at item level 9 or 12", [
       siphon,
+      sunspear,
       level10,
       shattered,
+      discoveries,
     ]),
     stage(60, 85, "Siphons, the mechanised siphon and Shattered Worlds", [
       siphon,
       mechanised,
       shattered,
+      discoveries,
     ]),
     stage(85, 120, "Siphons and ancient gizmos", [
       siphon,
       ancient,
       mechanised,
       shattered,
+      discoveries,
     ]),
   ],
 };

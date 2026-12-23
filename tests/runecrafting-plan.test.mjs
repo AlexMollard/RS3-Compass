@@ -53,7 +53,7 @@ test("worked example 1: trips, craft-now choice and unlock steps", () => {
   const save = craftNow(p, { ...KIT, xpRule: "save-essence" }, 82);
   assert.equal(save.xp.method.needsEssence, false);
   const fast = craftNow(p, { ...KIT, xpRule: "fastest" }, 82);
-  assert.equal(fast.xp.method.id, "abyss-75-90");
+  assert.equal(fast.xp.method.id, "necrotic-75-90");
   assert.ok(fast.xp.sources.length > 0);
 
   const steps = unlockNext(p, KIT, 82);
@@ -112,7 +112,7 @@ test("a level-110 player with every quest done sees no altar step, and Savvy cop
 test("unknown quests stay in the craft-now choice, marked unknown", () => {
   const p = profile({ questImportStatus: "service-unavailable" });
   const now = craftNow(p, { xpRule: "fastest" }, 82);
-  assert.equal(now.xp.method.id, "abyss-75-90");
+  assert.equal(now.xp.method.id, "necrotic-75-90");
   assert.ok(now.xp.reqs.some((r) => r.state === "unknown"));
 });
 
@@ -215,12 +215,20 @@ test("essenceSources puts met sources before unmet ones", () => {
 });
 
 test("Fastest keeps a reachable Abyss altar when the next band's altar is still locked", () => {
-  const fastest = (lvl) =>
+  // Necrotic runes beat these Abyss bands, so the Abyss choice only shows without Rune Mythos.
+  const noMythos = QUESTS.filter((q) => q !== "rune-mythos");
+  const fastest = (lvl, completedQuests = noMythos) =>
     craftNow(
-      example({ kind: "Regular account", levels: { Runecrafting: lvl } }),
+      example({
+        kind: "Regular account",
+        levels: { Runecrafting: lvl },
+        completedQuests,
+      }),
       {},
       lvl,
     ).xp.method;
+  assert.equal(fastest(63, QUESTS).id, "necrotic-60-75");
+  assert.equal(fastest(90, QUESTS).id, "necrotic-90-105");
   assert.equal(fastest(90).id, "abyss-75-90");
   assert.equal(fastest(100).altar, "Blood");
   assert.equal(fastest(76).altar, "Death");
@@ -229,9 +237,12 @@ test("Fastest keeps a reachable Abyss altar when the next band's altar is still 
 });
 
 test("an attuner method needs the attuner", () => {
-  const p = example({ levels: { Runecrafting: 105 } });
+  const p = example({
+    levels: { Runecrafting: 105 },
+    completedQuests: [...QUESTS, "phite-club"],
+  });
   const fast = { xpRule: "fastest" };
-  assert.notEqual(craftNow(p, fast, 105).xp.method.id, "runic-attuner");
+  assert.equal(craftNow(p, fast, 105).xp.method.id, "soul-altar-105-111");
   assert.equal(
     craftNow(p, { ...fast, attuner: true }, 105).xp.method.id,
     "runic-attuner",

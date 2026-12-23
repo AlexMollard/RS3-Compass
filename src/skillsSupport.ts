@@ -644,6 +644,14 @@ const sites: Record<string, Option["sites"]> = {
       access: "Enter body ruins north-west of Barbarian Village.",
     },
   ],
+  "necrotic-runes": [
+    {
+      label: "Dark portal, Haunt on the Hill",
+      wiki: "Dark portal",
+      map: { x: 1163, y: 1819, plane: 1, mapId: -1 },
+      access: "Complete Rune Mythos.",
+    },
+  ],
   "glowing-wisps": [
     {
       label: "Glowing wisp",
@@ -710,6 +718,10 @@ const locationNotes: Record<string, string> = {
     "No pin: the Abyss is entered from the Wilderness and the altar rifts are inside it.",
   "soul-altar": "No pin: reach the Soul altar by fairy ring.",
   "runic-attuner": "No pin: the attuner works at any altar you stand at.",
+  "abyss-time":
+    "No pin: the Abyss is entered from the Wilderness and the altar rifts are inside it.",
+  "imbue-eternal-staves":
+    "No pin: any runecrafting altar works except the necrotic ones, which cannot imbue weapons.",
   "invention-tutorial":
     "Use the workbench inside the Invention Guild after speaking to Doc.",
   "augment-disassemble":
@@ -865,7 +877,7 @@ const abyssRunes = (
     "Steady rune XP and the runes themselves; faster than a single free altar once the better altars unlock.",
     true,
     ["Enter the Abyss (miniquest)", "5 Runecrafting", ...requirements],
-    "The Abyss is in the Wilderness and abyssal creatures attack.",
+    "You cross the low Wilderness to reach the Mage of Zamorak, and entering drains your prayer points. The Abyss itself is not Wilderness, but the creatures in its outer ring attack.",
     ["Pure essence", "Essence pouches"],
   );
 const abyssLow = abyssRunes(
@@ -928,10 +940,60 @@ const attuner: Option = {
     true,
     [
       "80 Runecrafting to use",
+      "'Phite Club",
       "Runic attuner (rare drop from The Gate of Elidinis)",
     ],
     "The attuner is a rare drop, so it is not a plan for most players.",
     ["Pure essence"],
+  ),
+  locations: [],
+};
+const necroticRunes = opt(
+  "necrotic-runes",
+  "Necrotic runes",
+  "Necrotic_rune",
+  "Spirit_rune.png",
+  "City of Um",
+  "Take impure essence through the dark portal at the Haunt on the Hill in Um and craft at one of the four altars: spirit from level 1, bone from 20, flesh from 40, miasma from 60.",
+  "About 59k-87k XP an hour at level 1, 154k-227k from 60 and 349k-512k from 105. The runes pay for incantations and Necromancy robes.",
+  true,
+  ["Rune Mythos (24 Necromancy)"],
+  "Impure essence is the bottleneck. An ironman makes it from pure essence with essence rituals.",
+  ["Impure essence", "Essence pouches"],
+);
+const abyssTime = opt(
+  "abyss-time",
+  "Abyss: time runes",
+  "Time_altar",
+  "Time_rune.png",
+  "Abyss",
+  "Teleport to Edgeville, have the Mage of Zamorak send you to the Abyss, and take the time rift to the altar. Bank and repeat.",
+  "The Wiki's Abyss route switches to time runes at 100. From 105 it rates the Abyss at 409k-655k XP an hour, against 418k-465k at the soul altar.",
+  true,
+  [
+    "100 Runecrafting, no boost",
+    "Enter the Abyss (miniquest)",
+    "Enchanted key from Making History or Meeting History, used once at the time ruins on Anachronia",
+  ],
+  "It uses about 5,500 pure essence an hour at 100 and 7,500 at 105. You cross the low Wilderness on every trip.",
+  ["Pure essence", "Essence pouches (the expansive pouch from 105)"],
+);
+const eternalStaves: Option = {
+  ...opt(
+    "imbue-eternal-staves",
+    "Imbue eternal magic staves",
+    "Eternal_magic_staff_(inert)",
+    "Eternal_magic_staff_(inert).png",
+    "",
+    "Fletch inert staves from eternal magic logs, take them to a runecrafting altar with pure essence and imbue them. Keep upgrading the same staves, then destroy the finished ones at the Ourania altar for more XP.",
+    "The Wiki calls it more AFK than Runespan, at up to 287,600 XP an hour with staves from 106. Stockpile finished staves and destroy them from 109 for up to 606,800 an hour. Neither figure counts banking.",
+    true,
+    [
+      "104 Runecrafting for staves (100 for wands and orbs)",
+      "100 Fletching to make the inert staves",
+    ],
+    "An ironman has to cut the eternal magic logs first. The Wiki marks these rates as needing checks.",
+    ["Eternal magic logs, 2 a staff", "Pure essence", "Essence pouches"],
   ),
   locations: [],
 };
@@ -952,23 +1014,42 @@ export const SUPPORT_SKILLS: SkillRecord[] = [
     membersNote:
       "Members unlock the Abyss, members altars and the full Runespan; free players can still train to 110 with the free altars and lower Runespan.",
     stages: [
-      stage(1, 33, "Runespan and early altars", [span, abyssLow, altars, body]),
+      stage(1, 33, "Runespan and early altars", [
+        span,
+        abyssLow,
+        necroticRunes,
+        altars,
+        body,
+      ]),
       stage(33, 66, "Middle Runespan and the Abyss", [
         abyssMid,
+        necroticRunes,
         middle,
         spanMember,
         body,
       ]),
       stage(66, 90, "Upper Runespan and blood runes", [
         abyssHigh,
+        necroticRunes,
         spanMember,
         middle,
         body,
       ]),
-      stage(90, 105, "Soul altar and blood pools", [soul, blood, middle, body]),
+      stage(90, 105, "Soul altar and blood pools", [
+        soul,
+        abyssTime,
+        necroticRunes,
+        blood,
+        middle,
+        body,
+        eternalStaves,
+      ]),
       stage(105, 110, "Soul runes and the attuner", [
         attuner,
+        abyssTime,
         soul,
+        eternalStaves,
+        necroticRunes,
         blood,
         middle,
         body,

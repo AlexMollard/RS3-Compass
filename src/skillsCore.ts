@@ -8,7 +8,7 @@ import type { LocationRecord } from "./locations.ts";
 
 const W = "https://runescape.wiki/w/";
 const checked = (...pages: string[]) => ({
-  checked: "2026-12-15",
+  checked: "2026-12-23",
   sources: pages.map((page) => W + page),
 });
 // Stamps every option that doesn't carry its own sources with the skill's training guides.
@@ -122,6 +122,10 @@ const sites: Record<string, TrainingSite[]> = {
   "barbarian-fishing": [],
   "croesus-front": [],
   wobbegongs: [],
+  "daeyalt-ore": [],
+  "sea-slug-contest": [],
+  "giant-oyster": [],
+  "whats-mine-is-yours": [],
   "primal-ores": [
     site("Novite rock", "Novite rock", 3440, 3641),
     site("Bathus rock", "Bathus rock", 3473, 3665),
@@ -526,7 +530,7 @@ const runite = option(
   "Runite ore",
   "Runite_ore.png",
   ["Crandor", "Mining Guild", "Dwarven luminite mine"],
-  "Mine runite and collect luminite for rune bars; deposit at a metal bank.",
+  "Mine runite and collect luminite for rune bars; deposit at a metal bank. Members get the best rate at the Fight Arena south-east mine, which has eight runite rocks.",
   "The best ordinary F2P ore tier remains useful to 110, but gathering is slower than members' higher-tier rocks.",
   {
     requirements: [
@@ -582,7 +586,7 @@ const menaphos = option(
   "Raw_desert_sole.png",
   ["Menaphos Port district"],
   "Catch desert sole, then catfish and beltfish as your level rises, and bank nearby.",
-  "An AFK alternative: 20,000 to 30,000 XP an hour in the 45 to 70 range, up to 85,000 at 99. You also get food and Menaphos reputation. The Wiki lists it from 72.",
+  "A relaxed alternative: about 38,600 XP an hour at 52, 63,000 at 60 and 84,000 at 72 before boosts. You also get food and Menaphos reputation.",
   {
     members: true,
     requirements: [
@@ -620,6 +624,23 @@ const knightsSword = option(
       "The_Knight's_Sword",
       "Ironman_Mode/Guide/Smithing",
     ),
+  },
+);
+const whatsMine = option(
+  "whats-mine-is-yours",
+  "What's Mine is Yours",
+  "What's Mine is Yours",
+  "What's_Mine_is_Yours.png",
+  [],
+  "Smith bronze to 5, then finish this quest for Doric.",
+  "400 Smithing XP, which takes you from 5 to 7, and 1,000 Mining XP. That Mining XP helps towards the 10 Mining The Knight's Sword needs.",
+  {
+    locationNote: "Doric's hut, north of the Falador lodestone.",
+    requirements: ["5 Smithing"],
+    supplies: ["A weapon and armour"],
+    risks:
+      "You kill four level 1 living rock brawlers, so it does not suit accounts that avoid combat XP.",
+    ...checked("What's_Mine_is_Yours", "Free-to-play_Smithing_training"),
   },
 );
 // Bars in a fully upgraded set: 12 at standard quality, doubled for every upgrade.
@@ -722,6 +743,32 @@ const MINING_GUIDES = [
   "Free-to-play_Mining_training",
   "Ironman_Mode/Guide/Mining",
 ];
+const daeyalt = option(
+  "daeyalt-ore",
+  "Daeyalt ore",
+  "Daeyalt ore",
+  "Daeyalt_ore_detail.png",
+  [],
+  "Mine the daeyalt veins in the Meiyerditch mine. The ore stacks, so you never bank or drop.",
+  "About 45,000 to 55,000 XP an hour, or 10,000 to 12,000 fully AFK. The ore cannot be smelted, so use this for XP only.",
+  {
+    members: true,
+    locationNote:
+      "The Meiyerditch mine: enter from the north-east corner of Meiyerditch, or let a Vyrewatch catch you and ask for the mines.",
+    requirements: [
+      "20 Mining",
+      "The Darkness of Hallowvale started (needs 40 Strength, 33 Magic, 32 Crafting, 26 Agility, 22 Thieving and 5 Construction)",
+    ],
+    risks:
+      "Before River of Blood you must put 15 ore in the mine cart to be let out, or teleport away.",
+    ...checked(
+      "Pay-to-play_Mining_training",
+      "Daeyalt_ore",
+      "Meiyerditch_mine",
+      "The_Darkness_of_Hallowvale",
+    ),
+  },
+);
 const banite = option(
   "banite",
   "Banite ore",
@@ -968,10 +1015,53 @@ const wobbegong = option(
       "Impressing the Locals",
       "Flag Fall to claim an island",
     ],
-    supplies: ["Fishing rod"],
+    supplies: [
+      "Fishing rod",
+      "Wushanko fishing bait, free from the Fish Oil Sales shop on Waiko",
+    ],
     ...checked(
       "Pay-to-play_Fishing_training",
       "Raw_wobbegong",
+      "Wushanko_fishing_bait",
+      "Ironman_Mode/Guide/Fishing",
+    ),
+  },
+);
+const seaSlugContest = option(
+  "sea-slug-contest",
+  "Sea Slug and Fishing Contest",
+  "Sea Slug",
+  "Sea_Slug.png",
+  [],
+  "Finish Sea Slug first, then Fishing Contest.",
+  "7,175 and 2,437 Fishing XP. Together they take you from 1 to at least 26, which skips crayfish and opens fly fishing.",
+  {
+    members: true,
+    locationNote:
+      "Sea Slug starts with Caroline in Witchaven, east of Ardougne. Fishing Contest starts with Vestri or Austri by White Wolf Mountain.",
+    requirements: [
+      "30 Firemaking for Sea Slug",
+      "10 Fishing for Fishing Contest, which Sea Slug gives you",
+    ],
+    supplies: ["Swamp paste", "Garlic", "5 coins"],
+    ...checked("Ironman_Mode/Guide/Fishing", "Sea_Slug", "Fishing_Contest"),
+  },
+);
+const giantOyster = option(
+  "giant-oyster",
+  "Giant Oyster",
+  "Giant Oyster",
+  "Oyster_(Giant_Oyster,_open).png",
+  [],
+  "Once a month, talk to Wizard Myrtle outside the Wizards' Tower, dive to sunken Tutorial Island and fish the spot west of the oyster until you catch a sea cucumber.",
+  "A lot of XP for a minute or two: 43,050 at 80 Fishing, 146,610 at 94 and 208,980 at 99. Members also get Farming XP and a reward from the oyster.",
+  {
+    locationNote: "Wizard Myrtle, in front of the Wizards' Tower entrance.",
+    requirements: ["Beneath Cursed Tides"],
+    risks: "Once a month only. Urns do not work here.",
+    ...checked(
+      "Giant_Oyster",
+      "Free-to-play_Fishing_training",
       "Ironman_Mode/Guide/Fishing",
     ),
   },
@@ -1060,6 +1150,7 @@ export const CORE_SKILLS: SkillRecord[] = [
                 requirements: ["20 Mining", "20 Agility only for the shortcut"],
               },
             ),
+            daeyalt,
           ],
           miningKit,
         ),
@@ -1210,6 +1301,7 @@ export const CORE_SKILLS: SkillRecord[] = [
               "Smelt one copper ore and one tin ore per bronze bar; forge equipment and a bronze ore box.",
               "The ore box reduces mining trips, while platebodies use several bars per item.",
             ),
+            whatsMine,
           ],
           smithKit,
         ),
@@ -1454,6 +1546,7 @@ export const CORE_SKILLS: SkillRecord[] = [
               "The Wiki's pick for 1 to 20: about 11,500 XP an hour, around 23 minutes in all. Crayfish are the first food you can catch and cook.",
               { supplies: ["Crayfish cage"] },
             ),
+            seaSlugContest,
           ],
           fishKit,
         ),
@@ -1477,6 +1570,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             barbarianFishing,
             fly,
             sea,
+            giantOyster,
           ],
           fishKit,
         ),
@@ -1492,6 +1586,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             menaphos,
             fly,
             sea,
+            giantOyster,
           ],
           fishKit,
         ),
@@ -1507,6 +1602,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             swarm,
             menaphos,
             fly,
+            giantOyster,
           ],
           fishKit,
         ),
@@ -1522,6 +1618,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             ghostlySole,
             swarm,
             fly,
+            giantOyster,
           ],
           fishKit,
         ),
@@ -1538,6 +1635,7 @@ export const CORE_SKILLS: SkillRecord[] = [
             ghostlySole,
             swarm,
             fly,
+            giantOyster,
           ],
           fishKit,
         ),

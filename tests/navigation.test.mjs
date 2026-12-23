@@ -60,10 +60,10 @@ test("the People phone tab covers players, groups and activity", () => {
   assert.ok(people.matches.includes("players"));
 });
 
-test("the phone tabs are Home, Quests, Skills, Bossing, People in order", () => {
+test("the phone tabs are Home, Quests, Skills, Bossing, Money, People in order", () => {
   assert.deepEqual(
     PHONE_TABS.map((tab) => tab.label),
-    ["Home", "Quests", "Skills", "Bossing", "People"],
+    ["Home", "Quests", "Skills", "Bossing", "Money", "People"],
   );
   assert.deepEqual(PHONE_TABS[3].matches, ["bossing"]);
 });
@@ -75,6 +75,6 @@ test("the rail groups Plan and People in order", () => {
   );
   assert.deepEqual(
     NAV_GROUPS[0].items.map((item) => item.label),
-    ["Home", "Quests", "Skills", "Ironman money", "Bossing"],
+    ["Home", "Quests", "Skills", "Bossing", "Money"],
   );
 });

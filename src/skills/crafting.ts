@@ -25,26 +25,53 @@ const bowstrings = option({
   ],
   src: [P2P, F2P],
 });
+const leatherShields = option({
+  id: "leather-shields",
+  title: "Leather shields",
+  wiki: "Hard leather shield",
+  image: "Hard_leather_shield.png",
+  free: true,
+  how: "Kill cows for cowhides and have a tanner turn them into Leather. Make leather shields to level 10, then have cowhides made into Hard leather (3 coins each) and make hard leather shields. Each shield takes 4 pieces.",
+  why: "80 experience a leather shield and 120 a hard leather shield, against 15 for a bowstring. You can gather everything yourself.",
+  needs: ["1 Crafting", "10 Crafting for hard leather shields"],
+  supplies: ["Leather", "Hard leather", "Needle", "Thread"],
+  risks: "Four hides a shield, so gathering cowhides takes most of the time.",
+  note: "Ellis the tanner is in Al Kharid. Craft at any bank.",
+  src: ["Leather shield", "Hard leather shield", "Hard leather", "Tanner"],
+});
+const studdedShields = option({
+  id: "studded-shields",
+  title: "Studded leather shields",
+  wiki: "Studded leather shield",
+  image: "Studded_leather_shield.png",
+  free: true,
+  how: "Make a leather shield from 4 Leather, then add Steel studs to it. Smith each set of studs from one Steel bar at an anvil.",
+  why: "80 experience for the leather shield and 120 for the studs, 200 in all, against 55 for a sapphire necklace. Smithing the studs adds 75 Smithing experience.",
+  needs: ["20 Crafting", "20 Smithing to make the studs"],
+  supplies: ["Leather", "Steel studs", "Needle", "Thread"],
+  note: none,
+  src: ["Studded leather shield", "Leather shield", "Steel studs"],
+});
 const chaps = option({
   id: "leather-chaps",
   title: "Leather chaps",
   wiki: "Leather chaps",
   image: "Leather_chaps.png",
   free: true,
-  how: "Use a needle and thread on Leather to make leather chaps, which sell at a profit.",
+  how: "Use a needle and thread on 2 Leather to make leather chaps, 40 experience each.",
   why: "Available at level 1; the members guide lists chaps, or low-level quests, as the fastest way to level 20.",
   needs: ["1 Crafting"],
   supplies: ["Leather", "Needle", "Thread"],
   note: none,
-  src: [P2P],
+  src: [P2P, "Leather chaps"],
 });
 const quests = option({
   id: "crafting-quests",
   title: "Crafting quests",
   wiki: "Quests/Experience rewards",
   image: "Quest_points.png",
-  how: "Complete Goblin Diplomacy, Sheep Shearer, Gunnar's Ground and Murder Mystery for Crafting experience.",
-  why: "The Ironman guide's way from level 1 to 16, since Ironmen cannot buy materials.",
+  how: "Complete Goblin Diplomacy, Sheep Shearer, Gunnar's Ground (needs 5 Crafting) and Murder Mystery for Crafting experience.",
+  why: "The Ironman guide's opening, since Ironmen cannot buy materials: 2,206 experience in all, enough for level 14.",
   needs: [
     "Goblin Diplomacy",
     "Sheep Shearer",
@@ -59,8 +86,9 @@ const crafteneering = option({
   title: "Crafteneering",
   wiki: "Protoleather body",
   image: "Protoleather_body.png",
+  free: true,
   how: "Run a complex Dungeoneering floor for rusty coins, buy Protomastyx hide and thread from the Smuggler, craft protoleather bodies and sell them back for 420 rusty coins each.",
-  why: "Needs no gold: up to about 84,000 base experience an hour with a maxed artisan ring of kinship, from level 9.",
+  why: "Needs no gold, from level 9. Members reach up to about 84,000 base experience an hour with a maxed artisan ring of kinship, Bladed Dive and double Surge.",
   needs: ["9 Crafting", "Daemonheim access"],
   supplies: ["Protomastyx hide", "Thread", "Rusty coins"],
   account: "ironman",
@@ -74,12 +102,12 @@ const commonRocks = option({
   image: "Common_gem_rock.png",
   free: true,
   how: "Mine common gem rocks for opals, lapis lazuli, jade and red topaz and cut them. Cut lapis first, as it cannot be crushed.",
-  why: "The Ironman guide's level 16-20 method. No Mining level is needed.",
-  needs: ["Pickaxe"],
+  why: "The Ironman guide's level 16-20 method. Any Mining level works, but only 16 Mining gives every gem.",
+  needs: ["Pickaxe", "16 Mining for every gem"],
   account: "ironman",
   risks: "Opal, jade and red topaz can be crushed into useless crushed gems.",
-  note: "Gem rocks are in several mines; the Mining plan lists them.",
-  src: [IRON, F2P],
+  note: "Common gem rocks are in the Al Kharid and Burthorpe mines.",
+  src: [IRON, F2P, "Common gem rock"],
 });
 const uncommonRocks = option({
   id: "uncommon-gem-rocks",
@@ -89,7 +117,7 @@ const uncommonRocks = option({
   free: true,
   how: "Mine uncommon gem rocks for sapphires, emeralds and rubies, which cannot be crushed, then cut them. A gem bag extends each trip; keep gems for porters.",
   why: "The Ironman guide's level 20-75 method; the Wiki's gem rocks page shows higher rocks are never worth it per durability.",
-  needs: ["20 Mining", "27 Mining for emeralds", "35 Mining for rubies"],
+  needs: ["20 Mining", "27 Mining for emeralds", "34 Mining for rubies"],
   supplies: ["Pickaxe", "Chisel"],
   account: "ironman",
   note: "Mystical sand seed or a poor locator reach the Al Kharid mine quickly.",
@@ -197,12 +225,14 @@ const hide = (
   level: number,
   body: number,
   shield: string,
+  free = false,
 ) =>
   option({
     id,
     title: `${colour} dragonhide`,
     wiki: "Dragonhide armour",
     image: `${colour}_dragonhide_body.png`,
+    free,
     how: `Use a needle and thread on ${colour} dragon leather to make ${colour.toLowerCase()} dragonhide bodies (${body} experience each)${shield}. High Level Alchemy recovers coins and trains Magic.`,
     why: "Dragonhide armour gives at least 300,000 experience an hour, at a higher up-front cost than gems.",
     needs: [`${level} Crafting`],
@@ -210,8 +240,22 @@ const hide = (
     note: none,
     src: [P2P, F2P],
   });
-const green = hide("green-dragonhide", "Green", 40, 186, "; shields give 248");
-const blue = hide("blue-dragonhide", "Blue", 50, 210, "; shields give 280");
+const green = hide(
+  "green-dragonhide",
+  "Green",
+  40,
+  186,
+  "; shields give 248",
+  true,
+);
+const blue = hide(
+  "blue-dragonhide",
+  "Blue",
+  50,
+  210,
+  "; shields give 280",
+  true,
+);
 const red = hide("red-dragonhide", "Red", 55, 234, "; shields give 312");
 const black = hide("black-dragonhide", "Black", 60, 258, "; shields give 344");
 const royal = hide("royal-dragonhide", "Royal", 65, 282, "");
@@ -301,12 +345,16 @@ const tannery = option({
   title: "Dream of Iaia tannery",
   wiki: "Dream of Iaia",
   image: "Dream_of_Iaia.png",
-  how: "Assign Anachronia base camp workers to gathering hides in the Dream of Iaia: each worker yields 720 experience a day.",
+  how: "Build the tannery in the Dream of Iaia, then assign Anachronia base camp workers to gathering hides to restock it: each worker yields 720 experience a day. Dye leather at the tannery to collect the stored experience.",
   why: "The Ironman guide's level 75-99 pick; much quicker per hour played than harps.",
-  needs: ["Extinction"],
+  needs: [
+    "75 Crafting",
+    "Extinction",
+    "50,000 of each Anachronia base camp resource to build",
+  ],
   account: "ironman",
-  note: "The Dream of Iaia is reached from Anachronia base camp.",
-  src: [IRON],
+  note: "The Dream of Iaia is reached from the Effigy Incubator laboratory on Anachronia.",
+  src: [IRON, "Dream of Iaia", "Tannery"],
 });
 const adorning = option({
   id: "adorning",
@@ -346,20 +394,27 @@ export const CRAFTING: SkillRecord = {
   wiki: "Crafting",
   trainingWiki: P2P,
   membersNote:
-    "Free players can reach 99 with jewellery and cut gems; members add dragonhide, battlestaves, urns, harps and the level 100+ adorning methods.",
+    "Free players can reach 99 with jewellery, cut gems and green or blue dragonhide; members add red, black and royal dragonhide, battlestaves, urns, harps and the level 100+ adorning methods.",
   stages: [
     stage(1, 22, "Bowstrings and leather", [
       bowstrings,
+      leatherShields,
       chaps,
       quests,
       crafteneering,
       commonRocks,
     ]),
-    stage(22, 27, "Sapphires", [sapphire, sapphireNecklace, uncommonRocks]),
+    stage(22, 27, "Sapphires", [
+      sapphire,
+      sapphireNecklace,
+      studdedShields,
+      uncommonRocks,
+    ]),
     stage(27, 34, "Emeralds", [
       emerald,
       emeraldRing,
       emeraldNecklace,
+      studdedShields,
       uncommonRocks,
     ]),
     stage(34, 43, "Rubies and green dragonhide", [
@@ -382,6 +437,8 @@ export const CRAFTING: SkillRecord = {
       black,
       royal,
       staves,
+      blue,
+      diamond,
       diamondNecklace,
       uncommonRocks,
     ]),
@@ -389,6 +446,8 @@ export const CRAFTING: SkillRecord = {
       dragonstone,
       harps,
       urns,
+      blue,
+      diamond,
       diamondNecklace,
       tannery,
     ]),
@@ -398,6 +457,8 @@ export const CRAFTING: SkillRecord = {
       crystalFlasks,
       harps,
       urns,
+      blue,
+      diamond,
       diamondNecklace,
       tannery,
     ]),

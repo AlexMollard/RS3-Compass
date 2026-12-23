@@ -1846,7 +1846,7 @@ const DRAFTS: Record<string, Draft> = {
   "Nightmare creatures": {
     verdict: "prefer",
     reason:
-      "About 650k XP/hr, and nightmare gauntlets drop 5x more often on task; Prefer.",
+      "About 650k XP/hr, and nightmare gauntlets drop 4x more often on task (1/1,024 against 1/4,096); Prefer.",
     feeds: ["Summoning"],
     fastest: {
       where: "Freneskae (Ritual Site), or your Sunken Pyramid at 99 Slayer",
@@ -2230,7 +2230,7 @@ const DRAFTS: Record<string, Draft> = {
     feeds: ["Prayer"],
     fastest: {
       where:
-        "Hydrix dragons in the Gemstone cavern (95 Slayer, Shilo Village, Hard Karamja rewards); or the King/Queen Black Dragon",
+        "Hydrix dragons in the Gemstone cavern (101 Slayer, Shilo Village, Hard Karamja rewards); or the King/Queen Black Dragon",
       style: "ranged",
       aoe: false,
       notes:
@@ -2241,7 +2241,7 @@ const DRAFTS: Record<string, Draft> = {
   "Vile blooms": {
     verdict: "do",
     reason:
-      "About 320k XP/hr at lampenflora; Do. Blast diffusion boots drop 4x more often on task.",
+      "About 320k XP/hr at lampenflora; Do. Blast diffusion boots drop twice as often on task (1/512 against 1/1,024).",
     feeds: [],
     fastest: {
       where: "Lampenflora on Anachronia",
@@ -2873,7 +2873,7 @@ const SKIP = {
 // Tasks above your Slayer level never come up, so pass over them in the list.
 const PREFER = {
   "Gemstone dragons":
-    "The Wiki's fastest task: about 1.4M XP/hr at hydrix dragons (95 Slayer).",
+    "The Wiki's fastest task: about 1.4M XP/hr at hydrix dragons (101 Slayer), or 400k at dragonstone dragons from 95.",
   "Ripper demons":
     "About 700k XP/hr, with ripper claws and binding contracts (96 Slayer).",
   Demons:
@@ -2882,7 +2882,7 @@ const PREFER = {
     "About 680k XP/hr with laid-back loot and vital sparks (105 Slayer).",
   "Shadow creatures": "About 680k XP/hr at manifest shadows.",
   "Nightmare creatures":
-    "About 650k XP/hr, and nightmare gauntlets drop 5x more often on task; toggle it on first.",
+    "About 650k XP/hr, and nightmare gauntlets drop 4x more often on task (1/1,024 against 1/4,096); toggle it on first.",
   "Creatures of the Lost Grove":
     "About 610k XP/hr; cinderbane gloves and ritual shards drop far more often on task.",
   "Acheron mammoths": "About 600k XP/hr and profitable (96 Slayer).",

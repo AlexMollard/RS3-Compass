@@ -40,8 +40,12 @@ test("Prayer follows the Wiki: quests first, then altars, vyres and crystals", (
 test("Summoning follows the Ironman guide's pouch ladder", () => {
   const stages = skill("Summoning").stages;
   assert.equal(stages.at(-1).options[0].id, "pack-yak");
-  assert.deepEqual(ids("Summoning", 33), ["beaver", "honey-badger"]);
-  assert.deepEqual(ids("Summoning", 50), ["bloated-leech"]);
+  assert.deepEqual(ids("Summoning", 33), [
+    "beaver",
+    "honey-badger",
+    "shrine-of-inanna",
+  ]);
+  assert.deepEqual(ids("Summoning", 50), ["bloated-leech", "shrine-of-inanna"]);
   assert.equal(ids("Summoning", 87)[0], "rune-minotaur");
   assert.equal(ids("Summoning", 90)[0], "geyser-titan");
   assert.equal(ids("Summoning", 20).includes("bull-ant"), false);
@@ -84,7 +88,11 @@ test("Mining adds corrupted ore, alaea crablets and F2P Shooting Stars", () => {
 });
 
 test("Smithing starts with The Knight's Sword and moves to burial from adamant", () => {
-  assert.deepEqual(ids("Smithing", 1, "f2p"), ["knights-sword", "bronze"]);
+  assert.deepEqual(ids("Smithing", 1, "f2p"), [
+    "knights-sword",
+    "bronze",
+    "whats-mine-is-yours",
+  ]);
   assert.equal(ids("Smithing", 25)[0], "knights-sword");
   assert.deepEqual(ids("Smithing", 40, "f2p"), [
     "adamant-burial",

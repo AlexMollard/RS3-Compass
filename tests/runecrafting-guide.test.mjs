@@ -101,7 +101,7 @@ test("spec values", () => {
 
 test("altar quests", () => {
   assert.deepEqual(altar("Cosmic").quests, ["lost-city"]);
-  assert.deepEqual(altar("Chaos").quests, ["what-lies-below"]);
+  assert.deepEqual(altar("Chaos").quests, []);
   assert.deepEqual(altar("Astral").quests, ["lunar-diplomacy"]);
   assert.deepEqual(altar("Death").quests, ["mournings-end-part-ii"]);
   assert.deepEqual(altar("Blood").quests, ["legacy-of-seergaze"]);

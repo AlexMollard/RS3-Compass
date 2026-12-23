@@ -1,8 +1,9 @@
 import type { SkillRecord } from "../data.ts";
 import { method, pin, stage } from "./artisanKit.ts";
+import { option } from "./optionKit.ts";
 
 // Sources: https://runescape.wiki/w/Pay-to-play_Cooking_training, /w/Free-to-play_Cooking_training,
-// /w/Ironman_Mode/Guide/Cooking and each fish's own page, read 2026-12-15.
+// /w/Ironman_Mode/Guide/Cooking and each fish's own page, read 2026-12-23.
 const P2P = "Pay-to-play Cooking training";
 const F2P = "Free-to-play Cooking training";
 const IRON = "Ironman Mode/Guide/Cooking";
@@ -277,7 +278,7 @@ const blueBlubber = method({
   method:
     "Cook blue blubber jellyfish from the Deep Sea Fishing Hub with cooking gauntlets on a range.",
   benefit:
-    "235 XP each; with gauntlets and a range you can expect no burns from 95 to 97.",
+    "235 XP each; with gauntlets you burn very few from 95 and none from 98.",
   requirements: [
     "95 Cooking",
     "91 Fishing",
@@ -286,7 +287,41 @@ const blueBlubber = method({
   supplies: ["Raw blue blubber jellyfish"],
   members: true,
   account: "regular",
-  pages: [P2P, "Raw blue blubber jellyfish"],
+  pages: [P2P, "Raw blue blubber jellyfish", "Blue blubber jellyfish"],
+});
+const wine = option({
+  id: "jugs-of-wine",
+  title: "Make jugs of wine",
+  wiki: "Jug of wine",
+  image: "Jug_of_wine.png",
+  free: true,
+  account: "regular",
+  how: "At a bank, use 14 grapes on 14 jugs of water. Bank the unfermented wine and start the next batch; it ferments in the bank.",
+  why: "200 XP each and 700,000 XP an hour or more, the fastest Cooking XP here. You stop making bad wine at 68 Cooking.",
+  needs: ["35 Cooking"],
+  supplies: ["Grapes", "Jug of water"],
+  risks: "Loses coins on every jug. Cooking urns do not fill from wine.",
+  note: "Any bank; the Grand Exchange is handy for buying supplies.",
+  src: [P2P, "Jug of wine"],
+});
+const creamCheese = option({
+  id: "churn-cream-cheese",
+  title: "Churn cream cheese",
+  wiki: "Cream cheese",
+  image: "Cream_cheese.png",
+  free: true,
+  where: ["Falador farm"],
+  how: "Buy buckets of milk from the milk seller at Falador farm, 12 coins each, and churn them into cream cheese in the farmhouse nearby.",
+  why: "80 XP each and about 50,000 XP an hour. Nothing burns and you need no fish. Members with elder cows and farm totems in two farm pens get four times the XP: over 215,000 an hour with a full sous chef's outfit.",
+  needs: [
+    "32 Cooking",
+    "Partial completion of Chef's Assistant",
+    "Four times XP: 71 Farming and 60 Construction (members)",
+  ],
+  supplies: ["Bucket of milk"],
+  risks:
+    "The milk shop holds 200 buckets on each world, so you may need to hop.",
+  src: [F2P, IRON, "Cream cheese", "Milk seller"],
 });
 
 export const COOKING: SkillRecord = {
@@ -301,31 +336,47 @@ export const COOKING: SkillRecord = {
   wiki: "Cooking",
   trainingWiki: "Free-to-play Cooking training",
   membersNote:
-    "Free players cook salmon, tuna, lobster and swordfish to 99. Members add sweetcorn, soles, beltfish, sharks and the fish above them. Sailfish need 99 Cooking, so they are not a training step.",
+    "Free players cook salmon, tuna, lobster and swordfish to 99, make wine from 35 or churn cream cheese from 32. Members add sweetcorn, soles, beltfish, sharks and the fish above them. Sailfish need 99 Cooking, so they are not a training step.",
   stages: [
     stage(1, 15, "Crayfish", [crayfish]),
     stage(15, 28, "Trout and salmon", [trout, salmon]),
     stage(28, 52, "Sweetcorn, tuna and lobster", [
       sweetcorn,
       tuna,
+      wine,
       lobster,
+      creamCheese,
       swordfish,
     ]),
-    stage(52, 66, "Desert sole", [desertSole, swordfish, lobster]),
-    stage(66, 80, "Ghostly sole", [ghostlySole, swordfish, lobster]),
+    stage(52, 66, "Desert sole", [
+      desertSole,
+      wine,
+      swordfish,
+      lobster,
+      creamCheese,
+    ]),
+    stage(66, 80, "Ghostly sole", [ghostlySole, wine, swordfish, lobster]),
     stage(80, 90, "Beltfish and sharks", [
       beltfish,
       shark,
       giantCrayfish,
+      wine,
       swordfish,
     ]),
-    stage(90, 93, "Sharks", [shark, giantCrayfish, swordfish]),
-    stage(93, 95, "Rocktails", [rocktail, shark, giantCrayfish, swordfish]),
+    stage(90, 93, "Sharks", [shark, giantCrayfish, wine, swordfish]),
+    stage(93, 95, "Rocktails", [
+      rocktail,
+      shark,
+      giantCrayfish,
+      wine,
+      swordfish,
+    ]),
     stage(95, 99, "Blue blubber jellyfish", [
       blueBlubber,
       rocktail,
       shark,
       giantCrayfish,
+      wine,
       swordfish,
     ]),
   ],

@@ -587,9 +587,9 @@ const dragonSite = {
     "Members. Use the 70 Agility pipe shortcut, or bring a dusty key for the long route. Obtain the key by freeing Velrak from the Black Knights' prison in the dungeon. Prepare for dragonfire.",
 };
 const jacquelynSite = {
-  label: "Jacquelyn, Lumbridge",
+  label: "Jacquelyn, Lumbridge Market",
   wiki: "Jacquelyn",
-  map: { x: 3221, y: 3221, plane: 0 as const, mapId: 28 },
+  map: { x: 3208, y: 3265, plane: 0 as const, mapId: 28 },
   access: "Assignment targets and their locations vary.",
 };
 const ritualSite = {
@@ -985,14 +985,14 @@ const fleshCrawlers: TrainingOption = {
   method:
     "Fight Flesh Crawlers on the second level of the Stronghold of Security. They gather in groups, so area-of-effect abilities hit several at once.",
   benefit:
-    "The Wiki's melee guide calls AoE here extremely effective, viable up to 70; they are weak to stab and drop grimy herbs.",
+    "Weak to stab and a good source of grimy herbs. The free melee guide lists them from 40 to 50, and the free Ranged guide from 30 to 50 and again from 70.",
   risks:
     "You'll fight several at once, so bring food; a herb bag keeps the herb drops from filling your pack.",
   gear: gear(
     20,
     "Level 26 Flesh Crawlers don't attack first, but their ranged attacks hit up to 320 and they come in groups.",
   ),
-  ...checked(F2P_MELEE, P2P_MELEE, F2P_RANGED),
+  ...checked(F2P_MELEE, F2P_RANGED),
 };
 const abyss: TrainingOption = {
   id: "abyss-creatures",
@@ -1013,7 +1013,7 @@ const abyss: TrainingOption = {
   method:
     "Stand in the south-west or south-east corner of the Abyss, where 15+ aggressive creatures spawn, and use area-of-effect abilities. Run to the other corner and back when they stop attacking after 10 minutes.",
   benefit:
-    "AFK, and the rate climbs with your levels. The Wiki's melee guide lists 240,000–500,000 XP an hour from 40 to 70, its Ranged guide 250,000–400,000, and its Magic guide 170,000 from 60 and 400,000 from 70; the Abyss guide's 500,000–600,000 an hour assumes 70 in every combat skill and tier 70 armour. The melee guide marks that page as outdated since the 2023 combat XP changes. Charms feed Summoning and ashes feed Prayer or Necromancy rituals.",
+    "AFK, and the rate climbs with your levels. The Wiki's melee guide lists 240,000–500,000 XP an hour from 40 to 70, its Ranged guide 250,000–400,000, and its Magic guide 170,000 from 60 and 400,000 from 70; the Abyss guide's 500,000–600,000 an hour assumes 70 in every combat skill and tier 70 armour. Charms feed Summoning and ashes feed Prayer or Necromancy rituals.",
   requirements: [
     "Enter the Abyss miniquest",
     "The Wiki suggests 70 in every combat skill and 92 Prayer for Soul Split",
@@ -1099,7 +1099,7 @@ const skoblins: TrainingOption = {
   requirements: ["The Blood Pact"],
   gear: gear(
     20,
-    "Level 19 skoblins don't attack first and hit up to 280 in melee.",
+    "Level 19 skoblins attack on sight and hit up to 280 in melee.",
   ),
   ...checked(F2P_RANGED),
 };
@@ -1498,7 +1498,7 @@ const memberNecro: TrainingOption = {
     "Undead, so undead-slayer effects such as a salve amulet (e) add damage. The Ironman guide recommends them from 20 to 70.",
   gear: gear(
     10,
-    "Level 15 skeletons don't attack first and hit up to 220 in melee.",
+    "Level 15 skeletons attack on sight and hit up to 220 in melee.",
   ),
 };
 const necroAnkou: TrainingOption = {
@@ -1742,12 +1742,13 @@ const waterfiends: TrainingOption = {
     },
   ],
   method:
-    "Fight waterfiends, weak to bolts. The guide's AFK setup uses Soul Split and overloads, with a geyser titan or a beast of burden full of prayer potions, and moves to the next room or up the ladder and back down every 10 minutes to reset their tolerance.",
+    "Fight waterfiends, weak to bolts. The guide's AFK setup is for the aggressive level 102 waterfiends under Ghorrock, not the Ancient Cavern ones: use Soul Split and overloads, with a geyser titan or a beast of burden full of prayer potions, and move to the next room or up the ladder and back down every 10 minutes to reset their tolerance.",
   benefit:
-    "The Wiki puts it at 150,000–400,000 XP an hour with elite void or Pernix and a high-level weapon, 450,000 an hour concentrating or 350,000 fully AFK on tier 70 armour and a tier 80 weapon, plus 100+ crimson charms.",
+    "The Wiki puts it at 150,000–400,000 XP an hour with elite void or Pernix and a high-level weapon. At Ghorrock it gives 450,000 an hour concentrating or 350,000 fully AFK on tier 70 armour and a tier 80 weapon, plus 100+ crimson charms.",
   requirements: [
+    "The Temple at Senntisten, for the Ghorrock waterfiends",
     "92 Prayer for Soul Split; 96 Herblore for overloads is highly recommended",
-    "Partial completion of the Barbarian Firemaking achievement",
+    "Partial completion of the Barbarian Firemaking achievement, for the Ancient Cavern",
   ],
   supplies: [
     "20 prayer potions",
@@ -1759,7 +1760,7 @@ const waterfiends: TrainingOption = {
     70,
     "Level 107 waterfiends hit up to 800 with magic, ranged and melee; the guide's AFK method asks for at least tier 70 armour.",
   ),
-  ...checkedNow(P2P_RANGED, W + "Waterfiend"),
+  ...checkedNow(P2P_RANGED, W + "Waterfiend", W + "Waterfiend_(Ghorrock)"),
 };
 const bloodvelds: TrainingOption = {
   id: "bloodvelds",
@@ -1811,7 +1812,7 @@ const wildZombies: TrainingOption = {
   risks: "It is in the Wilderness, so other players can attack you.",
   gear: gearNow(
     10,
-    "Level 22 and 29 zombies attack on sight and hit up to 64 in melee, in the Wilderness where players can attack too.",
+    "Level 22 and 29 zombies attack on sight and hit up to 105 in melee, in the Wilderness where players can attack too.",
   ),
   ...checkedNow(P2P_MAGIC, W + "Zombie_(Wilderness)"),
 };
@@ -1971,7 +1972,7 @@ const abyssalBeasts: TrainingOption = {
   method:
     "Fight abyssal beasts in the Wilderness, where they never lose aggression, so you need no aggression potion or scrimshaw. The Wiki recommends an advanced gold accumulator and a spring cleaner.",
   benefit:
-    "1,950 XP a kill: one of the best AFK combat methods, and raw gold drops can cover the supplies.",
+    "The Wiki puts it at 1,000,000 to 1,600,000 XP an hour, 1,950 a kill: one of the best AFK combat methods, and raw gold drops can cover the supplies.",
   requirements: [
     "105 Slayer, which can be boosted but must last the whole fight",
     "Best-in-slot gear and perks, a style-matched multicannon with the Restocking Cannon upgrade, and the Stone of Jas buff from the Glaacor cave for full efficiency",
@@ -2063,7 +2064,7 @@ const warpedCockroaches: TrainingOption = {
   requirements: ["The Blood Pact"],
   gear: gearNow(
     1,
-    "Level 1 warped cockroaches and level 4 zombie spiders hit for almost nothing: a cockroach's maximum is 20.",
+    "Level 1 warped cockroaches and level 4 zombie spiders attack on sight but hit for little: at most 20 and 60 with ranged.",
   ),
   ...checkedNow(
     F2P_MELEE,
@@ -2098,7 +2099,11 @@ const holyGrail: TrainingOption = {
     "Complete Holy Grail. The Wiki's melee guide uses it to reach 31 Defence; the only required fight is the level 28 Black Knight Titan.",
   benefit:
     "15,300 Defence XP and 11,000 Prayer XP, with a fight the Ironman guide calls extremely easy.",
-  requirements: ["Membership", "30 Attack, which Waterfall Quest provides"],
+  requirements: [
+    "Membership",
+    "30 Attack, which Waterfall Quest provides",
+    "Excalibur, from Merlin's Crystal",
+  ],
   risks:
     "Bank your weapons and armour before taking the boat to Entrana; the quest page gives the full steps.",
   gear: gearNow(
@@ -2193,6 +2198,332 @@ const pestControl: TrainingOption = {
   ...checkedNow(W + "Pay-to-play_Constitution_training", W + "Pest_Control"),
 };
 
+// Methods added on 2026-12-23 from the same guides; monster figures are from each creature's Wiki infobox.
+const ADDED = "2026-12-23";
+const gearAdded = (minTier: number, reason: string) => ({
+  minTier,
+  reason,
+  checked: ADDED,
+});
+const checkedAdded = (...sources: string[]) => ({ checked: ADDED, sources });
+
+const starterQuests: TrainingOption = {
+  id: "magic-starter-quests",
+  title: "Imp Catcher and Witch's Potion",
+  wiki: "Imp_Catcher",
+  image: "Imp_Catcher.png",
+  locations: [],
+  sites: [],
+  locationNote:
+    "Imp Catcher starts at the Wizards' Tower, south of Draynor Village; Witch's Potion starts in Rimmington.",
+  method:
+    "Finish Imp Catcher, which starts with Wizard Mizgog in the Wizards' Tower, then the Witch's Potion miniquest with Hetty in Rimmington. Use the Imp Catcher lamp for its Magic XP.",
+  benefit:
+    "875 and 325 Magic XP, 1,200 in all: enough for a new account to reach level 10 without buying a rune.",
+  supplies: ["Bowl of hot water", "Burnt meat", "Onion", "Rat's tail"],
+  gear: gearAdded(
+    1,
+    "The only fights are the level 5 choleric imp and a level 1 rat, so any gear will do.",
+  ),
+  ...checkedAdded(
+    F2P_MAGIC,
+    W + "Imp_Catcher",
+    W + "Witch's_Potion_(miniquest)",
+  ),
+};
+const enchantJewellery: TrainingOption = {
+  id: "enchant-jewellery",
+  title: "Enchant jewellery",
+  wiki: "Lvl-1_Enchant",
+  image: "Lvl-1_Enchant_icon.png",
+  locations: [],
+  sites: [],
+  locationNote: "Cast it at any bank.",
+  method:
+    "From level 7, cast Lvl-1 Enchant on sapphire necklaces to make games necklaces. From 27, switch to Lvl-2 Enchant on emerald amulets. One cast works through every matching item in your backpack.",
+  benefit:
+    "17.5 XP each, about 48,000 XP an hour, then 37 XP each from 27. An Ironman can use the jewellery they make while training Crafting.",
+  requirements: ["7 Magic for sapphire; 27 for emerald"],
+  supplies: [
+    "Cosmic runes",
+    "Sapphire necklaces or strung emerald amulets",
+    "Staff of water, then staff of air",
+  ],
+  risks: "Each item uses a cosmic rune.",
+  ...checkedAdded(F2P_MAGIC, W + "Lvl-1_Enchant", W + "Lvl-2_Enchant"),
+};
+const cityTeleports: TrainingOption = {
+  id: "city-teleports",
+  title: "City teleports",
+  wiki: "Varrock_Teleport",
+  image: "Varrock_Teleport_icon.png",
+  account: "regular",
+  locations: [],
+  sites: [],
+  locationNote: "Cast them anywhere; you do not need to walk back.",
+  method:
+    "Cast Varrock Teleport over and over from level 25, Lumbridge Teleport from 31 and Falador Teleport from 37. With a staff of air, each cast costs one law rune and one fire, earth or water rune.",
+  benefit:
+    "No combat or banking: about 65,000 XP an hour at Varrock, 75,000 at Lumbridge and 88,000 at Falador, at 35, 41 and 48 XP a cast.",
+  requirements: ["25 Magic"],
+  supplies: ["Law runes", "Staff of air", "Fire, earth or water runes"],
+  risks: "Every cast uses a law rune, so check the price first.",
+  ...checkedAdded(
+    F2P_MAGIC,
+    W + "Varrock_Teleport",
+    W + "Lumbridge_Teleport",
+    W + "Falador_Teleport",
+  ),
+};
+const superheatItem: TrainingOption = {
+  id: "superheat-item",
+  title: "Superheat Item",
+  wiki: "Superheat_Item",
+  image: "Superheat_Item_icon.png",
+  locations: [],
+  sites: [],
+  locationNote: "Cast it at any bank, or where you mine.",
+  method:
+    "From level 43, cast Superheat Item on ore in your backpack to make bars without a furnace, using a bank preset to swap bars for ore. It does not interrupt mining, so you can also cast it as you mine.",
+  benefit:
+    "53 XP a cast, up to about 94,000 Magic XP an hour, plus the normal Smithing XP. An Ironman gets bars they need anyway for the cost of a nature rune each.",
+  requirements: [
+    "43 Magic",
+    "The Smithing level to smelt the bar, such as 30 for mithril",
+  ],
+  supplies: [
+    "Nature rune",
+    "Staff of fire",
+    "Ore, and coal if the bar needs it",
+  ],
+  risks: "You must click each bar, and noted ore does not work.",
+  ...checkedAdded(F2P_MAGIC, P2P_MAGIC, W + "Superheat_Item"),
+};
+const exiledKalphites: TrainingOption = {
+  id: "exiled-kalphites",
+  title: "Exiled kalphites",
+  wiki: "Exiled_kalphite_guardian",
+  image: "Exiled_kalphite_guardian.png",
+  members: true,
+  locations: ["Exiled Kalphite Hive"],
+  sites: [
+    {
+      label: "Exiled Kalphite Hive guardians",
+      wiki: "Exiled_kalphite_guardian",
+      map: { x: 109, y: 19, plane: 0, mapId: 45 },
+      access:
+        "The Wiki's best spot is outside the entrance to the Exiled Kalphite Queen's boss room.",
+    },
+  ],
+  method:
+    "Fight the exiled kalphites outside the entrance to the Exiled Kalphite Queen's boss room. They are permanently aggressive. A charming potion doubles the charm drops.",
+  benefit:
+    "About 230,000 Magic XP an hour, slower than bogolins or the Abyss, but with very common crimson and blue charms. Pick it when you also need Summoning.",
+  supplies: ["Charming potion", "Food"],
+  risks: "They attack in groups, so bring healing.",
+  gear: gearAdded(
+    70,
+    "Level 98 guardians and marauders attack on sight in groups and hit up to 280 in melee and with magic.",
+  ),
+  ...checkedAdded(P2P_MAGIC, W + "Exiled_kalphite_guardian"),
+};
+const shatteredWorlds: TrainingOption = {
+  id: "shattered-worlds-combat",
+  title: "Shattered Worlds",
+  wiki: "Shattered_Worlds",
+  image: "Shattered_Worlds.png",
+  members: true,
+  locations: ["Shattered Worlds"],
+  sites: [
+    {
+      label: "Shattered Worlds lobby",
+      wiki: "Shattered_Worlds",
+      map: { x: 2678, y: 2679, plane: 0 },
+    },
+  ],
+  method:
+    "Fight through the worlds with your own armour and weapons, and stay around worlds 70 to 80. Skip the Feeling Pumped mutator, which cuts the combat XP you earn.",
+  benefit:
+    "A very good source of combat XP from world 50 up, though the Wiki gives no hourly rate. It also pays shattered anima for Bladed Dive and slayer masks, and death is safe.",
+  supplies: ["Food", "Prayer potions"],
+  risks:
+    "Each world is harder than the last, and you bank and save progress only at the checkpoint after every 5 worlds.",
+  gear: gearAdded(
+    70,
+    "Monster levels, life points and damage rise with every world, and the guides train around worlds 70-80 in your own armour and weapons.",
+  ),
+  ...checkedAdded(P2P_MELEE, P2P_RANGED, P2P_MAGIC, W + "Shattered_Worlds"),
+};
+const corruptedCreatures: TrainingOption = {
+  id: "corrupted-creatures",
+  title: "Corrupted creatures",
+  wiki: "Sophanem_Slayer_Dungeon",
+  image: "Corrupted_scorpion.png",
+  members: true,
+  locations: [],
+  sites: [],
+  locationNote:
+    "The Sophanem Slayer Dungeon; its entrance is south of the temple of Icthlarin in Sophanem.",
+  method:
+    "Fight corrupted creatures in the Sophanem Slayer Dungeon with an aggression potion or a scrimshaw of aggression. Start with corrupted scorpions at 88 Slayer, and set the dungeon chest to collect the drops.",
+  benefit:
+    "You can AFK them for a very long time: about 500,000 XP an hour on tier 90 gear, with Slayer XP when they are your assignment.",
+  requirements: [
+    "88 Slayer for scorpions; the others need 91 or more",
+    "Partial completion of Icthlarin's Little Helper",
+  ],
+  supplies: ["Feathers of Ma'at", "Aggression potion", "Food"],
+  risks:
+    "Nothing here dies without a Feather of Ma'at, and each kill uses one unless you have the Menaphos reputation unlock.",
+  gear: gearAdded(
+    80,
+    "Level 98 corrupted scorpions have 9,000 life points and hit up to 672 with every style; the guide's rate assumes tier 90 gear.",
+  ),
+  ...checkedAdded(
+    P2P_MELEE,
+    W + "Sophanem_Slayer_Dungeon",
+    W + "Corrupted_creature",
+    W + "Corrupted_scorpion",
+  ),
+};
+const SLAYER_GUIDE = W + "Slayer_training";
+const naturalHistoryQuiz: TrainingOption = {
+  id: "natural-history-quiz",
+  title: "Natural history quiz",
+  wiki: "Natural_history_quiz",
+  image: "Natural_history_quiz.png",
+  members: true,
+  locations: ["Varrock"],
+  sites: [
+    {
+      label: "Varrock Museum basement",
+      wiki: "Natural_history_quiz",
+      map: { x: 1759, y: 4955, plane: 0, mapId: 119 },
+    },
+  ],
+  method:
+    "Go to the basement of Varrock Museum, speak to Orlando Smith and answer three questions at each of the 14 displays. The answers are on the Wiki page.",
+  benefit:
+    "One visit gives 1,000 Slayer and 1,000 Hunter XP with no fighting. The Wiki uses it for Slayer 1 to 9.",
+  requirements: ["Membership"],
+  risks: "None. It can be done once.",
+  gear: gearAdded(1, "The quiz has no fighting, so any gear will do."),
+  ...checkedAdded(SLAYER_GUIDE, W + "Natural_history_quiz"),
+};
+const soulReaper: TrainingOption = {
+  id: "soul-reaper",
+  title: "Soul Reaper boss tasks",
+  wiki: "Soul_Reaper",
+  image: "Death's_Store.png",
+  members: true,
+  locations: ["Draynor Village"],
+  sites: [
+    {
+      label: "Death's Hourglass, by the Draynor lodestone",
+      wiki: "Death's_Hourglass",
+      map: { x: 3105, y: 3307, plane: 0 },
+      access: "The hourglass leads to Death's office.",
+    },
+  ],
+  method:
+    "Enter Death's office by the hourglass next to the Draynor lodestone and ask Death for a boss task. After the first one, use the grim gem to get the next. Turn off group, skilling and extended tasks.",
+  benefit:
+    "The Wiki rates it at 100,000 to 250,000 Slayer XP an hour from 45 to 75, well ahead of normal tasks at those levels. You also earn Slayer points and reaper points. The XP comes at the end of each task.",
+  requirements: [
+    "45 Slayer",
+    "50 combat",
+    "5 normal Slayer tasks done before it pays Slayer points",
+  ],
+  supplies: ["Boss gear", "Food", "Teleport"],
+  risks: "These are bosses, so you can die. A reroll costs 30 Slayer points.",
+  gear: gearAdded(
+    60,
+    "Tasks range from the Barrows Brothers and the Giant mole up to God Wars bosses such as General Graardor.",
+  ),
+  ...checkedAdded(SLAYER_GUIDE, W + "Soul_Reaper"),
+};
+const corruptedScarabs: TrainingOption = {
+  id: "corrupted-scarabs",
+  title: "Corrupted scarabs in Menaphos",
+  wiki: "Corrupted_Scarab_(Menaphos)",
+  image: "Corrupted_Scarab_(Menaphos).png",
+  members: true,
+  account: "ironman",
+  locations: ["Menaphos & Sophanem"],
+  sites: [],
+  locationNote: "They appear at the Shifting Tombs entrances in Menaphos.",
+  method:
+    "When the game announces scarabs in Menaphos, burst them at the Shifting Tombs entrances. Each event lasts 5 minutes and comes back every 60 to 120 minutes on each world.",
+  benefit:
+    "Sixty scarabs a day give at least 72,320 Slayer XP at 99 Slayer with XP boosts, and less at lower levels. Each burst also drops coins, about 1,232 on average, which suits an early ironman.",
+  requirements: ["The Jack of Spades"],
+  supplies: ["Food"],
+  risks:
+    "Each burst costs about a sixteenth of your maximum life points, and a ring of life does not trigger.",
+  gear: gearAdded(
+    1,
+    "Bursting a scarab is not a fight: it costs a share of your life points whatever you wear.",
+  ),
+  ...checkedAdded(
+    W + "Corrupted_Scarab_(Menaphos)",
+    W + "Ironman_Mode/Guide/Slayer",
+  ),
+};
+const abyssalSavages: TrainingOption = {
+  id: "abyssal-savages",
+  title: "Abyssal savages",
+  wiki: "Abyssal_savage",
+  image: "Abyssal_savage.png",
+  members: true,
+  locations: ["Wilderness"],
+  sites: [
+    {
+      label: "Abyssal savages, west of the Rogues' Castle",
+      wiki: "Abyssal_savage",
+      map: { x: 3216, y: 3924, plane: 0, mapId: 28 },
+      access: "Deep Wilderness: players can attack you.",
+    },
+  ],
+  method:
+    "Fight abyssal savages west of the Rogues' Castle in the deep Wilderness. The Senntisten Asylum is the other spot, outside the Wilderness.",
+  benefit:
+    "The Wiki puts them at up to 900,000 Necromancy XP an hour from 80 and 1.1 million from 90, AFK. They always drop infernal ashes and sometimes 100 to 140 noted pure essence.",
+  requirements: ["95 Slayer"],
+  supplies: ["Tier 80 or better Necromancy gear", "Food or Soul Split"],
+  risks:
+    "The best spot is deep Wilderness, where other players can attack. The Chaos Elemental can attack you on its east side.",
+  gear: gearAdded(
+    80,
+    "Level 111 abyssal savages have 15,000 life points and hit up to 816 with magic.",
+  ),
+  ...checkedAdded(NECRO, W + "Abyssal_savage"),
+};
+const greaterNecroplasm: TrainingOption = {
+  id: "greater-necroplasm",
+  title: "Greater necroplasm",
+  wiki: "Greater_necroplasm_(ritual)",
+  image: "Greater_necroplasm.png",
+  members: true,
+  account: "ironman",
+  locations: ["City of Um"],
+  sites: [ritualSite],
+  method:
+    "At level 60 draw one Elemental I, two Elemental II and two Reagent II glyphs with six light sources, then use 200 lesser necroplasm. Each ritual makes 100 greater necroplasm and 7 ectoplasm. Tend the disturbances.",
+  benefit:
+    "An ironman needs greater necroplasm for greater ink, and the Wiki's Ironman guide starts the 60 to 90 stretch by stocking it. Each ritual gives 1,480 base XP plus disturbance XP. No hourly rate is given.",
+  requirements: ["60 Necromancy"],
+  supplies: [
+    "200 lesser necroplasm",
+    "13 Basic ghostly ink",
+    "10 Regular ghostly ink",
+    "Basic ritual candles",
+  ],
+  risks:
+    "It adds no souls, so keep running communion for talents. Below 90 the Um site has fewer glyph spots; the Ungael site opens them all.",
+  gear: gearAdded(1, "A ritual is not a fight, so no minimum gear is needed."),
+  ...checkedAdded(W + "Greater_necroplasm_(ritual)", IRON_NECRO, NECRO),
+};
+
 // Plans. Each row is the range that ends at its first value (the last row ends at the skill's cap).
 const meleeRows = (
   first: TrainingOption[],
@@ -2214,6 +2545,8 @@ const meleeRows = (
       bogolins("melee"),
       combatGhouls("melee"),
       vyrelords("melee"),
+      corruptedCreatures,
+      shatteredWorlds,
       abyss,
       ankou,
       hellhounds,
@@ -2246,6 +2579,7 @@ const RANGED_PLAN: Row[] = [
       combatGhouls("ranged"),
       vyrelords("ranged"),
       waterfiends,
+      shatteredWorlds,
       abyssChinchompas,
       skoblins,
       lesserDemons,
@@ -2253,17 +2587,33 @@ const RANGED_PLAN: Row[] = [
   ],
 ];
 const MAGIC_PLAN: Row[] = [
-  [20, "Big Top Bonanza and troll brutes", [bigTop, trollBrutes]],
-  [40, "Wilderness zombies and giants", [wildZombies, iceGiants, giants]],
+  [
+    20,
+    "Big Top Bonanza and troll brutes",
+    [bigTop, starterQuests, trollBrutes, enchantJewellery],
+  ],
+  [
+    40,
+    "Wilderness zombies and giants",
+    [wildZombies, iceGiants, giants, cityTeleports, enchantJewellery],
+  ],
   [
     50,
     "Crocodiles and fetid zombies",
-    [crocodiles, fetidZombies, iceGiants, lesserDemons, ankou],
+    [crocodiles, fetidZombies, iceGiants, lesserDemons, ankou, superheatItem],
   ],
   [
     60,
     "Bloodvelds, ankou, Ivar and bandits",
-    [bloodvelds, bandits, ankou, ivar, lesserDemons, highAlchemy],
+    [
+      bloodvelds,
+      bandits,
+      ankou,
+      ivar,
+      lesserDemons,
+      superheatItem,
+      highAlchemy,
+    ],
   ],
   [
     70,
@@ -2273,7 +2623,15 @@ const MAGIC_PLAN: Row[] = [
   [
     80,
     "Sanguine bogolins",
-    [bogolins("magic"), abyss, superglass, ankou, lesserDemons, highAlchemy],
+    [
+      bogolins("magic"),
+      abyss,
+      exiledKalphites,
+      superglass,
+      ankou,
+      lesserDemons,
+      highAlchemy,
+    ],
   ],
   [
     99,
@@ -2283,6 +2641,7 @@ const MAGIC_PLAN: Row[] = [
       combatGhouls("magic"),
       vyrelords("magic"),
       bogolins("magic"),
+      shatteredWorlds,
       abyss,
       superglass,
       siftSoil,
@@ -2299,6 +2658,7 @@ const MAGIC_PLAN: Row[] = [
       combatGhouls("magic"),
       bogolins("magic"),
       vyrelords("magic"),
+      shatteredWorlds,
       siftSoil,
       ankou,
       lesserDemons,
@@ -2397,7 +2757,7 @@ export const COMBAT_SKILLS: SkillRecord[] = [
         5,
         "Try Slayer",
         "Take a task from Jacquelyn; free Slayer experience stops at level 5.",
-        [jacquelyn],
+        [jacquelyn, naturalHistoryQuiz],
         false,
         ["Combat equipment", "Food"],
       ),
@@ -2406,7 +2766,7 @@ export const COMBAT_SKILLS: SkillRecord[] = [
         30,
         "Build assignments",
         "Continue assignments after subscribing; Vannaka requires combat level 30, not Slayer level 30.",
-        [{ ...jacquelyn, members: true }, vannaka],
+        [{ ...jacquelyn, members: true }, vannaka, naturalHistoryQuiz],
         true,
       ),
       stage(
@@ -2422,7 +2782,7 @@ export const COMBAT_SKILLS: SkillRecord[] = [
         75,
         "Unlock Sumona",
         "Complete Smoking Kills and use Sumona once you also reach 90 combat; otherwise continue Vannaka.",
-        [vannaka, sumona],
+        [vannaka, sumona, soulReaper, corruptedScarabs],
         true,
       ),
       stage(
@@ -2444,6 +2804,8 @@ export const COMBAT_SKILLS: SkillRecord[] = [
             method:
               "At 85 Slayer, fight abyssal demons when assigned to earn Slayer experience.",
           },
+          soulReaper,
+          corruptedScarabs,
         ],
         true,
       ),
@@ -2461,6 +2823,7 @@ export const COMBAT_SKILLS: SkillRecord[] = [
             method:
               "Fight abyssal demons when assigned to earn Slayer experience.",
           },
+          corruptedScarabs,
         ],
         true,
       ),
@@ -2509,7 +2872,14 @@ export const COMBAT_SKILLS: SkillRecord[] = [
         90,
         "Greater communion",
         "Use greater communion for souls; fight AFK undead and kalphites between rituals, and improve equipment every 10 levels.",
-        [armouredZombies, marauders, greaterRitual, necroAbyssals],
+        [
+          armouredZombies,
+          marauders,
+          greaterRitual,
+          greaterNecroplasm,
+          necroAbyssals,
+          abyssalSavages,
+        ],
         true,
       ),
       stage(
@@ -2517,7 +2887,13 @@ export const COMBAT_SKILLS: SkillRecord[] = [
         120,
         "Powerful communion",
         "Powerful communion is the fastest XP; AFK combat is slower but needs no materials.",
-        [powerfulRitual, ravenousGhouls, necroAbyssals],
+        [
+          powerfulRitual,
+          greaterNecroplasm,
+          ravenousGhouls,
+          abyssalSavages,
+          necroAbyssals,
+        ],
         true,
       ),
     ],

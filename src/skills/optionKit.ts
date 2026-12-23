@@ -1,6 +1,6 @@
 import type { TrainingOption, TrainingSite } from "../data.ts";
 
-export const CHECKED = "2026-12-15";
+export const CHECKED = "2026-12-23";
 export const wikiUrl = (page: string) =>
   "https://runescape.wiki/w/" + page.replaceAll(" ", "_");
 

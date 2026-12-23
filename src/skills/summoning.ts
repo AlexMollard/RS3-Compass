@@ -3,7 +3,7 @@ import type { SkillRecord, TrainingOption, TrainingSite } from "../data.ts";
 const W = "https://runescape.wiki/w/";
 const SUMMONING = W + "Summoning_training";
 const IRON_SUMMONING = W + "Ironman_Mode/Guide/Summoning";
-const checked = (...sources: string[]) => ({ checked: "2026-12-15", sources });
+const checked = (...sources: string[]) => ({ checked: "2026-12-23", sources });
 
 const obeliskSite: TrainingSite = {
   label: "Pikkupstix's house obelisk",
@@ -280,6 +280,53 @@ const yak = pouch(
   "Vanligga Gastfrihet on Jatizso stocks yakhide.",
   "The Wiki's pick for 96 to 99, about 7,931 pouches.",
 );
+// Written out because the pouch helper would say "1 spirit shards".
+const dagannoth: TrainingOption = {
+  id: "spirit-dagannoth",
+  title: "Spirit dagannoth pouch",
+  wiki: "Spirit_dagannoth_pouch",
+  image: "Spirit_dagannoth_pouch.png",
+  members: true,
+  locations: ["Pikkupstix's Summoning Shop"],
+  sites: [obeliskSite],
+  method:
+    "At level 83 infuse a pouch at an obelisk with a crimson charm, 1 spirit shard and a dagannoth hide. Kill dagannoths for the hides; about one in 13 drops one.",
+  benefit:
+    "364.8 XP a pouch, more than a granite lobster, for 1 shard instead of 166. About 2,161 pouches for 86 to 88. It saves coins and keeps your blue charms for geyser titans.",
+  requirements: ["83 Summoning"],
+  supplies: ["Pouch", "Crimson charm", "1 Spirit shard", "Dagannoth hide"],
+  ...checked(
+    SUMMONING,
+    W + "Spirit_dagannoth_pouch",
+    W + "Dagannoth_hide",
+    W + "Dagannoth",
+  ),
+};
+const shrine: TrainingOption = {
+  id: "shrine-of-inanna",
+  title: "Pouches at the Shrine of Inanna",
+  wiki: "Shrine_of_Inanna",
+  image: "Empowered_obelisk.png",
+  members: true,
+  locations: ["Havenhythe"],
+  sites: [],
+  locationNote:
+    "South-east of the Wendlewick lodestone, or fairy ring BKS. The Trader Woes achievement opens a bank nearby.",
+  method:
+    "Make your usual pouches at whichever of the shrine's three obelisks is empowered. They are infused one at a time, every 2.4 seconds, and each adds 2% Spirit Plane Connection. Build it to 100% with cheap pouches, then switch to your blue or crimson charms. Give the Spirit Wolf 100 spirit shards when it appears to hold the bonus for 100 pouches.",
+  benefit:
+    "Up to 50% more XP a pouch and a 10% chance to use no materials, so scarce charms go further, but it is slower than a normal obelisk. It also earns points towards the Shaman's outfit, which adds up to 6% Summoning XP.",
+  requirements: ["Visions of Havenhythe", "The level for the pouch you make"],
+  supplies: ["The pouch's tertiary ingredient"],
+  risks:
+    "The bonus drops by 1% for every 20 seconds without a pouch and is lost if you leave the shrine.",
+  ...checked(
+    SUMMONING,
+    W + "Shrine_of_Inanna",
+    W + "Spirit_Plane_Connection",
+    W + "Empowered_obelisk",
+  ),
+};
 
 const stage = (
   from: number,
@@ -349,67 +396,73 @@ export const SUMMONING_SKILL: SkillRecord = {
       33,
       41,
       "Beavers or honey badgers",
-      [beaver, badger],
+      [beaver, badger, shrine],
       "Beavers use green charms and honey badgers use crimson ones.",
     ),
     stage(
       41,
       46,
       "Macaws, beavers or honey badgers",
-      [macaw, beaver, badger],
+      [macaw, beaver, badger, shrine],
       "Pick by which charm you hold.",
     ),
-    stage(46, 49, "Pyrelords", [pyrelord], "Pyrelords use crimson charms."),
+    stage(
+      46,
+      49,
+      "Pyrelords",
+      [pyrelord, shrine],
+      "Pyrelords use crimson charms.",
+    ),
     stage(
       49,
       52,
       "Bloated leeches",
-      [leech],
+      [leech, shrine],
       "Bloated leeches use crimson charms.",
     ),
     stage(
       52,
       55,
       "Spirit terrorbirds",
-      [terrorbird],
+      [terrorbird, shrine],
       "Terrorbirds use cheap gold charms.",
     ),
     stage(
       55,
       74,
       "Spirit jellies or ibis",
-      [jelly, ibis],
+      [jelly, ibis, shrine],
       "Jellies use blue charms; ibis use green charms and take over from 56.",
     ),
     stage(
       74,
       86,
       "Granite lobsters",
-      [lobster],
+      [lobster, dagannoth, shrine],
       "Granite lobsters use crimson charms.",
     ),
     stage(
       86,
       88,
       "Rune minotaurs",
-      [minotaur],
+      [minotaur, dagannoth, shrine],
       "Rune minotaurs use blue charms.",
     ),
     stage(
       88,
       89,
       "Unicorn stallions",
-      [unicorn],
+      [unicorn, dagannoth, shrine],
       "Unicorn stallions use green charms.",
     ),
     stage(
       89,
       96,
       "Geyser titans",
-      [geyser],
+      [geyser, dagannoth, shrine],
       "Geyser titans use blue charms and give the best XP.",
     ),
-    stage(96, 99, "Pack yaks", [yak], "Pack yaks use crimson charms."),
+    stage(96, 99, "Pack yaks", [yak, shrine], "Pack yaks use crimson charms."),
   ],
   membersNote:
     "Free players can train only to level 5; charms and tertiary ingredients must be collected. The Wiki's charm table has other choices, such as barker toads, fruit bats and spirit dagannoths.",

@@ -57,6 +57,9 @@ const NOT_FIGHTS = [
   "big-top-bonanza",
   "superglass-make",
   "sift-soil",
+  "enchant-jewellery",
+  "city-teleports",
+  "superheat-item",
 ];
 const combatMethods = () =>
   COMBAT.flatMap((name) =>
